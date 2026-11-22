@@ -915,7 +915,7 @@
         <a href="https://huggingface.co/datasets/rare-disease-atlas/RareTxBench" target="_blank" rel="noopener noreferrer">HF: RareTxBench &nearr;</a>
         <a href="https://github.com/rare-disease-atlas/rare-tx-bench" target="_blank" rel="noopener noreferrer">GitHub Harness &nearr;</a>
         <a href="https://api.rare-disease-atlas.workers.dev/api/rare-tx-leaderboard.json">/api/rare-tx-leaderboard.json</a>
-        <a href="./leaderboard.html">MyelofibrosisBench-v1.1</a>
+        <a href="./leaderboard.html">MyelofibrosisBench-v2.0</a>
         <a href="../openapi.yaml">/openapi.yaml</a>
       </div>
     </div>
@@ -932,7 +932,7 @@
         <a href="../">00 // Briefing Hub</a>
         <a href="../ai-drug-repurposing-targets.html">03 // AI &amp; CompBio</a>
         <a href="../autoimmune-myelofibrosis-iron-wedge.html">04 // AIMF &amp; Iron</a>
-        <a href="./leaderboard.html">MFBench // v1.1</a>
+        <a href="./leaderboard.html">MFBench // v2.0</a>
         <a href="./rare-tx-bench.html" aria-current="page">RareTxBench // v2.0</a>
       </nav>
     </div>
@@ -956,7 +956,7 @@
           <a class="lb-hub-link lb-hub-link--gh" href="https://github.com/rare-disease-atlas/rare-tx-bench" target="_blank" rel="noopener noreferrer">&#9733; Star on GitHub &nearr;</a>
           <a class="lb-hub-link lb-hub-link--hf" href="https://huggingface.co/datasets/rare-disease-atlas/RareTxBench" target="_blank" rel="noopener noreferrer">&#9829; Like on Hugging Face &nearr;</a>
           <a class="lb-hub-link" href="#quickstart-tabs">5-Tab 1-Command Quickstart &darr;</a>
-          <a class="lb-hub-link" href="./leaderboard.html">Flagship: MFBench-v1.1 &rarr;</a>
+          <a class="lb-hub-link" href="./leaderboard.html">Flagship: MFBench-v2.0 &rarr;</a>
         </div>
         <figure class="hero-visual-wrap" style="margin-left:0;margin-right:0;margin-bottom:0;">
           <img class="hero-visual-img" src="raretxbench_v2_chasm.png" alt="RareTxBench-v2.0 Frontier Capability &amp; Tool-Grounding Chasm" width="1200" height="630" loading="eager">
@@ -1215,7 +1215,7 @@
               <option value="rare-tx-raw-bio">rare-tx-raw-bio — Track 1: raw_bio_compute (12 PDB/CSV tasks)</option>
               <option value="rare-tx-bio-delta">rare-tx-bio-delta — Track 2: bio_delta_live (10 live CT.gov/PubMed tasks)</option>
               <option value="rare-tx-bench">rare-tx-bench — Track 5: MCQ-100 (100 6-choice A–F items)</option>
-              <option value="myelofibrosis-bench">myelofibrosis-bench — Flagship: MyelofibrosisBench-v1.1 (50 items)</option>
+              <option value="myelofibrosis-bench">myelofibrosis-bench — Flagship: MyelofibrosisBench-v2.0 mcq_50 (50 items)</option>
             </select>
           </div>
         </div>
@@ -1617,7 +1617,7 @@ OPENAI_API_KEY=... python3 run_eval.py --provider openai --model gpt-4o --track 
       <div>
         <h4>Companion Benchmarks &amp; APIs</h4>
         <ul>
-          <li><a href="./leaderboard.html"><code>MyelofibrosisBench-v1.1</code> Flagship Hub</a> &middot; <a href="https://api.rare-disease-atlas.workers.dev/api/rare-tx-leaderboard.json"><code>/api/rare-tx-leaderboard.json</code></a></li>
+          <li><a href="./leaderboard.html"><code>MyelofibrosisBench-v2.0</code> Flagship Hub</a> &middot; <a href="https://api.rare-disease-atlas.workers.dev/api/rare-tx-leaderboard.json"><code>/api/rare-tx-leaderboard.json</code></a></li>
           <li><a href="https://huggingface.co/datasets/rare-disease-atlas/RareTxBench" target="_blank" rel="noopener noreferrer">HF: RareTxBench (7 Configs)</a> &middot; <a href="https://github.com/rare-disease-atlas/rare-tx-bench" target="_blank" rel="noopener noreferrer">GitHub: rare-tx-bench</a> &middot; <a href="https://api.rare-disease-atlas.workers.dev/api/grade-benchmark"><code>/api/grade-benchmark</code></a></li>
           <li><a href="../openapi.yaml"><code>/openapi.yaml</code></a> &middot; <a href="../.well-known/x402.json"><code>/.well-known/x402.json</code></a> &middot; <a href="https://api.rare-disease-atlas.workers.dev/atom.xml"><code>/atom.xml</code></a></li>
         </ul>
@@ -1866,8 +1866,8 @@ OPENAI_API_KEY=... python3 run_eval.py --provider openai --model gpt-4o --track 
           { "id": "rtx-009", "choice": "E", "reasoning": "AL amyloidosis Hutchison renal FLC ratio false-positive 99mTc-PYP biopsy LC-MS/MS" }
         ],
         "myelofibrosis-bench": [
-          { "id": "mf-bench-001", "choice": "A", "reasoning": "AIMF polyclonal lymphoid aggregates reversible reticulin fibrosis steroid rituximab" },
-          { "id": "mf-bench-002", "choice": "D", "reasoning": "JAK2 V617F JH2 pseudokinase F595 allosteric selectivity sparing WT JAK2" }
+          { "id": "mf-bench-001", "choice": "D", "reasoning": "Autoimmune Myelofibrosis non-clustered megakaryocytes lymphoid aggregates 74-80% rituximab" },
+          { "id": "mf-bench-002", "choice": "F", "reasoning": "MIPSS70+ v2.0 U2AF1 Q157 moderate anemia 9 points Very High Risk" }
         ]
       };
 

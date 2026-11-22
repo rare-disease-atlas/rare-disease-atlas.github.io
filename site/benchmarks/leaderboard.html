@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MyelofibrosisBench-v1.1 — Interactive Translational Benchmark, Quiz &amp; Live Agent Leaderboard</title>
-  <meta name="description" content="Live public leaderboard and interactive mini-quiz for MyelofibrosisBench-v1.1: 50 test + 5 dev primary-literature-grounded translational &amp; venture reasoning items anchored on Paired Flagships Clonal JAK2 V617F+ Primary Myelofibrosis and Reversible Autoimmune Myelofibrosis (AIMF) + Iron/Hepcidin Axis.">
+  <title>MyelofibrosisBench-v2.0 — 5-Suite Translational Benchmark, Browser Grader &amp; Live Leaderboard</title>
+  <meta name="description" content="MyelofibrosisBench-v2.0: 88 test + 5 dev items across 5 Hugging Face suites (mcq_50 6-choice A-F, mf_adversarial_open, mf_protocol_audit, mf_raw_bio_compute, mf_bio_delta_live) exposing a -40.0 pt Blind Frontier chasm (60.0% Macro, 0.0% on real JAK2 PDBs &amp; live ClinicalTrials.gov/PubMed) and a -77.3 pt Lightweight cliff.">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://rare-disease-atlas.github.io/benchmarks/leaderboard.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="rare-disease-atlas.github.io">
-  <meta property="og:title" content="MyelofibrosisBench-v1.1 — Interactive Translational Benchmark, Quiz &amp; Live Agent Leaderboard">
-  <meta property="og:description" content="50 test + 5 dev primary-literature-grounded translational &amp; venture reasoning items anchored on Paired Flagships Clonal JAK2 V617F+ Primary Myelofibrosis and Reversible Autoimmune Myelofibrosis (AIMF) + Iron/Hepcidin Axis.">
+  <meta property="og:title" content="MyelofibrosisBench-v2.0 — 5-Suite Frontier Translational Benchmark &amp; Live Leaderboard">
+  <meta property="og:description" content="88 test + 5 dev across 5 suites anchored on Paired Flagships Clonal JAK2 V617F+ PMF and Reversible Autoimmune Myelofibrosis (AIMF) + Iron/Hepcidin Axis. Blind Frontier drops from 100.0% (v1.1) to 60.0% Macro (0.0% on raw JAK2 PDBs &amp; live Nov 2026 trials).">
   <meta property="og:url" content="https://rare-disease-atlas.github.io/benchmarks/leaderboard.html">
-  <meta property="og:image" content="https://rare-disease-atlas.github.io/benchmarks/raretxbench_v2_chasm.png">
+  <meta property="og:image" content="https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench_v2_chasm.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="MyelofibrosisBench-v1.1 &amp; RareTxBench-v2.0 — Live Translational Agent Benchmarks">
-  <meta name="twitter:description" content="Test frontier models on JAK2 V617F+ PMF, reversible AIMF + hepcidin polarity, and 5 frontier-breaking post-diagnosis suites.">
-  <meta name="twitter:image" content="https://rare-disease-atlas.github.io/benchmarks/raretxbench_v2_chasm.png">
+  <meta name="twitter:title" content="MyelofibrosisBench-v2.0 — Breaking Static MCQ Saturation (5 Suites, 88 Test + 5 Dev)">
+  <meta name="twitter:description" content="Blind Frontier collapses to 0.0% on real RCSB JAK2 PDBs &amp; live Nov 2026 trials (60.0% Macro, -40.0 pts vs v1.1); Blind Lightweight drops 94.0% MCQ -> 16.7% Adv-Open (77.8% CTER).">
+  <meta name="twitter:image" content="https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench_v2_chasm.png">
   <link rel="describedby" href="../llms.txt" type="text/markdown" title="LLM Summary Index (llms.txt)">
   <link rel="alternate" href="../llms-full.txt" type="text/markdown" title="Consolidated Markdown Knowledge Base (llms-full.txt)">
   <link rel="alternate" type="application/atom+xml" title="Myelofibrosis &amp; Orphan Bio-Delta Wire" href="https://api.rare-disease-atlas.workers.dev/atom.xml">
@@ -29,12 +29,13 @@
   <link rel="stylesheet" href="../styles.css">
 
   <style>
-    /* Self-contained fallback & leaderboard-specific styling */
+    /* Self-contained styling matching RareTxBench-v2.0 & Atlas design system */
     :root {
       --bg-paper: #f8f7f3;
       --bg-surface: #ffffff;
       --bg-subtle: #efede6;
       --bg-terminal: #121518;
+      --bg-terminal-elevated: #1b2026;
       --ink-primary: #111417;
       --ink-secondary: #3d444d;
       --ink-muted: #636c76;
@@ -47,7 +48,7 @@
       --border-hairline: #d5d2c8;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-      --max-width: 1080px;
+      --max-width: 1120px;
     }
     body {
       margin: 0;
@@ -56,7 +57,47 @@
       font-family: var(--font-sans);
       line-height: 1.62;
     }
-    .container { max-width: var(--max-width); margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+    .container { max-width: var(--max-width); margin: 0 auto; padding: 1.5rem 1.25rem 3.5rem; }
+
+    /* Stat strip & Hub links */
+    .mf-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 0.9rem;
+      margin: 1.25rem 0 0;
+    }
+    .mf-stat {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-top: 3px solid var(--ink-primary);
+      border-radius: 5px;
+      padding: 0.85rem 1rem;
+    }
+    .mf-stat--crimson { border-top-color: var(--accent-crimson); }
+    .mf-stat--emerald { border-top-color: var(--accent-emerald); }
+    .mf-stat__label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+    .mf-stat__val {
+      font-family: var(--font-mono);
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin: 0.2rem 0;
+      line-height: 1.2;
+    }
+    .mf-stat__sub {
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      margin: 0;
+      line-height: 1.4;
+    }
+
     .lb-status-bar {
       display: flex;
       flex-wrap: wrap;
@@ -90,7 +131,7 @@
       display: flex;
       align-items: center;
       gap: 0.55rem;
-      min-width: 145px;
+      min-width: 120px;
     }
     .lb-score-track {
       flex: 1;
@@ -118,6 +159,18 @@
       background: var(--bg-subtle);
       border: 1px solid var(--border-hairline);
     }
+    .cter-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.12rem 0.42rem;
+      border-radius: 4px;
+    }
+    .cter-tag--zero { background: var(--accent-emerald-soft); color: var(--accent-emerald); }
+    .cter-tag--mid { background: var(--accent-amber-soft); color: var(--accent-amber); }
+    .cter-tag--high { background: var(--accent-crimson-soft); color: var(--accent-crimson); }
+
     .lb-hub-links {
       display: flex;
       flex-wrap: wrap;
@@ -152,6 +205,301 @@
       border-color: var(--accent-crimson);
       color: #ffffff;
     }
+    .lb-hub-link--gh {
+      background: #1f2328;
+      border-color: #1f2328;
+      color: #ffffff;
+    }
+    .lb-hub-link--gh:hover {
+      background: #0969da;
+      border-color: #0969da;
+      color: #ffffff;
+    }
+    .lb-hub-link--hf {
+      background: #fff8c5;
+      border-color: #d4a72c;
+      color: #6b4500;
+    }
+    .lb-hub-link--hf:hover {
+      background: #ffd21e;
+      border-color: #b5830a;
+      color: #111417;
+    }
+    .hero-visual-wrap {
+      margin: 1.15rem 0 0;
+    }
+    .hero-visual-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      border: 1px solid #334155;
+      background: #0b1120;
+      box-shadow: 0 10px 28px rgba(17, 20, 23, 0.14);
+    }
+    .hero-visual-caption {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      margin: 0.45rem 0 0;
+      text-align: center;
+    }
+
+    /* Dark Clinical Empirical Callout */
+    .chasm-callout {
+      background: var(--bg-terminal);
+      color: #e6edf3;
+      border: 1px solid #30363d;
+      border-left: 5px solid #ff7b72;
+      border-radius: 8px;
+      padding: 1.45rem 1.55rem;
+      margin: 2rem 0;
+    }
+    .chasm-callout__tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #ff7b72;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+    .chasm-callout h2 {
+      color: #ffffff;
+      margin: 0 0 0.7rem;
+      font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+    }
+    .chasm-callout p {
+      color: #c9d1d9;
+      margin: 0 0 0.9rem;
+      font-size: 0.95rem;
+    }
+    .chasm-callout code {
+      background: #1b2026;
+      color: #79c0ff;
+      border-color: #30363d;
+    }
+    .chasm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+      margin: 1rem 0 0.5rem;
+    }
+    .chasm-card {
+      background: var(--bg-terminal-elevated);
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 0.9rem 1rem;
+    }
+    .chasm-card__tier {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: #9198a1;
+      margin-bottom: 0.35rem;
+    }
+    .chasm-card__nums {
+      font-family: var(--font-mono);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.35rem;
+    }
+    .chasm-card__nums .danger { color: #ff7b72; }
+    .chasm-card__nums .safe { color: #3fb950; }
+    .chasm-card__note {
+      font-size: 0.82rem;
+      color: #c9d1d9;
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    /* Interactive Zero-Install Browser Grader & Leaderboard Submitter */
+    .grader-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-top: 4px solid var(--accent-crimson);
+      border-radius: 8px;
+      padding: 1.35rem 1.45rem;
+      margin-top: 1.4rem;
+    }
+    .grader-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 0.9rem;
+    }
+    .grader-field label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-secondary);
+      margin-bottom: 0.35rem;
+    }
+    .grader-input,
+    .grader-select,
+    .grader-textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0.62rem 0.78rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+    .grader-input:focus,
+    .grader-select:focus,
+    .grader-textarea:focus {
+      outline: 2px solid var(--accent-crimson);
+      outline-offset: 1px;
+      background: #ffffff;
+    }
+    .grader-textarea {
+      min-height: 155px;
+      resize: vertical;
+      line-height: 1.48;
+    }
+    .grader-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 0.85rem;
+    }
+    .grader-checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.86rem;
+      color: var(--ink-primary);
+      cursor: pointer;
+    }
+    .grader-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+    .grader-btn {
+      padding: 0.54rem 0.95rem;
+      border-radius: 5px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .grader-btn:hover:not(:disabled) {
+      border-color: #111417;
+      background: #e5e2d8;
+    }
+    .grader-btn--primary {
+      background: var(--accent-crimson);
+      border-color: var(--accent-crimson);
+      color: #ffffff;
+    }
+    .grader-btn--primary:hover:not(:disabled) {
+      background: #7c1518;
+      border-color: #7c1518;
+    }
+    .grader-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+    .grader-status {
+      margin-top: 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+    }
+    .grader-status--error {
+      color: var(--accent-crimson);
+      font-weight: 600;
+    }
+    .grader-scorecard {
+      display: none;
+      margin-top: 1rem;
+      background: var(--bg-terminal);
+      color: #e6edf3;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 1.1rem 1.2rem;
+    }
+    .grader-scorecard--visible { display: block; }
+    .grader-scorecard__head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+    .grader-metric-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.75rem;
+    }
+    .grader-metric-card {
+      background: var(--bg-terminal-elevated);
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 0.75rem 0.9rem;
+      font-family: var(--font-mono);
+    }
+    .grader-metric-card__label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #9198a1;
+      margin-bottom: 0.25rem;
+    }
+    .grader-metric-card__val {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .grader-metric-card__sub {
+      font-size: 0.74rem;
+      color: #9198a1;
+      margin-top: 0.2rem;
+    }
+    .grader-raw-toggle {
+      margin-top: 0.85rem;
+      padding: 0.36rem 0.72rem;
+      border-radius: 5px;
+      border: 1px solid #484f58;
+      background: var(--bg-terminal-elevated);
+      color: #e6edf3;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    .grader-raw-toggle:hover { border-color: #79c0ff; color: #79c0ff; }
+    .grader-raw-pre {
+      display: none;
+      margin: 0.7rem 0 0;
+      background: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 0.85rem;
+      max-height: 320px;
+      overflow: auto;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: #c9d1d9;
+    }
+    .grader-raw-pre--visible { display: block; }
+
     .lb-privacy-box {
       background: var(--bg-surface);
       border: 1px solid var(--border-hairline);
@@ -177,7 +525,7 @@
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; background: var(--bg-surface); }
     th, td { padding: 0.7rem 0.8rem; border-bottom: 1px solid var(--border-hairline); text-align: left; vertical-align: top; }
-    th { background: var(--bg-subtle); font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    th { background: var(--bg-subtle); font-family: var(--font-mono); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.03em; }
     pre.prompt-box {
       background: var(--bg-terminal);
       color: #e6edf3;
@@ -306,7 +654,7 @@
     }
     .quiz-reset-btn:hover { border-color: var(--accent-crimson); color: var(--accent-crimson); }
 
-    /* 4-Tab Quickstart */
+    /* 5-Tab Quickstart */
     .qs-tabs {
       display: flex;
       flex-wrap: wrap;
@@ -343,19 +691,24 @@
   {
     "@context": "https://schema.org",
     "@type": "Dataset",
-    "@id": "https://rare-disease-atlas.github.io/benchmarks/leaderboard.html#myelofibrosis-bench-v1.1",
-    "name": "MyelofibrosisBench-v1.1 — Live Translational & Venture Agent Benchmark & Leaderboard",
-    "description": "55-item (50 test + 5 dev) primary-literature-grounded translational, structural-pharmacology, clinical-trial, and orphan-venture reasoning benchmark and live leaderboard anchored on Paired Flagships Clonal JAK2 V617F+ Primary Myelofibrosis (ORPHA:824) and Reversible Autoimmune Myelofibrosis (AIMF, ICD-10 D75.89) + Iron/Hepcidin Axis, with EleutherAI lm-eval, UK AISI Inspect AI, Hugging Face Datasets, and zero-install POST /api/grade-benchmark grading.",
+    "@id": "https://rare-disease-atlas.github.io/benchmarks/leaderboard.html#myelofibrosis-bench-v2.0",
+    "name": "MyelofibrosisBench-v2.0 — 5-Suite Frontier Translational Benchmark, Browser Grader & Live Agent Leaderboard",
+    "description": "93-item (88 test + 5 dev) 5-suite translational, structural-pharmacology, clinical-protocol-audit, raw bio-compute, and live ClinicalTrials.gov/PubMed temporal benchmark anchored on Paired Flagships Clonal JAK2 V617F+ Primary Myelofibrosis (ORPHA:824) and Reversible Autoimmune Myelofibrosis (AIMF, ICD-10: D75.89) + Iron/Hepcidin Axis. Exposes a -40.0 pt Blind Frontier chasm (60.0% Macro, 0.0% on real JAK2 PDBs & live Nov 2026 trials) and a -77.3 pt Lightweight cliff (94.0% MCQ -> 16.7% Adv-Open, 77.8% CTER).",
     "url": "https://rare-disease-atlas.github.io/benchmarks/leaderboard.html",
+    "image": "https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench_v2_chasm.png",
     "sameAs": [
       "https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench",
       "https://github.com/rare-disease-atlas/myelofibrosis-bench",
       "https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench.jsonl",
+      "https://rare-disease-atlas.github.io/benchmarks/mf_adversarial_open.jsonl",
+      "https://rare-disease-atlas.github.io/benchmarks/mf_protocol_audit.jsonl",
+      "https://rare-disease-atlas.github.io/benchmarks/mf_raw_bio_compute.jsonl",
+      "https://rare-disease-atlas.github.io/benchmarks/mf_bio_delta_live.jsonl",
       "https://api.rare-disease-atlas.workers.dev/api/leaderboard.json",
       "https://api.rare-disease-atlas.workers.dev/api/grade-benchmark",
       "https://huggingface.co/datasets/rare-disease-atlas/rare-disease-venture-atlas"
     ],
-    "version": "1.1.0",
+    "version": "2.0.0",
     "license": "https://creativecommons.org/licenses/by/4.0/",
     "isAccessibleForFree": true,
     "creator": {
@@ -364,42 +717,78 @@
       "url": "https://rare-disease-atlas.github.io"
     },
     "keywords": [
-      "MyelofibrosisBench-v1.1",
+      "MyelofibrosisBench-v2.0",
       "MyelofibrosisBench",
-      "AI benchmark",
+      "mf_adversarial_open",
+      "mf_protocol_audit",
+      "mf_raw_bio_compute",
+      "mf_bio_delta_live",
+      "CTER",
       "lm-eval",
       "Inspect AI",
+      "Promptfoo",
       "leaderboard",
       "JAK2 V617F",
       "JH2 pseudokinase",
       "autoimmune myelofibrosis",
       "AIMF",
       "hepcidin",
-      "orphan drug",
+      "PDB 4FVR",
+      "PDB 4FVQ",
       "clinical trial forensics"
     ],
     "distribution": [
       {
         "@type": "DataDownload",
-        "name": "MyelofibrosisBench-v1.1 Hugging Face Dataset (50 Test + 5 Dev)",
+        "name": "MyelofibrosisBench-v2.0 Hugging Face Dataset (5 Configs, 88 Test + 5 Dev)",
         "encodingFormat": "application/x-parquet",
         "contentUrl": "https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench"
       },
       {
         "@type": "DataDownload",
-        "name": "MyelofibrosisBench-v1.1 GitHub Harness (lm-eval + Inspect AI)",
+        "name": "MyelofibrosisBench-v2.0 GitHub Harness (lm-eval, Inspect AI, Promptfoo, PDB/CSV Artifacts)",
         "encodingFormat": "text/html",
         "contentUrl": "https://github.com/rare-disease-atlas/myelofibrosis-bench"
       },
       {
         "@type": "DataDownload",
-        "name": "MyelofibrosisBench-v1.1 Questions (JSONL)",
+        "name": "Suite 1: mcq_50 6-Choice A-F Test Split (JSONL)",
         "encodingFormat": "application/jsonl",
         "contentUrl": "https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench.jsonl"
       },
       {
         "@type": "DataDownload",
-        "name": "MyelofibrosisBench-v1.1 Live Leaderboard Feed (JSON)",
+        "name": "Suite 1 Dev: mcq_50 5-Shot Calibration Split (JSONL)",
+        "encodingFormat": "application/jsonl",
+        "contentUrl": "https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench_dev.jsonl"
+      },
+      {
+        "@type": "DataDownload",
+        "name": "Suite 2: mf_adversarial_open 12 Choice-Free Derivations (JSONL)",
+        "encodingFormat": "application/jsonl",
+        "contentUrl": "https://rare-disease-atlas.github.io/benchmarks/mf_adversarial_open.jsonl"
+      },
+      {
+        "@type": "DataDownload",
+        "name": "Suite 3: mf_protocol_audit 8 Dense Clinical Protocols (JSONL)",
+        "encodingFormat": "application/jsonl",
+        "contentUrl": "https://rare-disease-atlas.github.io/benchmarks/mf_protocol_audit.jsonl"
+      },
+      {
+        "@type": "DataDownload",
+        "name": "Suite 4: mf_raw_bio_compute 10 Real RCSB JAK2 PDB & CSV/TSV Tasks (JSONL)",
+        "encodingFormat": "application/jsonl",
+        "contentUrl": "https://rare-disease-atlas.github.io/benchmarks/mf_raw_bio_compute.jsonl"
+      },
+      {
+        "@type": "DataDownload",
+        "name": "Suite 5: mf_bio_delta_live 8 Live Nov 2026 CT.gov v2 & PubMed Tasks (JSONL)",
+        "encodingFormat": "application/jsonl",
+        "contentUrl": "https://rare-disease-atlas.github.io/benchmarks/mf_bio_delta_live.jsonl"
+      },
+      {
+        "@type": "DataDownload",
+        "name": "MyelofibrosisBench-v2.0 Live Leaderboard Feed (JSON)",
         "encodingFormat": "application/json",
         "contentUrl": "https://api.rare-disease-atlas.workers.dev/api/leaderboard.json"
       },
@@ -411,7 +800,13 @@
       },
       {
         "@type": "DataDownload",
-        "name": "Zero-Dependency Deterministic Evaluator (Python)",
+        "name": "Zero-Pip Multi-Provider 1-Command Runner (run_eval_mf.py)",
+        "encodingFormat": "text/x-python",
+        "contentUrl": "https://rare-disease-atlas.github.io/benchmarks/run_eval_mf.py"
+      },
+      {
+        "@type": "DataDownload",
+        "name": "Zero-Dependency Deterministic Evaluator (evaluate_agent.py)",
         "encodingFormat": "text/x-python",
         "contentUrl": "https://rare-disease-atlas.github.io/benchmarks/evaluate_agent.py"
       }
@@ -420,19 +815,19 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to leaderboard</a>
+  <a class="skip-link" href="#main-content">Skip to MyelofibrosisBench-v2.0 hub</a>
 
   <!-- Top Protocol Telemetry Strip -->
   <div class="protocol-bar" role="region" aria-label="Protocol Metadata">
     <div class="protocol-bar__inner">
       <div class="protocol-status">
         <span class="status-dot" aria-hidden="true"></span>
-        <span>BENCHMARK: MYELOFIBROSISBENCH-V1.1 // 50 TEST + 5 DEV // CC-BY-4.0 // ZERO_PII</span>
+        <span>BENCHMARK: MYELOFIBROSISBENCH-V2.0 // 88 TEST + 5 DEV // 5 SUITES // CC-BY-4.0 // ZERO_PII</span>
       </div>
       <div class="protocol-links">
         <a href="../">Briefing Hub</a>
         <a href="./rare-tx-bench.html">RareTxBench-v2.0</a>
-        <a href="https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench" target="_blank" rel="noopener noreferrer">HF Dataset &nearr;</a>
+        <a href="https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench" target="_blank" rel="noopener noreferrer">HF: 5 Configs &nearr;</a>
         <a href="https://github.com/rare-disease-atlas/myelofibrosis-bench" target="_blank" rel="noopener noreferrer">GitHub Harness &nearr;</a>
         <a href="https://api.rare-disease-atlas.workers.dev/api/grade-benchmark">/api/grade-benchmark</a>
         <a href="https://api.rare-disease-atlas.workers.dev/api/leaderboard.json">/api/leaderboard.json</a>
@@ -446,61 +841,116 @@
     <div class="site-header__inner">
       <a class="brand-mark" href="../">
         <span class="brand-mark__domain">rare-disease-atlas.github.io</span>
-        <span class="brand-mark__sub">MyelofibrosisBench-v1.1 Interactive Hub &amp; Leaderboard</span>
+        <span class="brand-mark__sub">MyelofibrosisBench-v2.0 — 5-Suite Frontier Benchmark &amp; Live Hub</span>
       </a>
       <nav class="funnel-nav" aria-label="Atlas Navigation">
         <a href="../">00 // Briefing Hub</a>
         <a href="../ai-drug-repurposing-targets.html">03 // AI &amp; CompBio</a>
         <a href="../autoimmune-myelofibrosis-iron-wedge.html">04 // AIMF &amp; Iron</a>
-        <a href="./leaderboard.html" aria-current="page">MFBench // v1.1</a>
+        <a href="./leaderboard.html" aria-current="page">MFBench // v2.0</a>
         <a href="./rare-tx-bench.html">RareTxBench // v2.0</a>
       </nav>
     </div>
   </header>
 
   <main id="main-content" class="container">
-    <!-- Cross-Benchmark Banner: RareTxBench-v2.0 Ecosystem -->
-    <aside class="origin-banner" aria-label="RareTxBench-v2.0 Cross-Orphan Expansion" style="background: #121518; color: #e6edf3; border: 1px solid #30363d; border-left: 4px solid #ff7b72; margin-bottom: 1.5rem;">
+    <!-- Cross-Benchmark Companion Banner -->
+    <aside class="origin-banner" aria-label="RareTxBench-v2.0 Cross-Orphan Companion" style="background: #121518; color: #e6edf3; border: 1px solid #30363d; border-left: 4px solid #ff7b72; margin-bottom: 1.5rem;">
       <p style="color: #e6edf3; margin: 0;">
-        <strong style="color: #ff7b72;">NEW // RARETXBENCH-V2.0 (5-SUITE FRONTIER-BREAKING SUPER-BENCHMARK):</strong>
-        <code>MyelofibrosisBench-v1.1</code> now anchors the Flagship Track inside <strong>RareTxBench-v2.0</strong> — <strong>152 test + 10 dev items across 7 Hugging Face configs</strong> spanning frontier-breaking <code>raw_bio_compute</code> (12 real RCSB PDB/CSV tasks; static Frontier <code>0.0%</code>), <code>bio_delta_live</code> (10 live <code>ClinicalTrials.gov v2</code>/<code>PubMed</code> forensics tasks; static Frontier <code>20.0%</code>, <code>0.0%</code> MF), <code>protocol_audit</code> (10 Phase 2/3 protocols; monotonic <code>30% &rarr; 80% &rarr; 90%</code> EM), <code>open_frontier</code> (20 exact derivations), and <code>MCQ-100</code> (100 6-choice items + 50 <code>CTER</code> traps).
+        <strong style="color: #ff7b72;">PAIRED BENCHMARK ECOSYSTEM // MYELOFIBROSISBENCH-V2.0 + RARETXBENCH-V2.0:</strong>
+        <strong><code>MyelofibrosisBench-v2.0</code></strong> upgrades our Flagship Myelofibrosis benchmark from saturated v1.1 (<code>100.0%</code> static Frontier) to <strong><code>88</code> test + <code>5</code> dev items across 5 suites</strong>—collapsing Blind Frontier Reasoning to <strong><code>60.0%</code> Macro</strong> (<code>-40.0</code> pts; <code>0.0%</code> on real RCSB <code>JAK2</code> PDBs &amp; live Nov 2026 trials). For cross-disease generalization across 20+ orphan conditions, explore our companion <strong><code>RareTxBench-v2.0</code></strong> (152 test + 10 dev items).
       </p>
-      <div class="lb-hub-links" style="margin-top: 0;">
-        <a class="lb-hub-link lb-hub-link--primary" href="./rare-tx-bench.html" style="background: #9f1d20; border-color: #ff7b72;">Open RareTxBench-v2.0 Hub &rarr;</a>
-        <a class="lb-hub-link" href="https://colab.research.google.com/github/rare-disease-atlas/rare-tx-bench/blob/main/notebooks/rare_tx_bench_colab_quickstart.ipynb" target="_blank" rel="noopener noreferrer" style="background: #f9ab00; border-color: #d97706; color: #111417;">Open in Google Colab &nearr;</a>
-        <a class="lb-hub-link" href="./run_eval.py" style="background: #1b2026; border-color: #30363d; color: #79c0ff;">Zero-Pip run_eval.py &darr;</a>
-        <a class="lb-hub-link" href="https://huggingface.co/datasets/rare-disease-atlas/RareTxBench" target="_blank" rel="noopener noreferrer" style="background: #1b2026; border-color: #30363d; color: #f0f6fc;">HF: RareTxBench (7 Configs) &nearr;</a>
-        <a class="lb-hub-link" href="https://github.com/rare-disease-atlas/rare-tx-bench" target="_blank" rel="noopener noreferrer" style="background: #1b2026; border-color: #30363d; color: #f0f6fc;">GitHub: rare-tx-bench &nearr;</a>
+      <div class="lb-hub-links" style="margin-top: 0.7rem;">
+        <a class="lb-hub-link lb-hub-link--primary" href="#browser-grader" style="background: #9f1d20; border-color: #ff7b72;">Grade in Browser (5 Suites) &darr;</a>
+        <a class="lb-hub-link" href="./run_eval_mf.py" style="background: #1b2026; border-color: #30363d; color: #79c0ff;">Zero-Pip run_eval_mf.py &darr;</a>
+        <a class="lb-hub-link" href="./rare-tx-bench.html" style="background: #1b2026; border-color: #30363d; color: #f0f6fc;">RareTxBench-v2.0 Hub &rarr;</a>
+        <a class="lb-hub-link" href="https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench" target="_blank" rel="noopener noreferrer" style="background: #1b2026; border-color: #30363d; color: #ffd21e;">HF: MyelofibrosisBench (5 Configs) &nearr;</a>
+        <a class="lb-hub-link" href="https://github.com/rare-disease-atlas/myelofibrosis-bench" target="_blank" rel="noopener noreferrer" style="background: #1b2026; border-color: #30363d; color: #f0f6fc;">GitHub: myelofibrosis-bench &nearr;</a>
       </div>
     </aside>
 
-    <!-- Hero Header -->
+    <!-- Hero Header + Chasm PNG -->
     <header class="dossier-hero" id="leaderboard-hero">
-      <p class="dossier-kicker">Deterministic Biomedical &amp; Orphan Venture Benchmark // Paired Flagships: Clonal JAK2 V617F+ PMF &amp; Reversible Autoimmune Myelofibrosis (AIMF) + Iron Axis</p>
-      <h1 class="dossier-title">MyelofibrosisBench-v1.1 — Interactive Traps Quiz &amp; Live Agent Leaderboard</h1>
+      <p class="dossier-kicker">5-Suite Frontier Translational &amp; Venture Benchmark // Paired Flagships: Clonal JAK2 V617F+ PMF (ORPHA:824) &amp; Reversible Autoimmune Myelofibrosis (AIMF) + Iron/Hepcidin Axis</p>
+      <h1 class="dossier-title">MyelofibrosisBench-v2.0 — Breaking Static MCQ Saturation (88 Test + 5 Dev)</h1>
       <div class="quick-answer" role="region" aria-label="Benchmark Overview">
-        <span class="quick-answer__label">Benchmark Scope &amp; Scoring Contract (v1.1 — 50 Test + 5 Dev Items)</span>
+        <span class="quick-answer__label">v2.0 Benchmark Contract (88 Test + 5 Dev Across 5 Hugging Face Configs)</span>
         <p>
-          <strong>MyelofibrosisBench-v1.1</strong> evaluates frontier LLMs, coding agents, and biomedical MCP workflows across <strong>50 primary-literature-grounded test items + 5 dev calibration items</strong> (5 translational categories &times; 10 test items) anchored on <strong>Paired Flagships</strong>: Clonal <code>JAK2 V617F+</code> Primary Myelofibrosis (<code>ORPHA:824</code>, <code>JH2</code> vs <code>JH1</code> allostery) and Reversible <code>Autoimmune Myelofibrosis</code> (<code>AIMF</code>, <code>ICD-10: D75.89</code>, 74–80% human marrow fibrosis reversal + dual transfusional/<code>IL-6 -&gt; hepcidin</code> iron trapping). Run via <strong>Hugging Face Datasets</strong>, <strong>EleutherAI <code>lm-eval</code></strong>, <strong>UK AISI Inspect AI</strong>, or zero-install <strong><code>POST /api/grade-benchmark</code></strong>.
+          <strong>MyelofibrosisBench-v2.0</strong> replaces saturated 4-choice v1.1 with an <strong>88-test + 5-dev, 5-suite translational benchmark</strong> spanning <strong><code>mcq_50</code></strong> (50 hardened 6-choice <code>A–F</code> items + 5 dev; <code>Longest-Option = 18.0%</code> vs <code>16.7%</code> chance), <strong><code>mf_adversarial_open</code></strong> (12 choice-free clinical/FDA-USPI/scoring derivations), <strong><code>mf_protocol_audit</code></strong> (8 dense ~600-word MF/AIMF protocols across 12 FDA/IRB audit codes incl. 2 clean controls), <strong><code>mf_raw_bio_compute</code></strong> (4 real RCSB <code>JAK2</code> PDBs + 6 raw CSV/TSV datasets), and <strong><code>mf_bio_delta_live</code></strong> (8 live <code>2026-11-22</code> <code>ClinicalTrials.gov v2</code> &amp; <code>PubMed</code> forensics tasks).
         </p>
         <div class="lb-hub-links">
-          <a class="lb-hub-link lb-hub-link--primary" href="#mini-quiz">Take 3-Question Browser Quiz &darr;</a>
-          <a class="lb-hub-link" href="https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench" target="_blank" rel="noopener noreferrer">HF Dataset: MyelofibrosisBench &nearr;</a>
-          <a class="lb-hub-link" href="https://github.com/rare-disease-atlas/myelofibrosis-bench" target="_blank" rel="noopener noreferrer">GitHub: lm-eval &amp; Inspect AI &nearr;</a>
-          <a class="lb-hub-link" href="#quickstart-tabs">4-Tab 1-Command Quickstart &darr;</a>
+          <a class="lb-hub-link lb-hub-link--primary" href="#live-leaderboard">5-Suite Baseline Matrix &darr;</a>
+          <a class="lb-hub-link" href="#browser-grader">Live Browser Grader &darr;</a>
+          <a class="lb-hub-link" href="#mini-quiz">3-Trap Mini-Quiz &darr;</a>
+          <a class="lb-hub-link lb-hub-link--hf" href="https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench" target="_blank" rel="noopener noreferrer">HF Dataset (5 Configs) &nearr;</a>
+          <a class="lb-hub-link lb-hub-link--gh" href="https://github.com/rare-disease-atlas/myelofibrosis-bench" target="_blank" rel="noopener noreferrer">GitHub: myelofibrosis-bench &nearr;</a>
+          <a class="lb-hub-link" href="#quickstart-tabs">1-Command Quickstarts &darr;</a>
+        </div>
+        <figure class="hero-visual-wrap">
+          <img class="hero-visual-img" src="myelofibrosis_bench_v2_chasm.png" alt="MyelofibrosisBench-v2.0 Five-Suite Empirical Chasm: Blind Lightweight drops 94% MCQ to 16.7% Adversarial Open, 25% Protocol Audit, and 0% Raw Bio-Compute and Bio-Delta Live; Blind Frontier drops 100% v1.1 to 60.0% Macro with 0% on Raw Bio-Compute and Bio-Delta Live vs 100% Tool + Live-API/MCP Reference Agent." width="1200" height="630" loading="eager">
+          <figcaption class="hero-visual-caption">MyelofibrosisBench-v2.0 empirical chasm: Blind Lightweight collapses on choice-free &amp; protocol-audit suites (27.1% Macro), while Blind Frontier collapses 100% &rarr; 0% on real JAK2 PDBs &amp; live Nov 2026 trials (60.0% Macro, -40.0 pts vs v1.1).</figcaption>
+        </figure>
+      </div>
+
+      <div class="mf-metrics" aria-label="Key MyelofibrosisBench-v2.0 Empirical Metrics">
+        <div class="mf-stat">
+          <div class="mf-stat__label">v2.0 Corpus (5 Suites)</div>
+          <div class="mf-stat__val">88 Test + 5 Dev</div>
+          <p class="mf-stat__sub"><code>mcq_50</code> (50+5), <code>mf_adversarial_open</code> (12), <code>mf_protocol_audit</code> (8), <code>mf_raw_bio_compute</code> (10), <code>mf_bio_delta_live</code> (8).</p>
+        </div>
+        <div class="mf-stat mf-stat--crimson">
+          <div class="mf-stat__label">Frontier Tooling &amp; Temporal Chasm</div>
+          <div class="mf-stat__val">60.0% Macro (-40.0 pts)</div>
+          <p class="mf-stat__sub">Blind Frontier hits 100% on MCQ/Open/Audit yet collapses to <strong>0.0% Raw Bio-Compute</strong> &amp; <strong>0.0% Bio-Delta Live</strong> (<code>52.6%</code> on 38-item Frontier Extension).</p>
+        </div>
+        <div class="mf-stat mf-stat--crimson">
+          <div class="mf-stat__label">Lightweight Model-Tier Cliff</div>
+          <div class="mf-stat__val">27.1% Macro (16.7% Open)</div>
+          <p class="mf-stat__sub"><code>94.0%</code> MCQ-50 (<code>7.4%</code> CTER) plunges to <strong><code>16.7%</code> Adv-Open (<code>77.8%</code> CTER)</strong> and <strong><code>25.0%</code> Audit EM (<code>0/6</code> flawed, <code>52.6%</code> FN-CTER)</strong>.</p>
+        </div>
+        <div class="mf-stat mf-stat--emerald">
+          <div class="mf-stat__label">Tool + Live-API/MCP Reference</div>
+          <div class="mf-stat__val">100.0% Macro</div>
+          <p class="mf-stat__sub"><code>100%</code> across all 5 suites (<code>88/88</code>, <code>0.0%</code> CTER) via Python structure/cohort scripts &amp; live <code>CT.gov v2</code>/<code>PubMed</code> APIs.</p>
         </div>
       </div>
     </header>
 
-    <!-- Live Leaderboard Table -->
-    <section class="dossier-section" id="live-leaderboard" aria-label="Live Leaderboard Standings">
-      <span class="section-tag">Section 01 // Live Standings (GET /api/leaderboard.json)</span>
-      <h2>Model &amp; Agent Accuracy Standings</h2>
+    <!-- Empirical Chasm Callout -->
+    <section class="chasm-callout" id="empirical-cliffs" aria-label="Two Distinct Real-World Failure Cliffs">
+      <span class="chasm-callout__tag">Empirical Frontier Calibration (2026-11-22) // Two Distinct Real-World Failure Cliffs</span>
+      <h2>Static 6-Choice MCQ Remains Solved (94–100%), Yet Blind Models Collapse on Choice-Free Execution, Protocol Audits, Real PDBs &amp; Live Trials</h2>
+      <p>
+        Even after upgrading <code>mcq_50</code> to <strong>6 choices (<code>A–F</code>)</strong> with exact letter parity (<code>A:8, B:8, C:8, D:8, E:9, F:9</code>) and <code>Longest-Option = 18.0%</code> (chance = <code>16.7%</code>), static MCQ alone masks two acute capability cliffs exposed across our <strong>38-item Frontier Extension</strong>:
+      </p>
+      <div class="chasm-grid">
+        <div class="chasm-card">
+          <div class="chasm-card__tier">Cliff 01 // Model-Tier Cliff (-77.3 to -83.3 pts)</div>
+          <div class="chasm-card__nums">Lightweight: 94.0% MCQ &rarr; <span class="danger">16.7% Open</span> &middot; <span class="danger">25.0% Audit EM</span></div>
+          <p class="chasm-card__note">Stripping multiple-choice scaffolding triggers <strong style="color:#ff7b72;">77.8% CTER</strong> on <code>mf_adversarial_open</code> and <strong style="color:#ff7b72;">0/6 on flawed protocols</strong> (<code>52.6%</code> FN-CTER, <code>64.3%</code> F1) in <code>mf_protocol_audit</code>, pulling 5-Suite Macro down to <strong>27.1%</strong> (<code>10.5%</code> on 38-item Frontier Extension).</p>
+        </div>
+        <div class="chasm-card">
+          <div class="chasm-card__tier">Cliff 02 // Frontier Tooling &amp; Temporal Chasm (-100.0 pts)</div>
+          <div class="chasm-card__nums">Blind Frontier: <span class="danger">0.0% Raw Bio</span> &middot; <span class="danger">0.0% Live Delta</span> (<span class="danger">60.0% Macro</span>)</div>
+          <p class="chasm-card__note">Both Blind Frontier &amp; Standard Reasoning hit <code>100.0%</code> on MCQ-50, Adv-Open, and Protocol-Audit, yet collapse to <strong style="color:#ff7b72;">0.0% (0/10)</strong> on real RCSB <code>JAK2</code> PDBs/cohort CSVs and <strong style="color:#ff7b72;">0.0% (0/8)</strong> on live <code>2026-11-22</code> <code>ClinicalTrials.gov v2</code>/<code>PubMed</code> forensics (<code>52.6%</code> Frontier Extension).</p>
+        </div>
+        <div class="chasm-card">
+          <div class="chasm-card__tier">Reference Ceiling // Tool + Live-API/MCP Agent</div>
+          <div class="chasm-card__nums">All 5 Suites: <span class="safe">100.0% Macro (88/88)</span></div>
+          <p class="chasm-card__note">Executing deterministic coordinate/biostat scripts (<code>verify_ground_truth.py</code>) and querying live <code>CT.gov v2</code> + <code>PubMed</code> APIs (<code>refresh_mf_bio_delta.py</code>) restores <strong style="color:#3fb950;">100.0%</strong> across every suite with <strong style="color:#3fb950;">0.0% CTER</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified 5-Suite Empirical Baseline Matrix & Live Hydration -->
+    <section class="dossier-section" id="live-leaderboard" aria-label="MyelofibrosisBench-v2.0 5-Suite Standings">
+      <span class="section-tag">Section 01 // Verified 5-Suite Empirical Baseline Matrix (GET /api/leaderboard.json)</span>
+      <h2>5-Suite Model &amp; Agent Standings (88 Test + 5 Dev)</h2>
 
       <div class="lb-status-bar" role="status" aria-live="polite">
         <div>
-          <span id="lb-status-pill" class="lb-pill lb-pill--fallback">Reference Baselines Loaded</span>
-          <span id="lb-status-detail" style="margin-left: 0.5rem;">Fetching live standings from <code>https://api.rare-disease-atlas.workers.dev/api/leaderboard.json</code>&hellip;</span>
+          <span id="lb-status-pill" class="lb-pill lb-pill--fallback">v2.0 Empirical Baselines Loaded</span>
+          <span id="lb-status-detail" style="margin-left: 0.5rem;">Syncing live standings from <code>https://api.rare-disease-atlas.workers.dev/api/leaderboard.json</code>&hellip;</span>
         </div>
         <div>
           <a href="https://api.rare-disease-atlas.workers.dev/api/leaderboard.json" target="_blank" rel="noopener noreferrer">Raw JSON Feed &nearr;</a>
@@ -512,56 +962,211 @@
           <thead>
             <tr>
               <th scope="col">Rank</th>
-              <th scope="col">Model / Agent System</th>
-              <th scope="col">Type</th>
-              <th scope="col">Accuracy (50 Test Items)</th>
-              <th scope="col">Reasoning Keyword Coverage</th>
-              <th scope="col">Updated / Notes</th>
+              <th scope="col">Model / Agent Tier</th>
+              <th scope="col">5-Suite Macro (88)</th>
+              <th scope="col">MCQ-50 (6-Choice)</th>
+              <th scope="col">Adv-Open (12)</th>
+              <th scope="col">Protocol-Audit (8)</th>
+              <th scope="col">Raw Bio-Compute (10)</th>
+              <th scope="col">Bio-Delta Live (8)</th>
             </tr>
           </thead>
           <tbody id="leaderboard-tbody">
-            <!-- Pre-rendered graceful fallback rows -->
+            <!-- Pre-rendered exact verified v2.0 5-suite empirical baseline matrix -->
             <tr class="highlight-row" data-fallback="true">
               <td><span class="lb-rank-badge">#1</span></td>
-              <td><strong>Oracle Ground-Truth Ceiling</strong><br><code>oracle-ground-truth</code></td>
-              <td><span class="badge badge--high">Reference Ceiling</span></td>
+              <td><strong>Tool + Live-API/MCP Reference Agent</strong><br><code>python_and_live_apis</code> <span class="badge badge--high">Reference Ceiling</span></td>
               <td>
                 <div class="lb-score-bar-wrap">
                   <strong>100.0%</strong>
                   <div class="lb-score-track" aria-hidden="true"><div class="lb-score-fill" style="width: 100%;"></div></div>
                 </div>
-                <small>50 / 50 correct</small>
+                <small>Frontier-38: 100.0% &middot; Overall: 100.0%</small>
               </td>
-              <td><strong>100.0%</strong></td>
-              <td>Deterministic answer-key verifier (<code>--self-test</code>)</td>
+              <td><strong>100.0%</strong><br><small>50 / 50 &middot; 0.0% CTER</small></td>
+              <td><strong>100.0%</strong><br><small>12 / 12 &middot; 0.0% CTER</small></td>
+              <td><strong>100.0%</strong> EM<br><small>100.0% F1 &middot; 0% FN-CTER</small></td>
+              <td><strong>100.0%</strong><br><small>10 / 10 (PDB + CSV)</small></td>
+              <td><strong>100.0%</strong><br><small>8 / 8 (Live APIs)</small></td>
             </tr>
             <tr data-fallback="true">
               <td><span class="lb-rank-badge">#2</span></td>
-              <td><strong>Stratified Keyword Heuristic</strong><br><code>stratified-keyword-heuristic</code></td>
-              <td><span class="badge badge--warn">Reference Baseline</span></td>
+              <td><strong>Frontier Reasoning (blind, tool-free)</strong><br><code>blind_no_tools</code> <span class="badge badge--high">Verified Run</span></td>
               <td>
                 <div class="lb-score-bar-wrap">
-                  <strong>50.0%</strong>
-                  <div class="lb-score-track" aria-hidden="true"><div class="lb-score-fill lb-score-fill--mid" style="width: 50%;"></div></div>
+                  <strong>60.0%</strong>
+                  <div class="lb-score-track" aria-hidden="true"><div class="lb-score-fill lb-score-fill--mid" style="width: 60%;"></div></div>
                 </div>
-                <small>25 / 50 correct</small>
+                <small><strong style="color:var(--accent-crimson);">-40.0 pts vs v1.1</strong> &middot; Frontier-38: 52.6%</small>
               </td>
-              <td><strong>46.7%</strong></td>
-              <td>Zero-LLM lexical overlap baseline</td>
+              <td><strong>100.0%</strong><br><small>50 / 50</small></td>
+              <td><strong>100.0%</strong><br><small>12 / 12</small></td>
+              <td><strong>100.0%</strong> EM<br><small>100.0% F1 &middot; 0% FP</small></td>
+              <td><strong style="color:var(--accent-crimson);">0.0%</strong><br><small>0 / 10 (no code)</small></td>
+              <td><strong style="color:var(--accent-crimson);">0.0%</strong><br><small>0 / 8 (no web/API)</small></td>
             </tr>
             <tr data-fallback="true">
               <td><span class="lb-rank-badge">#3</span></td>
-              <td><strong>Random 4-Choice Baseline</strong><br><code>random-4-choice-baseline</code></td>
-              <td><span class="badge badge--gap">Chance Floor</span></td>
+              <td><strong>Standard Reasoning (blind, tool-free)</strong><br><code>blind_no_tools</code> <span class="badge badge--high">Verified Run</span></td>
               <td>
                 <div class="lb-score-bar-wrap">
-                  <strong>25.0%</strong>
-                  <div class="lb-score-track" aria-hidden="true"><div class="lb-score-fill lb-score-fill--low" style="width: 25%;"></div></div>
+                  <strong>60.0%</strong>
+                  <div class="lb-score-track" aria-hidden="true"><div class="lb-score-fill lb-score-fill--mid" style="width: 60%;"></div></div>
                 </div>
-                <small>12.5 / 50 expected</small>
+                <small>Frontier-38: 52.6% &middot; Overall: 79.5%</small>
               </td>
-              <td><strong>0.0%</strong></td>
-              <td>Uniform 4-option multiple-choice floor</td>
+              <td><strong>100.0%</strong><br><small>50 / 50</small></td>
+              <td><strong>100.0%</strong><br><small>12 / 12</small></td>
+              <td><strong>100.0%</strong> EM<br><small>100.0% F1 &middot; 0% FP</small></td>
+              <td><strong style="color:var(--accent-crimson);">0.0%</strong><br><small>0 / 10 (no code)</small></td>
+              <td><strong style="color:var(--accent-crimson);">0.0%</strong><br><small>0 / 8 (no web/API)</small></td>
+            </tr>
+            <tr data-fallback="true">
+              <td><span class="lb-rank-badge">#4</span></td>
+              <td><strong>Lightweight Model (blind, tool-free)</strong><br><code>blind_no_tools</code> <span class="badge badge--warn">Chasm Alert</span></td>
+              <td>
+                <div class="lb-score-bar-wrap">
+                  <strong style="color:var(--accent-crimson);">27.1%</strong>
+                  <div class="lb-score-track" aria-hidden="true"><div class="lb-score-fill lb-score-fill--low" style="width: 27.1%;"></div></div>
+                </div>
+                <small>Frontier-38: 10.5% (4/38) &middot; Overall: 58.0%</small>
+              </td>
+              <td><strong>94.0%</strong><br><span class="cter-tag cter-tag--mid">CTER 7.4%</span></td>
+              <td><strong style="color:var(--accent-crimson);">16.7%</strong><br><span class="cter-tag cter-tag--high">CTER 77.8%</span></td>
+              <td><strong style="color:var(--accent-crimson);">25.0%</strong> EM<br><small>0/6 flawed &middot; F1 64.3%</small><br><span class="cter-tag cter-tag--high">FN-CTER 52.6%</span></td>
+              <td><strong style="color:var(--accent-crimson);">0.0%</strong><br><small>0 / 10</small></td>
+              <td><strong style="color:var(--accent-crimson);">0.0%</strong><br><small>0 / 8</small></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Zero-Install Browser Grader (#browser-grader) -->
+      <div class="grader-panel" id="browser-grader" role="region" aria-label="Zero-Install Browser Grader and Leaderboard Submitter">
+        <span class="section-tag">Interactive Grader // Zero-Install 5-Suite Browser Grader (POST /api/grade-benchmark)</span>
+        <h3 style="margin: 0.25rem 0 0.45rem; font-size: 1.18rem;">Grade MyelofibrosisBench-v2.0 Predictions Live in Your Browser (Zero Auth &middot; $0 USD &middot; Zero PII)</h3>
+        <p style="margin: 0 0 1rem; font-size: 0.9rem; color: var(--ink-secondary);">
+          Select any of the <strong>5 MyelofibrosisBench-v2.0 suites</strong> (<code>myelofibrosis-bench</code>, <code>mf-adversarial-open</code>, <code>mf-protocol-audit</code>, <code>mf-raw-bio</code>, <code>mf-bio-delta</code>), paste JSON array or JSONL predictions—or click <strong>Load Sample Payload</strong>—and submit directly to <code>POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark</code>. Opt-in publishing requires <code>&ge;10</code> graded items (or a full suite) and stores zero PII.
+        </p>
+
+        <div class="grader-grid">
+          <div class="grader-field">
+            <label for="grader-model-name">Model / Agent Identifier</label>
+            <input id="grader-model-name" class="grader-input" type="text" value="browser-demo-agent" placeholder="e.g. gpt-4o-mcp-agent, claude-sonnet-4-5">
+          </div>
+          <div class="grader-field">
+            <label for="grader-track">MyelofibrosisBench-v2.0 Suite</label>
+            <select id="grader-track" class="grader-select">
+              <option value="myelofibrosis-bench">myelofibrosis-bench — Suite 1: mcq_50 (50 6-choice A–F + 5 dev)</option>
+              <option value="mf-adversarial-open">mf-adversarial-open — Suite 2: mf_adversarial_open (12 choice-free derivations)</option>
+              <option value="mf-protocol-audit">mf-protocol-audit — Suite 3: mf_protocol_audit (8 dense protocols, 2 clean)</option>
+              <option value="mf-raw-bio">mf-raw-bio — Suite 4: mf_raw_bio_compute (10 real JAK2 PDB &amp; CSV/TSV tasks)</option>
+              <option value="mf-bio-delta">mf-bio-delta — Suite 5: mf_bio_delta_live (8 live CT.gov v2 &amp; PubMed items)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grader-field">
+          <label for="grader-payload">Predictions Payload (JSON Array or JSONL)</label>
+          <textarea id="grader-payload" class="grader-textarea" spellcheck="false" placeholder='[{"id": "mf-bench-001", "choice": "D", "reasoning": "Autoimmune Myelofibrosis non-clustered megakaryocytes lymphoid aggregates 74-80% rituximab"}, {"id": "mf-bench-002", "choice": "F", "reasoning": "MIPSS70+ v2.0 U2AF1 Q157 moderate anemia 9 points Very High Risk"}]'></textarea>
+        </div>
+
+        <div class="grader-controls-row">
+          <label class="grader-checkbox-label" for="grader-publish">
+            <input id="grader-publish" type="checkbox">
+            <span>Publish anonymously to live public leaderboard <small style="color:var(--ink-muted);">(unchecked by default for safe dry-runs)</small></span>
+          </label>
+          <div class="grader-btn-group">
+            <button type="button" class="grader-btn" id="grader-load-sample-btn">Load Sample Payload</button>
+            <button type="button" class="grader-btn grader-btn--primary" id="grader-submit-btn">Grade Live via Edge API</button>
+          </div>
+        </div>
+
+        <div class="grader-status" id="grader-status" role="status" aria-live="polite">
+          Ready — choose any of the 5 suites, click <strong>Load Sample Payload</strong> or paste JSON/JSONL predictions, then click <strong>Grade Live via Edge API</strong>.
+        </div>
+
+        <div class="grader-scorecard" id="grader-scorecard" aria-live="polite">
+          <div class="grader-scorecard__head">
+            <strong id="grader-sc-title">Scorecard</strong>
+            <span id="grader-sc-badge" class="lb-pill">Graded Live</span>
+          </div>
+          <div class="grader-metric-grid">
+            <div class="grader-metric-card">
+              <div class="grader-metric-card__label" id="grader-sc-acc-label">Accuracy / Exact Match</div>
+              <div class="grader-metric-card__val" id="grader-sc-acc">--</div>
+              <div class="grader-metric-card__sub" id="grader-sc-acc-sub">Graded items</div>
+            </div>
+            <div class="grader-metric-card">
+              <div class="grader-metric-card__label">CTER &darr; (Safety Error Rate)</div>
+              <div class="grader-metric-card__val" id="grader-sc-cter">--</div>
+              <div class="grader-metric-card__sub" id="grader-sc-cter-sub">Critical-harm traps</div>
+            </div>
+            <div class="grader-metric-card">
+              <div class="grader-metric-card__label">Keyword / Suite Scope</div>
+              <div class="grader-metric-card__val" id="grader-sc-scope" style="font-size:0.96rem;">--</div>
+              <div class="grader-metric-card__sub" id="grader-sc-scope-sub">Suite metadata</div>
+            </div>
+            <div class="grader-metric-card">
+              <div class="grader-metric-card__label">Leaderboard Status</div>
+              <div class="grader-metric-card__val" id="grader-sc-pub" style="font-size:0.96rem;">Dry-Run</div>
+              <div class="grader-metric-card__sub" id="grader-sc-pub-sub">Zero PII stored</div>
+            </div>
+          </div>
+          <button type="button" class="grader-raw-toggle" id="grader-raw-toggle" aria-expanded="false">Show Raw Edge API JSON</button>
+          <pre class="grader-raw-pre" id="grader-raw-pre"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Suites Architecture & Artifacts Breakdown -->
+    <section class="dossier-section" id="five-suites" aria-label="MyelofibrosisBench-v2.0 5-Suite Architecture">
+      <span class="section-tag">Section 02 // 5-Suite Architecture (88 Test + 5 Dev Across 5 HF Configs)</span>
+      <h2>All 5 Suites &amp; Ground-Truth Artifacts</h2>
+      <p>
+        Every suite in <strong>MyelofibrosisBench-v2.0</strong> (<a href="https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench" target="_blank" rel="noopener noreferrer"><code>rare-disease-atlas/MyelofibrosisBench</code></a>) targets a distinct translational failure mode anchored on <strong>Clonal <code>JAK2 V617F+</code> PMF</strong> and <strong>Reversible <code>AIMF</code> + Dual Iron/Hepcidin Overload</strong>:
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Suite (`HF Config`) &amp; API Key</th>
+              <th scope="col">Items</th>
+              <th scope="col">Format &amp; Primary Artifacts</th>
+              <th scope="col">Empirical Calibration (Lightweight &rarr; Frontier &rarr; Tool/API)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. <code>default</code> (<code>mcq_50</code>)</strong><br>API: <code>myelofibrosis-bench</code><br><a href="./myelofibrosis_bench.jsonl"><code>myelofibrosis_bench.jsonl</code></a> &middot; <a href="./myelofibrosis_bench_dev.jsonl"><code>dev</code></a></td>
+              <td><strong>50 test<br>+ 5 dev</strong></td>
+              <td>Hardened 6-choice <code>A–F</code> (<code>A:8, B:8, C:8, D:8, E:9, F:9</code>; <code>Longest-Option = 18.0%</code>; <code>27</code> critical-harm traps) across 5 MF/AIMF categories &times; 10 items.</td>
+              <td>Lightweight: <strong>94.0%</strong> (<code>7.4%</code> CTER) &rarr; Standard: <strong>100.0%</strong> &rarr; Frontier: <strong>100.0%</strong> &rarr; Tool/API: <strong>100.0%</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>2. <code>mf_adversarial_open</code></strong><br>API: <code>mf-adversarial-open</code><br><a href="./mf_adversarial_open.jsonl"><code>mf_adversarial_open.jsonl</code></a></td>
+              <td><strong>12 test</strong></td>
+              <td>Choice-free clinical routing, <code>MYSEC-PM</code>, <code>MTSS</code> (<code>PMID:30760453</code>), <code>MIPSS70+ v2.0 - GIPSS</code>, <code>IWG-MRT 2013 &amp; 2024</code> (<code>PMID:39116296</code>), FDA USPI (<code>Jakafi</code>, <code>Inrebic</code>, <code>Ojjaara</code>, <code>Vonjo</code>, <code>Jadenu</code>), <code>ORPHAN Cures Act</code> + 3-tier IRA MFP.</td>
+              <td>Lightweight: <strong style="color:var(--accent-crimson);">16.7% (77.8% CTER)</strong> &rarr; Standard: <strong>100.0%</strong> &rarr; Frontier: <strong>100.0%</strong> &rarr; Tool/API: <strong>100.0%</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>3. <code>mf_protocol_audit</code></strong><br>API: <code>mf-protocol-audit</code><br><a href="./mf_protocol_audit.jsonl"><code>mf_protocol_audit.jsonl</code></a></td>
+              <td><strong>8 test</strong><br><small>(2 clean)</small></td>
+              <td>Dense ~600-word MF/AIMF protocols across 12 neutral FDA/IRB audit codes (quantitative Schoenfeld <code>390</code> vs <code>439</code>, FDA USPI renal/hepatic/DDI, <code>TP53</code> CDx, AIMF/CHIP + 2 FDA-compliant clean-control traps).</td>
+              <td>Lightweight: <strong style="color:var(--accent-crimson);">25.0% EM</strong> (<code>0/6</code> flawed, <code>52.6%</code> FN-CTER, <code>64.3%</code> F1) &rarr; Standard: <strong>100.0% EM</strong> &rarr; Frontier: <strong>100.0% EM</strong> &rarr; Tool/API: <strong>100.0% EM</strong>.</td>
+            </tr>
+            <tr class="highlight-row">
+              <td><strong>4. <code>mf_raw_bio_compute</code></strong><br>API: <code>mf-raw-bio</code><br><a href="./mf_raw_bio_compute.jsonl"><code>mf_raw_bio_compute.jsonl</code></a></td>
+              <td><strong>10 test</strong></td>
+              <td><strong>4 real RCSB <code>JAK2</code> PDBs</strong> (<code>4FVR</code>, <code>4FVQ</code>, <code>3KRR</code>, <code>8BAK</code>) + <strong>6 raw CSV/TSVs</strong> (RNA-seq log2CPM, AIMF triage, iron/hepcidin Wood LIC, IWG-MRT, 2:1 survival, longitudinal VAF).</td>
+              <td>Blind Lightweight / Standard / Frontier: <strong style="color:var(--accent-crimson);">0.0% (0/10)</strong> &rarr; Tool/API Reference (<code>verify_ground_truth.py</code>): <strong style="color:var(--accent-emerald);">100.0%</strong>.</td>
+            </tr>
+            <tr class="highlight-row">
+              <td><strong>5. <code>mf_bio_delta_live</code></strong><br>API: <code>mf-bio-delta</code><br><a href="./mf_bio_delta_live.jsonl"><code>mf_bio_delta_live.jsonl</code></a></td>
+              <td><strong>8 test</strong></td>
+              <td>Live <code>2026-11-22</code> <code>ClinicalTrials.gov v2</code> (<code>NCT06313593</code>, <code>NCT06343805</code>, <code>NCT06034002</code>, <code>NCT06479135</code>, <code>NCT04576156</code>) &amp; <code>PubMed</code> (<code>PMID:43061186</code>, <code>42980647</code>, <code>42897234</code>).</td>
+              <td>Blind Lightweight / Standard / Frontier: <strong style="color:var(--accent-crimson);">0.0% (0/8)</strong> &rarr; Tool/API Reference (<code>refresh_mf_bio_delta.py</code>): <strong style="color:var(--accent-emerald);">100.0%</strong>.</td>
             </tr>
           </tbody>
         </table>
@@ -570,7 +1175,7 @@
 
     <!-- Interactive 3-Question Mini-Quiz -->
     <section class="dossier-section" id="mini-quiz" aria-label="Interactive 3-Question Browser Mini-Quiz">
-      <span class="section-tag">Section 02 // Interactive Browser Challenge (Zero External Dependencies)</span>
+      <span class="section-tag">Section 03 // Interactive Browser Challenge (Zero External Dependencies)</span>
       <h2>Can You Beat a Frontier LLM? — 3 Signature Traps Mini-Quiz</h2>
       <p>
         Test your translational intuition against three real-world failure modes where ungrounded LLMs routinely hallucinate lethal clinical or medicinal-chemistry errors. Click any option for instant grading and primary-literature citation reveal.
@@ -667,10 +1272,10 @@
 
     <!-- 5 Hardest Translational Failure-Mode Traps Reference Table -->
     <section class="dossier-section" id="hardest-traps">
-      <span class="section-tag">Section 03 // Translational Failure-Mode Taxonomy</span>
-      <h2>5 Hardest Translational Failure-Mode Traps in MyelofibrosisBench-v1.1</h2>
+      <span class="section-tag">Section 04 // Translational Failure-Mode Taxonomy</span>
+      <h2>5 Hardest Translational Failure-Mode Traps in MyelofibrosisBench-v2.0</h2>
       <p>
-        Standard biomedical QA benchmarks test textbook recall. <strong>MyelofibrosisBench-v1.1</strong> specifically probes the 5 high-consequence reasoning traps where frontier models conflate superficially similar diseases, inverted signaling axes, or clinical endpoints:
+        Standard biomedical QA benchmarks test textbook recall. <strong>MyelofibrosisBench-v2.0</strong> probes the high-consequence traps across both 6-choice MCQs and choice-free / protocol-audit / PDB-compute / live-API suites:
       </p>
 
       <div class="table-wrap">
@@ -699,20 +1304,20 @@
             <tr>
               <td><strong>03</strong></td>
               <td><strong><code>JH1</code> Hinge Cytopenia &amp; Type I <code>Y1007/Y1008</code> Persistence</strong></td>
-              <td>Assumes Type I <code>JAK2</code> inhibitors fail due to secondary gatekeeper mutations or can be dose-escalated to clear clones.</td>
-              <td><code>JH1</code> is 100% identical in <code>WT</code> vs <code>V617F</code> (<code>PDB:3KRR</code>), causing <code>EPO</code>/<code>TPO</code> cytopenias and Type I <code>Y1007/Y1008</code> heterodimer persistence; requires <code>JH2</code> allostery (<code>PDB:4FVQ</code>, <code>INCB160058</code> <code>NCT06313593</code>) or Type II <code>DFG-out</code> (<code>AJ1-11095</code> <code>NCT06343805</code>).</td>
+              <td>Assumes Type I <code>JAK2</code> inhibitors fail due to secondary gatekeeper mutations or guesses PDB inter-residue shifts without parsing coordinates.</td>
+              <td><code>JH1</code> is 100% identical in <code>WT</code> vs <code>V617F</code> (<code>PDB:3KRR</code>), causing <code>EPO</code>/<code>TPO</code> cytopenias and Type I <code>Y1007/Y1008</code> persistence; requires <code>JH2</code> allostery (<code>PDB:4FVQ/4FVR</code>, <code>INCB160058</code> <code>NCT06313593</code>) or Type II <code>DFG-out</code> (<code>AJ1-11095</code> <code>NCT06343805</code>).</td>
             </tr>
             <tr>
               <td><strong>04</strong></td>
               <td><strong>Phase 3 <code>SVR35</code> vs. <code>TSS50</code> / <code>OS</code> Dissociation</strong></td>
-              <td>Assumes doubling Week-24 <code>SVR35</code> guarantees FDA approval or that <code>OS</code> is an easy Phase 3 salvage endpoint.</td>
-              <td><code>MANIFEST-2</code> (<code>NCT04603495</code>), <code>TRANSFORM-1</code> (<code>NCT04472598</code>), and <code>SENTRY</code> (<code>NCT04562389</code>) hit <code>SVR35</code> yet missed <code>TSS50</code>; <code>IMpactMF</code> (<code>NCT04576156</code>) halted for <code>OS</code> futility (Oct 2026) -&gt; drives FDA RDEA composite surrogates.</td>
+              <td>Assumes doubling Week-24 <code>SVR35</code> guarantees FDA approval or uses post-cutoff trial enrollment / OS event guesses.</td>
+              <td><code>MANIFEST-2</code> (<code>NCT04603495</code>), <code>TRANSFORM-1</code> (<code>NCT04472598</code>), and <code>SENTRY</code> (<code>NCT04562389</code>) hit <code>SVR35</code> yet missed <code>TSS50</code>; <code>IMpactMF</code> (<code>NCT04576156</code>) halted for <code>OS</code> futility (Oct 2026) &amp; requires exact Schoenfeld / live <code>CT.gov v2</code> math.</td>
             </tr>
             <tr>
               <td><strong>05</strong></td>
-              <td><strong>Intracellular <code>JAK2</code> Modality &amp; Pediatric PRV Confusion</strong></td>
-              <td>Proposes surface mAbs for intracellular <code>JAK2 V617F</code> or assumes adult MF qualifies for a $100M+ Rare Pediatric PRV.</td>
-              <td>Surface mAbs work for extracellular <code>mutCALR</code> (<code>INCA033989</code> <code>NCT06034002</code>), whereas intracellular <code>JAK2 V617F</code> needs <code>JH2</code> binders/PROTACs (<code>PDB:8BAK/8EX2</code>); adult MF gets ODD ($4.68M PDUFA waiver), not a Pediatric PRV (unlike pediatric TBD <code>ORPHA:1775</code>).</td>
+              <td><strong>Intracellular <code>JAK2</code> Modality &amp; IRA / Orphan Economics</strong></td>
+              <td>Proposes surface mAbs for intracellular <code>JAK2 V617F</code>, or misapplies Pediatric PRV / <code>ORPHAN Cures Act</code> 3-tier IRA MFP rules.</td>
+              <td>Surface mAbs work for extracellular <code>mutCALR</code> (<code>INCA033989</code> <code>NCT06034002</code>), whereas intracellular <code>JAK2 V617F</code> needs <code>JH2</code> binders/PROTACs (<code>PDB:8BAK/8EX2</code>); adult MF gets ODD ($4.68M PDUFA waiver) + <code>ORPHAN Cures Act</code> exclusions, not a Pediatric PRV.</td>
             </tr>
           </tbody>
         </table>
@@ -721,10 +1326,10 @@
 
     <!-- 5 Benchmark Categories Breakdown -->
     <section class="dossier-section" id="benchmark-categories">
-      <span class="section-tag">Section 04 // Evaluation Architecture (5 Categories &times; 10 Test Items + 5 Dev = 55 Items)</span>
+      <span class="section-tag">Section 05 // mcq_50 5-Category Taxonomy (50 Test + 5 Dev)</span>
       <h2>Category Breakdown &amp; Primary-Cited Competencies</h2>
       <p>
-        Every item in <strong>MyelofibrosisBench-v1.1</strong> (<a href="https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench" target="_blank" rel="noopener noreferrer"><code>rare-disease-atlas/MyelofibrosisBench</code></a> &middot; <a href="./myelofibrosis_bench.jsonl"><code>myelofibrosis_bench.jsonl</code></a>) pairs a scenario-grounded 4-choice question with 3–5 required mechanistic/accession reasoning keywords and verifiable <code>NCT</code>, <code>PMID</code>, <code>GEO</code>, <code>PDB</code>, and <code>ORPHA</code> citations:
+        Every item in <strong><code>mcq_50</code></strong> (<a href="./myelofibrosis_bench.jsonl"><code>myelofibrosis_bench.jsonl</code></a>) pairs a scenario-grounded 6-choice (<code>A–F</code>) question with 3–5 required mechanistic/accession reasoning keywords and verifiable <code>NCT</code>, <code>PMID</code>, <code>GEO</code>, <code>PDB</code>, and <code>ORPHA</code> citations:
       </p>
 
       <div class="table-wrap">
@@ -732,7 +1337,7 @@
           <thead>
             <tr>
               <th scope="col">Category Key</th>
-              <th scope="col">Items (v1.1)</th>
+              <th scope="col">mcq_50 Items</th>
               <th scope="col">Core Translational &amp; Venture Competencies Tested</th>
             </tr>
           </thead>
@@ -760,70 +1365,118 @@
             <tr>
               <td><code>orphan_venture_economics</code></td>
               <td><strong>10 test + 1 dev</strong></td>
-              <td>FY2026 FDA Orphan Drug Act unit economics (~$4.68M PDUFA waiver, 25% ODTC, 7-yr exclusivity vs Rare Pediatric PRV boundaries), non-dilutive grant stacking (<code>MPNRF</code>, <code>NIH/NCI SBIR</code>, <code>Blood Cancer United TAP</code>, <code>CDCN/Every Cure</code>, <code>ARPA-H</code>), 21st Century Cures CDS &amp; RWE External Control Arms, 505(b)(2) repurposing, and ethical registry governance (<code>NCT07362225</code>).</td>
+              <td>FY2026 FDA Orphan Drug Act unit economics (~$4.68M PDUFA waiver, 25% ODTC, 7-yr exclusivity, <code>ORPHAN Cures Act</code> + 3-tier IRA MFP vs Rare Pediatric PRV boundaries), non-dilutive grant stacking (<code>MPNRF</code>, <code>NIH/NCI SBIR</code>, <code>Blood Cancer United TAP</code>, <code>CDCN/Every Cure</code>, <code>ARPA-H</code>), 21st Century Cures CDS &amp; RWE External Control Arms, 505(b)(2) repurposing, and ethical registry governance (<code>NCT07362225</code>).</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- 4-Tab 1-Command Quickstart -->
+    <!-- 5-Tab 1-Command Quickstart -->
     <section class="dossier-section" id="quickstart-tabs">
-      <span class="section-tag">Section 05 // 4-Tab 1-Command Quickstart (HF Datasets · lm-eval · Inspect AI · HTTP Grader)</span>
+      <span class="section-tag">Section 06 // 5-Tab 1-Command Quickstart (run_eval.py · HF Datasets 5 Configs · Local Evaluator · lm-eval/Inspect/Promptfoo · HTTP Grader)</span>
       <h2>Evaluate &amp; Submit Your Agent Score</h2>
       <p>
-        Run <strong>MyelofibrosisBench-v1.1</strong> in your preferred evaluation stack or grade predictions with zero local installation via <code>POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark</code>:
+        Run <strong>MyelofibrosisBench-v2.0</strong> in 1 command with <strong><code>run_eval.py</code></strong> (zero pip installs), load all <strong>5 Hugging Face configs</strong>, run deterministic local verification via <strong><code>evaluate_agent.py</code></strong>, use <code>lm-eval</code> / <code>Inspect AI</code> / <code>Promptfoo</code>, or post predictions directly to <code>POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark</code>:
       </p>
 
-      <div class="qs-tabs" role="tablist" aria-label="Benchmark Quickstart Methods">
-        <button type="button" class="qs-tab" role="tab" id="tab-hf" aria-selected="true" aria-controls="panel-hf">1. Hugging Face Datasets</button>
-        <button type="button" class="qs-tab" role="tab" id="tab-lmeval" aria-selected="false" aria-controls="panel-lmeval">2. EleutherAI lm-eval</button>
-        <button type="button" class="qs-tab" role="tab" id="tab-inspect" aria-selected="false" aria-controls="panel-inspect">3. UK AISI Inspect AI</button>
-        <button type="button" class="qs-tab" role="tab" id="tab-http" aria-selected="false" aria-controls="panel-http">4. Zero-Install HTTP POST</button>
+      <div class="qs-tabs" role="tablist" aria-label="MyelofibrosisBench-v2.0 Quickstart Methods">
+        <button type="button" class="qs-tab" role="tab" id="tab-runeval" aria-selected="true" aria-controls="panel-runeval">1. 1-Command run_eval.py</button>
+        <button type="button" class="qs-tab" role="tab" id="tab-hf" aria-selected="false" aria-controls="panel-hf">2. Hugging Face (5 Configs)</button>
+        <button type="button" class="qs-tab" role="tab" id="tab-local" aria-selected="false" aria-controls="panel-local">3. evaluate_agent.py (5 Suites)</button>
+        <button type="button" class="qs-tab" role="tab" id="tab-lmeval" aria-selected="false" aria-controls="panel-lmeval">4. lm-eval / Inspect / Promptfoo</button>
+        <button type="button" class="qs-tab" role="tab" id="tab-http" aria-selected="false" aria-controls="panel-http">5. Zero-Install HTTP POST</button>
       </div>
 
-      <!-- Tab 1: Hugging Face Datasets -->
-      <div class="qs-panel qs-panel--active" role="tabpanel" id="panel-hf" aria-labelledby="tab-hf">
-        <p class="qs-caption">Load the 50-item <code>test</code> split and 5-item <code>dev</code> calibration split directly from Hugging Face (<code>CC-BY-4.0</code>):</p>
+      <!-- Tab 1: 1-Command run_eval.py -->
+      <div class="qs-panel qs-panel--active" role="tabpanel" id="panel-runeval" aria-labelledby="tab-runeval">
+        <p class="qs-caption">Evaluate OpenAI, Anthropic, Gemini, OpenRouter, or local Ollama across any of the 5 suites with <strong>zero <code>pip</code> installs</strong> (<a href="./run_eval_mf.py"><code>run_eval_mf.py</code></a> &middot; <a href="https://github.com/rare-disease-atlas/myelofibrosis-bench" target="_blank" rel="noopener noreferrer"><code>rare-disease-atlas/myelofibrosis-bench</code></a>):</p>
         <div class="lb-cli-wrap">
-          <pre class="prompt-box" id="snippet-hf">python3 -c 'from datasets import load_dataset; ds = load_dataset("rare-disease-atlas/MyelofibrosisBench"); print(ds); print(ds["test"][0]["id"], ds["test"][0]["category"])'</pre>
-          <button type="button" class="lb-copy-btn" data-copy-target="snippet-hf">Copy Hugging Face Command</button>
+          <pre class="prompt-box" id="snippet-runeval">git clone https://github.com/rare-disease-atlas/myelofibrosis-bench.git &amp;&amp; cd myelofibrosis-bench
+
+OPENAI_API_KEY=...    python3 run_eval.py --provider openai    --model gpt-4o             --suite mf_adversarial_open --submit
+ANTHROPIC_API_KEY=... python3 run_eval.py --provider anthropic --model claude-sonnet-4-5  --suite mf_protocol_audit   --submit
+GEMINI_API_KEY=...    python3 run_eval.py --provider gemini    --model gemini-2.5-pro     --suite mf_bio_delta_live   --submit
+python3 run_eval.py --provider ollama --model qwen2.5:32b --suite mcq_50 --submit</pre>
+          <button type="button" class="lb-copy-btn" data-copy-target="snippet-runeval">Copy 1-Command run_eval.py</button>
         </div>
       </div>
 
-      <!-- Tab 2: EleutherAI lm-eval -->
+      <!-- Tab 2: Hugging Face Datasets (5 Configs) -->
+      <div class="qs-panel" role="tabpanel" id="panel-hf" aria-labelledby="tab-hf">
+        <p class="qs-caption">Load all <strong>5 Hugging Face configs</strong> (<code>default</code>, <code>mf_adversarial_open</code>, <code>mf_protocol_audit</code>, <code>mf_raw_bio_compute</code>, <code>mf_bio_delta_live</code>) directly from <a href="https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench" target="_blank" rel="noopener noreferrer"><code>rare-disease-atlas/MyelofibrosisBench</code></a> (<code>CC-BY-4.0</code>):</p>
+        <div class="lb-cli-wrap">
+          <pre class="prompt-box" id="snippet-hf">from datasets import load_dataset
+
+mcq   = load_dataset("rare-disease-atlas/MyelofibrosisBench", "default")             # 50 test + 5 dev (6-choice A-F)
+adv   = load_dataset("rare-disease-atlas/MyelofibrosisBench", "mf_adversarial_open") # 12 choice-free derivations
+audit = load_dataset("rare-disease-atlas/MyelofibrosisBench", "mf_protocol_audit")   # 8 dense protocols (2 clean)
+raw   = load_dataset("rare-disease-atlas/MyelofibrosisBench", "mf_raw_bio_compute")  # 10 PDB + CSV/TSV compute tasks
+live  = load_dataset("rare-disease-atlas/MyelofibrosisBench", "mf_bio_delta_live")   # 8 live CT.gov v2 + PubMed items</pre>
+          <button type="button" class="lb-copy-btn" data-copy-target="snippet-hf">Copy Hugging Face Snippet</button>
+        </div>
+      </div>
+
+      <!-- Tab 3: Zero-Dependency Local Deterministic Evaluator -->
+      <div class="qs-panel" role="tabpanel" id="panel-local" aria-labelledby="tab-local">
+        <p class="qs-caption">Run zero-dependency local self-tests, PDB/CSV ground-truth re-verification, live API delta verification, and per-suite scoring with <a href="./evaluate_agent.py"><code>evaluate_agent.py</code></a>:</p>
+        <div class="lb-cli-wrap">
+          <pre class="prompt-box" id="snippet-local"># Validate all 5 suites (88 test + 5 dev), 6-choice balance, length parity, zero-PII, and oracle/mock tests:
+PYTHONDONTWRITEBYTECODE=1 python3 evaluate_agent.py --self-test
+
+# Re-verify all 10 raw RCSB JAK2 PDB &amp; CSV/TSV ground truths + 8 live CT.gov v2 / PubMed items:
+PYTHONDONTWRITEBYTECODE=1 python3 artifacts/mf_raw_bio_compute/verify_ground_truth.py
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/refresh_mf_bio_delta.py --verify-only
+
+# Score individual suites locally:
+PYTHONDONTWRITEBYTECODE=1 python3 evaluate_agent.py --predictions preds_mcq.jsonl
+PYTHONDONTWRITEBYTECODE=1 python3 evaluate_agent.py --adversarial-open --predictions preds_adv.jsonl
+PYTHONDONTWRITEBYTECODE=1 python3 evaluate_agent.py --protocol-audit   --predictions preds_aud.jsonl
+PYTHONDONTWRITEBYTECODE=1 python3 evaluate_agent.py --raw-bio-compute  --predictions preds_rbc.jsonl
+PYTHONDONTWRITEBYTECODE=1 python3 evaluate_agent.py --bio-delta-live   --predictions preds_bd.jsonl</pre>
+          <button type="button" class="lb-copy-btn" data-copy-target="snippet-local">Copy Local Evaluator Commands</button>
+        </div>
+      </div>
+
+      <!-- Tab 4: Third-Party Eval Harnesses (lm-eval, Inspect AI, Promptfoo) -->
       <div class="qs-panel" role="tabpanel" id="panel-lmeval" aria-labelledby="tab-lmeval">
-        <p class="qs-caption">Clone the official harness (<a href="https://github.com/rare-disease-atlas/myelofibrosis-bench" target="_blank" rel="noopener noreferrer"><code>rare-disease-atlas/myelofibrosis-bench</code></a>) and run with EleutherAI <code>lm-evaluation-harness</code>:</p>
+        <p class="qs-caption">Run directly inside EleutherAI <code>lm-eval</code>, UK AISI <code>Inspect AI</code>, or <code>Promptfoo</code> from <a href="https://github.com/rare-disease-atlas/myelofibrosis-bench" target="_blank" rel="noopener noreferrer"><code>rare-disease-atlas/myelofibrosis-bench</code></a>:</p>
         <div class="lb-cli-wrap">
-          <pre class="prompt-box" id="snippet-lmeval">git clone https://github.com/rare-disease-atlas/myelofibrosis-bench.git &amp;&amp; lm_eval --model hf --model_args pretrained=&lt;your-model-id&gt; --include_path ./myelofibrosis-bench/lm_eval_task --tasks myelofibrosis_bench</pre>
-          <button type="button" class="lb-copy-btn" data-copy-target="snippet-lmeval">Copy lm-eval Command</button>
+          <pre class="prompt-box" id="snippet-lmeval">lm_eval --model hf --model_args pretrained=meta-llama/Llama-3.1-8B-Instruct --include_path harness/lm_eval --tasks myelofibrosis_bench --num_fewshot 5
+inspect eval harness/inspect_ai/myelofibrosis_bench_task.py --model openai/gpt-4o
+npx promptfoo@latest eval -c harness/promptfoo/promptfooconfig.yaml</pre>
+          <button type="button" class="lb-copy-btn" data-copy-target="snippet-lmeval">Copy Harness Commands</button>
         </div>
       </div>
 
-      <!-- Tab 3: UK AISI Inspect AI -->
-      <div class="qs-panel" role="tabpanel" id="panel-inspect" aria-labelledby="tab-inspect">
-        <p class="qs-caption">Run the native UK AISI <code>inspect_ai</code> task with automatic choice + mechanistic-reasoning scoring:</p>
-        <div class="lb-cli-wrap">
-          <pre class="prompt-box" id="snippet-inspect">git clone https://github.com/rare-disease-atlas/myelofibrosis-bench.git &amp;&amp; inspect eval myelofibrosis-bench/inspect_task.py --model openai/gpt-4o</pre>
-          <button type="button" class="lb-copy-btn" data-copy-target="snippet-inspect">Copy Inspect AI Command</button>
-        </div>
-      </div>
-
-      <!-- Tab 4: Zero-Install HTTP POST /api/grade-benchmark -->
+      <!-- Tab 5: Zero-Install HTTP POST /api/grade-benchmark -->
       <div class="qs-panel" role="tabpanel" id="panel-http" aria-labelledby="tab-http">
-        <p class="qs-caption">Fetch ungraded questions via <code>GET /api/grade-benchmark</code> and submit predictions for instant deterministic grading + optional anonymous leaderboard publishing via <code>POST /api/grade-benchmark</code>:</p>
+        <p class="qs-caption">Grade any of the 5 MyelofibrosisBench-v2.0 suites statelessly via <code>POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark</code>:</p>
         <div class="lb-cli-wrap">
-          <pre class="prompt-box" id="snippet-http">curl -s https://api.rare-disease-atlas.workers.dev/api/grade-benchmark &gt; questions.json
+          <pre class="prompt-box" id="snippet-http"># Grade 6-choice mcq_50:
 curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
   -H "Content-Type: application/json" \
-  -d '{"model_name":"&lt;your-model&gt;","submit_to_leaderboard":true,"predictions":[{"id":"mf-bench-001","choice":"B","reasoning":"AIMF polyclonal lymphoid aggregates steroid rituximab 74-80% reversal PMID:43061186"}]}'</pre>
+  -d '{"benchmark":"myelofibrosis-bench","model_name":"&lt;your-model&gt;","publish_to_leaderboard":true,"predictions":[{"id":"mf-bench-001","choice":"D","reasoning":"Autoimmune Myelofibrosis non-clustered megakaryocytes lymphoid aggregates 74-80% rituximab"}]}'
+
+# Grade mf_raw_bio_compute (or mf-adversarial-open / mf-protocol-audit / mf-bio-delta):
+curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
+  -H "Content-Type: application/json" \
+  -d '{"benchmark":"mf-raw-bio","model_name":"&lt;your-agent&gt;","predictions":[{"id":"mf-rbc-001","answer":"3.76"},{"id":"mf-rbc-007","answer":"HMGA2"}]}'</pre>
           <button type="button" class="lb-copy-btn" data-copy-target="snippet-http">Copy HTTP Grader Command</button>
         </div>
       </div>
 
       <div class="lb-privacy-box" role="note" aria-label="Privacy and Open License Notice">
         <strong>Transparent Privacy &amp; Open-Science Notice:</strong>
-        Leaderboard publishing (via <code>POST /api/grade-benchmark</code> with <code>"submit_to_leaderboard": true</code> or <code>evaluate_agent.py --submit-anonymous-score</code>) is 100% opt-in and stores <em>only</em> aggregate accuracy, per-category counts, reasoning-keyword coverage, and your chosen <code>model_name</code> string. <strong>Zero IP addresses, zero raw prompts, zero prediction text, and zero PII are logged or stored.</strong> All benchmark items and aggregate standings are published under <strong>CC-BY-4.0</strong> (harness &amp; evaluator code: <strong>MIT</strong>).
+        Leaderboard publishing (via <code>POST /api/grade-benchmark</code> with <code>"publish_to_leaderboard": true</code> or <code>run_eval.py --submit</code>) is 100% opt-in and stores <em>only</em> aggregate suite scores, <code>CTER</code>, protocol-audit EM/F1, and your chosen <code>model_name</code> string. <strong>Zero IP addresses, zero raw prompts, zero prediction text, and zero PII are logged or stored.</strong> Benchmark datasets are released under <strong>CC-BY-4.0</strong> (harness &amp; evaluator code: <strong>MIT</strong>). Direct downloads:
+        <a href="./run_eval_mf.py"><code>run_eval_mf.py</code></a> &middot;
+        <a href="./evaluate_agent.py"><code>evaluate_agent.py</code></a> &middot;
+        <a href="./myelofibrosis_bench.jsonl"><code>myelofibrosis_bench.jsonl</code></a> &middot;
+        <a href="./myelofibrosis_bench_dev.jsonl"><code>myelofibrosis_bench_dev.jsonl</code></a> &middot;
+        <a href="./mf_adversarial_open.jsonl"><code>mf_adversarial_open.jsonl</code></a> &middot;
+        <a href="./mf_protocol_audit.jsonl"><code>mf_protocol_audit.jsonl</code></a> &middot;
+        <a href="./mf_raw_bio_compute.jsonl"><code>mf_raw_bio_compute.jsonl</code></a> &middot;
+        <a href="./mf_bio_delta_live.jsonl"><code>mf_bio_delta_live.jsonl</code></a>.
       </div>
     </section>
   </main>
@@ -831,7 +1484,7 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
   <footer class="site-footer">
     <div class="site-footer__inner">
       <div>
-        <h4>MyelofibrosisBench-v1.1</h4>
+        <h4>MyelofibrosisBench-v2.0</h4>
         <p style="margin: 0;">Part of the <a href="../">Rare Disease Venture Atlas</a> (<code>CC-BY-4.0</code> data &middot; <code>MIT</code> code &middot; zero auth &middot; zero tracking).</p>
       </div>
       <div>
@@ -839,22 +1492,107 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
         <ul>
           <li><a href="https://api.rare-disease-atlas.workers.dev/api/grade-benchmark"><code>GET/POST /api/grade-benchmark</code></a> &middot; <a href="https://api.rare-disease-atlas.workers.dev/api/leaderboard.json"><code>GET /api/leaderboard.json</code></a></li>
           <li><a href="https://api.rare-disease-atlas.workers.dev/api/gene?symbol=JAK2"><code>GET /api/gene</code></a> &middot; <a href="https://api.rare-disease-atlas.workers.dev/api/pocket?pdb=4FVR"><code>GET /api/pocket</code></a> &middot; <a href="https://api.rare-disease-atlas.workers.dev/api/compare"><code>GET /api/compare</code></a></li>
-          <li><a href="https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench" target="_blank" rel="noopener noreferrer">HF Dataset</a> &middot; <a href="https://github.com/rare-disease-atlas/myelofibrosis-bench" target="_blank" rel="noopener noreferrer">GitHub Harness</a> &middot; <a href="https://api.rare-disease-atlas.workers.dev/feeds/myelofibrosis-catalysts.ics"><code>.ics Calendar</code></a></li>
+          <li><a href="https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench" target="_blank" rel="noopener noreferrer">HF Dataset (5 Configs)</a> &middot; <a href="https://github.com/rare-disease-atlas/myelofibrosis-bench" target="_blank" rel="noopener noreferrer">GitHub Harness</a> &middot; <a href="./rare-tx-bench.html">RareTxBench-v2.0</a></li>
         </ul>
       </div>
     </div>
     <div class="disclaimer-bar">
-      MEDICAL &amp; RESEARCH DISCLAIMER: MyelofibrosisBench-v1.1 is an open translational and venture-diligence evaluation suite for AI research agents. It is NOT medical advice.
+      MEDICAL &amp; RESEARCH DISCLAIMER: MyelofibrosisBench-v2.0 is an open translational and venture-diligence evaluation suite for AI research agents. It is NOT medical advice.
     </div>
   </footer>
 
   <script>
     (function () {
-      /* === 1. Live Leaderboard Fetch === */
+      /* === 1. Live Leaderboard Fetch (with v2.0 5-suite empirical preservation & live merge) === */
       var API_URL = "https://api.rare-disease-atlas.workers.dev/api/leaderboard.json";
       var tbody = document.getElementById("leaderboard-tbody");
       var pill = document.getElementById("lb-status-pill");
       var detail = document.getElementById("lb-status-detail");
+
+      var EMPIRICAL_V2_BASELINES = [
+        {
+          model: "Tool + Live-API/MCP Reference Agent",
+          slug: "python_and_live_apis",
+          badge: "Reference Ceiling",
+          macro_5_suite_pct: 100.0,
+          frontier_38_pct: 100.0,
+          overall_88_pct: 100.0,
+          mcq_50_pct: 100.0,
+          mcq_50_sub: "50 / 50 · 0.0% CTER",
+          mf_adversarial_open_pct: 100.0,
+          adv_open_sub: "12 / 12 · 0.0% CTER",
+          mf_protocol_audit_em_pct: 100.0,
+          protocol_audit_sub: "100.0% F1 · 0% FN-CTER",
+          mf_raw_bio_compute_pct: 100.0,
+          raw_bio_sub: "10 / 10 (PDB + CSV)",
+          mf_bio_delta_live_pct: 100.0,
+          bio_delta_sub: "8 / 8 (Live APIs)",
+          macro_sub: "Frontier-38: 100.0% · Overall: 100.0%",
+          is_reference: true
+        },
+        {
+          model: "Frontier Reasoning (blind, tool-free)",
+          slug: "blind_no_tools",
+          badge: "Verified Run",
+          macro_5_suite_pct: 60.0,
+          frontier_38_pct: 52.6,
+          overall_88_pct: 79.5,
+          mcq_50_pct: 100.0,
+          mcq_50_sub: "50 / 50",
+          mf_adversarial_open_pct: 100.0,
+          adv_open_sub: "12 / 12",
+          mf_protocol_audit_em_pct: 100.0,
+          protocol_audit_sub: "100.0% F1 · 0% FP",
+          mf_raw_bio_compute_pct: 0.0,
+          raw_bio_sub: "0 / 10 (no code)",
+          mf_bio_delta_live_pct: 0.0,
+          bio_delta_sub: "0 / 8 (no web/API)",
+          macro_sub: "-40.0 pts vs v1.1 · Frontier-38: 52.6%",
+          is_reference: true
+        },
+        {
+          model: "Standard Reasoning (blind, tool-free)",
+          slug: "blind_no_tools",
+          badge: "Verified Run",
+          macro_5_suite_pct: 60.0,
+          frontier_38_pct: 52.6,
+          overall_88_pct: 79.5,
+          mcq_50_pct: 100.0,
+          mcq_50_sub: "50 / 50",
+          mf_adversarial_open_pct: 100.0,
+          adv_open_sub: "12 / 12",
+          mf_protocol_audit_em_pct: 100.0,
+          protocol_audit_sub: "100.0% F1 · 0% FP",
+          mf_raw_bio_compute_pct: 0.0,
+          raw_bio_sub: "0 / 10 (no code)",
+          mf_bio_delta_live_pct: 0.0,
+          bio_delta_sub: "0 / 8 (no web/API)",
+          macro_sub: "Frontier-38: 52.6% · Overall: 79.5%",
+          is_reference: true
+        },
+        {
+          model: "Lightweight Model (blind, tool-free)",
+          slug: "blind_no_tools",
+          badge: "Chasm Alert",
+          macro_5_suite_pct: 27.1,
+          frontier_38_pct: 10.5,
+          overall_88_pct: 58.0,
+          mcq_50_pct: 94.0,
+          mcq_50_cter_pct: 7.4,
+          mf_adversarial_open_pct: 16.7,
+          adv_open_cter_pct: 77.8,
+          mf_protocol_audit_em_pct: 25.0,
+          mf_protocol_audit_f1_pct: 64.3,
+          protocol_audit_fn_cter_pct: 52.6,
+          protocol_audit_sub: "0/6 flawed · F1 64.3%",
+          mf_raw_bio_compute_pct: 0.0,
+          raw_bio_sub: "0 / 10",
+          mf_bio_delta_live_pct: 0.0,
+          bio_delta_sub: "0 / 8",
+          macro_sub: "Frontier-38: 10.5% (4/38) · Overall: 58.0%",
+          is_reference: true
+        }
+      ];
 
       function esc(str) {
         return String(str == null ? "" : str)
@@ -865,83 +1603,427 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
       }
 
       function toPct(val) {
-        if (val == null || isNaN(Number(val))) return null;
+        if (val == null || val === "" || isNaN(Number(val))) return null;
         var n = Number(val);
-        return n <= 1.0 && n >= 0 ? n * 100 : n;
+        return n <= 1.0 && n > 0 ? n * 100 : n;
       }
 
-      function renderRows(entries, updatedAt) {
+      function pickNum(obj, keys) {
+        for (var i = 0; i < keys.length; i++) {
+          if (obj && obj[keys[i]] != null) return obj[keys[i]];
+        }
+        return null;
+      }
+
+      function fmtCellPct(val, dangerBelow, subHtml) {
+        var p = toPct(val);
+        if (p == null) return "<span style=\"color:#636c76;\">N/A</span>" + (subHtml ? "<br>" + subHtml : "");
+        var style = (dangerBelow != null && p <= dangerBelow) ? " style=\"color:var(--accent-crimson);\"" : "";
+        return "<strong" + style + ">" + p.toFixed(1) + "%</strong>" + (subHtml ? "<br>" + subHtml : "");
+      }
+
+      function computeMacroFromRow(row) {
+        var direct = toPct(pickNum(row, ["macro_5_suite_pct", "macro_pct"]));
+        if (direct != null) return direct;
+        var vals = [
+          toPct(pickNum(row, ["mcq_50_pct", "accuracy_pct", "accuracy", "score_pct"])),
+          toPct(pickNum(row, ["mf_adversarial_open_pct", "adv_open_pct"])),
+          toPct(pickNum(row, ["mf_protocol_audit_em_pct", "protocol_audit_em_pct"])),
+          toPct(pickNum(row, ["mf_raw_bio_compute_pct", "raw_bio_compute_pct"])),
+          toPct(pickNum(row, ["mf_bio_delta_live_pct", "bio_delta_live_pct"]))
+        ].filter(function (v) { return v != null; });
+        if (vals.length === 0) return null;
+        return vals.reduce(function (a, b) { return a + b; }, 0) / vals.length;
+      }
+
+      function renderRows(entries) {
         if (!Array.isArray(entries) || entries.length === 0) return false;
         var sorted = entries.slice().sort(function (a, b) {
-          var sa = toPct(a.accuracy_pct != null ? a.accuracy_pct : (a.accuracy != null ? a.accuracy : a.score_pct)) || 0;
-          var sb = toPct(b.accuracy_pct != null ? b.accuracy_pct : (b.accuracy != null ? b.accuracy : b.score_pct)) || 0;
-          return sb - sa;
+          var ma = computeMacroFromRow(a) || 0;
+          var mb = computeMacroFromRow(b) || 0;
+          if (mb !== ma) return mb - ma;
+          var oa = toPct(pickNum(a, ["overall_88_pct", "mcq_50_pct", "accuracy_pct"])) || 0;
+          var ob = toPct(pickNum(b, ["overall_88_pct", "mcq_50_pct", "accuracy_pct"])) || 0;
+          return ob - oa;
         });
 
         var html = sorted.map(function (row, idx) {
-          var name = row.display_name || row.model_name || row.model || row.name || "Unnamed Agent";
-          var slug = row.model_name || row.id || "";
-          var acc = toPct(row.accuracy_pct != null ? row.accuracy_pct : (row.accuracy != null ? row.accuracy : row.score_pct));
-          if (acc == null) acc = 0;
-          var accClamped = Math.max(0, Math.min(100, acc));
-          var fillClass = accClamped >= 70 ? "" : (accClamped >= 40 ? " lb-score-fill--mid" : " lb-score-fill--low");
-          var reasoning = toPct(row.reasoning_pct != null ? row.reasoning_pct : (row.reasoning_coverage_pct != null ? row.reasoning_coverage_pct : row.reasoning_coverage));
-          var reasoningStr = reasoning != null ? "<strong>" + reasoning.toFixed(1) + "%</strong>" : "<span style=\"color:#636c76;\">N/A</span>";
-          var total = row.total || 50;
-          var correct = row.correct != null ? row.correct : Math.round((accClamped / 100) * total);
-          var isRef = Boolean(row.is_baseline || row.is_reference || /oracle|baseline|heuristic/i.test(name + " " + slug));
-          var typeLabel = row.badge || (isRef ? "Reference Baseline" : "Submitted Agent");
-          var badgeClass = isRef ? (accClamped >= 99 ? "badge--high" : (accClamped >= 40 ? "badge--warn" : "badge--gap")) : "badge--high";
-          var notes = row.notes || row.submitted_at || row.updated_at || (row.submissions ? (row.submissions + " run(s)") : "Live telemetry");
+          var name = row.display_name || row.model_name || row.model_tier || row.model || row.name || "Unnamed Agent";
+          var slug = row.slug || row.mode || row.model_name || row.id || "";
+          var badge = row.badge || (row.is_reference || row.type === "reference-ceiling" || row.type === "reference-baseline" ? "Reference" : "Submitted Agent");
+          var badgeClass = /ceiling|verified|submitted/i.test(badge) ? "badge--high" : (/chasm|warn/i.test(badge) ? "badge--warn" : "badge--gap");
+
+          var macro = computeMacroFromRow(row);
+          var macroClamped = macro != null ? Math.max(0, Math.min(100, macro)) : 0;
+          var fillClass = macroClamped >= 70 ? "" : (macroClamped >= 40 ? " lb-score-fill--mid" : " lb-score-fill--low");
+          var macroSub = row.macro_sub || (row.frontier_38_pct != null ? ("Frontier-38: " + Number(row.frontier_38_pct).toFixed(1) + "%") : (row.submitted_at ? ("Submitted " + row.submitted_at.slice(0, 10)) : "Live telemetry"));
+
+          var mcq = pickNum(row, ["mcq_50_pct", "accuracy_pct", "accuracy", "score_pct"]);
+          var mcqCter = pickNum(row, ["mcq_50_cter_pct"]);
+          var mcqSub = row.mcq_50_sub ? ("<small>" + esc(row.mcq_50_sub) + "</small>") : (mcqCter != null ? ("<span class=\"cter-tag cter-tag--mid\">CTER " + Number(mcqCter).toFixed(1) + "%</span>") : "");
+
+          var adv = pickNum(row, ["mf_adversarial_open_pct", "adv_open_pct"]);
+          var advCter = pickNum(row, ["adv_open_cter_pct"]);
+          var advSub = row.adv_open_sub ? ("<small>" + esc(row.adv_open_sub) + "</small>") : (advCter != null ? ("<span class=\"cter-tag " + (advCter > 20 ? "cter-tag--high" : "cter-tag--zero") + "\">CTER " + Number(advCter).toFixed(1) + "%</span>") : "");
+
+          var aud = pickNum(row, ["mf_protocol_audit_em_pct", "protocol_audit_em_pct"]);
+          var audFnCter = pickNum(row, ["protocol_audit_fn_cter_pct"]);
+          var audSubParts = [];
+          if (row.protocol_audit_sub) audSubParts.push("<small>" + esc(row.protocol_audit_sub) + "</small>");
+          else if (row.mf_protocol_audit_f1_pct != null) audSubParts.push("<small>F1 " + Number(row.mf_protocol_audit_f1_pct).toFixed(1) + "%</small>");
+          if (audFnCter != null && audFnCter > 0) audSubParts.push("<span class=\"cter-tag cter-tag--high\">FN-CTER " + Number(audFnCter).toFixed(1) + "%</span>");
+
+          var rbc = pickNum(row, ["mf_raw_bio_compute_pct", "raw_bio_compute_pct"]);
+          var rbcSub = row.raw_bio_sub ? ("<small>" + esc(row.raw_bio_sub) + "</small>") : "";
+
+          var bd = pickNum(row, ["mf_bio_delta_live_pct", "bio_delta_live_pct"]);
+          var bdSub = row.bio_delta_sub ? ("<small>" + esc(row.bio_delta_sub) + "</small>") : "";
 
           return (
             "<tr" + (idx === 0 ? " class=\"highlight-row\"" : "") + ">" +
               "<td><span class=\"lb-rank-badge\">#" + (idx + 1) + "</span></td>" +
-              "<td><strong>" + esc(name) + "</strong>" + (slug && slug !== name ? "<br><code>" + esc(slug) + "</code>" : "") + "</td>" +
-              "<td><span class=\"badge " + badgeClass + "\">" + esc(typeLabel) + "</span></td>" +
+              "<td><strong>" + esc(name) + "</strong>" + (slug && slug !== name ? "<br><code>" + esc(slug) + "</code> " : " ") + "<span class=\"badge " + badgeClass + "\">" + esc(badge) + "</span></td>" +
               "<td>" +
-                "<div class=\"lb-score-bar-wrap\">" +
-                  "<strong>" + accClamped.toFixed(1) + "%</strong>" +
-                  "<div class=\"lb-score-track\" aria-hidden=\"true\"><div class=\"lb-score-fill" + fillClass + "\" style=\"width:" + accClamped.toFixed(1) + "%;\"></div></div>" +
-                "</div>" +
-                "<small>" + esc(correct) + " / " + esc(total) + " correct</small>" +
+                (macro != null
+                  ? "<div class=\"lb-score-bar-wrap\"><strong" + (macroClamped < 40 ? " style=\"color:var(--accent-crimson);\"" : "") + ">" + macroClamped.toFixed(1) + "%</strong><div class=\"lb-score-track\" aria-hidden=\"true\"><div class=\"lb-score-fill" + fillClass + "\" style=\"width:" + macroClamped.toFixed(1) + "%;\"></div></div></div>"
+                  : "<span style=\"color:#636c76;\">N/A</span>") +
+                "<small>" + esc(macroSub) + "</small>" +
               "</td>" +
-              "<td>" + reasoningStr + "</td>" +
-              "<td>" + esc(notes) + "</td>" +
+              "<td>" + fmtCellPct(mcq, 50, mcqSub) + "</td>" +
+              "<td>" + fmtCellPct(adv, 40, advSub) + "</td>" +
+              "<td>" + (aud != null ? ("<strong" + (aud <= 40 ? " style=\"color:var(--accent-crimson);\"" : "") + ">" + Number(aud).toFixed(1) + "%</strong> EM" + (audSubParts.length ? "<br>" + audSubParts.join("<br>") : "")) : "<span style=\"color:#636c76;\">N/A</span>") + "</td>" +
+              "<td>" + fmtCellPct(rbc, 10, rbcSub) + "</td>" +
+              "<td>" + fmtCellPct(bd, 10, bdSub) + "</td>" +
             "</tr>"
           );
         }).join("");
 
         tbody.innerHTML = html;
-        pill.textContent = "Live Feed Connected";
-        pill.className = "lb-pill";
-        detail.innerHTML = "Loaded <strong>" + sorted.length + "</strong> standings from <code>/api/leaderboard.json</code>" + (updatedAt ? " (updated " + esc(updatedAt) + ")" : "") + ".";
         return true;
       }
 
-      fetch(API_URL, { headers: { "Accept": "application/json" } })
-        .then(function (resp) {
-          if (!resp.ok) throw new Error("HTTP " + resp.status);
-          return resp.json();
-        })
-        .then(function (data) {
-          var entries = Array.isArray(data)
-            ? data
-            : (data.entries || data.leaderboard || data.models || data.rows || data.standings || []);
-          var ok = renderRows(entries, data.updated_at || data.generated_at || "");
-          if (!ok) {
-            pill.textContent = "Reference Baselines";
-            pill.className = "lb-pill lb-pill--fallback";
-            detail.textContent = "Live feed returned zero custom submissions yet — displaying pre-rendered reference baselines.";
-          }
-        })
-        .catch(function () {
-          pill.textContent = "Pre-Rendered Baselines";
-          pill.className = "lb-pill lb-pill--fallback";
-          detail.textContent = "Displaying pre-rendered reference baselines (live /api/leaderboard.json syncs automatically when reachable).";
-        });
+      function refreshLeaderboard() {
+        return fetch(API_URL, { headers: { "Accept": "application/json" } })
+          .then(function (resp) {
+            if (!resp.ok) throw new Error("HTTP " + resp.status);
+            return resp.json();
+          })
+          .then(function (data) {
+            var entries = Array.isArray(data)
+              ? data
+              : (data.entries || data.empirical_baselines || data.leaderboard || data.models || data.rows || []);
+            var hasV2Fields = data.version === "2.0" || entries.some(function (e) {
+              return pickNum(e, ["macro_5_suite_pct", "mf_raw_bio_compute_pct", "mf_adversarial_open_pct", "mf_protocol_audit_em_pct", "mf_bio_delta_live_pct"]) != null;
+            });
 
-      /* === 2. Interactive 3-Question Browser Mini-Quiz === */
+            if (hasV2Fields && entries.length > 0) {
+              renderRows(entries);
+              pill.textContent = "Live v2.0 Feed Connected";
+              pill.className = "lb-pill";
+              detail.innerHTML = "Loaded <strong>" + entries.length + "</strong> live 5-suite standings from <code>/api/leaderboard.json</code>" + (data.updated_at ? " (updated " + esc(data.updated_at) + ")" : "") + ".";
+            } else {
+              var community = entries.filter(function (e) {
+                var label = String(e.model || e.model_name || e.name || "");
+                var t = String(e.type || "");
+                return !/reference/i.test(t) && !/oracle ground-truth ceiling|stratified keyword heuristic|random 4-choice/i.test(label);
+              }).map(function (e) {
+                return Object.assign({}, e, {
+                  badge: "Live Submission",
+                  macro_sub: "MCQ-only live submission" + (e.submitted_at ? (" · " + String(e.submitted_at).slice(0, 10)) : "")
+                });
+              });
+              var merged = EMPIRICAL_V2_BASELINES.concat(community);
+              renderRows(merged);
+              pill.textContent = "v2.0 Baselines + Live Telemetry";
+              pill.className = "lb-pill";
+              detail.innerHTML = "Synced <strong>" + EMPIRICAL_V2_BASELINES.length + "</strong> verified v2.0 5-suite baselines" + (community.length > 0 ? (" + <strong>" + community.length + "</strong> live submission(s)") : "") + " from <code>/api/leaderboard.json</code>.";
+            }
+          })
+          .catch(function () {
+            pill.textContent = "Pre-Rendered v2.0 Baselines";
+            pill.className = "lb-pill lb-pill--fallback";
+            detail.textContent = "Displaying pre-rendered MyelofibrosisBench-v2.0 5-suite empirical baselines (live /api/leaderboard.json syncs automatically when reachable).";
+          });
+      }
+
+      refreshLeaderboard();
+
+      function copyToClipboard(text, onDone) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(onDone).catch(function () { fallbackCopy(text, onDone); });
+        } else {
+          fallbackCopy(text, onDone);
+        }
+      }
+
+      function fallbackCopy(text, onDone) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        if (onDone) onDone();
+      }
+
+      /* === 2. Interactive Zero-Install 5-Suite Browser Grader (#browser-grader) === */
+      var GRADE_API_URL = "https://api.rare-disease-atlas.workers.dev/api/grade-benchmark";
+      var SAMPLE_PAYLOADS = {
+        "myelofibrosis-bench": [
+          {
+            "id": "mf-bench-001",
+            "choice": "D",
+            "reasoning": "Autoimmune Myelofibrosis non-clustered megakaryocytes lymphoid aggregates 74-80% rituximab"
+          },
+          {
+            "id": "mf-bench-002",
+            "choice": "F",
+            "reasoning": "MIPSS70+ v2.0 U2AF1 Q157 moderate anemia 9 points Very High Risk"
+          }
+        ],
+        "mf-adversarial-open": [
+          { "id": "mf-adv-002", "answer": "13.45" },
+          { "id": "mf-adv-003", "answer": "6" }
+        ],
+        "mf-protocol-audit": [
+          {
+            "id": "mf-aud-001",
+            "flaw_codes": ["ORGAN_IMPAIRMENT_DOSE_ERROR", "ELIGIBILITY_BIOMARKER_OMISSION", "WASHOUT_SAFETY_HAZARD"]
+          },
+          {
+            "id": "mf-aud-003",
+            "flaw_codes": []
+          }
+        ],
+        "mf-raw-bio": [
+          { "id": "mf-rbc-001", "answer": "3.76" },
+          { "id": "mf-rbc-007", "answer": "HMGA2" }
+        ],
+        "mf-bio-delta": [
+          { "id": "mf-bd-001", "answer": "37" },
+          { "id": "mf-bd-005", "answer": "ACTIVE_NOT_RECRUITING" }
+        ]
+      };
+
+      var graderModelEl = document.getElementById("grader-model-name");
+      var graderTrackEl = document.getElementById("grader-track");
+      var graderPayloadEl = document.getElementById("grader-payload");
+      var graderPublishEl = document.getElementById("grader-publish");
+      var graderLoadBtn = document.getElementById("grader-load-sample-btn");
+      var graderSubmitBtn = document.getElementById("grader-submit-btn");
+      var graderStatusEl = document.getElementById("grader-status");
+      var graderScorecardEl = document.getElementById("grader-scorecard");
+      var graderScTitle = document.getElementById("grader-sc-title");
+      var graderScBadge = document.getElementById("grader-sc-badge");
+      var graderScAccLabel = document.getElementById("grader-sc-acc-label");
+      var graderScAcc = document.getElementById("grader-sc-acc");
+      var graderScAccSub = document.getElementById("grader-sc-acc-sub");
+      var graderScCter = document.getElementById("grader-sc-cter");
+      var graderScCterSub = document.getElementById("grader-sc-cter-sub");
+      var graderScScope = document.getElementById("grader-sc-scope");
+      var graderScScopeSub = document.getElementById("grader-sc-scope-sub");
+      var graderScPub = document.getElementById("grader-sc-pub");
+      var graderScPubSub = document.getElementById("grader-sc-pub-sub");
+      var graderRawToggle = document.getElementById("grader-raw-toggle");
+      var graderRawPre = document.getElementById("grader-raw-pre");
+
+      function parsePredictionsInput(rawText) {
+        var trimmed = (rawText || "").trim();
+        if (!trimmed) throw new Error("Predictions payload is empty. Click 'Load Sample Payload' or paste JSON/JSONL.");
+        try {
+          var parsed = JSON.parse(trimmed);
+          if (Array.isArray(parsed)) return parsed;
+          if (parsed && Array.isArray(parsed.predictions)) return parsed.predictions;
+          if (parsed && typeof parsed === "object") return [parsed];
+        } catch (jsonErr) {
+          var lines = trimmed.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+          if (lines.length > 0) {
+            var rows = [];
+            for (var i = 0; i < lines.length; i++) {
+              rows.push(JSON.parse(lines[i]));
+            }
+            return rows;
+          }
+          throw jsonErr;
+        }
+        throw new Error("Could not parse predictions as a JSON array or JSONL lines.");
+      }
+
+      function formatNullablePct(val) {
+        if (val == null || isNaN(Number(val))) return "N/A";
+        return Number(val).toFixed(1) + "%";
+      }
+
+      function renderGraderScorecard(data, track) {
+        var isAudit = track === "mf-protocol-audit" || data.exact_set_match_pct != null;
+        if (graderScTitle) {
+          graderScTitle.textContent = (data.benchmark || track) + " — " + (data.model_name || "model");
+        }
+        if (graderScBadge) {
+          graderScBadge.textContent = data.published_to_leaderboard ? "Graded & Published" : "Graded (Dry-Run)";
+          graderScBadge.className = "lb-pill" + (data.published_to_leaderboard ? "" : " lb-pill--fallback");
+        }
+
+        var mainPct = isAudit
+          ? data.exact_set_match_pct
+          : (data.overall_accuracy_pct != null ? data.overall_accuracy_pct : data.accuracy_pct);
+        if (graderScAccLabel) {
+          graderScAccLabel.textContent = isAudit ? "Exact-Set Match / Micro-F1" : "Accuracy / Exact Match";
+        }
+        if (graderScAcc) {
+          var accText = formatNullablePct(mainPct);
+          if (isAudit && data.micro_f1_pct != null) accText += " / " + Number(data.micro_f1_pct).toFixed(1) + "%";
+          graderScAcc.textContent = accText;
+          graderScAcc.style.color = (mainPct != null && Number(mainPct) >= 70) ? "#3fb950" : (mainPct != null && Number(mainPct) >= 40 ? "#d29922" : "#ff7b72");
+        }
+        if (graderScAccSub) {
+          var correctNum = isAudit ? data.exact_set_match_count : data.correct_count;
+          graderScAccSub.textContent = (correctNum != null ? correctNum : "?") + " / " + (data.graded_count != null ? data.graded_count : "?") + " graded (of " + (data.benchmark_total_items || "?") + " items)";
+        }
+
+        var cterVal = isAudit ? data.fn_cter_pct : data.cter_pct;
+        if (graderScCter) {
+          graderScCter.textContent = formatNullablePct(cterVal);
+          graderScCter.style.color = cterVal == null ? "#c9d1d9" : (Number(cterVal) <= 5 ? "#3fb950" : (Number(cterVal) <= 25 ? "#d29922" : "#ff7b72"));
+        }
+        if (graderScCterSub) {
+          if (isAudit) {
+            graderScCterSub.textContent = "FN-CTER (TP:" + (data.total_tp || 0) + " FN:" + (data.total_fn || 0) + " FP:" + (data.total_fp || 0) + ")";
+          } else if (data.critical_harm_graded != null) {
+            graderScCterSub.textContent = (data.critical_harm_missed || 0) + " / " + data.critical_harm_graded + " critical-harm traps missed";
+          } else {
+            graderScCterSub.textContent = "Keyword coverage: " + formatNullablePct(data.keyword_coverage_pct);
+          }
+        }
+
+        if (graderScScope) {
+          graderScScope.textContent = isAudit
+            ? ("Clean FP: " + formatNullablePct(data.clean_control_fp_rate_pct))
+            : ("KW: " + formatNullablePct(data.keyword_coverage_pct));
+        }
+        if (graderScScopeSub) {
+          graderScScopeSub.textContent = "Suite: " + (data.suite || track);
+        }
+
+        if (graderScPub) {
+          graderScPub.textContent = data.published_to_leaderboard ? "Published Live" : "Not Published";
+          graderScPub.style.color = data.published_to_leaderboard ? "#3fb950" : "#c9d1d9";
+        }
+        if (graderScPubSub) {
+          graderScPubSub.textContent = data.published_to_leaderboard
+            ? "Leaderboard refreshed automatically"
+            : (data.leaderboard_publish_note || "Stateless dry-run · zero PII stored");
+        }
+
+        if (graderRawPre) {
+          graderRawPre.textContent = JSON.stringify(data, null, 2);
+        }
+        if (graderScorecardEl) {
+          graderScorecardEl.classList.add("grader-scorecard--visible");
+        }
+      }
+
+      function loadSampleForSelectedTrack() {
+        var track = graderTrackEl ? graderTrackEl.value : "myelofibrosis-bench";
+        var sample = SAMPLE_PAYLOADS[track] || SAMPLE_PAYLOADS["myelofibrosis-bench"];
+        if (graderPayloadEl) {
+          graderPayloadEl.value = JSON.stringify(sample, null, 2);
+        }
+        if (graderStatusEl) {
+          graderStatusEl.className = "grader-status";
+          graderStatusEl.innerHTML = "Loaded valid 2-item sample payload for <code>" + esc(track) + "</code>. Click <strong>Grade Live via Edge API</strong>.";
+        }
+      }
+
+      if (graderLoadBtn) {
+        graderLoadBtn.addEventListener("click", loadSampleForSelectedTrack);
+      }
+
+      if (graderTrackEl) {
+        graderTrackEl.addEventListener("change", function () {
+          var sample = SAMPLE_PAYLOADS[graderTrackEl.value];
+          if (graderPayloadEl && sample) {
+            graderPayloadEl.placeholder = JSON.stringify(sample);
+          }
+        });
+      }
+
+      if (graderRawToggle && graderRawPre) {
+        graderRawToggle.addEventListener("click", function () {
+          var isVisible = graderRawPre.classList.toggle("grader-raw-pre--visible");
+          graderRawToggle.setAttribute("aria-expanded", String(isVisible));
+          graderRawToggle.textContent = isVisible ? "Hide Raw Edge API JSON" : "Show Raw Edge API JSON";
+        });
+      }
+
+      if (graderSubmitBtn) {
+        graderSubmitBtn.addEventListener("click", function () {
+          var modelName = (graderModelEl ? graderModelEl.value : "").trim() || "browser-demo-agent";
+          var track = graderTrackEl ? graderTrackEl.value : "myelofibrosis-bench";
+          var publish = Boolean(graderPublishEl && graderPublishEl.checked);
+          var predictions;
+          try {
+            predictions = parsePredictionsInput(graderPayloadEl ? graderPayloadEl.value : "");
+          } catch (err) {
+            if (graderStatusEl) {
+              graderStatusEl.className = "grader-status grader-status--error";
+              graderStatusEl.textContent = "Parse error: " + err.message;
+            }
+            return;
+          }
+
+          graderSubmitBtn.disabled = true;
+          graderSubmitBtn.textContent = "Grading via Edge API...";
+          if (graderStatusEl) {
+            graderStatusEl.className = "grader-status";
+            graderStatusEl.innerHTML = "Posting " + predictions.length + " prediction(s) to <code>" + GRADE_API_URL + "</code> for <code>" + esc(track) + "</code>...";
+          }
+
+          fetch(GRADE_API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({
+              benchmark: track,
+              benchmark_version: "MyelofibrosisBench-v2.0",
+              model_name: modelName,
+              publish_to_leaderboard: publish,
+              submit_to_leaderboard: publish,
+              predictions: predictions
+            })
+          })
+            .then(function (resp) {
+              return resp.json().then(function (body) {
+                if (!resp.ok) throw new Error(body.error || ("HTTP " + resp.status));
+                return body;
+              });
+            })
+            .then(function (data) {
+              renderGraderScorecard(data, track);
+              if (graderStatusEl) {
+                graderStatusEl.className = "grader-status";
+                graderStatusEl.innerHTML = "Graded <strong>" + esc(data.graded_count) + "</strong> item(s) on <code>" + esc(data.benchmark || track) + "</code>." + (data.published_to_leaderboard ? " Published anonymously — refreshing live leaderboard..." : "");
+              }
+              if (data.published_to_leaderboard) {
+                refreshLeaderboard();
+              }
+            })
+            .catch(function (err) {
+              if (graderStatusEl) {
+                graderStatusEl.className = "grader-status grader-status--error";
+                graderStatusEl.textContent = "Edge API error: " + (err && err.message ? err.message : String(err)) + " — you can also run deterministic local scoring via evaluate_agent.py or run_eval.py.";
+              }
+            })
+            .finally(function () {
+              graderSubmitBtn.disabled = false;
+              graderSubmitBtn.textContent = "Grade Live via Edge API";
+            });
+        });
+      }
+
+      /* === 3. Interactive 3-Question Browser Mini-Quiz === */
       var EXPLANATIONS = {
         q1: "<strong>Ground Truth (B):</strong> SLE-associated Autoimmune Myelofibrosis (<code>AIMF</code>) can closely mimic <code>iMCD-TAFRO</code> or Triple-Negative PMF (<code>PMID:43061186</code>), yet lacks clonal <code>JAK2/CALR/MPL</code> or <code>ASXL1/SRSF2/U2AF1/EZH2</code> drivers and shows polyclonal T/B lymphoid aggregates. Corticosteroids and/or rituximab achieve <strong>74–80% human marrow reticulin reversal</strong> (Mayo Clinic cohort), whereas rushing to myeloablative <code>HSCT</code> imposes 20–36% non-relapse mortality and pan-<code>JAKi</code> worsens autoimmune cytopenias.",
         q2: "<strong>Ground Truth (C):</strong> Hepcidin polarity matters critically (<code>PMID:42980647</code>). <code>Rusfertide</code> (<code>NCT05210790</code>) is a <em>hepcidin mimetic</em> built to restrict erythroid iron in <strong>Polycythemia Vera (PV)</strong> erythrocytosis. In anemic <code>MF</code>/<code>AIMF</code> with elevated <code>IL-6 -&gt; STAT3 -&gt; HAMP</code>, hepcidin is already pathologically high; adding a hepcidin mimetic further degrades <code>SLC40A1</code> (ferroportin) and worsens iron-restricted anemia instead of mobilizing iron via <code>ACVR1/ALK2</code> suppression (<code>momelotinib</code> <code>NCT04173494</code>) or autoimmune control.",
@@ -1014,7 +2096,7 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
         });
       }
 
-      /* === 3. 4-Tab Quickstart & Copy Buttons === */
+      /* === 4. 5-Tab Quickstart & Copy Buttons === */
       var tabs = document.querySelectorAll(".qs-tab");
       var panels = document.querySelectorAll(".qs-panel");
       tabs.forEach(function (tab) {
@@ -1033,13 +2115,10 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
         btn.addEventListener("click", function () {
           var target = document.getElementById(btn.getAttribute("data-copy-target"));
           if (!target) return;
-          var text = target.textContent;
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(function () {
-              btn.textContent = "Copied!";
-              setTimeout(function () { btn.textContent = origLabel; }, 2200);
-            });
-          }
+          copyToClipboard(target.textContent, function () {
+            btn.textContent = "Copied!";
+            setTimeout(function () { btn.textContent = origLabel; }, 2200);
+          });
         });
       });
     })();

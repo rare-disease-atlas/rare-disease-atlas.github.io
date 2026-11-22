@@ -2,7 +2,7 @@
   "protocol": "x402",
   "version": "1.0",
   "name": "Rare Disease Venture & Translational Opportunity Atlas — Free Public-Good Agent Endpoints",
-  "description": "Zero-cost, zero-API-key open-science MCP, A2A, hypothesis red-teaming, 6-mode zero-install benchmark grading (POST /api/grade-benchmark), Bio-Delta wire, open computational problems, RareTxBench-v2.0 (152 test + 10 dev across 7 HF configs & 5 suites), and MyelofibrosisBench-v1.1 (50 test + 5 dev) endpoints anchored on Clonal JAK2 V617F+ Primary Myelofibrosis and Reversible Autoimmune Myelofibrosis (AIMF).",
+  "description": "Zero-cost, zero-API-key open-science MCP, A2A, hypothesis red-teaming, zero-install multi-suite benchmark grading (POST /api/grade-benchmark), Bio-Delta wire, open computational problems, RareTxBench-v2.0 (152 test + 10 dev across 7 HF configs & 5 suites), and MyelofibrosisBench-v2.0 (88 test + 5 dev across 5 suites) endpoints anchored on Clonal JAK2 V617F+ Primary Myelofibrosis and Reversible Autoimmune Myelofibrosis (AIMF).",
   "provider": {
     "organization": "Rare Disease Venture Atlas",
     "url": "https://rare-disease-atlas.github.io",
@@ -147,7 +147,43 @@
       "path": "/benchmarks/myelofibrosis_bench.jsonl",
       "url": "https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench.jsonl",
       "methods": ["GET"],
-      "description": "MyelofibrosisBench-v1.1: 50 test + 5 dev primary-cited translational reasoning benchmark (also on huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench and github.com/rare-disease-atlas/myelofibrosis-bench with lm-eval & Inspect AI harnesses).",
+      "description": "MyelofibrosisBench-v2.0 Suite 1 (mcq_50): 50 hardened 6-choice (A-F) + 5 dev primary-cited translational reasoning items (also on huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench and github.com/rare-disease-atlas/myelofibrosis-bench with lm-eval, Inspect AI, Promptfoo, and run_eval.py).",
+      "paymentRequired": false,
+      "amount": "0",
+      "currency": "USD"
+    },
+    {
+      "path": "/benchmarks/mf_adversarial_open.jsonl",
+      "url": "https://rare-disease-atlas.github.io/benchmarks/mf_adversarial_open.jsonl",
+      "methods": ["GET"],
+      "description": "MyelofibrosisBench-v2.0 Suite 2 (mf_adversarial_open): 12 choice-free clinical routing, MYSEC-PM/MTSS/MIPSS70+ v2.0/IWG-MRT, FDA USPI, and ORPHAN Cures Act derivations (Lightweight 16.7%, CTER 77.8% vs 100% Frontier; CC-BY-4.0).",
+      "paymentRequired": false,
+      "amount": "0",
+      "currency": "USD"
+    },
+    {
+      "path": "/benchmarks/mf_protocol_audit.jsonl",
+      "url": "https://rare-disease-atlas.github.io/benchmarks/mf_protocol_audit.jsonl",
+      "methods": ["GET"],
+      "description": "MyelofibrosisBench-v2.0 Suite 3 (mf_protocol_audit): 8 dense ~600-word MF/AIMF protocols across 12 neutral FDA/IRB audit codes incl. 2 FDA-compliant clean-control traps (Lightweight 25.0% EM, 52.6% FN-CTER, 64.3% F1 vs 100% Frontier; CC-BY-4.0).",
+      "paymentRequired": false,
+      "amount": "0",
+      "currency": "USD"
+    },
+    {
+      "path": "/benchmarks/mf_raw_bio_compute.jsonl",
+      "url": "https://rare-disease-atlas.github.io/benchmarks/mf_raw_bio_compute.jsonl",
+      "methods": ["GET"],
+      "description": "MyelofibrosisBench-v2.0 Suite 4 (mf_raw_bio_compute): 10 real RCSB JAK2 PDBs (4FVR, 4FVQ, 3KRR, 8BAK) + 6 raw CSV/TSV cohort tasks (Blind Frontier 0.0% vs 100.0% Tool/Code Agent; CC-BY-4.0).",
+      "paymentRequired": false,
+      "amount": "0",
+      "currency": "USD"
+    },
+    {
+      "path": "/benchmarks/mf_bio_delta_live.jsonl",
+      "url": "https://rare-disease-atlas.github.io/benchmarks/mf_bio_delta_live.jsonl",
+      "methods": ["GET"],
+      "description": "MyelofibrosisBench-v2.0 Suite 5 (mf_bio_delta_live): 8 live 2026-11-22 ClinicalTrials.gov v2 & PubMed temporal forensics tasks (Blind Frontier 0.0% vs 100.0% Live-API/MCP Agent; CC-BY-4.0).",
       "paymentRequired": false,
       "amount": "0",
       "currency": "USD"
@@ -156,7 +192,7 @@
       "path": "/benchmarks/leaderboard.html",
       "url": "https://rare-disease-atlas.github.io/benchmarks/leaderboard.html",
       "methods": ["GET"],
-      "description": "Public MyelofibrosisBench-v1.1 interactive 3-question traps quiz, 5 failure-mode traps showcase, live agent leaderboard UI, and 4-tab quickstart (HF Datasets, lm-eval, Inspect AI, HTTP POST).",
+      "description": "Public MyelofibrosisBench-v2.0 5-suite web hub (88 test + 5 dev): verified 5-suite empirical baseline matrix, interactive 5-suite #browser-grader, 3-question traps mini-quiz, 1-command run_eval_mf.py & HF datasets quickstarts.",
       "paymentRequired": false,
       "amount": "0",
       "currency": "USD"
@@ -165,7 +201,7 @@
       "path": "/api/grade-benchmark",
       "url": "https://api.rare-disease-atlas.workers.dev/api/grade-benchmark",
       "methods": ["GET", "POST"],
-      "description": "Zero-install 6-mode benchmark question fetcher (GET) and deterministic HTTP grader + opt-in anonymous leaderboard publisher (POST, zero PII) supporting rare-tx-raw-bio, rare-tx-protocol-audit, rare-tx-bio-delta, rare-tx-bench-open, rare-tx-bench, and myelofibrosis-bench.",
+      "description": "Zero-install multi-suite benchmark question fetcher (GET) and deterministic HTTP grader + opt-in anonymous leaderboard publisher (POST, zero PII) supporting RareTxBench-v2.0 (rare-tx-raw-bio, rare-tx-protocol-audit, rare-tx-bio-delta, rare-tx-bench-open, rare-tx-bench) and MyelofibrosisBench-v2.0 (myelofibrosis-bench, mf-adversarial-open, mf-protocol-audit, mf-raw-bio, mf-bio-delta).",
       "paymentRequired": false,
       "amount": "0",
       "currency": "USD"
@@ -174,7 +210,7 @@
       "path": "/api/leaderboard.json",
       "url": "https://api.rare-disease-atlas.workers.dev/api/leaderboard.json",
       "methods": ["GET"],
-      "description": "Live JSON standings for MyelofibrosisBench-v1.1 (50 test + 5 dev) across reference baselines and opt-in anonymous agent submissions (zero PII, CC-BY-4.0).",
+      "description": "Live JSON standings for MyelofibrosisBench-v2.0 (88 test + 5 dev across 5 suites) across empirical reference baselines and opt-in anonymous agent submissions (zero PII, CC-BY-4.0).",
       "paymentRequired": false,
       "amount": "0",
       "currency": "USD"

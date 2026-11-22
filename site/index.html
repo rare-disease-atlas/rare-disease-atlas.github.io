@@ -150,8 +150,8 @@
       {
         "@type": "Dataset",
         "@id": "https://rare-disease-atlas.github.io/#venture-dataset",
-        "name": "Rare Disease Venture & Translational Opportunity Atlas — RareTxBench-v2.0, Myelofibrosis Parquet Tables, MyelofibrosisBench-v1.1 & Startup Corpus",
-        "description": "Open CC-BY-4.0 dataset uniting 16 orphan startup blueprints (opportunities.json), RareTxBench-v2.0 (152 test + 10 dev items across 7 Hugging Face configs & 5 suites including frontier-breaking raw_bio_compute, bio_delta_live, protocol_audit, open_frontier, and MCQ-100), MyelofibrosisBench-v1.1 (50 test + 5 dev translational reasoning benchmark items with EleutherAI lm-eval, UK AISI Inspect AI, and 6-mode POST /api/grade-benchmark grading), open computational problems (open-problems.json), and 3 Hugging Face Parquet tables (myelofibrosis_gene_signatures, jak2_structural_pockets, myelofibrosis_clinical_trials) anchored on Clonal JAK2 V617F+ Primary Myelofibrosis and Reversible Autoimmune Myelofibrosis (AIMF).",
+        "name": "Rare Disease Venture & Translational Opportunity Atlas — RareTxBench-v2.0, MyelofibrosisBench-v2.0, Myelofibrosis Parquet Tables & Startup Corpus",
+        "description": "Open CC-BY-4.0 dataset uniting 16 orphan startup blueprints (opportunities.json), RareTxBench-v2.0 (152 test + 10 dev items across 7 Hugging Face configs & 5 suites including frontier-breaking raw_bio_compute, bio_delta_live, protocol_audit, open_frontier, and MCQ-100), MyelofibrosisBench-v2.0 (88 test + 5 dev items across 5 suites: mcq_50 6-choice A-F, mf_adversarial_open, mf_protocol_audit, mf_raw_bio_compute, and mf_bio_delta_live with EleutherAI lm-eval, UK AISI Inspect AI, Promptfoo, and POST /api/grade-benchmark), open computational problems (open-problems.json), and 3 Hugging Face Parquet tables (myelofibrosis_gene_signatures, jak2_structural_pockets, myelofibrosis_clinical_trials) anchored on Clonal JAK2 V617F+ Primary Myelofibrosis and Reversible Autoimmune Myelofibrosis (AIMF).",
         "url": "https://huggingface.co/datasets/rare-disease-atlas/rare-disease-venture-atlas",
         "sameAs": [
           "https://rare-disease-atlas.github.io/",
@@ -178,7 +178,7 @@
           "autoimmune myelofibrosis",
           "AIMF",
           "hepcidin",
-          "MyelofibrosisBench-v1.1",
+          "MyelofibrosisBench-v2.0",
           "lm-eval",
           "Inspect AI",
           "myelofibrosis_gene_signatures",
@@ -198,13 +198,37 @@
           },
           {
             "@type": "DataDownload",
-            "name": "MyelofibrosisBench-v1.1 (myelofibrosis_bench.jsonl)",
+            "name": "MyelofibrosisBench-v2.0 mcq_50 6-Choice A-F (myelofibrosis_bench.jsonl)",
             "encodingFormat": "application/jsonl",
             "contentUrl": "https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench.jsonl"
           },
           {
             "@type": "DataDownload",
-            "name": "MyelofibrosisBench-v1.1 Hugging Face Dataset (50 Test + 5 Dev)",
+            "name": "MyelofibrosisBench-v2.0 mf_adversarial_open (mf_adversarial_open.jsonl)",
+            "encodingFormat": "application/jsonl",
+            "contentUrl": "https://rare-disease-atlas.github.io/benchmarks/mf_adversarial_open.jsonl"
+          },
+          {
+            "@type": "DataDownload",
+            "name": "MyelofibrosisBench-v2.0 mf_protocol_audit (mf_protocol_audit.jsonl)",
+            "encodingFormat": "application/jsonl",
+            "contentUrl": "https://rare-disease-atlas.github.io/benchmarks/mf_protocol_audit.jsonl"
+          },
+          {
+            "@type": "DataDownload",
+            "name": "MyelofibrosisBench-v2.0 mf_raw_bio_compute (mf_raw_bio_compute.jsonl)",
+            "encodingFormat": "application/jsonl",
+            "contentUrl": "https://rare-disease-atlas.github.io/benchmarks/mf_raw_bio_compute.jsonl"
+          },
+          {
+            "@type": "DataDownload",
+            "name": "MyelofibrosisBench-v2.0 mf_bio_delta_live (mf_bio_delta_live.jsonl)",
+            "encodingFormat": "application/jsonl",
+            "contentUrl": "https://rare-disease-atlas.github.io/benchmarks/mf_bio_delta_live.jsonl"
+          },
+          {
+            "@type": "DataDownload",
+            "name": "MyelofibrosisBench-v2.0 Hugging Face Dataset (5 Configs, 88 Test + 5 Dev)",
             "encodingFormat": "application/x-parquet",
             "contentUrl": "https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench"
           },
@@ -805,10 +829,10 @@ curl -s https://rare-disease-atlas.github.io/opportunities.json | jq '.opportuni
         <div class="routing-grid">
           <article class="route-card route-card--accent">
             <div>
-              <div class="route-card__role">01 // Benchmarks (RareTxBench-v2.0 &amp; MFBench-v1.1) + 3 HF Parquet Tables</div>
-              <h3><code>RareTxBench-v2.0</code> (152 Test + 10 Dev · 7 HF Configs) &amp; <code>MyelofibrosisBench-v1.1</code></h3>
+              <div class="route-card__role">01 // Benchmarks (RareTxBench-v2.0 &amp; MFBench-v2.0) + 3 HF Parquet Tables</div>
+              <h3><code>RareTxBench-v2.0</code> (152 Test + 10 Dev · 7 Configs) &amp; <code>MyelofibrosisBench-v2.0</code> (88 Test + 5 Dev · 5 Suites)</h3>
               <p>
-                Evaluate post-diagnosis rare-disease agents beyond <code>RareBench</code> &amp; static MCQs: <strong><code>RareTxBench-v2.0</code></strong> spans <strong>152 test + 10 dev items across 7 HF configs and 5 suites</strong>—frontier-breaking <code>raw_bio_compute</code> (12 real RCSB PDB <code>4FVR</code>/<code>4FVQ</code>/<code>5MO4</code> + patient CSV/TSV tasks; static Frontier <code>0.0%</code> / <code>100%</code> CTER), <code>bio_delta_live</code> (10 live <code>ClinicalTrials.gov v2</code> &amp; late-2026 <code>PubMed</code> forensics tasks; static Frontier <code>20.0%</code>, <code>0.0%</code> MF), <code>protocol_audit</code> (10 Phase 2/3 protocols, 2 clean controls; monotonic <code>30% &rarr; 80% &rarr; 90%</code> EM), <code>open_frontier</code> (20 choice-free derivations; <code>-65 pt</code> Recognition&ndash;Execution Chasm), and <code>MCQ-100</code> (100 6-choice items + 50 <code>CTER</code> traps)—alongside <strong><code>MyelofibrosisBench-v1.1</code></strong> (50 test + 5 dev) and <strong>3 Hugging Face Parquet tables</strong>:
+                Evaluate post-diagnosis rare-disease agents beyond <code>RareBench</code> &amp; static MCQs: <strong><code>RareTxBench-v2.0</code></strong> spans <strong>152 test + 10 dev items across 7 HF configs and 5 suites</strong>—frontier-breaking <code>raw_bio_compute</code> (12 PDB/CSV tasks; static Frontier <code>0.0%</code>), <code>bio_delta_live</code> (10 live <code>CT.gov v2</code>/<code>PubMed</code> tasks; static Frontier <code>20.0%</code>), <code>protocol_audit</code>, <code>open_frontier</code>, and <code>MCQ-100</code>—while <strong><code>MyelofibrosisBench-v2.0</code></strong> upgrades our Paired Myelofibrosis Flagships suite to <strong>88 test + 5 dev across 5 suites</strong> (<code>mcq_50</code> 6-choice, <code>mf_adversarial_open</code>, <code>mf_protocol_audit</code>, <code>mf_raw_bio_compute</code>, <code>mf_bio_delta_live</code>), dropping Blind Frontier 5-suite Macro from <code>100.0%</code> (v1.1) to <strong><code>60.0%</code></strong> (<code>0.0%</code> on real <code>JAK2</code> PDBs &amp; live Nov 2026 trials) alongside <strong>3 Hugging Face Parquet tables</strong>:
               </p>
               <ul>
                 <li><code>myelofibrosis_gene_signatures</code> (single-cell &amp; stromal signatures: <code>GSE144568</code>, <code>GSE122198</code>, <code>GSE156644</code>, <code>GSE226340</code>)</li>
@@ -817,7 +841,7 @@ curl -s https://rare-disease-atlas.github.io/opportunities.json | jq '.opportuni
               </ul>
             </div>
             <div class="route-card__cta">
-              <a href="./benchmarks/rare-tx-bench.html">RareTxBench-v2.0 Hub &amp; CTER Quiz &rarr;</a> &middot; <a href="https://colab.research.google.com/github/rare-disease-atlas/rare-tx-bench/blob/main/notebooks/rare_tx_bench_colab_quickstart.ipynb" target="_blank" rel="noopener noreferrer">Open in Google Colab &nearr;</a> &middot; <a href="./benchmarks/run_eval.py"><code>run_eval.py</code> (Zero-Pip)</a> &middot; <a href="https://huggingface.co/datasets/rare-disease-atlas/RareTxBench" target="_blank" rel="noopener noreferrer">HF: RareTxBench (7 Configs) &nearr;</a> &middot; <a href="https://github.com/rare-disease-atlas/rare-tx-bench" target="_blank" rel="noopener noreferrer">GitHub: rare-tx-bench &nearr;</a> &middot; <a href="./benchmarks/leaderboard.html">MyelofibrosisBench-v1.1 Hub &rarr;</a> &middot; <a href="https://api.rare-disease-atlas.workers.dev/api/grade-benchmark"><code>/api/grade-benchmark</code></a> &middot; <a href="https://huggingface.co/datasets/rare-disease-atlas/rare-disease-venture-atlas" target="_blank" rel="noopener noreferrer">HF Parquet Hub &nearr;</a>
+              <a href="./benchmarks/rare-tx-bench.html">RareTxBench-v2.0 Hub &amp; CTER Quiz &rarr;</a> &middot; <a href="./benchmarks/leaderboard.html">MyelofibrosisBench-v2.0 Hub &amp; Grader &rarr;</a> &middot; <a href="./benchmarks/run_eval_mf.py"><code>run_eval_mf.py</code> (Zero-Pip)</a> &middot; <a href="https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench" target="_blank" rel="noopener noreferrer">HF: MyelofibrosisBench (5 Configs) &nearr;</a> &middot; <a href="https://huggingface.co/datasets/rare-disease-atlas/RareTxBench" target="_blank" rel="noopener noreferrer">HF: RareTxBench (7 Configs) &nearr;</a> &middot; <a href="https://github.com/rare-disease-atlas/myelofibrosis-bench" target="_blank" rel="noopener noreferrer">GitHub: myelofibrosis-bench &nearr;</a> &middot; <a href="https://api.rare-disease-atlas.workers.dev/api/grade-benchmark"><code>/api/grade-benchmark</code></a> &middot; <a href="https://huggingface.co/datasets/rare-disease-atlas/rare-disease-venture-atlas" target="_blank" rel="noopener noreferrer">HF Parquet Hub &nearr;</a>
             </div>
           </article>
 
@@ -958,7 +982,7 @@ curl -s https://rare-disease-atlas.github.io/opportunities.json | jq '.opportuni
           <li><a href="./llms.txt"><code>/llms.txt</code></a> &middot; <a href="./llms-full.txt"><code>/llms-full.txt</code></a> &middot; <a href="./CITATION.cff"><code>/CITATION.cff</code></a></li>
           <li><a href="./opportunities.json"><code>/opportunities.json</code></a> &middot; <a href="./open-problems.json"><code>/open-problems.json</code></a></li>
           <li><a href="./benchmarks/rare-tx-bench.html"><code>RareTxBench-v2.0</code> Hub</a> &middot; <a href="./benchmarks/run_eval.py"><code>run_eval.py</code></a> &middot; <a href="./benchmarks/rare_tx_raw_bio_compute.jsonl"><code>raw_bio_compute</code></a> &middot; <a href="./benchmarks/rare_tx_protocol_audit.jsonl"><code>protocol_audit</code></a> &middot; <a href="./benchmarks/rare_tx_bio_delta_live.jsonl"><code>bio_delta_live</code></a> &middot; <a href="./benchmarks/rare_tx_open_frontier.jsonl"><code>open_frontier</code></a> &middot; <a href="./benchmarks/rare_tx_bench.jsonl"><code>MCQ-100</code></a></li>
-          <li><a href="./benchmarks/leaderboard.html"><code>MyelofibrosisBench-v1.1</code></a> &middot; <a href="./benchmarks/myelofibrosis_bench.jsonl"><code>myelofibrosis_bench.jsonl</code></a> &middot; <a href="https://api.rare-disease-atlas.workers.dev/atom.xml"><code>/atom.xml</code></a></li>
+          <li><a href="./benchmarks/leaderboard.html"><code>MyelofibrosisBench-v2.0</code> Hub</a> &middot; <a href="./benchmarks/run_eval_mf.py"><code>run_eval_mf.py</code></a> &middot; <a href="./benchmarks/myelofibrosis_bench.jsonl"><code>mcq_50</code></a> &middot; <a href="./benchmarks/mf_adversarial_open.jsonl"><code>mf_adversarial_open</code></a> &middot; <a href="./benchmarks/mf_protocol_audit.jsonl"><code>mf_protocol_audit</code></a> &middot; <a href="./benchmarks/mf_raw_bio_compute.jsonl"><code>mf_raw_bio_compute</code></a> &middot; <a href="./benchmarks/mf_bio_delta_live.jsonl"><code>mf_bio_delta_live</code></a> &middot; <a href="https://api.rare-disease-atlas.workers.dev/atom.xml"><code>/atom.xml</code></a></li>
           <li><a href="./openapi.yaml"><code>/openapi.yaml</code></a> &middot; <a href="./.well-known/x402.json"><code>/.well-known/x402.json</code></a> &middot; <a href="./.well-known/mcp/server-card.json"><code>/.well-known/mcp/server-card.json</code></a></li>
           <li><a href="https://github.com/rare-disease-atlas/orphan-disease-opportunity-mcp" target="_blank" rel="noopener noreferrer">GitHub: Standalone MCP Server</a> &middot; <a href="https://github.com/rare-disease-atlas/rare-disease-atlas.github.io" target="_blank" rel="noopener noreferrer">Monorepo</a></li>
         </ul>
