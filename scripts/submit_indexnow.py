@@ -47,6 +47,8 @@ PATHS = (
     "/.well-known/x402.json",
     "/open-problems.json",
     "/benchmarks/rare-tx-bench.html",
+    "/benchmarks/run_eval.py",
+    "/benchmarks/raretxbench_v2_chasm.png",
     "/benchmarks/rare_tx_raw_bio_compute.jsonl",
     "/benchmarks/rare_tx_protocol_audit.jsonl",
     "/benchmarks/rare_tx_bio_delta_live.jsonl",

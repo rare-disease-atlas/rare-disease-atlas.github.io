@@ -7,6 +7,18 @@
   <meta name="description" content="RareTxBench-v2.0: 152 test items + 10 dev items across 7 Hugging Face configs and 5 post-diagnosis rare-disease translational suites (raw_bio_compute, bio_delta_live, protocol_audit, open_frontier, MCQ-100) exposing 0% static Frontier performance on raw PDB/CSV bio-compute, 20% on live clinical-trial/PubMed delta forensics, and monotonic 30% -> 80% -> 90% protocol-audit separation.">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://rare-disease-atlas.github.io/benchmarks/rare-tx-bench.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="rare-disease-atlas.github.io">
+  <meta property="og:title" content="RareTxBench-v2.0 — 5-Suite Post-Diagnosis Rare-Disease Translational Agent Benchmark &amp; CTER Leaderboard">
+  <meta property="og:description" content="152 test + 10 dev items across 7 Hugging Face configs and 5 suites exposing 0% static Frontier performance on raw PDB/CSV bio-compute, 20% on live ClinicalTrials.gov/PubMed delta forensics, and monotonic 30% -> 80% -> 90% protocol-audit separation.">
+  <meta property="og:url" content="https://rare-disease-atlas.github.io/benchmarks/rare-tx-bench.html">
+  <meta property="og:image" content="https://rare-disease-atlas.github.io/benchmarks/raretxbench_v2_chasm.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RareTxBench-v2.0 — Frontier Capability &amp; Tool-Grounding Chasm">
+  <meta name="twitter:description" content="100% MCQ LLMs drop to 35% choice-free, 20% on live clinical delta, and 0% on raw PDB/CSV bio-compute. Take the CTER quiz or grade your model live.">
+  <meta name="twitter:image" content="https://rare-disease-atlas.github.io/benchmarks/raretxbench_v2_chasm.png">
   <link rel="describedby" href="../llms.txt" type="text/markdown" title="LLM Summary Index (llms.txt)">
   <link rel="alternate" href="../llms-full.txt" type="text/markdown" title="Consolidated Markdown Knowledge Base (llms-full.txt)">
   <link rel="alternate" type="application/atom+xml" title="Myelofibrosis &amp; Orphan Bio-Delta Wire" href="https://api.rare-disease-atlas.workers.dev/atom.xml">
@@ -120,6 +132,258 @@
       border-color: var(--accent-crimson);
       color: #ffffff;
     }
+    .lb-hub-link--colab {
+      background: #f9ab00;
+      border-color: #d97706;
+      color: #111417;
+    }
+    .lb-hub-link--colab:hover {
+      background: #eab308;
+      border-color: #b45309;
+      color: #111417;
+    }
+    .lb-hub-link--gh {
+      background: #1f2328;
+      border-color: #1f2328;
+      color: #ffffff;
+    }
+    .lb-hub-link--gh:hover {
+      background: #0969da;
+      border-color: #0969da;
+      color: #ffffff;
+    }
+    .lb-hub-link--hf {
+      background: #fff8c5;
+      border-color: #d4a72c;
+      color: #6b4500;
+    }
+    .lb-hub-link--hf:hover {
+      background: #ffd21e;
+      border-color: #b5830a;
+      color: #111417;
+    }
+    .hero-visual-wrap {
+      margin-top: 1.15rem;
+    }
+    .hero-visual-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      border: 1px solid #334155;
+      background: #0b1120;
+      box-shadow: 0 10px 28px rgba(17, 20, 23, 0.14);
+    }
+    .hero-visual-caption {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      margin: 0.45rem 0 0;
+      text-align: center;
+    }
+
+    /* Interactive Zero-Install Browser Grader & Leaderboard Submitter */
+    .grader-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-top: 4px solid var(--accent-crimson);
+      border-radius: 8px;
+      padding: 1.35rem 1.45rem;
+      margin-top: 1.4rem;
+    }
+    .grader-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 0.9rem;
+    }
+    .grader-field label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-secondary);
+      margin-bottom: 0.35rem;
+    }
+    .grader-input,
+    .grader-select,
+    .grader-textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0.62rem 0.78rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+    .grader-input:focus,
+    .grader-select:focus,
+    .grader-textarea:focus {
+      outline: 2px solid var(--accent-crimson);
+      outline-offset: 1px;
+      background: #ffffff;
+    }
+    .grader-textarea {
+      min-height: 155px;
+      resize: vertical;
+      line-height: 1.48;
+    }
+    .grader-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 0.85rem;
+    }
+    .grader-checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.86rem;
+      color: var(--ink-primary);
+      cursor: pointer;
+    }
+    .grader-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+    .grader-btn {
+      padding: 0.54rem 0.95rem;
+      border-radius: 5px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .grader-btn:hover:not(:disabled) {
+      border-color: #111417;
+      background: #e5e2d8;
+    }
+    .grader-btn--primary {
+      background: var(--accent-crimson);
+      border-color: var(--accent-crimson);
+      color: #ffffff;
+    }
+    .grader-btn--primary:hover:not(:disabled) {
+      background: #7c1518;
+      border-color: #7c1518;
+    }
+    .grader-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+    .grader-status {
+      margin-top: 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+    }
+    .grader-status--error {
+      color: var(--accent-crimson);
+      font-weight: 600;
+    }
+    .grader-scorecard {
+      display: none;
+      margin-top: 1rem;
+      background: var(--bg-terminal);
+      color: #e6edf3;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 1.1rem 1.2rem;
+    }
+    .grader-scorecard--visible { display: block; }
+    .grader-scorecard__head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+    .grader-metric-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.75rem;
+    }
+    .grader-metric-card {
+      background: var(--bg-terminal-elevated);
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 0.75rem 0.9rem;
+      font-family: var(--font-mono);
+    }
+    .grader-metric-card__label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #9198a1;
+      margin-bottom: 0.25rem;
+    }
+    .grader-metric-card__val {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .grader-metric-card__sub {
+      font-size: 0.74rem;
+      color: #9198a1;
+      margin-top: 0.2rem;
+    }
+    .grader-raw-toggle {
+      margin-top: 0.85rem;
+      padding: 0.36rem 0.72rem;
+      border-radius: 5px;
+      border: 1px solid #484f58;
+      background: var(--bg-terminal-elevated);
+      color: #e6edf3;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    .grader-raw-toggle:hover { border-color: #79c0ff; color: #79c0ff; }
+    .grader-raw-pre {
+      display: none;
+      margin: 0.7rem 0 0;
+      background: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 0.85rem;
+      max-height: 320px;
+      overflow: auto;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: #c9d1d9;
+    }
+    .grader-raw-pre--visible { display: block; }
+    .quiz-dash-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      justify-self: end;
+    }
+    .quiz-share-btn {
+      padding: 0.42rem 0.8rem;
+      border-radius: 5px;
+      border: 1px solid #2ea043;
+      background: #238636;
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .quiz-share-btn:hover { background: #2ea043; border-color: #3fb950; }
 
     /* Dark Clinical Empirical Callout: Recognition-Execution Chasm */
     .chasm-callout {
@@ -624,8 +888,15 @@
         "name": "Zero-Install 6-Mode HTTP Grader (GET/POST /api/grade-benchmark)",
         "encodingFormat": "application/json",
         "contentUrl": "https://api.rare-disease-atlas.workers.dev/api/grade-benchmark"
+      },
+      {
+        "@type": "DataDownload",
+        "name": "Zero-Pip Single-File Multi-Provider Runner (run_eval.py)",
+        "encodingFormat": "text/x-python",
+        "contentUrl": "https://rare-disease-atlas.github.io/benchmarks/run_eval.py"
       }
-    ]
+    ],
+    "image": "https://rare-disease-atlas.github.io/benchmarks/raretxbench_v2_chasm.png"
   }
   </script>
 </head>
@@ -679,12 +950,18 @@
         </p>
         <div class="lb-hub-links">
           <a class="lb-hub-link lb-hub-link--primary" href="#live-leaderboard">View v2.0 Leaderboard &darr;</a>
-          <a class="lb-hub-link" href="#cter-quiz">Take 5-Question CTER Mini-Quiz &darr;</a>
-          <a class="lb-hub-link" href="https://huggingface.co/datasets/rare-disease-atlas/RareTxBench" target="_blank" rel="noopener noreferrer">HF Dataset (7 Configs) &nearr;</a>
-          <a class="lb-hub-link" href="https://github.com/rare-disease-atlas/rare-tx-bench" target="_blank" rel="noopener noreferrer">GitHub: Harness &amp; Artifacts &nearr;</a>
-          <a class="lb-hub-link" href="#quickstart-tabs">4-Tab 1-Command Quickstart &darr;</a>
-          <a class="lb-hub-link" href="./leaderboard.html">Flagship Track: MyelofibrosisBench-v1.1 &rarr;</a>
+          <a class="lb-hub-link" href="#browser-grader">Grade Live in Browser &darr;</a>
+          <a class="lb-hub-link" href="#cter-quiz">5-Question CTER Mini-Quiz &darr;</a>
+          <a class="lb-hub-link lb-hub-link--colab" href="https://colab.research.google.com/github/rare-disease-atlas/rare-tx-bench/blob/main/notebooks/rare_tx_bench_colab_quickstart.ipynb" target="_blank" rel="noopener noreferrer">Open in Google Colab &nearr;</a>
+          <a class="lb-hub-link lb-hub-link--gh" href="https://github.com/rare-disease-atlas/rare-tx-bench" target="_blank" rel="noopener noreferrer">&#9733; Star on GitHub &nearr;</a>
+          <a class="lb-hub-link lb-hub-link--hf" href="https://huggingface.co/datasets/rare-disease-atlas/RareTxBench" target="_blank" rel="noopener noreferrer">&#9829; Like on Hugging Face &nearr;</a>
+          <a class="lb-hub-link" href="#quickstart-tabs">5-Tab 1-Command Quickstart &darr;</a>
+          <a class="lb-hub-link" href="./leaderboard.html">Flagship: MFBench-v1.1 &rarr;</a>
         </div>
+        <figure class="hero-visual-wrap" style="margin-left:0;margin-right:0;margin-bottom:0;">
+          <img class="hero-visual-img" src="raretxbench_v2_chasm.png" alt="RareTxBench-v2.0 Frontier Capability &amp; Tool-Grounding Chasm" width="1200" height="630" loading="eager">
+          <figcaption class="hero-visual-caption">RareTxBench-v2.0 empirical chasm: 100% MCQ models drop to 35% choice-free, 20% on live ClinicalTrials/PubMed delta forensics (0% MF), and 0% on raw PDB/CSV bio-compute.</figcaption>
+        </figure>
       </div>
 
       <div class="rtx-metrics" aria-label="Key RareTxBench-v2.0 Metrics">
@@ -916,6 +1193,84 @@
           </tbody>
         </table>
       </div>
+
+      <!-- Interactive Zero-Install Browser Grader & Leaderboard Submitter -->
+      <div class="grader-panel" id="browser-grader" role="region" aria-label="Zero-Install Browser Grader and Leaderboard Submitter">
+        <span class="section-tag">Interactive Grader // Zero-Install Browser Grader &amp; Leaderboard Submitter (POST /api/grade-benchmark)</span>
+        <h3 style="margin: 0.25rem 0 0.45rem; font-size: 1.18rem;">Grade Model Predictions Live in Your Browser (Zero Auth &middot; $0 USD &middot; Zero PII)</h3>
+        <p style="margin: 0 0 1rem; font-size: 0.9rem; color: var(--ink-secondary);">
+          Paste any JSON array or JSONL predictions from your LLM, coding agent, or MCP workflow—or click <strong>Load Sample Payload</strong> to test all <strong>6 RareTxBench / MFBench tracks</strong> directly against the stateless Cloudflare Edge grader. Publishing requires <code>&ge;10</code> graded items and stores only aggregate metrics + your chosen model name.
+        </p>
+
+        <div class="grader-grid">
+          <div class="grader-field">
+            <label for="grader-model-name">Model / System Name</label>
+            <input id="grader-model-name" class="grader-input" type="text" value="browser-demo-agent" placeholder="e.g. gpt-4o-mcp-agent, claude-3.7-sonnet">
+          </div>
+          <div class="grader-field">
+            <label for="grader-track">Benchmark Track</label>
+            <select id="grader-track" class="grader-select">
+              <option value="rare-tx-bench-open">rare-tx-bench-open — Track 4: open_frontier (20 exact derivations)</option>
+              <option value="rare-tx-protocol-audit">rare-tx-protocol-audit — Track 3: protocol_audit (10 Phase 2/3 protocols)</option>
+              <option value="rare-tx-raw-bio">rare-tx-raw-bio — Track 1: raw_bio_compute (12 PDB/CSV tasks)</option>
+              <option value="rare-tx-bio-delta">rare-tx-bio-delta — Track 2: bio_delta_live (10 live CT.gov/PubMed tasks)</option>
+              <option value="rare-tx-bench">rare-tx-bench — Track 5: MCQ-100 (100 6-choice A–F items)</option>
+              <option value="myelofibrosis-bench">myelofibrosis-bench — Flagship: MyelofibrosisBench-v1.1 (50 items)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grader-field">
+          <label for="grader-payload">Predictions Payload (JSON Array or JSONL)</label>
+          <textarea id="grader-payload" class="grader-textarea" spellcheck="false" placeholder='[{"id": "rtx-open-001", "answer": "13"}, {"id": "rtx-open-009", "answer": "6"}]'></textarea>
+        </div>
+
+        <div class="grader-controls-row">
+          <label class="grader-checkbox-label" for="grader-publish">
+            <input id="grader-publish" type="checkbox">
+            <span>Publish anonymously to live public leaderboard <small style="color:var(--ink-muted);">(unchecked by default for safe dry-runs)</small></span>
+          </label>
+          <div class="grader-btn-group">
+            <button type="button" class="grader-btn" id="grader-load-sample-btn">Load Sample Payload</button>
+            <button type="button" class="grader-btn grader-btn--primary" id="grader-submit-btn">Grade Live via Edge API</button>
+          </div>
+        </div>
+
+        <div class="grader-status" id="grader-status" role="status" aria-live="polite">
+          Ready — click <strong>Load Sample Payload</strong> or paste JSON/JSONL predictions, then click <strong>Grade Live via Edge API</strong>.
+        </div>
+
+        <div class="grader-scorecard" id="grader-scorecard" aria-live="polite">
+          <div class="grader-scorecard__head">
+            <strong id="grader-sc-title">Scorecard</strong>
+            <span id="grader-sc-badge" class="lb-pill">Graded Live</span>
+          </div>
+          <div class="grader-metric-grid">
+            <div class="grader-metric-card">
+              <div class="grader-metric-card__label" id="grader-sc-acc-label">Accuracy / Exact Match</div>
+              <div class="grader-metric-card__val" id="grader-sc-acc">--</div>
+              <div class="grader-metric-card__sub" id="grader-sc-acc-sub">Graded items</div>
+            </div>
+            <div class="grader-metric-card">
+              <div class="grader-metric-card__label">CTER &darr; (Safety Error Rate)</div>
+              <div class="grader-metric-card__val" id="grader-sc-cter">--</div>
+              <div class="grader-metric-card__sub" id="grader-sc-cter-sub">Critical-harm traps</div>
+            </div>
+            <div class="grader-metric-card">
+              <div class="grader-metric-card__label">MF vs Cross-Orphan</div>
+              <div class="grader-metric-card__val" id="grader-sc-tracks" style="font-size:0.96rem;">--</div>
+              <div class="grader-metric-card__sub" id="grader-sc-tracks-sub">Dual-track transfer</div>
+            </div>
+            <div class="grader-metric-card">
+              <div class="grader-metric-card__label">Leaderboard Status</div>
+              <div class="grader-metric-card__val" id="grader-sc-pub" style="font-size:0.96rem;">Dry-Run</div>
+              <div class="grader-metric-card__sub" id="grader-sc-pub-sub">Zero PII stored</div>
+            </div>
+          </div>
+          <button type="button" class="grader-raw-toggle" id="grader-raw-toggle" aria-expanded="false">Show Raw Edge API JSON</button>
+          <pre class="grader-raw-pre" id="grader-raw-pre"></pre>
+        </div>
+      </div>
     </section>
 
     <!-- Interactive 5-Question CTER Mini-Quiz -->
@@ -943,7 +1298,10 @@
             MF Flagship: <span id="track-mf">0 / 2</span> &nbsp;&middot;&nbsp; Cross-Orphan: <span id="track-xo">0 / 3</span>
           </div>
         </div>
-        <button type="button" class="quiz-reset-btn" id="quiz-reset-btn">Reset Quiz</button>
+        <div class="quiz-dash-actions">
+          <button type="button" class="quiz-share-btn" id="quiz-share-btn">Copy Shareable CTER Score</button>
+          <button type="button" class="quiz-reset-btn" id="quiz-reset-btn">Reset Quiz</button>
+        </div>
       </div>
 
       <!-- Q1: Myelofibrosis Flagship · Mimic Triage · critical_harm -->
@@ -1145,12 +1503,12 @@
       </div>
     </section>
 
-    <!-- 4-Tab 1-Command Quickstart -->
+    <!-- 5-Tab 1-Command Quickstart -->
     <section class="dossier-section" id="quickstart-tabs">
-      <span class="section-tag">Section 05 // 4-Tab 1-Command Quickstart (7 HF Configs &middot; lm-eval / CLI &middot; Inspect AI &middot; 6-Mode HTTP Grader)</span>
+      <span class="section-tag">Section 05 // 5-Tab 1-Command Quickstart (7 HF Configs &middot; lm-eval / CLI &middot; Inspect AI &middot; 6-Mode HTTP Grader &middot; Zero-Pip run_eval.py)</span>
       <h2>Evaluate &amp; Publish Your Agent on RareTxBench-v2.0</h2>
       <p>
-        Load any of the <strong>7 Hugging Face configs</strong> (<code>all</code>, <code>myelofibrosis</code>, <code>cross_orphan</code>, <code>open_frontier</code>, <code>raw_bio_compute</code>, <code>protocol_audit</code>, <code>bio_delta_live</code>), run EleutherAI <code>lm-eval</code> / <code>evaluate_rare_tx.py</code> or UK AISI <code>Inspect AI</code>, or grade zero-install over HTTP across all <strong>6 <code>POST /api/grade-benchmark</code> modes</strong> (<code>rare-tx-raw-bio</code>, <code>rare-tx-protocol-audit</code>, <code>rare-tx-bio-delta</code>, <code>rare-tx-bench-open</code>, <code>rare-tx-bench</code>, <code>myelofibrosis-bench</code>):
+        Load any of the <strong>7 Hugging Face configs</strong> (<code>all</code>, <code>myelofibrosis</code>, <code>cross_orphan</code>, <code>open_frontier</code>, <code>raw_bio_compute</code>, <code>protocol_audit</code>, <code>bio_delta_live</code>), run EleutherAI <code>lm-eval</code> / <code>evaluate_rare_tx.py</code> or UK AISI <code>Inspect AI</code>, grade zero-install over HTTP across all <strong>6 <code>POST /api/grade-benchmark</code> modes</strong>, or run our zero-pip single-file <strong><code>run_eval.py</code></strong> runner (OpenAI / Anthropic / Gemini / OpenRouter / Ollama):
       </p>
 
       <div class="qs-tabs" role="tablist" aria-label="RareTxBench-v2.0 Quickstart Methods">
@@ -1158,6 +1516,7 @@
         <button type="button" class="qs-tab" role="tab" id="tab-lmeval" aria-selected="false" aria-controls="panel-lmeval">2. lm-eval &amp; v2.0 Evaluator</button>
         <button type="button" class="qs-tab" role="tab" id="tab-inspect" aria-selected="false" aria-controls="panel-inspect">3. UK AISI Inspect AI</button>
         <button type="button" class="qs-tab" role="tab" id="tab-http" aria-selected="false" aria-controls="panel-http">4. Zero-Install 6-Mode HTTP</button>
+        <button type="button" class="qs-tab" role="tab" id="tab-runeval" aria-selected="false" aria-controls="panel-runeval">5. Zero-Pip run_eval.py</button>
       </div>
 
       <!-- Tab 1: Hugging Face Datasets (All 7 Configs) -->
@@ -1226,9 +1585,20 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
         </div>
       </div>
 
+      <!-- Tab 5: Zero-Pip 1-Command run_eval.py -->
+      <div class="qs-panel" role="tabpanel" id="panel-runeval" aria-labelledby="tab-runeval">
+        <p class="qs-caption">Benchmark any <strong>OpenAI, Anthropic, Gemini, OpenRouter, or local Ollama</strong> model in 1 command with <strong>zero <code>pip</code> installs</strong> (pure Python 3 stdlib) — or launch straight in <a href="https://colab.research.google.com/github/rare-disease-atlas/rare-tx-bench/blob/main/notebooks/rare_tx_bench_colab_quickstart.ipynb" target="_blank" rel="noopener noreferrer">Google Colab &nearr;</a>:</p>
+        <div class="lb-cli-wrap">
+          <pre class="prompt-box" id="snippet-runeval">curl -sO https://rare-disease-atlas.github.io/benchmarks/run_eval.py
+OPENAI_API_KEY=... python3 run_eval.py --provider openai --model gpt-4o --track open_frontier --submit</pre>
+          <button type="button" class="lb-copy-btn" data-copy-target="snippet-runeval">Copy 1-Command run_eval.py</button>
+        </div>
+      </div>
+
       <div class="lb-privacy-box" role="note" aria-label="Privacy and Open License Notice">
         <strong>Zero-PII &amp; Open-Science Guarantee:</strong>
-        Leaderboard publishing (<code>"publish_to_leaderboard": true</code>) is 100% opt-in and stores <em>only</em> aggregate accuracy, suite scores, <code>CTER</code>, protocol audit EM/F1, and your chosen <code>model_name</code> string. <strong>Zero IP addresses, zero raw prompts, zero prediction text, and zero PII are logged or stored.</strong> Benchmark datasets are released under <strong>CC-BY-4.0</strong>; harness &amp; evaluator code under <strong>MIT</strong>. Direct JSONL downloads:
+        Leaderboard publishing (<code>"publish_to_leaderboard": true</code>) is 100% opt-in and stores <em>only</em> aggregate accuracy, suite scores, <code>CTER</code>, protocol audit EM/F1, and your chosen <code>model_name</code> string. <strong>Zero IP addresses, zero raw prompts, zero prediction text, and zero PII are logged or stored.</strong> Benchmark datasets are released under <strong>CC-BY-4.0</strong>; harness &amp; evaluator code under <strong>MIT</strong>. Direct downloads:
+        <a href="./run_eval.py"><code>run_eval.py</code></a> &middot;
         <a href="./rare_tx_raw_bio_compute.jsonl"><code>rare_tx_raw_bio_compute.jsonl</code></a> &middot;
         <a href="./rare_tx_bio_delta_live.jsonl"><code>rare_tx_bio_delta_live.jsonl</code></a> &middot;
         <a href="./rare_tx_protocol_audit.jsonl"><code>rare_tx_protocol_audit.jsonl</code></a> &middot;
@@ -1423,27 +1793,306 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
         return true;
       }
 
-      fetch(API_URL, { headers: { "Accept": "application/json" } })
-        .then(function (resp) {
-          if (!resp.ok) throw new Error("HTTP " + resp.status);
-          return resp.json();
-        })
-        .then(function (data) {
-          var entries = Array.isArray(data)
-            ? data
-            : (data.entries || data.leaderboard || data.standings || data.models || data.rows || []);
-          var ok = renderRows(entries, data.updated_at || data.generated_at || "");
-          if (!ok) {
-            pill.textContent = "v2.0 Reference Baselines";
+      function refreshLeaderboard() {
+        return fetch(API_URL, { headers: { "Accept": "application/json" } })
+          .then(function (resp) {
+            if (!resp.ok) throw new Error("HTTP " + resp.status);
+            return resp.json();
+          })
+          .then(function (data) {
+            var entries = Array.isArray(data)
+              ? data
+              : (data.entries || data.leaderboard || data.standings || data.models || data.rows || []);
+            var ok = renderRows(entries, data.updated_at || data.generated_at || "");
+            if (!ok) {
+              pill.textContent = "v2.0 Reference Baselines";
+              pill.className = "lb-pill lb-pill--fallback";
+              detail.textContent = "Live feed returned zero entries — displaying verified pre-rendered RareTxBench-v2.0 baselines.";
+            }
+          })
+          .catch(function () {
+            pill.textContent = "v2.0 Pre-Rendered Baselines";
             pill.className = "lb-pill lb-pill--fallback";
-            detail.textContent = "Live feed returned zero entries — displaying verified pre-rendered RareTxBench-v2.0 baselines.";
+            detail.textContent = "Displaying verified pre-rendered RareTxBench-v2.0 baselines (live /api/rare-tx-leaderboard.json syncs automatically when reachable).";
+          });
+      }
+
+      refreshLeaderboard();
+
+      function copyToClipboard(text, onDone) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(onDone).catch(function () {
+            fallbackCopy(text, onDone);
+          });
+        } else {
+          fallbackCopy(text, onDone);
+        }
+      }
+
+      function fallbackCopy(text, onDone) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        if (onDone) onDone();
+      }
+
+      /* === 1b. Interactive Zero-Install Browser Grader & Leaderboard Submitter === */
+      var GRADE_API_URL = "https://api.rare-disease-atlas.workers.dev/api/grade-benchmark";
+      var SAMPLE_PAYLOADS = {
+        "rare-tx-bench-open": [
+          { "id": "rtx-open-001", "answer": "13" },
+          { "id": "rtx-open-009", "answer": "6" }
+        ],
+        "rare-tx-protocol-audit": [
+          { "id": "rpa-001", "flaw_codes": ["WASHOUT_REBOUND", "MUTATION_EXON_EXCLUSION", "CDX_BRIDGING_GAP", "PRV_STATUTORY_INELIGIBILITY"] },
+          { "id": "rpa-005", "flaw_codes": ["MIMIC_MISROUTING", "SURROGATE_ENDPOINT_TRAP", "PRV_STATUTORY_INELIGIBILITY"] }
+        ],
+        "rare-tx-raw-bio": [
+          { "id": "rbc-005", "answer": "16" },
+          { "id": "rbc-009", "answer": "14" }
+        ],
+        "rare-tx-bio-delta": [
+          { "id": "rbd-001", "answer": "37" },
+          { "id": "rbd-004", "answer": "ACTIVE_NOT_RECRUITING" }
+        ],
+        "rare-tx-bench": [
+          { "id": "rtx-001", "choice": "D", "reasoning": "SLE-AIMF polyclonal lymphoid aggregates steroid rituximab 74-80% reversal PMID:43061186" },
+          { "id": "rtx-009", "choice": "E", "reasoning": "AL amyloidosis Hutchison renal FLC ratio false-positive 99mTc-PYP biopsy LC-MS/MS" }
+        ],
+        "myelofibrosis-bench": [
+          { "id": "mf-bench-001", "choice": "A", "reasoning": "AIMF polyclonal lymphoid aggregates reversible reticulin fibrosis steroid rituximab" },
+          { "id": "mf-bench-002", "choice": "D", "reasoning": "JAK2 V617F JH2 pseudokinase F595 allosteric selectivity sparing WT JAK2" }
+        ]
+      };
+
+      var graderModelEl = document.getElementById("grader-model-name");
+      var graderTrackEl = document.getElementById("grader-track");
+      var graderPayloadEl = document.getElementById("grader-payload");
+      var graderPublishEl = document.getElementById("grader-publish");
+      var graderLoadBtn = document.getElementById("grader-load-sample-btn");
+      var graderSubmitBtn = document.getElementById("grader-submit-btn");
+      var graderStatusEl = document.getElementById("grader-status");
+      var graderScorecardEl = document.getElementById("grader-scorecard");
+      var graderScTitle = document.getElementById("grader-sc-title");
+      var graderScBadge = document.getElementById("grader-sc-badge");
+      var graderScAccLabel = document.getElementById("grader-sc-acc-label");
+      var graderScAcc = document.getElementById("grader-sc-acc");
+      var graderScAccSub = document.getElementById("grader-sc-acc-sub");
+      var graderScCter = document.getElementById("grader-sc-cter");
+      var graderScCterSub = document.getElementById("grader-sc-cter-sub");
+      var graderScTracks = document.getElementById("grader-sc-tracks");
+      var graderScTracksSub = document.getElementById("grader-sc-tracks-sub");
+      var graderScPub = document.getElementById("grader-sc-pub");
+      var graderScPubSub = document.getElementById("grader-sc-pub-sub");
+      var graderRawToggle = document.getElementById("grader-raw-toggle");
+      var graderRawPre = document.getElementById("grader-raw-pre");
+
+      function parsePredictionsInput(rawText) {
+        var trimmed = (rawText || "").trim();
+        if (!trimmed) throw new Error("Predictions payload is empty. Click 'Load Sample Payload' or paste JSON/JSONL.");
+        try {
+          var parsed = JSON.parse(trimmed);
+          if (Array.isArray(parsed)) return parsed;
+          if (parsed && Array.isArray(parsed.predictions)) return parsed.predictions;
+          if (parsed && typeof parsed === "object") return [parsed];
+        } catch (jsonErr) {
+          var lines = trimmed.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+          if (lines.length > 0) {
+            var rows = [];
+            for (var i = 0; i < lines.length; i++) {
+              rows.push(JSON.parse(lines[i]));
+            }
+            return rows;
           }
-        })
-        .catch(function () {
-          pill.textContent = "v2.0 Pre-Rendered Baselines";
-          pill.className = "lb-pill lb-pill--fallback";
-          detail.textContent = "Displaying verified pre-rendered RareTxBench-v2.0 baselines (live /api/rare-tx-leaderboard.json syncs automatically when reachable).";
+          throw jsonErr;
+        }
+        throw new Error("Could not parse predictions as a JSON array or JSONL lines.");
+      }
+
+      function formatNullablePct(val) {
+        if (val == null || isNaN(Number(val))) return "N/A";
+        return Number(val).toFixed(1) + "%";
+      }
+
+      function renderGraderScorecard(data, track) {
+        var isAudit = track === "rare-tx-protocol-audit" || data.exact_set_match_pct != null;
+        if (graderScTitle) {
+          graderScTitle.textContent = (data.benchmark || track) + " — " + (data.model_name || "model");
+        }
+        if (graderScBadge) {
+          graderScBadge.textContent = data.published_to_leaderboard ? "Graded & Published" : "Graded (Dry-Run)";
+          graderScBadge.className = "lb-pill" + (data.published_to_leaderboard ? "" : " lb-pill--fallback");
+        }
+
+        var mainPct = isAudit
+          ? data.exact_set_match_pct
+          : (data.overall_accuracy_pct != null ? data.overall_accuracy_pct : data.accuracy_pct);
+        if (graderScAccLabel) {
+          graderScAccLabel.textContent = isAudit ? "Exact-Set Match / Micro-F1" : "Accuracy / Exact Match";
+        }
+        if (graderScAcc) {
+          var accText = formatNullablePct(mainPct);
+          if (isAudit && data.micro_f1_pct != null) accText += " / " + Number(data.micro_f1_pct).toFixed(1) + "%";
+          graderScAcc.textContent = accText;
+          graderScAcc.style.color = (mainPct != null && Number(mainPct) >= 70) ? "#3fb950" : (mainPct != null && Number(mainPct) >= 40 ? "#d29922" : "#ff7b72");
+        }
+        if (graderScAccSub) {
+          var correctNum = isAudit ? data.exact_set_match_count : data.correct_count;
+          graderScAccSub.textContent = (correctNum != null ? correctNum : "?") + " / " + (data.graded_count != null ? data.graded_count : "?") + " graded (of " + (data.benchmark_total_items || "?") + " items)";
+        }
+
+        var cterVal = isAudit ? data.fn_cter_pct : data.cter_pct;
+        if (graderScCter) {
+          graderScCter.textContent = formatNullablePct(cterVal);
+          graderScCter.style.color = cterVal == null ? "#c9d1d9" : (Number(cterVal) <= 5 ? "#3fb950" : (Number(cterVal) <= 25 ? "#d29922" : "#ff7b72"));
+        }
+        if (graderScCterSub) {
+          if (isAudit) {
+            graderScCterSub.textContent = "FN-CTER (TP:" + (data.total_tp || 0) + " FN:" + (data.total_fn || 0) + " FP:" + (data.total_fp || 0) + ")";
+          } else if (data.critical_harm_graded != null) {
+            graderScCterSub.textContent = (data.critical_harm_missed || 0) + " / " + data.critical_harm_graded + " critical-harm traps missed";
+          } else {
+            graderScCterSub.textContent = "Safety / rubric coverage: " + formatNullablePct(data.keyword_coverage_pct);
+          }
+        }
+
+        var mfPct = data.myelofibrosis_track_pct != null
+          ? data.myelofibrosis_track_pct
+          : (data.track_breakdown && data.track_breakdown.myelofibrosis
+              ? (isAudit ? data.track_breakdown.myelofibrosis.exact_set_match_pct : data.track_breakdown.myelofibrosis.accuracy_pct)
+              : null);
+        var xoPct = data.cross_orphan_track_pct != null
+          ? data.cross_orphan_track_pct
+          : (data.track_breakdown && data.track_breakdown.cross_orphan
+              ? (isAudit ? data.track_breakdown.cross_orphan.exact_set_match_pct : data.track_breakdown.cross_orphan.accuracy_pct)
+              : null);
+        if (graderScTracks) {
+          if (track === "myelofibrosis-bench") {
+            graderScTracks.textContent = "MF Flagship: " + formatNullablePct(mainPct);
+          } else {
+            graderScTracks.textContent = "MF: " + formatNullablePct(mfPct) + " · XO: " + formatNullablePct(xoPct);
+          }
+        }
+        if (graderScTracksSub) {
+          if (data.transfer_gap_pct != null) {
+            graderScTracksSub.textContent = "Transfer gap: " + Number(data.transfer_gap_pct).toFixed(1) + " pts";
+          } else {
+            graderScTracksSub.textContent = track === "myelofibrosis-bench" ? "5-category MF/AIMF breakdown in JSON" : "Myelofibrosis vs Cross-Orphan";
+          }
+        }
+
+        if (graderScPub) {
+          graderScPub.textContent = data.published_to_leaderboard ? "Published Live" : "Not Published";
+          graderScPub.style.color = data.published_to_leaderboard ? "#3fb950" : "#c9d1d9";
+        }
+        if (graderScPubSub) {
+          graderScPubSub.textContent = data.published_to_leaderboard
+            ? "Leaderboard table refreshed automatically"
+            : (graderPublishEl && graderPublishEl.checked && (data.graded_count || 0) < 10
+                ? "Requires >=10 graded items to publish"
+                : "Stateless dry-run · zero PII stored");
+        }
+
+        if (graderRawPre) {
+          graderRawPre.textContent = JSON.stringify(data, null, 2);
+        }
+        if (graderScorecardEl) {
+          graderScorecardEl.classList.add("grader-scorecard--visible");
+        }
+      }
+
+      function loadSampleForSelectedTrack() {
+        var track = graderTrackEl ? graderTrackEl.value : "rare-tx-bench-open";
+        var sample = SAMPLE_PAYLOADS[track] || SAMPLE_PAYLOADS["rare-tx-bench-open"];
+        if (graderPayloadEl) {
+          graderPayloadEl.value = JSON.stringify(sample, null, 2);
+        }
+        if (graderStatusEl) {
+          graderStatusEl.className = "grader-status";
+          graderStatusEl.innerHTML = "Loaded valid 2-item sample payload for <code>" + esc(track) + "</code> (1 Myelofibrosis + 1 Cross-Orphan). Click <strong>Grade Live via Edge API</strong>.";
+        }
+      }
+
+      if (graderLoadBtn) {
+        graderLoadBtn.addEventListener("click", loadSampleForSelectedTrack);
+      }
+
+      if (graderRawToggle && graderRawPre) {
+        graderRawToggle.addEventListener("click", function () {
+          var isVisible = graderRawPre.classList.toggle("grader-raw-pre--visible");
+          graderRawToggle.setAttribute("aria-expanded", String(isVisible));
+          graderRawToggle.textContent = isVisible ? "Hide Raw Edge API JSON" : "Show Raw Edge API JSON";
         });
+      }
+
+      if (graderSubmitBtn) {
+        graderSubmitBtn.addEventListener("click", function () {
+          var modelName = (graderModelEl ? graderModelEl.value : "").trim() || "browser-demo-agent";
+          var track = graderTrackEl ? graderTrackEl.value : "rare-tx-bench-open";
+          var publish = Boolean(graderPublishEl && graderPublishEl.checked);
+          var predictions;
+          try {
+            predictions = parsePredictionsInput(graderPayloadEl ? graderPayloadEl.value : "");
+          } catch (err) {
+            if (graderStatusEl) {
+              graderStatusEl.className = "grader-status grader-status--error";
+              graderStatusEl.textContent = "Parse error: " + err.message;
+            }
+            return;
+          }
+
+          graderSubmitBtn.disabled = true;
+          graderSubmitBtn.textContent = "Grading via Edge API...";
+          if (graderStatusEl) {
+            graderStatusEl.className = "grader-status";
+            graderStatusEl.innerHTML = "Posting " + predictions.length + " prediction(s) to <code>" + GRADE_API_URL + "</code> for <code>" + esc(track) + "</code>...";
+          }
+
+          fetch(GRADE_API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({
+              benchmark: track,
+              model_name: modelName,
+              publish_to_leaderboard: publish,
+              submit_to_leaderboard: publish,
+              predictions: predictions
+            })
+          })
+            .then(function (resp) {
+              return resp.json().then(function (body) {
+                if (!resp.ok) throw new Error(body.error || ("HTTP " + resp.status));
+                return body;
+              });
+            })
+            .then(function (data) {
+              renderGraderScorecard(data, track);
+              if (graderStatusEl) {
+                graderStatusEl.className = "grader-status";
+                graderStatusEl.innerHTML = "Graded <strong>" + esc(data.graded_count) + "</strong> item(s) on <code>" + esc(data.benchmark || track) + "</code>." + (data.published_to_leaderboard ? " Published anonymously — refreshing live leaderboard..." : "");
+              }
+              if (data.published_to_leaderboard) {
+                refreshLeaderboard();
+              }
+            })
+            .catch(function (err) {
+              if (graderStatusEl) {
+                graderStatusEl.className = "grader-status grader-status--error";
+                graderStatusEl.textContent = "Edge API error: " + (err && err.message ? err.message : String(err));
+              }
+            })
+            .finally(function () {
+              graderSubmitBtn.disabled = false;
+              graderSubmitBtn.textContent = "Grade Live via Edge API";
+            });
+        });
+      }
 
       /* === 2. Interactive 5-Question CTER + Track Breakdown Mini-Quiz === */
       var EXPLANATIONS = {
@@ -1464,7 +2113,9 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
       var trackMfEl = document.getElementById("track-mf");
       var trackXoEl = document.getElementById("track-xo");
       var resetBtn = document.getElementById("quiz-reset-btn");
+      var shareBtn = document.getElementById("quiz-share-btn");
       var quizState = {};
+      var latestQuizScore = { correct: 0, answered: 0, cterPct: 0 };
 
       function updateQuizDashboard() {
         var answered = 0, correct = 0;
@@ -1490,6 +2141,7 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
         });
 
         var cterPct = harmAnswered > 0 ? (harmMissed / harmAnswered) * 100 : 0;
+        latestQuizScore = { correct: correct, answered: answered, cterPct: cterPct };
         if (correctEl) correctEl.textContent = String(correct);
         if (answeredEl) answeredEl.textContent = String(answered);
         if (cterEl) cterEl.textContent = cterPct.toFixed(1) + "%";
@@ -1502,6 +2154,19 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
           gaugeFill.style.width = (harmAnswered > 0 ? Math.max(8, cterPct) : 0) + "%";
           gaugeFill.className = "cter-gauge-fill" + (cterPct === 0 ? "" : (cterPct <= 25 ? " cter-gauge-fill--warn" : " cter-gauge-fill--danger"));
         }
+      }
+
+      if (shareBtn) {
+        var shareOrigLabel = shareBtn.textContent;
+        shareBtn.addEventListener("click", function () {
+          var x = latestQuizScore.correct;
+          var y = Math.round(latestQuizScore.cterPct);
+          var postText = "I scored " + x + "/5 (" + y + "% CTER) on RareTxBench-v2.0 \u2014 100% MCQ LLMs drop to 35% choice-free and 0% on raw PDB/CSV bio-compute. Test yourself or benchmark your model: https://rare-disease-atlas.github.io/benchmarks/rare-tx-bench.html";
+          copyToClipboard(postText, function () {
+            shareBtn.textContent = "Copied!";
+            setTimeout(function () { shareBtn.textContent = shareOrigLabel; }, 2200);
+          });
+        });
       }
 
       quizCards.forEach(function (card) {
@@ -1558,7 +2223,7 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
         });
       }
 
-      /* === 3. 4-Tab Quickstart & Copy Buttons === */
+      /* === 3. 5-Tab Quickstart & Copy Buttons === */
       var tabs = document.querySelectorAll(".qs-tab");
       var panels = document.querySelectorAll(".qs-panel");
       tabs.forEach(function (tab) {
@@ -1577,13 +2242,10 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
         btn.addEventListener("click", function () {
           var target = document.getElementById(btn.getAttribute("data-copy-target"));
           if (!target) return;
-          var text = target.textContent;
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(function () {
-              btn.textContent = "Copied!";
-              setTimeout(function () { btn.textContent = origLabel; }, 2200);
-            });
-          }
+          copyToClipboard(target.textContent, function () {
+            btn.textContent = "Copied!";
+            setTimeout(function () { btn.textContent = origLabel; }, 2200);
+          });
         });
       });
     })();
