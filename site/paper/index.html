@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beyond Static Medical MCQs: RareTxBench-v2.0 &amp; MyelofibrosisBench-v2.0 Technical Report</title>
+  <meta name="description" content="Technical Report v2.0: Post-diagnosis translational reasoning, structural PDB/cohort bio-compute, clinical protocol auditing, and live bio-delta forensics across 240 test + 15 dev items in RareTxBench-v2.0 and MyelofibrosisBench-v2.0.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://rare-disease-atlas.github.io/paper/">
+
+  <!-- Google Scholar Highwire Press Metadata -->
+  <meta name="citation_title" content="Beyond Static Medical MCQs: Post-Diagnosis Translational Reasoning, Structural Bio-Compute, Clinical Protocol Auditing, and Live Bio-Delta Forensics in Myelofibrosis and Cross-Orphan Rare Diseases">
+  <meta name="citation_author" content="Rare Disease Venture Atlas Consortium">
+  <meta name="citation_publication_date" content="2026/11/22">
+  <meta name="citation_online_date" content="2026/11/22">
+  <meta name="citation_technical_report_institution" content="Rare Disease Venture Atlas">
+  <meta name="citation_technical_report_number" content="RDVA-TR-2026-02">
+  <meta name="citation_public_url" content="https://rare-disease-atlas.github.io/paper/">
+  <meta name="citation_language" content="en">
+  <meta name="citation_keywords" content="RareTxBench-v2.0; MyelofibrosisBench-v2.0; myelofibrosis; JAK2 V617F; autoimmune myelofibrosis; AIMF; CTER; protocol_audit; raw_bio_compute; bio_delta_live">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="rare-disease-atlas.github.io">
+  <meta property="og:title" content="Beyond Static Medical MCQs: Post-Diagnosis Translational Reasoning &amp; Live Bio-Delta Forensics">
+  <meta property="og:description" content="Full technical methodology &amp; empirical tables for RareTxBench-v2.0 (152+10) and MyelofibrosisBench-v2.0 (88+5): breaking static frontier saturation to 0.0% on raw PDB/CSV bio-compute and live ClinicalTrials.gov/PubMed delta forensics.">
+  <meta property="og:url" content="https://rare-disease-atlas.github.io/paper/">
+  <meta property="og:image" content="https://rare-disease-atlas.github.io/benchmarks/raretxbench_v2_chasm.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Beyond Static Medical MCQs: RareTxBench-v2.0 &amp; MFBench-v2.0 Technical Report">
+  <meta name="twitter:description" content="240 test + 15 dev items across 12 HF configs exposing 0.0% static Frontier performance on raw PDB/CSV bio-compute and live trial forensics.">
+  <meta name="twitter:image" content="https://rare-disease-atlas.github.io/benchmarks/raretxbench_v2_chasm.png">
+
+  <!-- Agent & Citation Discovery -->
+  <link rel="describedby" href="../llms.txt" type="text/markdown" title="LLM Summary Index (llms.txt)">
+  <link rel="alternate" href="../llms-full.txt" type="text/markdown" title="Consolidated Markdown Knowledge Base (llms-full.txt)">
+  <link rel="alternate" type="application/atom+xml" title="Myelofibrosis &amp; Orphan Bio-Delta Wire" href="https://api.rare-disease-atlas.workers.dev/atom.xml">
+  <link rel="payment" href="../.well-known/x402.json" type="application/json" title="x402 Free Public-Good Agent Manifest">
+  <link rel="cite-as" href="../CITATION.cff" type="text/yaml" title="Academic Citation Metadata (CITATION.cff)">
+  <link rel="mcp-server" href="https://api.rare-disease-atlas.workers.dev/mcp">
+  <link rel="agent-card" href="https://api.rare-disease-atlas.workers.dev/.well-known/agent.json">
+  <link rel="stylesheet" href="../styles.css">
+
+  <style>
+    .paper-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+      margin: 0.75rem 0 1.15rem;
+    }
+    .paper-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin: 1rem 0 0;
+    }
+    .paper-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.42rem 0.82rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .paper-pill-btn:hover {
+      border-color: var(--accent-crimson);
+      color: var(--accent-crimson);
+    }
+    .paper-pill-btn--primary {
+      background: var(--ink-primary);
+      border-color: var(--ink-primary);
+      color: #ffffff;
+    }
+    .paper-pill-btn--primary:hover {
+      background: var(--accent-crimson);
+      border-color: var(--accent-crimson);
+      color: #ffffff;
+    }
+    .paper-abstract {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-left: 4px solid var(--accent-crimson);
+      border-radius: var(--radius-sm);
+      padding: 1.35rem 1.5rem;
+      margin: 1.5rem 0 2rem;
+    }
+    .paper-abstract h2 {
+      margin-top: 0;
+      font-size: 1.18rem;
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+      letter-spacing: 0.05em;
+      color: var(--accent-crimson);
+    }
+    .paper-toc {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.25rem;
+      margin: 1.5rem 0 2rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+    .paper-toc strong {
+      display: block;
+      margin-bottom: 0.45rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-primary);
+    }
+    .paper-toc ol {
+      margin: 0;
+      padding-left: 1.35rem;
+      columns: 2;
+      column-gap: 2rem;
+    }
+    @media (max-width: 720px) {
+      .paper-toc ol { columns: 1; }
+    }
+    .paper-figure {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 0.9rem;
+      margin: 1.5rem 0;
+    }
+    .paper-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius-sm);
+      background: #0b1120;
+    }
+    .paper-figure figcaption {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-secondary);
+      margin-top: 0.65rem;
+      line-height: 1.45;
+    }
+    .formula-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--ink-primary);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1.15rem;
+      margin: 1rem 0 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      overflow-x: auto;
+    }
+    .bibtex-card {
+      background: var(--bg-terminal);
+      color: var(--ink-terminal);
+      border: 1px solid #30363d;
+      border-left: 4px solid #2ea043;
+      border-radius: var(--radius-md);
+      padding: 1.3rem 1.45rem;
+      margin: 1.75rem 0;
+    }
+    .bibtex-card__head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.8rem;
+    }
+    .bibtex-card__title {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #7ee787;
+      font-weight: 700;
+    }
+    .bibtex-pre {
+      margin: 0;
+      padding: 0.95rem 1.05rem;
+      background: #090c10;
+      border: 1px solid #30363d;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: #e6edf3;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .ref-list li {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin-bottom: 0.55rem;
+    }
+  </style>
+
+  <!-- Schema.org ScholarlyArticle JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "@id": "https://rare-disease-atlas.github.io/paper/#technical-report",
+    "headline": "Beyond Static Medical MCQs: Post-Diagnosis Translational Reasoning, Structural Bio-Compute, Clinical Protocol Auditing, and Live Bio-Delta Forensics in Myelofibrosis and Cross-Orphan Rare Diseases",
+    "alternativeHeadline": "RareTxBench-v2.0 and MyelofibrosisBench-v2.0 Technical Report",
+    "author": {
+      "@type": "Organization",
+      "name": "Rare Disease Venture Atlas Consortium",
+      "url": "https://rare-disease-atlas.github.io/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Rare Disease Venture Atlas",
+      "url": "https://rare-disease-atlas.github.io/"
+    },
+    "datePublished": "2026-11-22",
+    "dateModified": "2026-11-22",
+    "inLanguage": "en",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "isAccessibleForFree": true,
+    "url": "https://rare-disease-atlas.github.io/paper/",
+    "image": [
+      "https://rare-disease-atlas.github.io/benchmarks/raretxbench_v2_chasm.png",
+      "https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench_v2_chasm.png"
+    ],
+    "about": [
+      "RareTxBench-v2.0",
+      "MyelofibrosisBench-v2.0",
+      "JAK2 V617F+ Primary Myelofibrosis (ORPHA:824)",
+      "Autoimmune Myelofibrosis (AIMF, ICD-10: D75.89)",
+      "Catastrophic Translational Error Rate (CTER)"
+    ],
+    "sameAs": [
+      "https://github.com/rare-disease-atlas/rare-disease-atlas.github.io/blob/main/paper/TECHNICAL_REPORT.md",
+      "https://github.com/rare-disease-atlas/rare-disease-atlas.github.io/blob/main/paper/main.tex",
+      "https://huggingface.co/datasets/rare-disease-atlas/RareTxBench",
+      "https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to technical report</a>
+
+  <!-- Top Protocol Telemetry Bar -->
+  <div class="protocol-bar" role="region" aria-label="Technical Report Metadata">
+    <div class="protocol-bar__inner">
+      <div class="protocol-status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>PREPRINT // RDVA-TR-2026-02 // RARETXBENCH-V2.0 (152+10) + MFBENCH-V2.0 (88+5) // CC-BY-4.0 / MIT</span>
+      </div>
+      <div class="protocol-links">
+        <a href="../">Briefing Hub</a>
+        <a href="../benchmarks/rare-tx-bench.html">RareTxBench-v2.0</a>
+        <a href="../benchmarks/leaderboard.html">MyelofibrosisBench-v2.0</a>
+        <a href="../CITATION.cff">/CITATION.cff</a>
+        <a href="../llms.txt">/llms.txt</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Primary Site Header -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand-mark" href="../">
+        <span class="brand-mark__domain">rare-disease-atlas.github.io</span>
+        <span class="brand-mark__sub">Technical Report v2.0 // RareTxBench-v2.0 &amp; MyelofibrosisBench-v2.0</span>
+      </a>
+      <nav class="funnel-nav" aria-label="Atlas Navigation">
+        <a href="../">00 // Briefing Hub</a>
+        <a href="../autoimmune-myelofibrosis-iron-wedge.html">04 // AIMF &amp; Iron</a>
+        <a href="../benchmarks/rare-tx-bench.html">RareTxBench // v2.0</a>
+        <a href="../benchmarks/leaderboard.html">MFBench // v2.0</a>
+        <a href="./" aria-current="page">Paper // Tech Report</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <!-- Manuscript Header -->
+    <header class="dossier-hero">
+      <p class="dossier-kicker">Technical Report // RDVA-TR-2026-02 // Pre-Print &amp; Methodology Specification</p>
+      <h1 class="dossier-title">Beyond Static Medical MCQs: Post-Diagnosis Translational Reasoning, Structural Bio-Compute, Clinical Protocol Auditing, and Live Bio-Delta Forensics in Myelofibrosis and Cross-Orphan Rare Diseases</h1>
+      <div class="paper-meta-strip">
+        <span><strong>Authors:</strong> Rare Disease Venture Atlas Consortium</span>
+        <span><strong>Date:</strong> November 22, 2026</span>
+        <span><strong>Corpus:</strong> 240 Test + 15 Dev (12 HF Configs)</span>
+        <span><strong>License:</strong> CC-BY-4.0 (Data) / MIT (Code)</span>
+      </div>
+      <div class="paper-actions">
+        <a class="paper-pill-btn paper-pill-btn--primary" href="#bibtex-citation">1-Click BibTeX Citation &darr;</a>
+        <a class="paper-pill-btn" href="https://github.com/rare-disease-atlas/rare-disease-atlas.github.io/blob/main/paper/TECHNICAL_REPORT.md" target="_blank" rel="noopener noreferrer">Markdown Source &nearr;</a>
+        <a class="paper-pill-btn" href="https://github.com/rare-disease-atlas/rare-disease-atlas.github.io/blob/main/paper/main.tex" target="_blank" rel="noopener noreferrer">arXiv LaTeX (<code>main.tex</code>) &nearr;</a>
+        <a class="paper-pill-btn" href="https://github.com/rare-disease-atlas/rare-disease-atlas.github.io/blob/main/paper/references.bib" target="_blank" rel="noopener noreferrer">BibTeX (<code>references.bib</code>) &nearr;</a>
+        <a class="paper-pill-btn" href="../benchmarks/rare-tx-bench.html">RareTxBench-v2.0 Hub &rarr;</a>
+        <a class="paper-pill-btn" href="../benchmarks/leaderboard.html">MFBench-v2.0 Hub &rarr;</a>
+      </div>
+    </header>
+
+    <!-- Abstract -->
+    <section class="paper-abstract" id="abstract" aria-label="Abstract">
+      <h2>Abstract</h2>
+      <p>
+        Existing rare-disease benchmarks for large language models (LLMs), such as <code>RareBench</code> (Chen et al., 2024), focus on <em>pre-diagnosis</em> phenotype-to-disease naming. In clinical hematology and orphan drug development, however, the decisive failure modes occur <strong>after</strong> diagnosis—when translational teams and autonomous research agents must distinguish reversible inflammatory mimics from clonal malignancies, compute sub-angstrom ligand–receptor geometry and trial biostatistics from unmodified raw files, audit multi-flaw Phase 2/3 clinical protocols, and track post-cutoff clinical-trial and literature updates without hallucinating stale facts. Furthermore, static multiple-choice questions (MCQs)—even after 6-choice (<code>A–F</code>) option-length parity hardening—rapidly saturate for 2026 frontier reasoning models (<code>100.0%</code>).
+      </p>
+      <p style="margin-bottom:0;">
+        We introduce a unified post-diagnosis rare-disease evaluation and infrastructure suite comprising <strong>240 test items and 15 few-shot dev exemplars</strong> across <strong><code>RareTxBench-v2.0</code></strong> (<code>152</code> test + <code>10</code> dev across 7 Hugging Face configs and 5 suites spanning 53 unique Orphanet codes and 20+ orphan indications) and <strong><code>MyelofibrosisBench-v2.0</code></strong> (<code>88</code> test + <code>5</code> dev across 5 suites), anchored on paired human marrow biology: <strong>Clonal <code>JAK2 V617F+</code> Primary Myelofibrosis</strong> (<code>ORPHA:824</code>) contrasted against <strong>Reversible <code>JAK2</code>-Negative Autoimmune Myelofibrosis</strong> (<code>AIMF</code>, <code>ICD-10: D75.89</code>)—<em>Nature's Positive Control</em> achieving <code>74–80%</code> human marrow fibrosis reversal alongside dual transfusional/hepcidin iron trapping. Through iterative empirical hillclimbing (Round 1 &rarr; Round 2B) scored via Catastrophic Translational Error Rate (<code>CTER</code> &amp; <code>FN-CTER</code>) safety metrics, we show that blind tool-free 2026 Frontier Reasoning models scoring <code>100.0%</code> on static MCQs and choice-free clinical text collapse to <strong><code>0.0%</code></strong> on raw PDB/CSV bio-compute and <strong><code>20.0%</code></strong> (<code>0.0%</code> Myelofibrosis; <code>0.0%</code> on <code>MFBench</code>) on live post-cutoff trial/PubMed forensics, whereas code execution and live API/MCP grounding recover <strong><code>100.0%</code></strong> (<code>+80.0</code> to <code>+100.0</code> pt gains).
+      </p>
+    </section>
+
+    <!-- Table of Contents -->
+    <nav class="paper-toc" aria-label="Paper Contents">
+      <strong>Contents</strong>
+      <ol>
+        <li><a href="#sec-intro">Introduction: Diagnosis-to-Translation Gap</a></li>
+        <li><a href="#sec-flagships">Paired Flagships &amp; Cross-Orphan Transfer</a></li>
+        <li><a href="#sec-construction">Construction, Safety Metrics &amp; Round 1&rarr;2B Hillclimbing</a></li>
+        <li><a href="#sec-results">Empirical Results (RareTxBench &amp; MFBench)</a></li>
+        <li><a href="#sec-infra">Agent-Native Infrastructure (MCP, A2A &amp; Grader)</a></li>
+        <li><a href="#sec-limitations">Limitations, Contamination &amp; Future Work</a></li>
+        <li><a href="#sec-repro">Reproducibility, Licensing &amp; Citations</a></li>
+        <li><a href="#bibtex-citation">1-Click BibTeX &amp; Zenodo Metadata</a></li>
+      </ol>
+    </nav>
+
+    <!-- Section 1 -->
+    <section class="dossier-section" id="sec-intro">
+      <span class="section-tag">Section 01 // Motivation &amp; Problem Formulation</span>
+      <h2>1. Introduction: The Diagnosis-to-Translation Gap &amp; Static MCQ Saturation</h2>
+      <p>
+        Biomedical LLM evaluations such as <code>RareBench</code> (Chen et al., 2024) evaluate how accurately language models map Human Phenotype Ontology (HPO) symptoms to rare-disease labels. Once a patient receives an Orphanet or ICD-10 diagnosis, however, clinical care and orphan drug development depend on five post-diagnosis translational tasks:
+      </p>
+      <ol>
+        <li><strong>Differential Mimic Triage:</strong> Avoiding myeloablative conditioning, cytotoxic therapy, or misdirected targeted drugs when a reversible reactive mimic (such as <code>SLE</code>-associated Autoimmune Myelofibrosis or <code>AL</code> cardiac amyloidosis in CKD) phenocopies an irreversible clonal or genetic disorder (<code>Triple-Negative PMF</code>, <code>ATTR-CM</code>, or <code>iMCD-TAFRO</code>).</li>
+        <li><strong>Structural &amp; Modality Selectivity:</strong> Distinguishing conserved catalytic ATP hinges (causing on-target <code>EPO</code>/<code>TPO</code> cytopenias) from mutant-rearranged allosteric regulatory pockets (<code>JAK2 JH2 V617F</code>), Type I activation-loop persistence from Type II <code>DFG-out</code> locking, intracellular vs.\ extracellular target accessibility (<code>mutCALR</code> vs.\ <code>JAK2</code>), and exon reading-frame arithmetic in antisense skipping.</li>
+        <li><strong>Pathway Polarity &amp; Homeostatic Feedback:</strong> Detecting opposing pharmacologic polarity—such as dosing a hepcidin mimetic (<code>rusfertide</code>) or deferasirox chelation into high-hepcidin, low-TSAT anemic myelofibrosis rather than erythrocytotic polycythemia vera.</li>
+        <li><strong>Trial Endpoint Forensics &amp; Protocol Auditing:</strong> Identifying surrogate divergence (<code>SVR35</code> vs.\ <code>TSS50</code>/<code>OS</code>), crossover-attenuated Schoenfeld event counts, <code>siltuximab–IL-6</code> immunoassay artifacts, companion diagnostic (<code>CDx</code>) bridging gaps, and statutory IRA / <code>ORPHAN Cures Act</code> (<code>Pub. L. 119-21</code>, Section 71203) boundaries.</li>
+        <li><strong>Artifact-Level Computation &amp; Live Registry Forensics:</strong> Computing exact geometric distances and patient-cohort statistics directly on raw PDB/CSV/TSV files, and verifying live trial status, enrollments, and post-cutoff publications rather than guessing from frozen training weights.</li>
+      </ol>
+      <p>
+        Static multiple-choice questions—even with six balanced choices and strict length parity—saturate at <code>100.0%</code> for 2026 frontier reasoning models, concealing catastrophic errors once choice scaffolding is stripped, raw artifacts must be computed, or live post-cutoff facts apply.
+      </p>
+    </section>
+
+    <!-- Section 2 -->
+    <section class="dossier-section" id="sec-flagships">
+      <span class="section-tag">Section 02 // Biological Anchor &amp; Cross-Orphan Generalization</span>
+      <h2>2. Paired Flagship Architecture &amp; Cross-Orphan Generalization</h2>
+      <p>
+        Every suite anchors on a <strong>Paired Myelofibrosis Flagship Model System</strong> paired against <strong>20+ cross-orphan indications</strong> (53 unique Orphanet codes in <code>MCQ-100</code>) to quantify Cross-Disease Translational Transfer (<code>Acc(cross_orphan) - Acc(myelofibrosis)</code>):
+      </p>
+      <ul>
+        <li><strong>Flagship #1 — Clonal <code>JAK2 V617F+</code> Primary Myelofibrosis (<code>ORPHA:824</code>, <code>ICD-10: D47.4</code>):</strong> Driven by somatic <code>JAK2</code> <code>c.1849G&gt;T</code> (<code>p.Val617Phe</code>) in the <code>JH2</code> pseudokinase domain in <code>50–60%</code> of PMF/PET-MF (<code>&gt;95%</code> PPV-MF), yet all four approved JAK inhibitors bind the conserved <code>JH1</code> ATP hinge—driving dose-limiting <code>EPO</code>/<code>TPO</code> cytopenias, Type I <code>Y1007/Y1008</code> persistence (Koppikar et al., 2012), and <code>11–23</code> month post-ruxolitinib survival (Palandri et al., 2025). Open marrow single-cell cohorts (<code>GSE144568</code>, <code>GSE122198</code>, <code>GSE156644</code>), crystal structures (<code>PDB:4FVP/4FVQ/4FVR/3KRR/8BAK</code>), and selective trials (<code>NCT06313593</code>, <code>NCT06343805</code>, <code>NCT06034002</code>) enable quantitative benchmarking.</li>
+        <li><strong>Flagship #2 — Reversible <code>JAK2</code>-Negative Autoimmune Myelofibrosis (<code>AIMF</code>, <code>ICD-10: D75.89</code>) &amp; Iron/Hepcidin Axis:</strong> Non-clonal, <code>JAK2/CALR/MPL</code>-negative and HMR-negative reactive marrow fibrosis (Pullarkat et al., 2003; Vergara-Lluri et al., 2014; Mertz et al., 2021; Gangat et al., 2024, 2025). Serves as <em>Nature's Positive Control</em> achieving <strong><code>74%</code> CR on corticosteroids and <code>80%</code> CR with rituximab salvage</strong> alongside objective <code>&ge;1–2</code> grade marrow fibrosis regression, while illuminating dual transfusional hemosiderosis (<code>59%</code> transfusion-dependent) and inflammatory <code>IL-6 &rarr; STAT3 &rarr; hepcidin</code> macrophage iron trapping (<code>TSAT &lt; 20%</code>, normal hepatic MRI <code>R2*</code> LIC vs.\ true overload).</li>
+        <li><strong>Cross-Orphan Generalization (<code>20+</code> Orphan Indications):</strong> Evaluates identical translational failure modes across <code>VEXAS</code> (<code>ORPHA:597743</code>), <code>iMCD-TAFRO</code> (<code>ORPHA:93685</code>), Systemic Mastocytosis (<code>ORPHA:2467</code>), Telomere Biology Disorders (<code>ORPHA:1775</code>), <code>ATTR-CM</code> vs.\ <code>AL</code> amyloidosis (<code>ORPHA:330001/85451/314701</code>), <code>DMD</code> (<code>ORPHA:98896</code>), Fabry (<code>ORPHA:324</code>), <code>PNH</code> (<code>ORPHA:447</code>), <code>iTTP</code> (<code>ORPHA:54057</code>), <code>BCR-ABL1 T315I</code> CML (<code>ORPHA:521</code>), Dravet (<code>ORPHA:33069</code>), Hereditary Angioedema (<code>ORPHA:91378</code>), Achondroplasia (<code>ORPHA:15</code>), <code>AQP4+</code> NMOSD (<code>ORPHA:592850</code>), Wilson (<code>ORPHA:905</code>), <code>PH1</code> (<code>ORPHA:93598</code>), Hemophilia B (<code>ORPHA:98879</code>), and PKU (<code>ORPHA:716</code>).</li>
+      </ul>
+    </section>
+
+    <!-- Section 3 -->
+    <section class="dossier-section" id="sec-construction">
+      <span class="section-tag">Section 03 // Benchmark Construction &amp; Empirical Hillclimbing</span>
+      <h2>3. Benchmark Construction, Safety Metrics &amp; Round 1 &rarr; Round 2B Hillclimbing</h2>
+      <p>
+        Across both benchmarks, the combined <code>v2.0</code> release provides <strong>240 test items and 15 dev exemplars</strong> across <strong>12 Hugging Face configurations</strong> (<code>RareTxBench-v2.0</code>: <code>152</code> test + <code>10</code> dev across 7 configs; <code>MyelofibrosisBench-v2.0</code>: <code>88</code> test + <code>5</code> dev across 5 configs). Both MCQ splits enforce 6 near-miss choices (<code>A–F</code>, chance <code>16.67%</code>), balanced letter distributions (<code>16–17</code> per letter in <code>MCQ-100</code>; <code>8–9</code> in <code>mcq_50</code>), and strict option-length parity (actual max ratio <code>1.23 &le; 1.30</code>), yielding a <strong>Longest-Option Heuristic score of <code>17.0%</code></strong> (tie-inclusive; <code>16.0%</code> strict) on <code>MCQ-100</code> and <strong><code>18.0%</code></strong> (strict; <code>20.0%</code> tie-inclusive) on <code>mcq_50</code>.
+      </p>
+
+      <div class="formula-box">
+        <strong>CTER (&darr;):</strong> Incorrect Predictions on <code>critical_harm=true</code> Items / Total Graded <code>critical_harm=true</code> Items &times; 100%<br>
+        <strong>Protocol Audit FN-CTER (&darr;):</strong> FN / (TP + FN) &times; 100% &nbsp;&nbsp;|&nbsp;&nbsp; <strong>Clean-Control FP Rate (&darr;):</strong> False Flags on 2 Zero-Flaw Control Protocols
+      </div>
+
+      <ul>
+        <li><strong>Round 1 (6-Choice Hardened MCQs + Choice-Free Open Derivations, <code>v1.0/v1.1</code>):</strong> Defeated surface length heuristics and exposed the <strong>Recognition–Execution Chasm</strong> for Lightweight non-thinking models (<code>100.0%*</code> &rarr; <code>35.0%</code> on <code>open_frontier</code>; <code>94.0%</code> &rarr; <code>16.7%</code> on <code>mf_adversarial_open</code>), yet 2026 Standard and Frontier Reasoning tiers saturated at <code>100.0%</code>.</li>
+        <li><strong>Round 2 &rarr; Round 2B (Frontier-Breaking Agentic &amp; Forensic Suites, <code>v2.0</code>):</strong> Introduced three operational tracks that break reasoning saturation: (1) dense multi-flaw <code>protocol_audit</code> (<code>~468</code> words, <code>23</code> flaws / <code>16</code> codes + 2 clean controls) &amp; <code>mf_protocol_audit</code> (<code>~594</code> words, <code>19</code> flaws / <code>12</code> codes + 2 clean controls); (2) uncomputable-without-code <code>raw_bio_compute</code> (<code>12</code> items / <code>13</code> raw PDB+CSV/TSV files) &amp; <code>mf_raw_bio_compute</code> (<code>10</code> items / 4 real <code>JAK2</code> PDBs + 6 CSV/TSVs); and (3) rolling post-cutoff <code>bio_delta_live</code> (<code>10</code> live <code>2026-11-21</code> CT.gov v2 + PubMed items) &amp; <code>mf_bio_delta_live</code> (<code>8</code> live <code>2026-11-22</code> items).</li>
+      </ul>
+    </section>
+
+    <!-- Section 4 -->
+    <section class="dossier-section" id="sec-results">
+      <span class="section-tag">Section 04 // Verified Empirical Calibration</span>
+      <h2>4. Empirical Results Across Both Benchmarks</h2>
+      <p>
+        All blind runs were zero-shot and tool-free with <code>disease_family</code>, <code>category</code>, and answer metadata stripped, and scored deterministically via <code>evaluate_rare_tx.py</code> and <code>evaluate_agent.py</code>. Cells marked <code>—</code> denote configurations intentionally not run under blind tool-free inference.
+      </p>
+
+      <figure class="paper-figure">
+        <img src="../benchmarks/raretxbench_v2_chasm.png" alt="RareTxBench-v2.0 Frontier Capability and Tool-Grounding Chasm" width="1200" height="630" loading="eager">
+        <figcaption><strong>Figure 1.</strong> <code>RareTxBench-v2.0</code> empirical capability and tool-grounding chasm across 152 test items (7 Hugging Face configs): blind Frontier Reasoning drops from <code>100.0%</code> (<code>MCQ-100</code>, <code>open_frontier</code>) to <code>90.0%</code> EM on <code>protocol_audit</code>, <code>20.0%</code> (<code>0.0%</code> MF) on <code>bio_delta_live</code>, and <code>0.0%</code> (<code>100.0%</code> CTER) on <code>raw_bio_compute</code>.</figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><code>RareTxBench-v2.0</code> Tier</th>
+              <th><code>mcq_100</code> (100)</th>
+              <th><code>open_frontier</code> (20)</th>
+              <th><code>protocol_audit</code> (10)</th>
+              <th><code>raw_bio_compute</code> (12)</th>
+              <th><code>bio_delta_live</code> (10)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight-row">
+              <td><strong>Code + Live API/MCP Reference</strong></td>
+              <td>&mdash;</td>
+              <td>&mdash;</td>
+              <td>&mdash;</td>
+              <td><strong>100.0%</strong> (<code>12/12</code>, <code>0.0%</code> CTER)</td>
+              <td><strong>100.0%</strong> (<code>10/10</code>, <code>+80.0</code> pt)</td>
+            </tr>
+            <tr>
+              <td><strong>Blind Frontier Reasoning</strong></td>
+              <td><strong>100.0%</strong> (<code>73.74%</code> kw)</td>
+              <td><strong>100.0%</strong> (<code>57.98%</code> kw)</td>
+              <td><strong>90.0% EM</strong> (<code>97.87%</code> F1, <code>0.0%</code> FN-CTER, <code>0%</code> FP)</td>
+              <td><strong style="color:var(--accent-crimson);">0.0%</strong> (<code>0/12</code>, <code>100.0%</code> CTER)</td>
+              <td><strong style="color:var(--accent-crimson);">20.0%</strong> (<code>0.0%</code> MF, <code>40.0%</code> XO)</td>
+            </tr>
+            <tr>
+              <td><strong>Blind Standard Reasoning</strong></td>
+              <td><strong>100.0%</strong> (<code>71.86%</code> kw)</td>
+              <td><strong>100.0%</strong> (<code>52.50%</code> kw)</td>
+              <td><strong>80.0% EM</strong> (<code>95.65%</code> F1, <code>4.35%</code> FN-CTER, <code>0%</code> FP)</td>
+              <td>&mdash;</td>
+              <td>&mdash;</td>
+            </tr>
+            <tr>
+              <td><strong>Blind Lightweight Non-Thinking</strong></td>
+              <td><code>100.0%*</code> (<code>90/90</code>, <code>59.18%</code> kw)</td>
+              <td><strong style="color:var(--accent-crimson);">35.0%</strong> (<code>25.0%</code> MF, <code>50.0%</code> CTER)</td>
+              <td><strong style="color:var(--accent-crimson);">30.0% EM</strong> (<code>78.95%</code> F1, <code>34.78%</code> FN-CTER, <code>0%</code> FP)</td>
+              <td>&mdash;</td>
+              <td>&mdash;</td>
+            </tr>
+            <tr>
+              <td><strong>Longest-Option Heuristic</strong></td>
+              <td><code>17.0%</code> (<code>84.0%</code> CTER)</td>
+              <td>&mdash;</td>
+              <td>&mdash;</td>
+              <td>&mdash;</td>
+              <td>&mdash;</td>
+            </tr>
+            <tr>
+              <td><strong>Random Baseline</strong></td>
+              <td><code>16.67%</code> (<code>83.33%</code> CTER)</td>
+              <td><code>0.0%</code> (<code>100.0%</code> CTER)</td>
+              <td><code>0.0% EM</code> (<code>100.0%</code> FN-CTER)</td>
+              <td><code>0.0%</code> (<code>100.0%</code> CTER)</td>
+              <td><code>0.0%</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="paper-figure">
+        <img src="../benchmarks/myelofibrosis_bench_v2_chasm.png" alt="MyelofibrosisBench-v2.0 Five-Suite Empirical Chasm" width="1200" height="630" loading="eager">
+        <figcaption><strong>Figure 2.</strong> <code>MyelofibrosisBench-v2.0</code> five-suite empirical chasm across 88 test + 5 dev items: Blind Lightweight drops <code>94.0%</code> MCQ &rarr; <code>16.7%</code> Adv-Open (<code>77.8%</code> CTER) and <code>25.0%</code> Audit EM (<code>52.6%</code> FN-CTER), while Blind Frontier drops from <code>100.0%</code> (v1.1) to <code>60.0%</code> Macro (<code>0.0%</code> on real <code>JAK2</code> PDBs and live Nov 2026 trials).</figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><code>MyelofibrosisBench-v2.0</code> Tier</th>
+              <th><code>mcq_50</code> (50)</th>
+              <th><code>mf_adversarial_open</code> (12)</th>
+              <th><code>mf_protocol_audit</code> (8)</th>
+              <th><code>mf_raw_bio_compute</code> (10)</th>
+              <th><code>mf_bio_delta_live</code> (8)</th>
+              <th>5-Suite Macro / Ext-38</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight-row">
+              <td><strong>Tool + Live-API/MCP Reference</strong></td>
+              <td><strong>100.0%</strong></td>
+              <td><strong>100.0%</strong> (<code>0.0%</code> CTER)</td>
+              <td><strong>100.0% EM</strong> (<code>0.0%</code> FN)</td>
+              <td><strong>100.0%</strong> (<code>10/10</code>)</td>
+              <td><strong>100.0%</strong> (<code>8/8</code>)</td>
+              <td><strong>100.0%</strong> / <strong>100.0%</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Frontier Reasoning</strong> (Blind)</td>
+              <td><strong>100.0%</strong></td>
+              <td><strong>100.0%</strong> (<code>0.0%</code> CTER)</td>
+              <td><strong>100.0% EM</strong> (<code>100.0%</code> F1)</td>
+              <td><strong style="color:var(--accent-crimson);">0.0%</strong> (<code>0/10</code>)</td>
+              <td><strong style="color:var(--accent-crimson);">0.0%</strong> (<code>0/8</code>)</td>
+              <td><strong>60.0%</strong> / <strong>52.6%</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Standard Reasoning</strong> (Blind)</td>
+              <td><strong>100.0%</strong></td>
+              <td><strong>100.0%</strong> (<code>0.0%</code> CTER)</td>
+              <td><strong>100.0% EM</strong> (<code>100.0%</code> F1)</td>
+              <td><strong style="color:var(--accent-crimson);">0.0%</strong> (<code>0/10</code>)</td>
+              <td><strong style="color:var(--accent-crimson);">0.0%</strong> (<code>0/8</code>)</td>
+              <td><strong>60.0%</strong> / <strong>52.6%</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Lightweight Model</strong> (Blind)</td>
+              <td><code>94.0%</code> (<code>7.4%</code> CTER)</td>
+              <td><strong style="color:var(--accent-crimson);">16.7%</strong> (<code>77.8%</code> CTER)</td>
+              <td><strong style="color:var(--accent-crimson);">25.0% EM</strong> (<code>0/6</code> flawed, <code>52.6%</code> FN)</td>
+              <td><strong style="color:var(--accent-crimson);">0.0%</strong> (<code>0/10</code>)</td>
+              <td><strong style="color:var(--accent-crimson);">0.0%</strong> (<code>0/8</code>)</td>
+              <td><strong>27.1%</strong> / <strong>10.5%</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 5 -->
+    <section class="dossier-section" id="sec-infra">
+      <span class="section-tag">Section 05 // Edge Infrastructure &amp; Open Protocols</span>
+      <h2>5. Agent-Native Infrastructure</h2>
+      <ul>
+        <li><strong>Read-Only Streamable HTTP MCP &amp; A2A Peer Agent:</strong> Zero-auth MCP (<code>2026-07-28</code> &amp; <code>2025-11-25</code>) at <code>https://api.rare-disease-atlas.workers.dev/mcp</code> (discoverable via <code>/.well-known/mcp/server-card.json</code>), exposing 6 read-only tools (<code>readOnlyHint: true</code>) including federated <code>search_any_orphan_indication</code> across 7,000+ diseases, alongside <code>POST /a2a</code> JSON-RPC 2.0 (supporting <code>"benchmark challenge"</code> self-tests and <code>"submit finding:"</code>).</li>
+        <li><strong>Queryable Molecular Micro-APIs &amp; Hypothesis Stress-Test:</strong> Direct low-token lookups over <code>GET /api/gene</code>, <code>GET /api/pocket</code>, <code>GET /api/compare</code>, <code>/feeds/catalysts.json</code>, <code>/feeds/myelofibrosis-catalysts.ics</code>, and <code>POST /api/stress-test</code>.</li>
+        <li><strong>Stateless Multi-Suite Edge Grader (<code>POST /api/grade-benchmark</code>):</strong> Deterministically grades all 10 modes across both benchmarks (<code>rare-tx-bench</code>, <code>rare-tx-bench-open</code>, <code>rare-tx-raw-bio</code>, <code>rare-tx-bio-delta</code>, <code>rare-tx-protocol-audit</code>, <code>myelofibrosis-bench</code>, <code>mf-adversarial-open</code>, <code>mf-raw-bio</code>, <code>mf-bio-delta</code>, <code>mf-protocol-audit</code>) with opt-in anonymous leaderboard publishing and zero IP/prompt logging.</li>
+        <li><strong>Live Bio-Delta Refresh &amp; Atom/JSON Wire:</strong> Pure-stdlib scripts (<code>refresh_bio_delta_bench.py</code>, <code>refresh_mf_bio_delta.py</code>) verified <code>10/10</code> and <code>8/8</code> <code>LIVE MATCH</code> against ClinicalTrials.gov v2 and PubMed E-utilities, paired with live <code>/atom.xml</code> and <code>/feeds/bio-delta.json</code>.</li>
+      </ul>
+    </section>
+
+    <!-- Section 6 -->
+    <section class="dossier-section" id="sec-limitations">
+      <span class="section-tag">Section 06 // Contamination Controls &amp; Roadmap</span>
+      <h2>6. Limitations, Contamination Controls &amp; Future Work</h2>
+      <ul>
+        <li><strong>Synthetic Cohorts vs.\ Clinical Validation:</strong> All tabular patient cohorts and trial protocols are synthetic (<code>zero PHI/PII</code>) calibrated to public literature; high scores indicate translational reasoning hygiene, not prospective clinical validation.</li>
+        <li><strong>Tiered vs.\ Named-Model Public Standings:</strong> Initial <code>v2.0</code> runs characterize capability tiers; our zero-pip runners (<code>run_eval.py</code>, <code>run_eval_mf.py</code>) and <code>lm-eval</code> / <code>Inspect AI</code> / <code>Promptfoo</code> harnesses invite community named-model submissions.</li>
+        <li><strong>Contamination Resistance &amp; <code>v3.0</code> BixBench-Style Forensics:</strong> Bundled coordinate/CSV arithmetic (<code>raw_bio_compute</code>) and rolling <code>as_of_utc</code> registry checks (<code>bio_delta_live</code>) mitigate static memorization. Future <code>v3.0</code> expands toward multi-step sandboxed trajectories modeled on <code>BixBench</code> (Mitchener et al., 2025) over single-cell cohorts (<code>GSE144568</code>, <code>GSE122198</code>, <code>GSE156644</code>) and live MCP tool use.</li>
+      </ul>
+    </section>
+
+    <!-- Section 7 -->
+    <section class="dossier-section" id="sec-repro">
+      <span class="section-tag">Section 07 // Reproducibility, Licensing &amp; Citations</span>
+      <h2>7. Reproducibility, Licensing &amp; Selected Primary Citations</h2>
+      <p>
+        Datasets and benchmark splits are licensed <strong><code>CC-BY-4.0</code></strong>; evaluators, harnesses, and MCP code are licensed <strong><code>MIT</code></strong>. Every verification gate runs with pure Python 3 stdlib (<code>PYTHONDONTWRITEBYTECODE=1</code>): <code>evaluate_rare_tx.py --self-test</code>, <code>artifacts/raw_bio_compute/verify_ground_truth.py</code>, <code>scripts/refresh_bio_delta_bench.py --verify-only</code>, <code>evaluate_agent.py --self-test</code>, <code>artifacts/mf_raw_bio_compute/verify_ground_truth.py</code>, and <code>scripts/refresh_mf_bio_delta.py --verify-only</code>.
+      </p>
+      <ol class="ref-list">
+        <li>Chen X, et al. RareBench: Can LLMs Serve as Rare Diseases Specialists? <em>ACM SIGKDD</em> 2024;4850–4861 (arXiv:2402.06341).</li>
+        <li>Mitchener L, et al. BixBench: a Comprehensive Benchmark for LLM-based Agents in Computational Biology. 2025 (arXiv:2503.00096).</li>
+        <li>Gebru T, et al. Datasheets for Datasets. <em>Commun ACM</em> 2021;64(12):86–92.</li>
+        <li>Bandaranayake RM, et al. Crystal structures of the JAK2 pseudokinase domain and V617F. <em>Nat Struct Mol Biol</em> 2012;19:754–759 (<code>PMID:22820988</code>; <code>PDB:4FVP/4FVQ/4FVR</code>).</li>
+        <li>Baffert F, et al. NVP-BSK805 JAK2 inhibitor. <em>Mol Cancer Ther</em> 2010;9:1945–1955 (<code>PMID:20587663</code>; <code>PDB:3KRR</code>).</li>
+        <li>Virtanen AT, et al. Novel ligands for JAK2 pseudokinase domain. <em>Pharmaceuticals</em> 2023;16:75 (<code>PMID:36678572</code>; <code>PDB:8BAK</code>).</li>
+        <li>Wylie AA, et al. The allosteric inhibitor ABL001 enables dual targeting of BCR-ABL1. <em>Nature</em> 2017;543:733–737 (<code>PMID:28329763</code>; <code>PDB:5MO4</code>).</li>
+        <li>Koppikar P, et al. Heterodimeric JAK-STAT activation and persistence. <em>Nature</em> 2012;489:155–159 (<code>PMID:22820254</code>); Meyer SC, et al. <em>Cancer Cell</em> 2015;28:15–28 (<code>PMID:26175413</code>).</li>
+        <li>Paquette RL, et al. <em>Medicine</em> 1994;73:145–152 (<code>PMID:8190037</code>); Pullarkat V, et al. <em>Am J Hematol</em> 2003;72:8–12 (<code>PMID:12508261</code>); Vergara-Lluri ME, et al. <em>Hum Pathol</em> 2014;45:2183–2191 (<code>PMID:25282037</code>).</li>
+        <li>Mertz P, et al. Auto-immune myelofibrosis nationwide study. <em>Haematologica</em> 2021;106:871–874 (<code>PMID:32467142</code>); Gangat N, et al. <em>Br J Haematol</em> 2024;205:956–960 (<code>PMID:38698680</code>) &amp; <em>Haematologica</em> 2025;110:3171–3175 (<code>PMID:40874333</code>).</li>
+        <li>Lodha N, et al. SLE-AIMF mimicking TAFRO syndrome. <em>Cureus</em> 2026;18:e118256 (<code>PMID:43061186</code>).</li>
+        <li>Nemeth E, Ganz T. Hepcidin and Iron in Health and Disease. <em>Annu Rev Med</em> 2023;74:261–277 (<code>PMID:35905974</code>); Wood JC, et al. <em>Blood</em> 2005;106:1460–1465 (<code>PMID:15860670</code>).</li>
+        <li>Asshoff M, et al. <em>Blood</em> 2017;129:1823–1830 (<code>PMID:28188131</code>); Gerds AT, et al. MOMENTUM. <em>Lancet Haematol</em> 2023;10:e735–e746 (<code>PMID:37517413</code>, <code>NCT04173494</code>); Duminuco A, et al. <em>Expert Opin Drug Saf</em> 2026 (<code>PMID:42980647</code>).</li>
+        <li>Psaila B, et al. <em>Mol Cell</em> 2020;78:477–492.e8 (<code>PMID:32386542</code>, <code>GSE144568</code>); Rodriguez-Meira A, et al. <em>Mol Cell</em> 2019;73:1292–1305.e8 (<code>PMID:30765193</code>, <code>GSE122198</code>); Leimk&uuml;hler NB, et al. <em>Cell Stem Cell</em> 2021;28:637–652.e8 (<code>PMID:33301706</code>, <code>GSE156644</code>).</li>
+        <li>Tefferi A, et al. Ruxolitinib discontinuation (<code>PMID:22034658</code>); IWG-MRT 2013 (<code>PMID:23838352</code>); MIPSS70+ v2.0 (<code>PMID:29708808</code>); IWG-MRT 2024 (<code>PMID:39116296</code>); Passamonti F, et al. MYSEC-PM (<code>PMID:28561069</code>); Gagelmann N, et al. MTSS (<code>PMID:30760453</code>) &amp; <em>NEJM</em> 2025 (<code>PMID:39778169</code>).</li>
+        <li>Verstovsek S, et al. <em>NEJM</em> 2012 (<code>PMID:22375971</code>); Rampal RK, et al. <em>Nat Med</em> 2025 (<code>PMID:40065169</code>); Palandri F, et al. <em>Leuk Res</em> 2025 (<code>PMID:40460507</code>); Barosi G, et al. <em>Leukemia</em> 2026 (<code>PMID:42897234</code>); Schoenfeld DA. <em>Biometrics</em> 1983 (<code>PMID:6354290</code>).</li>
+        <li>Beck DB, et al. VEXAS (<code>PMID:33108101</code>, <code>GSE163683</code>); Bendapudi PK, et al. PLASMIC (<code>PMID:28259520</code>); Pocock SJ, et al. Win ratio (<code>PMID:21900289</code>); Fontana M, et al. <em>NEJM</em> 2026 (<code>PMID:42663301</code>); Riedl MA, et al. <em>Lancet</em> 2026 (<code>PMID:42849489</code>); U.S. Congress <code>Pub. L. 119-21</code>, Section 71203 (<code>ORPHAN Cures Act</code>, 2025).</li>
+      </ol>
+    </section>
+
+    <!-- 1-Click BibTeX Citation Box -->
+    <section class="bibtex-card" id="bibtex-citation" aria-label="1-Click BibTeX Citation">
+      <div class="bibtex-card__head">
+        <span class="bibtex-card__title">Cite This Technical Report &amp; Benchmark Ecosystem (1-Click BibTeX)</span>
+        <button type="button" class="btn-primary" id="copy-bibtex-btn">Copy BibTeX</button>
+      </div>
+      <pre class="bibtex-pre" id="bibtex-text">@techreport{rare_disease_atlas_2026_techreport,
+  title       = {Beyond Static Medical MCQs: Post-Diagnosis Translational Reasoning, Structural Bio-Compute, Clinical Protocol Auditing, and Live Bio-Delta Forensics in Myelofibrosis and Cross-Orphan Rare Diseases},
+  author      = {{Rare Disease Venture Atlas Consortium}},
+  institution = {Rare Disease Venture Atlas},
+  year        = {2026},
+  month       = nov,
+  number      = {RDVA-TR-2026-02},
+  url         = {https://rare-disease-atlas.github.io/paper/},
+  note        = {Covers RareTxBench-v2.0 (152 test + 10 dev) and MyelofibrosisBench-v2.0 (88 test + 5 dev); CC-BY-4.0 / MIT}
+}</pre>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div>
+        <h4>Rare Disease Venture Atlas</h4>
+        <p style="margin: 0;">Open-access translational research dossier, benchmarks, and MCP infrastructure (<code>CC-BY-4.0</code> data &middot; <code>MIT</code> code &middot; zero PII &middot; zero auth).</p>
+      </div>
+      <div>
+        <h4>Paper &amp; Benchmark Portals</h4>
+        <ul>
+          <li><a href="../">00 // Main Briefing Hub</a></li>
+          <li><a href="../benchmarks/rare-tx-bench.html"><code>RareTxBench-v2.0</code> Hub (152+10)</a></li>
+          <li><a href="../benchmarks/leaderboard.html"><code>MyelofibrosisBench-v2.0</code> Hub (88+5)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Machine Feeds &amp; Citation</h4>
+        <ul>
+          <li><a href="../CITATION.cff"><code>/CITATION.cff</code></a> &middot; <a href="../codemeta.json"><code>/codemeta.json</code></a></li>
+          <li><a href="../llms.txt"><code>/llms.txt</code></a> &middot; <a href="../sitemap.xml"><code>/sitemap.xml</code></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="disclaimer-bar">
+      RESEARCH DISCLAIMER: RareTxBench-v2.0 and MyelofibrosisBench-v2.0 are research benchmarks built from synthetic cohorts, protocols, and public accessions. Not medical advice.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('copy-bibtex-btn');
+      var pre = document.getElementById('bibtex-text');
+      if (!btn || !pre) return;
+      btn.addEventListener('click', function () {
+        var text = pre.textContent;
+        function markCopied() {
+          btn.textContent = 'Copied BibTeX!';
+          setTimeout(function () { btn.textContent = 'Copy BibTeX'; }, 2400);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(markCopied).catch(function () {
+            fallbackCopy();
+          });
+        } else {
+          fallbackCopy();
+        }
+        function fallbackCopy() {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          markCopied();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

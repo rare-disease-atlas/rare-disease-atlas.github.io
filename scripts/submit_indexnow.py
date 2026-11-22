@@ -46,6 +46,7 @@ PATHS = (
     "/.well-known/agents.json",
     "/.well-known/x402.json",
     "/open-problems.json",
+    "/paper/",
     "/benchmarks/rare-tx-bench.html",
     "/benchmarks/run_eval.py",
     "/benchmarks/raretxbench_v2_chasm.png",

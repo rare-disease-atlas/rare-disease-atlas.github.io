@@ -1,0 +1,61 @@
+{
+  "title": "Rare Disease Venture & Translational Opportunity Atlas: Clonal JAK2 V617F+ Primary Myelofibrosis, Reversible Autoimmune Myelofibrosis (AIMF), Agentic Benchmarks & Open MCP/A2A Infrastructure",
+  "description": "<p>Open-access translational research dossier, Model Context Protocol (MCP) server (<code>v1.6.0</code>), A2A peer specialist agent, stateless 10-mode edge benchmark grader, technical report (<code>RDVA-TR-2026-02</code>), and paired post-diagnosis evaluation ecosystem (<code>RareTxBench-v2.0</code> &amp; <code>MyelofibrosisBench-v2.0</code>; 240 test + 15 dev items) anchored on <strong>Clonal <code>JAK2 V617F+</code> Primary Myelofibrosis</strong> (<code>ORPHA:824</code>) and <strong>Reversible <code>JAK2</code>-Negative Autoimmune Myelofibrosis</strong> (<code>AIMF</code>, <code>ICD-10: D75.89</code>, demonstrating 74&ndash;80% human marrow fibrosis reversal alongside dual transfusional/hepcidin iron overload).</p><p>Includes 3 Hugging Face molecular/clinical Parquet tables (<code>myelofibrosis_gene_signatures</code>, <code>jak2_structural_pockets</code>, <code>myelofibrosis_clinical_trials</code>), queryable micro-APIs (<code>/api/gene</code>, <code>/api/pocket</code>, <code>/api/compare</code>), hypothesis stress-testing (<code>/api/stress-test</code>), and live daily ClinicalTrials.gov/PubMed Bio-Delta feeds.</p><p>Datasets, benchmarks, and technical report are licensed under <code>CC-BY-4.0</code>; software, evaluators, and MCP/A2A protocols under <code>MIT</code>.</p>",
+  "upload_type": "software",
+  "publication_date": "2026-11-22",
+  "version": "1.6.0",
+  "creators": [
+    {
+      "name": "Rare Disease Venture Atlas Consortium"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Rare Disease Venture Atlas",
+    "myelofibrosis",
+    "JAK2 V617F",
+    "JH2 pseudokinase",
+    "autoimmune myelofibrosis",
+    "AIMF",
+    "hepcidin",
+    "RareTxBench-v2.0",
+    "MyelofibrosisBench-v2.0",
+    "Model Context Protocol",
+    "Agent2Agent",
+    "orphan drug",
+    "computational biology"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://rare-disease-atlas.github.io/paper/",
+      "relation": "isDocumentedBy",
+      "scheme": "url",
+      "resource_type": "publication-report"
+    },
+    {
+      "identifier": "https://rare-disease-atlas.github.io/",
+      "relation": "isIdenticalTo",
+      "scheme": "url",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://huggingface.co/datasets/rare-disease-atlas/rare-disease-venture-atlas",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://huggingface.co/datasets/rare-disease-atlas/RareTxBench",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "dataset"
+    }
+  ]
+}

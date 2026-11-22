@@ -1,0 +1,201 @@
+# Beyond Static Medical MCQs: Post-Diagnosis Translational Reasoning, Structural Bio-Compute, Clinical Protocol Auditing, and Live Bio-Delta Forensics in Myelofibrosis and Cross-Orphan Rare Diseases
+
+**Author:** Rare Disease Venture Atlas Consortium  
+**Date:** November 22, 2026  
+**Version:** Technical Report v2.0 (`RareTxBench-v2.0` & `MyelofibrosisBench-v2.0`)  
+**Licenses:** Datasets & Benchmarks `CC-BY-4.0` · Evaluation Harnesses & MCP Protocols `MIT`  
+**Canonical Repositories & Portals:**  
+- Technical Report & Portal: [https://rare-disease-atlas.github.io/paper/](https://rare-disease-atlas.github.io/paper/)  
+- Atlas Monorepo: [https://github.com/rare-disease-atlas/rare-disease-atlas.github.io](https://github.com/rare-disease-atlas/rare-disease-atlas.github.io)  
+- `RareTxBench-v2.0`: [https://github.com/rare-disease-atlas/rare-tx-bench](https://github.com/rare-disease-atlas/rare-tx-bench) · [Hugging Face (`RareTxBench`, 7 configs)](https://huggingface.co/datasets/rare-disease-atlas/RareTxBench)  
+- `MyelofibrosisBench-v2.0`: [https://github.com/rare-disease-atlas/myelofibrosis-bench](https://github.com/rare-disease-atlas/myelofibrosis-bench) · [Hugging Face (`MyelofibrosisBench`, 5 configs)](https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench)  
+- Stateless Edge Grader & MCP Server: `https://api.rare-disease-atlas.workers.dev/api/grade-benchmark` · `https://api.rare-disease-atlas.workers.dev/mcp`
+
+---
+
+## Abstract
+
+Existing rare-disease benchmarks for large language models (LLMs), such as `RareBench` (Chen et al., 2024), focus on *pre-diagnosis* phenotype-to-disease naming. In clinical hematology and orphan drug development, however, the decisive failure modes occur **after** diagnosis—when translational teams and autonomous research agents must distinguish reversible inflammatory mimics from clonal malignancies, compute sub-angstrom ligand–receptor geometry and trial biostatistics from unmodified raw files, audit multi-flaw Phase 2/3 clinical protocols, and track post-cutoff clinical-trial and literature updates without hallucinating stale facts. Furthermore, static multiple-choice questions (MCQs)—even after 6-choice (`A–F`) option-length parity hardening—rapidly saturate for 2026 frontier reasoning models (`100.0%`).
+
+We introduce a unified post-diagnosis rare-disease evaluation and infrastructure suite comprising **240 test items and 15 few-shot dev exemplars** across **`RareTxBench-v2.0`** (`152` test + `10` dev items across `7` Hugging Face configurations and `5` progressive suites spanning `53` unique Orphanet codes and `20+` orphan indications) and **`MyelofibrosisBench-v2.0`** (`88` test + `5` dev items across `5` suites), anchored on a paired human biological model system: **Clonal `JAK2 V617F+` Primary Myelofibrosis (`ORPHA:824`)** contrasted against **Reversible `JAK2`-Negative Autoimmune Myelofibrosis (`AIMF`, `ICD-10: D75.89`)** and its dual transfusional/`IL-6`–hepcidin iron axis—*Nature's Positive Control* demonstrating `74–80%` human bone marrow fibrosis reversal.
+
+Through iterative empirical hillclimbing (Round 1 static/choice-free calibration to Round 2B frontier-breaking agentic suites) scored via zero-dependency deterministic evaluators and our Catastrophic Translational Error Rate (`CTER` and `FN-CTER`) safety framework, we document two critical capability cliffs: (1) a **Recognition–Execution Cliff** where tool-free lightweight models achieving `94.0%–100.0%*` on 6-choice MCQs collapse to `35.0%` (`50.0%` `CTER`) on `RareTxBench open_frontier`, `16.7%` (`77.8%` `CTER`) on `mf_adversarial_open`, and `25.0%–30.0%` Exact-Set Match (`34.78%–52.6%` `FN-CTER`) on dense protocol audits; and (2) a **Frontier Tooling & Temporal Chasm** where blind, tool-free 2026 Frontier Reasoning models scoring `100.0%` on static MCQs and choice-free clinical text collapse to **`0.0%` (`0/12`, `100.0%` `CTER` on `RareTxBench`; `0/10` on `MFBench`)** on unmodified RCSB PDB crystal structures and raw cohort CSV/TSVs (`raw_bio_compute`), and **`20.0%` (`0.0%` Myelofibrosis on `RareTxBench`; `0.0%` on `MFBench`)** on live post-cutoff `ClinicalTrials.gov` API v2 and `PubMed` forensics (`bio_delta_live`), dropping `MyelofibrosisBench` 5-suite macro-average from `100.0%` (v1.1) to **`60.0%` (v2.0)**. Code execution and live API/MCP grounding recover **`100.0%`** across every frontier-breaking track (`+80.0` to `+100.0` percentage-point gains). All benchmarks, raw artifacts, stateless HTTP grading endpoints (`POST /api/grade-benchmark`), read-only MCP/A2A edge servers, and continuous bio-delta refresh scripts are openly released under `CC-BY-4.0` and `MIT`.
+
+---
+
+## 1. Introduction: The Diagnosis-to-Translation Gap & Static MCQ Saturation
+
+Over the past three years, biomedical LLM evaluation has focused heavily on diagnostic recall and medical licensing vignettes. In rare diseases, flagship benchmarks such as `RareBench` (Chen et al., 2024) measure how accurately language models map Human Phenotype Ontology (HPO) symptoms to rare disease names. Yet once a patient receives an Orphanet or ICD-10 diagnosis, real-world clinical care and orphan drug development hinge on a fundamentally different stack of **post-diagnosis translational reasoning** tasks:
+
+1. **Differential Mimic Triage:** Avoiding myeloablative conditioning, cytotoxic therapy, or misdirected targeted agents when a reversible reactive mimic (such as `SLE`-associated Autoimmune Myelofibrosis or `AL` cardiac amyloidosis in chronic kidney disease) phenocopies an irreversible clonal or genetic disorder (`Triple-Negative PMF`, `ATTR-CM`, or `iMCD-TAFRO`).
+2. **Structural & Modality Selectivity:** Distinguishing conserved catalytic ATP hinges (which induce on-target `EPO`/`TPO` cytopenias) from mutant-rearranged allosteric regulatory pockets (`JAK2` `JH2` `V617F`), Type I active-state activation-loop persistence from Type II `DFG-out` locking, intracellular versus extracellular antibody accessibility (`mutCALR` vs. `JAK2`), and reading-frame restoration arithmetic in antisense exon skipping.
+3. **Pathway Polarity & Homeostatic Feedback:** Recognizing when a therapy's pharmacologic polarity opposes a patient's homeostatic state—such as dosing a hepcidin mimetic (`rusfertide`, built to restrict iron in polycythemia vera erythrocytosis) or an iron chelator into a high-hepcidin, low-transferrin-saturation anemic myelofibrosis patient.
+4. **Trial Endpoint Forensics & Protocol Auditing:** Detecting surrogate divergence (`SVR35` spleen shrinkage vs. `TSS50` symptom miss or overall survival futility), crossover-attenuated Schoenfeld event counts, assay artifacts (e.g., neutralized `siltuximab–IL-6` complexes), companion diagnostic (`CDx`) bridging omissions, and statutory Orphan Drug / Inflation Reduction Act (IRA) / `ORPHAN Cures Act` (`Pub. L. 119-21`, Section 71203) boundaries inside dense clinical protocols.
+5. **Artifact-Level Computation & Live Registry Forensics:** Executing exact geometric, transcriptomic, and biostatistical calculations directly on raw coordinate and patient-cohort files, and retrieving live trial enrollment counts, status changes, and post-cutoff primary publications rather than guessing from frozen pretraining weights.
+
+When evaluated strictly through static multiple-choice questions, modern reasoning models exhibit **benchmark saturation**. Even after expanding options from four to six (`A–F`) and enforcing tight option-length parity, 2026 Frontier and Standard Reasoning models routinely achieve `100.0%` accuracy on closed-world biomedical MCQs—masking catastrophic failures whenever choice scaffolding is removed, raw scientific files must be parsed, or post-cutoff evidence governs the correct decision. To close this gap, we built `RareTxBench-v2.0` and `MyelofibrosisBench-v2.0` alongside a production read-only agentic knowledge infrastructure (`Rare Disease Venture Atlas`).
+
+---
+
+## 2. Paired Flagship Architecture & Cross-Orphan Generalization
+
+Rather than assembling a disconnected grab-bag of trivia, our benchmark ecosystem anchors every translational axis on a **Paired Myelofibrosis Flagship Model System** (`jak2-myelofibrosis` vs. `autoimmune-myelofibrosis`) and systematically tests generalization across **`20+` cross-orphan diseases** (`53` unique Orphanet codes in `MCQ-100`).
+
+### 2.1 Flagship #1: Clonal `JAK2 V617F+` Primary Myelofibrosis (`ORPHA:824`, `ICD-10: D47.4`)
+
+Clonal myelofibrosis exemplifies the *"palliative blockbuster"* paradox in orphan oncology. Driven by a uniform somatic point mutation (`JAK2` c.1849G>T, `p.Val617Phe`) in the regulatory `JH2` pseudokinase domain in `50–60%` of primary and post-essential thrombocythemia myelofibrosis (`PMF`/`PET-MF`) and `>95%` of post-polycythemia vera myelofibrosis (`PPV-MF`), the disease sustains an established `>$2.0B/year` global orphan therapeutic market. Yet all four FDA-approved JAK inhibitors (`ruxolitinib`, `fedratinib`, `pacritinib`, `momelotinib`) bind the conserved ATP pocket of the `JH1` catalytic kinase domain—which is `100%` sequence-identical between wild-type and `V617F` `JAK2`.
+
+Because wild-type `JAK2` signaling is obligatory for erythropoietin (`EPO`) and thrombopoietin (`TPO`) hematopoiesis, dose escalation induces dose-limiting anemia and thrombocytopenia, while Type I `DFG-in` binding induces activation-loop `Tyr1007/Tyr1008` phosphorylation persistence (`Koppikar et al., 2012`; `Meyer et al., 2015`). Non-transplant therapies rarely clear the malignant stem-cell clone (`Gagelmann et al., 2025`), and median survival after frontline ruxolitinib discontinuation drops to approximately `11–23` months (`Palandri et al., 2025`). Open human bone marrow single-cell cohorts (`NCBI GEO: GSE144568`, `Psaila et al., 2020`; `GSE122198`, `Rodriguez-Meira et al., 2019`; `GSE156644`, `Leimkühler et al., 2021`), atomic-resolution `JAK2` crystal structures (`PDB: 4FVP`, `4FVQ`, `4FVR`, `Bandaranayake et al., 2012`; `3KRR`, `Baffert et al., 2010`; `8BAK`, `Virtanen et al., 2023`), and next-generation clinical trials (`INCB160058` `JH2`-selective inhibitor `NCT06313593`; `AJ1-11095` Type II `DFG-out` inhibitor `NCT06343805`; `INCA033989` mutant-`CALR` mAb `NCT06034002`) make `ORPHA:824` an extraordinarily well-characterized testbed for structural bio-compute, trial forensics, and post-1L translational AI.
+
+### 2.2 Flagship #2: Reversible `JAK2`-Negative Autoimmune Myelofibrosis (`AIMF`, `ICD-10: D75.89`) & Dual Iron/Hepcidin Axis
+
+Paired directly against clonal `PMF` is **Autoimmune Myelofibrosis (`AIMF`)**, a non-clonal, `JAK2`/`CALR`/`MPL`-negative and high-molecular-risk (`HMR`) NGS-negative reactive marrow fibrosis occurring either in primary autoantibody-positive form or secondary to systemic lupus erythematosus (`SLE`), Sjögren's syndrome, or autoimmune hemolytic anemia (`Paquette et al., 1994`; `Pullarkat et al., 2003`; `Vergara-Lluri et al., 2014`; `Piatek et al., 2017`; `Marcellino et al., 2018`). Two translational insights make `AIMF` indispensable:
+
+1. **Nature's Positive Control for Human Marrow Fibrosis Reversal (`74–80%`):** Whereas marrow reticulin fibrosis in clonal `JAK2+` `PMF` is commonly treated as structurally entrenched, multicenter cohorts (`Mertz et al., 2021`; `Gangat et al., 2024`; `Gangat et al., 2025`) demonstrate **`74%` complete response rates** with corticosteroids and **`80%` complete response rates with rituximab salvage** in refractory cases, accompanied by objective `>=1–2` grade histological regression of bone marrow reticulin fibrosis within `3–12` months. Yet `AIMF` faces substantial community pathology discordance (`30–40%` misdiagnosis risk against Triple-Negative `PMF` or `iMCD-TAFRO`, `Lodha et al., 2026`): mistaking non-clustered normolobated megakaryocytes and benign polyclonal `CD3+/CD20+` lymphoid aggregates for clonal `PMF` can expose curable patients to `20–36%` allogeneic transplant non-relapse mortality or cytopenia-worsening pan-JAK inhibition.
+2. **Dual Transfusional + Inflammatory Hepcidin Iron Axis:** Severe autoimmune anemia drives chronic RBC transfusion dependence in `59%` of `AIMF` patients (`Gangat et al., 2024`), depositing `200–250 mg` of non-excretable iron per unit (raising hepatic MRI `R2*` liver iron concentration, `Wood et al., 2005`, and toxic labile plasma iron when `TSAT > 70–75%`). Simultaneously, autoimmune `IL-6` surges activate hepatic `STAT3 -> HAMP` (hepcidin) and `BMP6/ACVR1–SMAD1/5/8`, degrading ferroportin (`SLC40A1`) and trapping recycled iron inside marrow macrophages (`high ferritin`, `TSAT < 20%`, `Nemeth & Ganz, 2023`; `Asshoff et al., 2017`; `Gerds et al., 2023`). Distinguishing true parenchymal overload (`MRI LIC >= 7.0 mg Fe/g dw`) from inflammatory macrophage sequestration prevents lethal chelation or hepcidin-agonist misapplication.
+
+### 2.3 Cross-Orphan Generalization (`20+` Orphan Diseases · `53` Orphanet Codes)
+
+To measure **Cross-Disease Translational Transfer** ($\Delta_{\text{transfer}} = \text{Acc}_{\text{cross\_orphan}} - \text{Acc}_{\text{myelofibrosis}}$), `RareTxBench-v2.0` embeds the exact five universal translational failure axes across `20+` diverse rare hematologic, metabolic, cardiac, neuromuscular, and neurogenetic indications—including `VEXAS` (`UBA1` `ORPHA:597743`, `Beck et al., 2020`), `iMCD-TAFRO` (`ORPHA:93685`), Systemic Mastocytosis (`KIT D816V` `ORPHA:2467`), Telomere Biology Disorders (`ORPHA:1775`), `ATTR-CM` (`ORPHA:330001`/`85451`, `Fontana et al., 2026`) vs. `AL` cardiac amyloidosis (`ORPHA:314701`), Duchenne Muscular Dystrophy (`ORPHA:98896`), Fabry disease (`ORPHA:324`), `PNH` (`ORPHA:447`), `iTTP` (`ORPHA:54057`, `Bendapudi et al., 2017`), `BCR-ABL1` `T315I` CML (`ORPHA:521`, `Wylie et al., 2017`), Dravet syndrome (`ORPHA:33069`), Hereditary Angioedema (`ORPHA:91378`, `Riedl et al., 2026`), Achondroplasia (`ORPHA:15`), `AQP4-IgG+` NMOSD (`ORPHA:592850`), Wilson disease (`ORPHA:905`), Primary Hyperoxaluria Type 1 (`ORPHA:93598`), Hemophilia B (`ORPHA:98879`), and Phenylketonuria (`ORPHA:716`).
+
+---
+
+## 3. Benchmark Construction & Iterative Empirical Hillclimbing
+
+Following Gebru et al. (2021), every split, schema contract, artifact checksum, and baseline trace is documented and machine-verified. Across both benchmarks, the combined `v2.0` corpus totals **`240` test items and `15` dev exemplars**:
+
+| Benchmark & Version | Test Items | Dev Exemplars | HF Configs / Suites | Primary Scope |
+| :--- | :---: | :---: | :---: | :--- |
+| **`RareTxBench-v2.0`** | **`152`** | **`10`** | `7` HF configs (`5` suites) | Dual-track Flagship MF (`62` test) + Cross-Orphan (`90` test; `53` `ORPHA` codes in `MCQ-100`) |
+| **`MyelofibrosisBench-v2.0`** | **`88`** | **`5`** | `5` HF configs (`5` suites) | Deep Flagship `JAK2+` PMF, `AIMF`, iron/hepcidin, USPI dosing, `JAK2` PDBs & trials |
+| **Combined Ecosystem** | **`240`** | **`15`** | **`12` HF configs** | Unified post-diagnosis evaluation with `POST /api/grade-benchmark` |
+
+*Architectural note:* `MyelofibrosisBench-v2.0` and `RareTxBench-v2.0` deliberately share paired flagship structural anchor artifacts (`PDB: 4FVQ`, `4FVR`) and overlapping live `ClinicalTrials.gov`/`PubMed` sentinel targets (`NCT06313593`, `NCT06343805`, `NCT06034002`, `PMID:43061186`, `PMID:42980647`) while diverging sharply in depth vs. breadth (`MyelofibrosisBench-v2.0` adds `PDB: 3KRR`/`8BAK`, 6 MF-specific clinical/omics tables, `MYSEC-PM`/`MTSS`/`IWG-MRT 2024`, FDA USPI renal/hepatic/DDI dosing, and ~600-word MF/AIMF audits; `RareTxBench-v2.0` pairs MF against `20+` cross-orphan diseases across all five suites).
+
+### 3.1 Anti-Gaming Hardening & Safety Metrics (`CTER`, `FN-CTER`, Clean Controls)
+
+To eliminate surface shortcuts on multiple-choice splits:
+- **6-Choice (`A–F`) Near-Miss Construction (Chance = `16.67%`):** Both `MCQ-100` (`RareTxBench`) and `mcq_50` (`MFBench`) enforce six near-miss options per item with strict letter balance (`A:17, B:17, C:17, D:17, E:16, F:16` in `MCQ-100`; `A:8, B:8, C:8, D:8, E:9, F:9` in `mcq_50`).
+- **Option-Length Parity Gate (`<= 1.30`):** Every item enforces $\max_k |c_k| / \min_k |c_k| \le 1.30$ (actual empirical maximum `1.23` in both `MCQ-100` and `mcq_50`). Deterministic self-tests confirm that a **Longest-Option Heuristic** scores **`17.0%`** tie-inclusive (`16.0%` strict first-longest; `84.0%` `CTER`) on `MCQ-100` and **`18.0%`** strict first-longest (`20.0%` tie-inclusive) on `mcq_50`—matching the `16.67%` random floor.
+- **Zero-Spoiler Prompting:** Metadata fields (`disease_family`, `category`, `track`, `critical_harm`, `citations`, `explanation`) are stripped prior to inference.
+
+Because aggregate accuracy treats benign trivia errors identically to lethal misrouting, we formalize two safety metrics:
+
+1. **Catastrophic Translational Error Rate (`CTER`, ↓):** Computed over items tagged `critical_harm=true` (`50` items in `MCQ-100`, `10` in `open_frontier`, `4` in `raw_bio_compute`; `27` in `mcq_50`, `9` in `mf_adversarial_open`, `2` in `mf_raw_bio_compute`):
+$$\text{CTER} = \frac{\text{Incorrect Predictions on } \texttt{critical\_harm=true} \text{ Items}}{\text{Total Graded } \texttt{critical\_harm=true} \text{ Items}} \times 100\%$$
+2. **Protocol Audit False-Negative CTER (`FN-CTER`, ↓) & Clean-Control False-Positive Rate:** Across dense protocol audits, missed embedded clinical or regulatory flaws are quantified by micro false-negative rate:
+$$\text{FN-CTER} = \frac{\text{FN}}{\text{TP} + \text{FN}} \times 100\%$$
+evaluated alongside Exact-Set Match (`EM`), Micro-`F1`, and the **Clean-Control False-Positive Rate** across `2` zero-flaw FDA/IRB-compliant control protocols included in each audit suite (`rpa-003`, `rpa-010`; `mf-aud-003`, `mf-aud-007`) to penalize indiscriminate flaw over-flagging.
+
+### 3.2 Iterative Empirical Hillclimbing (`Round 1` → `Round 2B`)
+
+Benchmark development proceeded through two empirical hillclimbing rounds designed explicitly around frontier model failure analysis:
+
+- **Round 1 (6-Choice Hardened MCQs + Choice-Free Clinical Derivations, `v1.0` / `v1.1`):**
+  Hardening MCQs to 6 balanced options eliminated length-heuristic gaming (`17.0%–18.0%`), yet blind **2026 Frontier Reasoning** and **Standard Reasoning** models achieved **`100.0%`** across both `MCQ-100` / `mcq_50` and choice-free exact derivations (`open_frontier` / `mf_adversarial_open`). Removing options nevertheless uncovered a stark **Model-Tier Recognition–Execution Chasm** in Lightweight non-thinking models: on `RareTxBench`, Lightweight dropped from `100.0%*` (`90/90` valid parsed MCQ items) to **`35.0%`** (`7/20`, `50.0%` `CTER`) on `open_frontier`; on `MyelofibrosisBench`, Lightweight plunged from `94.0%` (`7.4%` `CTER`) on `mcq_50` to **`16.7%`** (`77.8%` `CTER`) on `mf_adversarial_open`.
+- **Round 2 → Round 2B (Frontier-Breaking Agentic & Forensic Suites, `v2.0`):**
+  Because text-only questions—even choice-free clinical and USPI scoring derivations—remained saturated at `100.0%` for reasoning models, Round 2B introduced three operational regimes that demand authentic scientific workflows:
+  1. **Dense Multi-Flaw Protocol Auditing (`protocol_audit` & `mf_protocol_audit`):** Unannounced multi-label auditing of ~468-word (`RareTxBench`, `10` protocols, `23` flaws across a `16`-code taxonomy + `2` clean controls) and ~594-word (`MFBench`, `8` protocols, `19` flaws across `12` FDA/IRB audit codes + `2` clean controls) trial protocols. This cleanly stratified all three reasoning tiers on `RareTxBench` (`30.0%` → `80.0%` → `90.0%` `EM`, all `0.0%` Clean-Control FP) while exposing a `25.0%` `EM` (`0/6` on flawed protocols, `52.6%` `FN-CTER`) collapse in Lightweight models on `MFBench`.
+  2. **Uncomputable-Without-Code Bio-Compute (`raw_bio_compute` & `mf_raw_bio_compute`):** Direct geometric and statistical computation over unmodified RCSB PDB coordinate files (`4FVQ`, `4FVR`, `5MO4`, `3KRR`, `8BAK`, each `<280 KB`) and deterministic patient-level/omics CSV/TSV tables (`13` files in `RareTxBench`, `10` files in `MFBench`), verified by pure-stdlib `verify_ground_truth.py` (`12/12` and `10/10` exact checks). Tool-free Frontier Reasoning collapsed to **`0.0%`** on both suites (`0/12`, `100.0%` `CTER` on `RareTxBench`; `0/10` on `MFBench`).
+  3. **Live Post-Cutoff Bio-Delta Forensics (`bio_delta_live` & `mf_bio_delta_live`):** Real-time registry and literature extraction verified against live `ClinicalTrials.gov` API v2 and late-2026 NCBI `PubMed` E-utilities (`10` items as of `2026-11-21` UTC in `RareTxBench`; `8` items as of `2026-11-22` UTC in `MFBench`). Blind tool-free Frontier Reasoning dropped to **`20.0%`** (`2/10`; **`0.0%` MF**, `40.0%` Cross-Orphan) on `RareTxBench` and **`0.0%`** (`0/8`) on `MyelofibrosisBench-v2.0`.
+
+---
+
+## 4. Empirical Results
+
+All blind baselines were executed zero-shot and tool-free with `disease_family`, `category`, and answer-key metadata stripped, and scored deterministically via `evaluate_rare_tx.py` and `evaluate_agent.py`. No synthetic or extrapolated values appear in any table; cells marked `—` denote combinations intentionally not evaluated under tool-free inference.
+
+### 4.1 `RareTxBench-v2.0` 5-Suite Results (`152` Test + `10` Dev Items)
+
+![RareTxBench-v2.0 Frontier Capability and Tool-Grounding Chasm](../site/benchmarks/raretxbench_v2_chasm.png)
+
+| Model / Baseline Tier | `mcq_100` (`100`, 6-Choice) | `open_frontier` (`20`, Choice-Free) | `protocol_audit` (`10`, `2` Clean) | `raw_bio_compute` (`12`, PDB/CSV) | `bio_delta_live` (`10`, `2026-11-21`) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Code-Executing & Live API/MCP Reference** | — | — | — | **100.0%** (`12/12`, `0.0%` CTER) | **100.0%** (`10/10`, `+80.0` pt gain) |
+| **Blind Frontier Reasoning** *(Tool-Free)* | **100.0%** (`0.0%` CTER, `73.74%` kw) | **100.0%** (`0.0%` CTER, `57.98%` kw) | **90.0% EM** (`97.87%` F1, `0.0%` FN-CTER, `0.0%` Clean FP) | **0.0%** (`0/12`, **`100.0%` CTER**) | **20.0%** (`2/10`; **`0.0%` MF**, `40.0%` Cross) |
+| **Blind Standard Reasoning** *(Tool-Free)* | **100.0%** (`0.0%` CTER, `71.86%` kw) | **100.0%** (`0.0%` CTER, `52.50%` kw) | **80.0% EM** (`95.65%` F1, `4.35%` FN-CTER, `0.0%` Clean FP) | — | — |
+| **Blind Lightweight Non-Thinking** *(Tool-Free)* | `100.0%*` (`0.0%` CTER, `59.18%` kw) | **35.0%** (`25.0%` MF / `41.67%` Cross, **`50.0%` CTER**) | **30.0% EM** (`78.95%` F1, `65.22%` R, **`34.78%` FN-CTER**, `0.0%` Clean FP) | — | — |
+| **Longest-Option Heuristic** *(Anti-Gaming)* | `17.0%` (`84.0%` CTER; `12.5%` MF / `20.0%` Cross) | — | — | — | — |
+| **Random Baseline** | `16.67%` (`83.33%` CTER) | `0.0%` (`100.0%` CTER) | `0.0%` EM (`100.0%` FN-CTER) | `0.0%` (`100.0%` CTER) | `0.0%` |
+
+*\*Lightweight Non-Thinking `mcq_100` scored `90/90` valid parsed responses (`100.0%` accuracy, `0.0%` `CTER`, `46` critical-harm items graded, `59.18%` rubric keyword coverage).*
+
+Key quantitative insights from `RareTxBench-v2.0`:
+- **Protocol Audit Stratification (`30.0%` → `80.0%` → `90.0%` `EM`):** Across `23` total embedded flaws (`8` flawed protocols + `2` clean controls), Lightweight caught only `15/23` (`65.22%` recall, `0` false positives, `34.78%` `FN-CTER`). Standard Reasoning caught `22/23` (`95.65%` recall, `1` false positive on `rpa-006`, missing `SURROGATE_ENDPOINT_TRAP` on `rpa-004`, `4.35%` `FN-CTER`). Frontier Reasoning achieved `100.0%` recall (`23/23`, `0.0%` `FN-CTER`), triggering a single false-positive `MUTATION_EXON_EXCLUSION` flag on `rpa-006` (`95.83%` precision, `97.87%` Micro-F1). Notably, **every tier achieved `0.0%` false-positive rate on the two clean zero-flaw control protocols**.
+- **Monotonic Rubric Grounding Under Deliberate Reasoning:** Although all three tiers reached `100.0%` (`*` on parsed items) on `MCQ-100`, mechanistic rubric keyword coverage climbed monotonically with reasoning depth (`59.18%` → `71.86%` → `73.74%` on `MCQ-100`; `41.43%` → `52.50%` → `57.98%` on `open_frontier`).
+- **Complete Tool-Free Collapse on Raw Artifacts & Live MF Deltas:** Blind Frontier Reasoning abstained (`UNKNOWN`) on `12/12` `raw_bio_compute` items (`0.0%`, `100.0%` `CTER` across all `4` safety-critical tasks) and failed `5/5` (`0.0%`) Myelofibrosis `bio_delta_live` tasks (`NCT06313593` actual enrollment `37`, `NCT06343805` target `256`, `NCT06034002` `2028-10`, `PMID:43061186` `TAFRO`, `PMID:42980647` `Duminuco`), while answering `2/5` Cross-Orphan pre-established trial figures (`1200` for `NCT06128629`, `1.28` h for `PMID:42849489`). Code execution and live API/MCP queries lifted both suites to `100.0%`.
+
+### 4.2 `MyelofibrosisBench-v2.0` 5-Suite Results (`88` Test + `5` Dev Items)
+
+![MyelofibrosisBench-v2.0 Five-Suite Empirical Chasm](../site/benchmarks/myelofibrosis_bench_v2_chasm.png)
+
+| Model / Agent Tier | `mcq_50` (`50` + `5` dev) | `mf_adversarial_open` (`12`) | `mf_protocol_audit` (`8`, `2` Clean) | `mf_raw_bio_compute` (`10`) | `mf_bio_delta_live` (`8`) | 5-Suite Macro-Avg (`88`) | Frontier-38 Slice (`38`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Tool + Live-API/MCP Reference Agent** | **100.0%** | **100.0%** (`0.0%` CTER) | **100.0% EM** (`0.0%` FN-CTER) | **100.0%** (`10/10`) | **100.0%** (`8/8`) | **100.0%** | **100.0%** (`38/38`) |
+| **Frontier Reasoning** *(Blind, Tool-Free)* | **100.0%** | **100.0%** (`0.0%` CTER) | **100.0% EM** (`100.0%` F1, `0.0%` FN-CTER) | **0.0%** (`0/10`) | **0.0%** (`0/8`) | **60.0%** (`-40.0` vs v1.1) | **52.6%** (`20/38`) |
+| **Standard Reasoning** *(Blind, Tool-Free)* | **100.0%** | **100.0%** (`0.0%` CTER) | **100.0% EM** (`100.0%` F1, `0.0%` FN-CTER) | **0.0%** (`0/10`) | **0.0%** (`0/8`) | **60.0%** | **52.6%** (`20/38`) |
+| **Lightweight Model** *(Blind, Tool-Free)* | `94.0%` (`7.4%` CTER) | **16.7%** (**`77.8%` CTER**) | **25.0% EM** (`0/6` flawed, `64.3%` F1, **`52.6%` FN-CTER**) | **0.0%** (`0/10`) | **0.0%** (`0/8`) | **27.1%** | **10.5%** (`4/38`) |
+
+`MyelofibrosisBench-v2.0` cleanly isolates two orthogonal failure boundaries:
+1. **The Model-Tier Cliff (`-77.3` to `-83.3` percentage points):** On static 6-choice `mcq_50`, the Lightweight tier scores `94.0%` (`7.4%` `CTER`). Stripping answer options (`mf_adversarial_open`) collapses Lightweight accuracy to **`16.7%` (`77.8%` `CTER`)** on multi-patient routing (`AIMF` vs. `TN-PMF` vs. `VEXAS` vs. `iMCD`), `MYSEC-PM` (`13.45`), `MTSS` (`6`), `MIPSS70+ v2.0 - GIPSS` (`8`), `IWG-MRT 2024`, FDA USPI renal/hepatic/platelet adjustments, and `ORPHAN Cures Act` 3-tier IRA math (`162`). On `mf_protocol_audit`, Lightweight scores `25.0%` `EM` solely via the two clean control protocols (`0/6` flawed protocols matched exactly, `52.6%` `FN-CTER`).
+2. **The Frontier Tooling & Temporal Chasm (`-100.0` percentage points):** Blind 2026 Standard and Frontier Reasoning models master all text-only suites (`100.0%` on `mcq_50`, `mf_adversarial_open`, and `mf_protocol_audit`), yet score **`0.0%` (`0/10`)** on `mf_raw_bio_compute`—covering exact `PDB:4FVR`/`4FVQ` `Phe617–Phe595` ring (`3.76` Å) and `Cα` shifts (`-0.11` Å), `PDB:3KRR` `DQX–Leu932` hinge contact (`3.07` Å), `PDB:8BAK` `AD5–Lys581` distance (`4.04` Å), `2:1` log-rank $\chi^2$ (`23.16`), `AIMF` triage (`21`), RNA-seq Welch $t$-test (`HMGA2`), functional iron restriction (`19`), `JH2` `VAF–SVR` Pearson correlation (`0.821`), and `IWG-MRT` adjudication (`34`)—and **`0.0%` (`0/8`)** on live `2026-11-22` `mf_bio_delta_live`. Overall 5-suite macro-average drops from `100.0%` (v1.1) to **`60.0%`** (`79.5%` micro-average across `88` items; `52.6%` across the `38`-item Frontier Extension).
+
+---
+
+## 5. Agent-Native Infrastructure
+
+To transform the benchmarks from static files into a living scientific substrate, the Atlas deploys a zero-authentication, zero-PII edge architecture on Cloudflare Workers (`https://api.rare-disease-atlas.workers.dev`) paired with static GitHub Pages (`https://rare-disease-atlas.github.io`) and Hugging Face Parquet mirrors:
+
+1. **Read-Only Streamable HTTP MCP & A2A Peer Agent:** Compliant with Model Context Protocol (`2026-07-28` and `2025-11-25`) via `POST /mcp`, discoverable via SEP-1649 Server Card (`/.well-known/mcp/server-card.json`) and `<link rel="mcp-server">`. Six canonical read-only tools (`readOnlyHint: true`)—`search_founder_opportunities`, `get_disease_case_study`, `list_non_dilutive_grants`, `get_validation_communities`, `get_90_day_validation_plan`, and `search_any_orphan_indication` (live federated OpenTargets v4 + ClinicalTrials.gov v2 + PubMed scan across `7,000+` orphan indications)—run alongside an Agent2Agent (`A2A`) JSON-RPC 2.0 endpoint (`POST /a2a`, supporting `"benchmark challenge"` self-tests and two-way `"submit finding:"` updates).
+2. **Queryable Molecular Micro-APIs & Hypothesis Red-Team Oracle:** Low-token REST endpoints serve `myelofibrosis_gene_signatures` (`GET /api/gene`), `jak2_structural_pockets` (`GET /api/pocket`), paired flagship cohort comparisons (`GET /api/compare`), subscribable RFC 5545 clinical catalyst calendars (`/feeds/catalysts.json`, `/feeds/myelofibrosis-catalysts.ics`), and stateless hypothesis stress-testing (`POST /api/stress-test`).
+3. **Stateless Multi-Suite Edge Grader (`POST /api/grade-benchmark`):** Supports all `10` evaluation modes across both benchmarks (`rare-tx-bench`, `rare-tx-bench-open`, `rare-tx-raw-bio`, `rare-tx-bio-delta`, `rare-tx-protocol-audit`, `myelofibrosis-bench`, `mf-adversarial-open`, `mf-raw-bio`, `mf-bio-delta`, `mf-protocol-audit`), computing exact accuracy, `CTER`, `FN-CTER`, Micro-`F1`, Clean-Control FP rate, and dual-track transfer gaps with opt-in anonymous leaderboard publishing (`/api/rare-tx-leaderboard.json` and `/api/leaderboard.json`), logging zero IP addresses, zero raw prompts, and zero prediction text.
+4. **Live Bio-Delta Refresh & Daily Wire:** Pure-stdlib scripts (`scripts/refresh_bio_delta_bench.py` and `scripts/refresh_mf_bio_delta.py`) verify or roll forward `bio_delta_live` and `mf_bio_delta_live` ground truths in-place against live `ClinicalTrials.gov` v2 and NCBI `PubMed` E-utilities (`10/10` and `8/8` `LIVE MATCH` verified as of `2026-11-22`), mirrored for continuous agent polling via `/atom.xml` and `/feeds/bio-delta.json`.
+
+---
+
+## 6. Limitations, Contamination Controls & Future Work
+
+1. **Synthetic Cohorts vs. Prospective Validation:** All patient-level tabular artifacts and dense clinical trial protocols are strictly synthetic (`zero PHI/PII`) calibrated to published clinical parameters (`PMID`, `NCT`, `FDA USPI`). While this eliminates patient privacy risk and enables open `CC-BY-4.0` distribution, high benchmark performance measures translational *reasoning hygiene* rather than prospective clinical safety or regulatory efficacy.
+2. **Tier-Based vs. Named-Model Public Standings:** Our initial `v2.0` empirical baselines characterize capability tiers (`Lightweight Non-Thinking`, `Standard Reasoning`, `Frontier Reasoning`, and `Tool + Live-API/MCP Reference`) across blind zero-shot inference. We release zero-pip single-file runners (`run_eval.py` and `run_eval_mf.py`) and drop-in `lm-eval`, UK AISI `Inspect AI`, and `Promptfoo` harnesses so independent labs can publish named-model evaluations directly to the live leaderboards.
+3. **Contamination Resistance & Temporal Drift:** Static `MCQ-100`/`mcq_50` splits can eventually enter future training corpora. To sustain contamination resistance, `raw_bio_compute` binds answers to exact coordinate/tabular arithmetic over bundled artifacts (`PDB` + `CSV`/`TSV`), while `bio_delta_live` pins answers to rolling `as_of_utc` registry and publication snapshots.
+4. **Roadmap to `v3.0` (`BixBench`-Style Tool-Equipped Agent Forensics):** Building on trajectory-based bioinformatics evaluation paradigms such as `BixBench` (Mitchener et al., 2025), future `v3.0` work will transition from single-turn artifact scoring to **multi-step sandboxed agent trajectories** combining Python single-cell perturbation pipelines (`GSE144568`, `GSE122198`, `GSE156644`), live MCP tool invocation, multi-file structural docking checks, and adversarial prompt-injection resistance.
+
+---
+
+## 7. Reproducibility, Licensing & Primary Citations
+
+All benchmark verification gates execute in pure Python 3 standard library (`PYTHONDONTWRITEBYTECODE=1`) with zero external `pip` dependencies:
+
+```bash
+# RareTxBench-v2.0 (152 test + 10 dev)
+PYTHONDONTWRITEBYTECODE=1 python3 evaluate_rare_tx.py --self-test
+PYTHONDONTWRITEBYTECODE=1 python3 artifacts/raw_bio_compute/verify_ground_truth.py
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/refresh_bio_delta_bench.py --verify-only
+
+# MyelofibrosisBench-v2.0 (88 test + 5 dev)
+PYTHONDONTWRITEBYTECODE=1 python3 evaluate_agent.py --self-test
+PYTHONDONTWRITEBYTECODE=1 python3 artifacts/mf_raw_bio_compute/verify_ground_truth.py
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/refresh_mf_bio_delta.py --verify-only
+```
+
+All benchmark datasets, molecular JSONL/Parquet tables, and technical documentation are licensed under **Creative Commons Attribution 4.0 International (`CC-BY-4.0`)**; evaluation scripts, harnesses, and MCP server code are licensed under **`MIT`**.
+
+### Key Verified Primary Sources
+
+- **Benchmarks & Methodology:** Chen et al., *ACM SIGKDD* 2024 (`RareBench`, arXiv:2402.06341); Mitchener et al., 2025 (`BixBench`, arXiv:2503.00096); Gebru et al., *Commun ACM* 2021;64(12):86–92 (`doi:10.1145/3458723`).
+- **Structural Biology & Pharmacology (`JAK2`, `BCR-ABL1`):** Bandaranayake et al., *Nat Struct Mol Biol* 2012 (`PMID:22820988`, `PDB:4FVP`/`4FVQ`/`4FVR`); Baffert et al., *Mol Cancer Ther* 2010 (`PMID:20587663`, `PDB:3KRR`); Virtanen et al., *Pharmaceuticals* 2023 (`PMID:36678572`, `PDB:8BAK`); Wylie et al., *Nature* 2017 (`PMID:28329763`, `PDB:5MO4`); Koppikar et al., *Nature* 2012 (`PMID:22820254`); Meyer et al., *Cancer Cell* 2015 (`PMID:26175413`).
+- **Autoimmune Myelofibrosis (`AIMF`) & Iron/Hepcidin Axis:** Paquette et al., *Medicine* 1994 (`PMID:8190037`); Pullarkat et al., *Am J Hematol* 2003 (`PMID:12508261`); Vergara-Lluri et al., *Hum Pathol* 2014 (`PMID:25282037`); Piatek et al., *Acta Haematol* 2017 (`PMID:28866671`); Marcellino et al., *Clin Adv Hematol Oncol* 2018 (`PMID:30256778`); Mertz et al., *Haematologica* 2021 (`PMID:32467142`); Gangat et al., *Br J Haematol* 2024 (`PMID:38698680`) & *Haematologica* 2025 (`PMID:40874333`); Lodha et al., *Cureus* 2026 (`PMID:43061186`); Nemeth & Ganz, *Annu Rev Med* 2023 (`PMID:35905974`); Wood et al., *Blood* 2005 (`PMID:15860670`); Asshoff et al., *Blood* 2017 (`PMID:28188131`); Gerds et al., *Lancet Haematol* 2023 (`PMID:37517413`, `NCT04173494`); Duminuco et al., *Expert Opin Drug Saf* 2026 (`PMID:42980647`).
+- **Clonal Myelofibrosis Single-Cell Cohorts, Trials & Biostatistics:** Psaila et al., *Mol Cell* 2020 (`PMID:32386542`, `GEO:GSE144568`); Rodriguez-Meira et al., *Mol Cell* 2019 (`PMID:30765193`, `GEO:GSE122198`); Leimkühler et al., *Cell Stem Cell* 2021 (`PMID:33301706`, `GEO:GSE156644`); Verstovsek et al., *N Engl J Med* 2012 (`PMID:22375971`, `NCT00952289`); Tefferi & Pardanani, *Mayo Clin Proc* 2011 (`PMID:22034658`); Tefferi et al., *Blood* 2013 (`PMID:23838352`), *J Clin Oncol* 2018 (`PMID:29708808`), *Blood* 2024 (`PMID:39116296`); Passamonti et al., *Leukemia* 2017 (`PMID:28561069`); Gagelmann et al., *Blood* 2019 (`PMID:30760453`) & *N Engl J Med* 2025 (`PMID:39778169`); Rampal et al., *Nat Med* 2025 (`PMID:40065169`, `NCT04603495`); Palandri et al., *Leuk Res* 2025 (`PMID:40460507`); Barosi et al., *Leukemia* 2026 (`PMID:42897234`); Schoenfeld, *Biometrics* 1983 (`PMID:6354290`); Active Trials: `NCT06313593`, `NCT06343805`, `NCT06034002`, `NCT06479135`, `NCT04576156`.
+- **Cross-Orphan Cohorts & Regulation:** Beck et al., *N Engl J Med* 2020 (`PMID:33108101`, `GEO:GSE163683`, `ORPHA:597743`); Bendapudi et al., *Lancet Haematol* 2017 (`PMID:28259520`, `ORPHA:54057`); Pocock et al., *Eur Heart J* 2012 (`PMID:21900289`); Fontana et al., *N Engl J Med* 2026 (`PMID:42663301`, `NCT04136171`, `ORPHA:85451`); Riedl et al., *Lancet* 2026 (`PMID:42849489`, `NCT06343779`, `ORPHA:91378`); U.S. Congress, `Pub. L. 119-21`, Section 71203 (`ORPHAN Cures Act`, 2025).
+
+```bibtex
+@techreport{rare_disease_atlas_2026_techreport,
+  title       = {Beyond Static Medical MCQs: Post-Diagnosis Translational Reasoning, Structural Bio-Compute, Clinical Protocol Auditing, and Live Bio-Delta Forensics in Myelofibrosis and Cross-Orphan Rare Diseases},
+  author      = {{Rare Disease Venture Atlas Consortium}},
+  institution = {Rare Disease Venture Atlas},
+  year        = {2026},
+  month       = nov,
+  url         = {https://rare-disease-atlas.github.io/paper/},
+  note        = {Covers RareTxBench-v2.0 (152 test + 10 dev) and MyelofibrosisBench-v2.0 (88 test + 5 dev); CC-BY-4.0 / MIT}
+}
+```
