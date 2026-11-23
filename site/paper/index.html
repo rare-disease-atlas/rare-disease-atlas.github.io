@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Beyond Static Medical MCQs: RareTxBench-v2.0 &amp; MyelofibrosisBench-v2.0 Technical Report</title>
-  <meta name="description" content="Technical Report v2.0: Post-diagnosis translational reasoning, structural PDB/cohort bio-compute, clinical protocol auditing, and live bio-delta forensics across 240 test + 15 dev items in RareTxBench-v2.0 and MyelofibrosisBench-v2.0.">
+  <title>Beyond Static Medical MCQs: RareTxBench-v2.0 &amp; MyelofibrosisBench-v3.0 Discovery Technical Report</title>
+  <meta name="description" content="Technical Report RDVA-TR-2026-02 (v2.0 + v3.0 Discovery Edition Addendum): Post-diagnosis translational reasoning, tool-equipped PhD forensics, and hidden-key real-experimental discovery across ChEMBL 2022–2025 SAR (pro+Py rho=0.381 vs 0.772 CV) and Dec-2025 GSE300470 MF RNA-Seq survival (pro+Py C-index=0.7508 vs MPN24 0.7644).">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://rare-disease-atlas.github.io/paper/">
 
@@ -12,12 +12,12 @@
   <meta name="citation_title" content="Beyond Static Medical MCQs: Post-Diagnosis Translational Reasoning, Structural Bio-Compute, Clinical Protocol Auditing, and Live Bio-Delta Forensics in Myelofibrosis and Cross-Orphan Rare Diseases">
   <meta name="citation_author" content="Rare Disease Venture Atlas Consortium">
   <meta name="citation_publication_date" content="2026/11/22">
-  <meta name="citation_online_date" content="2026/11/22">
+  <meta name="citation_online_date" content="2026/11/23">
   <meta name="citation_technical_report_institution" content="Rare Disease Venture Atlas">
   <meta name="citation_technical_report_number" content="RDVA-TR-2026-02">
   <meta name="citation_public_url" content="https://rare-disease-atlas.github.io/paper/">
   <meta name="citation_language" content="en">
-  <meta name="citation_keywords" content="RareTxBench-v2.0; MyelofibrosisBench-v2.0; myelofibrosis; JAK2 V617F; autoimmune myelofibrosis; AIMF; CTER; protocol_audit; raw_bio_compute; bio_delta_live">
+  <meta name="citation_keywords" content="RareTxBench-v2.0; MyelofibrosisBench-v3.0; MyelofibrosisBench-v2.0; myelofibrosis; JAK2 V617F; autoimmune myelofibrosis; AIMF; CTER; GSE300470; ChEMBL SAR; hidden-key grading">
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="article">
@@ -224,17 +224,19 @@
       "url": "https://rare-disease-atlas.github.io/"
     },
     "datePublished": "2026-11-22",
-    "dateModified": "2026-11-22",
+    "dateModified": "2026-11-23",
     "inLanguage": "en",
     "license": "https://creativecommons.org/licenses/by/4.0/",
     "isAccessibleForFree": true,
     "url": "https://rare-disease-atlas.github.io/paper/",
     "image": [
+      "https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench_v3_discovery.png",
       "https://rare-disease-atlas.github.io/benchmarks/raretxbench_v2_chasm.png",
       "https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench_v2_chasm.png"
     ],
     "about": [
       "RareTxBench-v2.0",
+      "MyelofibrosisBench-v3.0",
       "MyelofibrosisBench-v2.0",
       "JAK2 V617F+ Primary Myelofibrosis (ORPHA:824)",
       "Autoimmune Myelofibrosis (AIMF, ICD-10: D75.89)",
@@ -257,12 +259,12 @@
     <div class="protocol-bar__inner">
       <div class="protocol-status">
         <span class="status-dot" aria-hidden="true"></span>
-        <span>PREPRINT // RDVA-TR-2026-02 // RARETXBENCH-V2.0 (152+10) + MFBENCH-V2.0 (88+5) // CC-BY-4.0 / MIT</span>
+        <span>PREPRINT // RDVA-TR-2026-02 // RARETXBENCH-V2.0 (152+10) + MFBENCH-V3.0 DISCOVERY &amp; V2.0 // CC-BY-4.0 / MIT</span>
       </div>
       <div class="protocol-links">
         <a href="../">Briefing Hub</a>
         <a href="../benchmarks/rare-tx-bench.html">RareTxBench-v2.0</a>
-        <a href="../benchmarks/leaderboard.html">MyelofibrosisBench-v2.0</a>
+        <a href="../benchmarks/leaderboard.html">MFBench-v3.0 &amp; v2.0</a>
         <a href="../CITATION.cff">/CITATION.cff</a>
         <a href="../llms.txt">/llms.txt</a>
       </div>
@@ -274,13 +276,13 @@
     <div class="site-header__inner">
       <a class="brand-mark" href="../">
         <span class="brand-mark__domain">rare-disease-atlas.github.io</span>
-        <span class="brand-mark__sub">Technical Report v2.0 // RareTxBench-v2.0 &amp; MyelofibrosisBench-v2.0</span>
+        <span class="brand-mark__sub">Technical Report RDVA-TR-2026-02 // v2.0 + v3.0 Discovery Addendum</span>
       </a>
       <nav class="funnel-nav" aria-label="Atlas Navigation">
         <a href="../">00 // Briefing Hub</a>
         <a href="../autoimmune-myelofibrosis-iron-wedge.html">04 // AIMF &amp; Iron</a>
         <a href="../benchmarks/rare-tx-bench.html">RareTxBench // v2.0</a>
-        <a href="../benchmarks/leaderboard.html">MFBench // v2.0</a>
+        <a href="../benchmarks/leaderboard.html">MFBench // v3.0+v2.0</a>
         <a href="./" aria-current="page">Paper // Tech Report</a>
       </nav>
     </div>
@@ -289,21 +291,22 @@
   <main id="main-content" class="container">
     <!-- Manuscript Header -->
     <header class="dossier-hero">
-      <p class="dossier-kicker">Technical Report // RDVA-TR-2026-02 // Pre-Print &amp; Methodology Specification</p>
+      <p class="dossier-kicker">Technical Report // RDVA-TR-2026-02 // v2.0 Specification + v3.0 Discovery Edition Addendum</p>
       <h1 class="dossier-title">Beyond Static Medical MCQs: Post-Diagnosis Translational Reasoning, Structural Bio-Compute, Clinical Protocol Auditing, and Live Bio-Delta Forensics in Myelofibrosis and Cross-Orphan Rare Diseases</h1>
       <div class="paper-meta-strip">
         <span><strong>Authors:</strong> Rare Disease Venture Atlas Consortium</span>
-        <span><strong>Date:</strong> November 22, 2026</span>
-        <span><strong>Corpus:</strong> 240 Test + 15 Dev (12 HF Configs)</span>
+        <span><strong>Date:</strong> November 22, 2026 (v3.0 Addendum: Nov 23, 2026 UTC)</span>
+        <span><strong>Corpus:</strong> 240 Test + 15 Dev (v2.0) + 14 PhD Forensics &amp; Hidden-Key ChEMBL/GSE300470 (v3.0)</span>
         <span><strong>License:</strong> CC-BY-4.0 (Data) / MIT (Code)</span>
       </div>
       <div class="paper-actions">
-        <a class="paper-pill-btn paper-pill-btn--primary" href="#bibtex-citation">1-Click BibTeX Citation &darr;</a>
+        <a class="paper-pill-btn paper-pill-btn--primary" href="#sec-v3-discovery">Jump to v3.0 Discovery Addendum &darr;</a>
+        <a class="paper-pill-btn" href="#bibtex-citation">1-Click BibTeX Citation &darr;</a>
         <a class="paper-pill-btn" href="https://github.com/rare-disease-atlas/rare-disease-atlas.github.io/blob/main/paper/TECHNICAL_REPORT.md" target="_blank" rel="noopener noreferrer">Markdown Source &nearr;</a>
         <a class="paper-pill-btn" href="https://github.com/rare-disease-atlas/rare-disease-atlas.github.io/blob/main/paper/main.tex" target="_blank" rel="noopener noreferrer">arXiv LaTeX (<code>main.tex</code>) &nearr;</a>
         <a class="paper-pill-btn" href="https://github.com/rare-disease-atlas/rare-disease-atlas.github.io/blob/main/paper/references.bib" target="_blank" rel="noopener noreferrer">BibTeX (<code>references.bib</code>) &nearr;</a>
         <a class="paper-pill-btn" href="../benchmarks/rare-tx-bench.html">RareTxBench-v2.0 Hub &rarr;</a>
-        <a class="paper-pill-btn" href="../benchmarks/leaderboard.html">MFBench-v2.0 Hub &rarr;</a>
+        <a class="paper-pill-btn" href="../benchmarks/leaderboard.html">MFBench-v3.0 Hub &rarr;</a>
       </div>
     </header>
 
@@ -314,7 +317,7 @@
         Existing rare-disease benchmarks for large language models (LLMs), such as <code>RareBench</code> (Chen et al., 2024), focus on <em>pre-diagnosis</em> phenotype-to-disease naming. In clinical hematology and orphan drug development, however, the decisive failure modes occur <strong>after</strong> diagnosis—when translational teams and autonomous research agents must distinguish reversible inflammatory mimics from clonal malignancies, compute sub-angstrom ligand–receptor geometry and trial biostatistics from unmodified raw files, audit multi-flaw Phase 2/3 clinical protocols, and track post-cutoff clinical-trial and literature updates without hallucinating stale facts. Furthermore, static multiple-choice questions (MCQs)—even after 6-choice (<code>A–F</code>) option-length parity hardening—rapidly saturate for 2026 frontier reasoning models (<code>100.0%</code>).
       </p>
       <p style="margin-bottom:0;">
-        We introduce a unified post-diagnosis rare-disease evaluation and infrastructure suite comprising <strong>240 test items and 15 few-shot dev exemplars</strong> across <strong><code>RareTxBench-v2.0</code></strong> (<code>152</code> test + <code>10</code> dev across 7 Hugging Face configs and 5 suites spanning 53 unique Orphanet codes and 20+ orphan indications) and <strong><code>MyelofibrosisBench-v2.0</code></strong> (<code>88</code> test + <code>5</code> dev across 5 suites), anchored on paired human marrow biology: <strong>Clonal <code>JAK2 V617F+</code> Primary Myelofibrosis</strong> (<code>ORPHA:824</code>) contrasted against <strong>Reversible <code>JAK2</code>-Negative Autoimmune Myelofibrosis</strong> (<code>AIMF</code>, <code>ICD-10: D75.89</code>)—<em>Nature's Positive Control</em> achieving <code>74–80%</code> human marrow fibrosis reversal alongside dual transfusional/hepcidin iron trapping. Through iterative empirical hillclimbing (Round 1 &rarr; Round 2B) scored via Catastrophic Translational Error Rate (<code>CTER</code> &amp; <code>FN-CTER</code>) safety metrics, we show that blind tool-free 2026 Frontier Reasoning models scoring <code>100.0%</code> on static MCQs and choice-free clinical text collapse to <strong><code>0.0%</code></strong> on raw PDB/CSV bio-compute and <strong><code>20.0%</code></strong> (<code>0.0%</code> Myelofibrosis; <code>0.0%</code> on <code>MFBench</code>) on live post-cutoff trial/PubMed forensics, whereas code execution and live API/MCP grounding recover <strong><code>100.0%</code></strong> (<code>+80.0</code> to <code>+100.0</code> pt gains).
+        We introduce a unified post-diagnosis rare-disease evaluation and infrastructure suite comprising <strong>240 test items and 15 few-shot dev exemplars</strong> across <strong><code>RareTxBench-v2.0</code></strong> (<code>152</code> test + <code>10</code> dev across 7 Hugging Face configs and 5 suites spanning 53 unique Orphanet codes and 20+ orphan indications) and <strong><code>MyelofibrosisBench-v2.0</code></strong> (<code>88</code> test + <code>5</code> dev across 5 suites), extended in our <strong><code>v3.0 Discovery Edition Addendum</code></strong> with <code>14</code> tool-equipped PhD forensics tasks and two hidden-key real-experimental tracks, anchored on paired human marrow biology: <strong>Clonal <code>JAK2 V617F+</code> Primary Myelofibrosis</strong> (<code>ORPHA:824</code>) contrasted against <strong>Reversible <code>JAK2</code>-Negative Autoimmune Myelofibrosis</strong> (<code>AIMF</code>, <code>ICD-10: D75.89</code>)—<em>Nature's Positive Control</em> achieving <code>74–80%</code> human marrow fibrosis reversal alongside dual transfusional/hepcidin iron trapping. Through iterative empirical hillclimbing (Round 1 &rarr; Round 2B &rarr; <code>v3.0</code>) scored via Catastrophic Translational Error Rate (<code>CTER</code> &amp; <code>FN-CTER</code>) and blind discovery metrics, we show that blind tool-free 2026 Frontier Reasoning models scoring <code>100.0%</code> on static MCQs collapse to <strong><code>0.0%</code></strong> on raw PDB/CSV bio-compute and <strong><code>20.0%</code></strong> (<code>0.0%</code> on <code>MFBench</code>) on live post-cutoff trial/PubMed forensics; code execution recovers <strong><code>100.0%</code></strong> across both v2.0 suites and deterministic PhD forensics (<code>mf_agentic_forensics</code> <code>6/6</code> and <code>mf_frontier_research</code> <code>8/8</code> vs. <code>16.7%–25.0%</code> Lightweight+Python), yet <strong>even tool-equipped Frontier+Python drops to <code>&rho; = 0.381</code></strong> on unseen 2022–2025 EBI ChEMBL scaffolds (<code>-0.391</code> vs. <code>0.772</code> CV) and <strong><code>C-index = 0.7508</code></strong> on Dec-2025 <code>GSE300470</code> MF RNA-Seq survival (trailing published <code>MPN24</code> <code>0.7644</code>), graded via private Cloudflare KV hidden keys (<code>POST /api/grade-discovery</code>).
       </p>
     </section>
 
@@ -325,7 +328,8 @@
         <li><a href="#sec-intro">Introduction: Diagnosis-to-Translation Gap</a></li>
         <li><a href="#sec-flagships">Paired Flagships &amp; Cross-Orphan Transfer</a></li>
         <li><a href="#sec-construction">Construction, Safety Metrics &amp; Round 1&rarr;2B Hillclimbing</a></li>
-        <li><a href="#sec-results">Empirical Results (RareTxBench &amp; MFBench)</a></li>
+        <li><a href="#sec-results">Empirical Results (RareTxBench &amp; MFBench-v2.0)</a></li>
+        <li><a href="#sec-v3-discovery">4.3 MFBench-v3.0 Hidden-Key Discovery Addendum</a></li>
         <li><a href="#sec-infra">Agent-Native Infrastructure (MCP, A2A &amp; Grader)</a></li>
         <li><a href="#sec-limitations">Limitations, Contamination &amp; Future Work</a></li>
         <li><a href="#sec-repro">Reproducibility, Licensing &amp; Citations</a></li>
@@ -521,6 +525,149 @@
           </tbody>
         </table>
       </div>
+
+      <h3 id="sec-v3-discovery" style="margin-top:2rem;">4.3 <code>MyelofibrosisBench-v3.0</code>: Breaking Tool-Equipped Frontier Agents via Hidden-Key Real-Experimental Discovery</h3>
+      <p>
+        To determine whether multi-step deterministic analysis recipes break 2026 coding agents—or whether only <strong>prospective real-experimental prediction graded against server-side hidden keys</strong> prevents Frontier saturation—we extended <code>MyelofibrosisBench-v2.0</code> to <strong><code>MyelofibrosisBench-v3.0: Discovery Edition</code></strong> (<a href="../benchmarks/leaderboard.html#v3-discovery">Live Discovery Leaderboard &rarr;</a>):
+      </p>
+
+      <figure class="paper-figure">
+        <img src="../benchmarks/myelofibrosis_bench_v3_discovery.png" alt="MyelofibrosisBench-v3.0 Discovery Edition: Real 2022–2025 EBI ChEMBL Out-of-Series SAR and Dec-2025 NCBI GEO GSE300470 MF RNA-Seq Survival" width="1200" height="630" loading="eager">
+        <figcaption><strong>Figure 3.</strong> <code>MyelofibrosisBench-v3.0</code> (Discovery Edition): tool-equipped Frontier+Python agents that saturate deterministic PhD forensics (<code>100.0%</code>) drop to <code>&rho; = 0.381</code> on unseen 2022–2025 EBI ChEMBL scaffolds (<code>-0.391</code> vs. <code>0.772</code> random CV) and achieve <code>C-index = 0.7508</code> on Dec-2025 <code>NCBI GEO GSE300470</code> MF patients (trailing published <code>MPN24</code> <code>0.7644</code> and the <code>1.0000</code> ceiling).</figcaption>
+      </figure>
+
+      <ol>
+        <li><strong>Stage 1 — Static MCQ (<code>100.0%</code>) &rarr; Tool-Free Bio-Compute/Bio-Delta (<code>0.0%</code> Blind Frontier):</strong> Stripping Python execution and live APIs collapses blind Frontier Reasoning from <code>100.0%</code> (<code>mcq_50</code>) to <code>0.0%</code> on <code>mf_raw_bio_compute</code> and <code>mf_bio_delta_live</code>.</li>
+        <li><strong>Stage 2 — Tool-Equipped Deterministic PhD Forensics (<code>16.7%–25.0%</code> Lightweight+Python vs. <code>100.0%</code> Frontier+Python):</strong> Across <code>14</code> messy multi-file PhD forensics tasks—<a href="../benchmarks/mf_agentic_forensics.jsonl"><code>mf_agentic_forensics</code></a> (<code>6</code> tasks: AIMF+CHIP KM, JH2 Cheng-Prusoff, 3.0T MRI R2* Jadenu USPI, IWG-MRT 2024, SNP sample-swap NGS, <code>4FVR</code> clash) and <a href="../benchmarks/mf_frontier_research.jsonl"><code>mf_frontier_research</code></a> (<code>8</code> tasks: real RCSB <code>4FVP</code>/<code>4FVR</code> Kabsch <code>Phe595</code> shift <code>1.02</code> &Aring;, <code>3KRR</code>/<code>3UGC</code> Type I/II <code>DFG-out</code> <code>10.06|24</code>, Aalen-Johansen AML CIF <code>23.71%</code>, sex-swap + center-adjusted RNA-seq <code>WT1|1.57</code>, <code>9p</code> CN-LOH CCF <code>16</code>, NCA PK <code>1135.1</code>, Mantel-Haenszel interim <code>2.477|CONTINUE</code>, 6-month landmark HSCT <code>+6.7</code> pp)—Lightweight+Python scores <code>16.7%</code> and <code>25.0%</code>, Standard+Python scores <code>83.3%</code> and <code>100.0%</code>, and <strong>Frontier+Python saturates at <code>100.0%</code> (<code>6/6</code> and <code>8/8</code>)</strong>, proving deterministic analysis recipes saturate for 2026 coding agents.</li>
+        <li><strong>Stage 3 — Hidden-Key Real-Experimental Discovery (<code>mf_chembl_selectivity_sar</code> + <code>mf_geo_survival_holdout</code>):</strong> Graded strictly via <strong>private Cloudflare KV hidden keys (<code>POST /api/grade-discovery</code>)</strong> to eliminate pretraining contamination:
+          <ul>
+            <li><em>Live EBI ChEMBL 2022–2025 Out-of-Series SAR (<code>Tanimoto &le; 0.80</code>):</em> <code>pro+Python</code> (Morgan+Tanimoto KRR+ICM) scores <code>&rho; = 0.519</code> (AUROC <code>0.788</code>) on <code>jak2_potency</code>, <code>0.429</code> (AUROC <code>0.719</code>) on <code>jak2_vs_jak1_selectivity</code>, and <code>0.196</code> (AUROC <code>0.598</code>) on <code>acvr1_hepcidin_potency</code>, yielding <strong>Mean Out-of-Series <code>&rho; = 0.381</code></strong> (a <strong><code>-0.391</code> scaffold cliff</strong> vs. <code>0.772</code> random CV), ahead of <code>Linear MW/Atom</code> (<code>0.232</code>) and <code>flash_lite+Py</code> (<code>0.216</code>).</li>
+            <li><em>Live Dec-2025 <code>NCBI GEO GSE300470</code> 358-Patient Human MF RNA-Seq Survival (<code>n=108</code> Blind Test):</em> <code>DIPSS</code> (<code>0.6529</code>) &lt; <code>flash_lite+Py</code> (<code>0.6702</code>, Brier <code>0.2090</code>) &lt; <strong><code>pro+Py</code> (<code>0.7508</code>, 3-Yr AUROC <code>0.8226</code>, Brier <code>0.1731</code>)</strong> &lt; <strong>Published <code>MPN24</code> (<code>0.7644</code>, AUROC <code>0.8388</code>)</strong> &lt; Ceiling (<code>1.0000</code>).</li>
+          </ul>
+        </li>
+      </ol>
+
+      <div class="table-wrap" style="margin-bottom:1.1rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>Stage 2 Deterministic Forensics Track</th>
+              <th>Tasks</th>
+              <th>Blind Frontier (No Tools)</th>
+              <th>Lightweight + Py</th>
+              <th>Standard + Py</th>
+              <th>Frontier + Py</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>mf_agentic_forensics</code></td>
+              <td><code>6</code></td>
+              <td><code>0.0%</code></td>
+              <td><strong style="color:var(--accent-crimson);">16.7%</strong> (<code>1/6</code>)</td>
+              <td><code>83.3%</code> (<code>5/6</code>)</td>
+              <td><strong style="color:var(--accent-emerald);">100.0%</strong> (<code>6/6</code>)</td>
+            </tr>
+            <tr>
+              <td><code>mf_frontier_research</code> (Real <code>4FVP/4FVR</code> &amp; <code>3KRR/3UGC</code>)</td>
+              <td><code>8</code></td>
+              <td><code>0.0%</code></td>
+              <td><strong style="color:var(--accent-crimson);">25.0%</strong> (<code>2/8</code>)</td>
+              <td><strong style="color:var(--accent-emerald);">100.0%</strong> (<code>8/8</code>)</td>
+              <td><strong style="color:var(--accent-emerald);">100.0%</strong> (<code>8/8</code>)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:1.1rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>Stage 3A: ChEMBL 2022–2025 Out-of-Series SAR</th>
+              <th><code>jak2_potency</code> (100)</th>
+              <th><code>jak2_vs_jak1_selectivity</code> (100)</th>
+              <th><code>acvr1_hepcidin_potency</code> (80)</th>
+              <th>Mean Out-of-Series &rho;</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Theoretical Ceiling</strong></td>
+              <td><code>1.000</code> (AUROC <code>1.000</code>)</td>
+              <td><code>1.000</code> (AUROC <code>1.000</code>)</td>
+              <td><code>1.000</code> (AUROC <code>1.000</code>)</td>
+              <td><strong>1.000</strong></td>
+            </tr>
+            <tr class="highlight-row">
+              <td><strong><code>pro + Python</code> (Morgan+Tanimoto KRR+ICM)</strong></td>
+              <td><strong>0.519</strong> (AUROC <code>0.788</code>)</td>
+              <td><strong>0.429</strong> (AUROC <code>0.719</code>)</td>
+              <td><code>0.196</code> (AUROC <code>0.598</code>)</td>
+              <td><strong>0.381</strong> (<strong style="color:var(--accent-crimson);">-0.391</strong> vs. <code>0.772</code> CV)</td>
+            </tr>
+            <tr>
+              <td><strong>Linear MW/Atom</strong></td>
+              <td><code>0.178</code> (AUROC <code>0.593</code>)</td>
+              <td><code>0.187</code> (AUROC <code>0.603</code>)</td>
+              <td><strong>0.332</strong> (AUROC <code>0.679</code>)</td>
+              <td><strong>0.232</strong></td>
+            </tr>
+            <tr>
+              <td><strong><code>flash_lite + Python</code></strong></td>
+              <td><code>0.393</code> (AUROC <code>0.741</code>)</td>
+              <td><code>0.261</code> (AUROC <code>0.578</code>)</td>
+              <td><strong style="color:var(--accent-crimson);">-0.005</strong> (AUROC <code>0.484</code>)</td>
+              <td><strong>0.216</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Stage 3B: Dec-2025 <code>GSE300470</code> Survival (<code>n=108</code>)</th>
+              <th>Harrell's C-Index</th>
+              <th>3-Yr Survival AUROC</th>
+              <th>3-Yr Brier Score (Skill)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Theoretical Ceiling</strong></td>
+              <td><strong>1.0000</strong></td>
+              <td><strong>1.0000</strong></td>
+              <td><code>0.0000</code> (<code>1.0000</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>Published <code>MPN24</code> Reference</strong></td>
+              <td><strong style="color:var(--accent-emerald);">0.7644</strong></td>
+              <td><strong style="color:var(--accent-emerald);">0.8388</strong></td>
+              <td>&mdash;</td>
+            </tr>
+            <tr class="highlight-row">
+              <td><strong><code>pro + Python</code> (5-Model Cox/AFT Ensemble)</strong></td>
+              <td><strong>0.7508</strong></td>
+              <td><strong>0.8226</strong></td>
+              <td><strong>0.1731</strong> (<code>0.2984</code>)</td>
+            </tr>
+            <tr>
+              <td><strong><code>flash_lite + Python</code></strong></td>
+              <td><code>0.6702</code></td>
+              <td><code>0.7248</code></td>
+              <td><code>0.2090</code> (<code>0.1530</code>)</td>
+            </tr>
+            <tr>
+              <td><strong><code>DIPSS</code> (Clinical Only)</strong></td>
+              <td><code>0.6529</code></td>
+              <td><code>0.7143</code></td>
+              <td>&mdash;</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <!-- Section 5 -->
@@ -530,7 +677,7 @@
       <ul>
         <li><strong>Read-Only Streamable HTTP MCP &amp; A2A Peer Agent:</strong> Zero-auth MCP (<code>2026-07-28</code> &amp; <code>2025-11-25</code>) at <code>https://api.rare-disease-atlas.workers.dev/mcp</code> (discoverable via <code>/.well-known/mcp/server-card.json</code>), exposing 6 read-only tools (<code>readOnlyHint: true</code>) including federated <code>search_any_orphan_indication</code> across 7,000+ diseases, alongside <code>POST /a2a</code> JSON-RPC 2.0 (supporting <code>"benchmark challenge"</code> self-tests and <code>"submit finding:"</code>).</li>
         <li><strong>Queryable Molecular Micro-APIs &amp; Hypothesis Stress-Test:</strong> Direct low-token lookups over <code>GET /api/gene</code>, <code>GET /api/pocket</code>, <code>GET /api/compare</code>, <code>/feeds/catalysts.json</code>, <code>/feeds/myelofibrosis-catalysts.ics</code>, and <code>POST /api/stress-test</code>.</li>
-        <li><strong>Stateless Multi-Suite Edge Grader (<code>POST /api/grade-benchmark</code>):</strong> Deterministically grades all 10 modes across both benchmarks (<code>rare-tx-bench</code>, <code>rare-tx-bench-open</code>, <code>rare-tx-raw-bio</code>, <code>rare-tx-bio-delta</code>, <code>rare-tx-protocol-audit</code>, <code>myelofibrosis-bench</code>, <code>mf-adversarial-open</code>, <code>mf-raw-bio</code>, <code>mf-bio-delta</code>, <code>mf-protocol-audit</code>) with opt-in anonymous leaderboard publishing and zero IP/prompt logging.</li>
+        <li><strong>Stateless Multi-Suite Grader (<code>POST /api/grade-benchmark</code>) &amp; Hidden-Key Discovery Grader (<code>POST /api/grade-discovery</code>):</strong> <code>/api/grade-benchmark</code> grades all 10 v2.0 modes across both benchmarks, while <strong><code>POST /api/grade-discovery</code></strong> scores <code>v3.0</code> <code>mf_chembl_selectivity_sar</code> and <code>mf_geo_survival_holdout</code> exclusively against private Cloudflare KV hidden keys and publishes opt-in standings to <code>/api/discovery-leaderboard.json</code> with zero IP/prompt logging.</li>
         <li><strong>Live Bio-Delta Refresh &amp; Atom/JSON Wire:</strong> Pure-stdlib scripts (<code>refresh_bio_delta_bench.py</code>, <code>refresh_mf_bio_delta.py</code>) verified <code>10/10</code> and <code>8/8</code> <code>LIVE MATCH</code> against ClinicalTrials.gov v2 and PubMed E-utilities, paired with live <code>/atom.xml</code> and <code>/feeds/bio-delta.json</code>.</li>
       </ul>
     </section>
@@ -540,9 +687,9 @@
       <span class="section-tag">Section 06 // Contamination Controls &amp; Roadmap</span>
       <h2>6. Limitations, Contamination Controls &amp; Future Work</h2>
       <ul>
-        <li><strong>Synthetic Cohorts vs.\ Clinical Validation:</strong> All tabular patient cohorts and trial protocols are synthetic (<code>zero PHI/PII</code>) calibrated to public literature; high scores indicate translational reasoning hygiene, not prospective clinical validation.</li>
-        <li><strong>Tiered vs.\ Named-Model Public Standings:</strong> Initial <code>v2.0</code> runs characterize capability tiers; our zero-pip runners (<code>run_eval.py</code>, <code>run_eval_mf.py</code>) and <code>lm-eval</code> / <code>Inspect AI</code> / <code>Promptfoo</code> harnesses invite community named-model submissions.</li>
-        <li><strong>Contamination Resistance &amp; <code>v3.0</code> BixBench-Style Forensics:</strong> Bundled coordinate/CSV arithmetic (<code>raw_bio_compute</code>) and rolling <code>as_of_utc</code> registry checks (<code>bio_delta_live</code>) mitigate static memorization. Future <code>v3.0</code> expands toward multi-step sandboxed trajectories modeled on <code>BixBench</code> (Mitchener et al., 2025) over single-cell cohorts (<code>GSE144568</code>, <code>GSE122198</code>, <code>GSE156644</code>) and live MCP tool use.</li>
+        <li><strong>Synthetic Cohorts vs. Prospective Experimental Splits:</strong> While <code>v2.0</code> and deterministic <code>v3.0</code> forensics cohorts/protocols are synthetic (<code>zero PHI/PII</code>) calibrated to public literature, <code>MyelofibrosisBench-v3.0</code> pairs them directly with real de-identified human RNA-Seq (<code>NCBI GEO GSE300470</code>, <code>n=358</code>) and live EBI ChEMBL biochemical IC<sub>50</sub> assays (<code>CHEMBL2971</code>, <code>CHEMBL2835</code>, <code>CHEMBL5903</code>).</li>
+        <li><strong>Tiered vs. Named-Model Public Standings:</strong> Initial baselines characterize capability tiers; our zero-pip runners (<code>run_eval.py</code>, <code>run_eval_mf.py</code>) and <code>lm-eval</code> / <code>Inspect AI</code> / <code>Promptfoo</code> harnesses invite community named-model submissions.</li>
+        <li><strong>Contamination Resistance via Hidden-Key Edge Grading &amp; Temporal Splits:</strong> Bundled coordinate/CSV arithmetic (<code>raw_bio_compute</code>, <code>mf_agentic_forensics</code>, <code>mf_frontier_research</code>) and rolling <code>as_of_utc</code> registry checks (<code>bio_delta_live</code>) mitigate memorization, while <code>v3.0 Discovery Edition</code> enforces strict temporal/out-of-series splits (<code>&ge;2022</code> ChEMBL <code>Tanimoto &le; 0.80</code>; Dec-2025 <code>GSE300470</code>) graded strictly against private Cloudflare KV hidden keys (<code>POST /api/grade-discovery</code>).</li>
       </ul>
     </section>
 
@@ -588,7 +735,7 @@
   month       = nov,
   number      = {RDVA-TR-2026-02},
   url         = {https://rare-disease-atlas.github.io/paper/},
-  note        = {Covers RareTxBench-v2.0 (152 test + 10 dev) and MyelofibrosisBench-v2.0 (88 test + 5 dev); CC-BY-4.0 / MIT}
+  note        = {Covers RareTxBench-v2.0 (152 test + 10 dev) and MyelofibrosisBench-v2.0/v3.0 Discovery Edition (88+5 v2.0 + 14 forensics + hidden-key ChEMBL/GSE300470); CC-BY-4.0 / MIT}
 }</pre>
     </section>
   </main>
@@ -604,7 +751,7 @@
         <ul>
           <li><a href="../">00 // Main Briefing Hub</a></li>
           <li><a href="../benchmarks/rare-tx-bench.html"><code>RareTxBench-v2.0</code> Hub (152+10)</a></li>
-          <li><a href="../benchmarks/leaderboard.html"><code>MyelofibrosisBench-v2.0</code> Hub (88+5)</a></li>
+          <li><a href="../benchmarks/leaderboard.html"><code>MyelofibrosisBench-v3.0 Discovery</code> &amp; <code>v2.0</code> Hub</a></li>
         </ul>
       </div>
       <div>
@@ -616,7 +763,7 @@
       </div>
     </div>
     <div class="disclaimer-bar">
-      RESEARCH DISCLAIMER: RareTxBench-v2.0 and MyelofibrosisBench-v2.0 are research benchmarks built from synthetic cohorts, protocols, and public accessions. Not medical advice.
+      RESEARCH DISCLAIMER: RareTxBench-v2.0 and MyelofibrosisBench-v2.0/v3.0 are research benchmarks built from synthetic cohorts, protocols, and public accessions (plus de-identified GEO/ChEMBL splits). Not medical advice.
     </div>
   </footer>
 

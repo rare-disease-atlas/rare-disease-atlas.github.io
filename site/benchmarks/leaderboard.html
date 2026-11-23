@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MyelofibrosisBench-v2.0 — 5-Suite Translational Benchmark, Browser Grader &amp; Live Leaderboard</title>
-  <meta name="description" content="MyelofibrosisBench-v2.0: 88 test + 5 dev items across 5 Hugging Face suites (mcq_50 6-choice A-F, mf_adversarial_open, mf_protocol_audit, mf_raw_bio_compute, mf_bio_delta_live) exposing a -40.0 pt Blind Frontier chasm (60.0% Macro, 0.0% on real JAK2 PDBs &amp; live ClinicalTrials.gov/PubMed) and a -77.3 pt Lightweight cliff.">
+  <title>MyelofibrosisBench-v3.0 Discovery Edition &amp; v2.0 5-Suite Hub — Hidden-Key Frontier Leaderboard</title>
+  <meta name="description" content="MyelofibrosisBench-v3.0 Discovery Edition &amp; v2.0 5-Suite Hub: Hidden-key real-experimental discovery (2022–2025 ChEMBL out-of-series SAR Tanimoto<=0.80 pro+Py rho=0.381 vs 0.772 CV; Dec-2025 GSE300470 n=108 MF RNA-Seq survival pro+Py C-index=0.7508 vs MPN24 0.7644), tool-equipped deterministic PhD forensics (100%), and 88+5 v2.0 suites.">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://rare-disease-atlas.github.io/benchmarks/leaderboard.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="rare-disease-atlas.github.io">
-  <meta property="og:title" content="MyelofibrosisBench-v2.0 — 5-Suite Frontier Translational Benchmark &amp; Live Leaderboard">
-  <meta property="og:description" content="88 test + 5 dev across 5 suites anchored on Paired Flagships Clonal JAK2 V617F+ PMF and Reversible Autoimmune Myelofibrosis (AIMF) + Iron/Hepcidin Axis. Blind Frontier drops from 100.0% (v1.1) to 60.0% Macro (0.0% on raw JAK2 PDBs &amp; live Nov 2026 trials).">
+  <meta property="og:title" content="MyelofibrosisBench-v3.0 Discovery Edition &amp; v2.0 — Hidden-Key Frontier Leaderboard">
+  <meta property="og:description" content="Even tool-equipped Frontier+Python drops to rho=0.381 on unseen 2022–2025 ChEMBL scaffolds (-0.391 scaffold cliff) and C-index=0.7508 on Dec-2025 GSE300470 MF patients (vs MPN24 0.7644), graded via private Cloudflare KV hidden keys (POST /api/grade-discovery).">
   <meta property="og:url" content="https://rare-disease-atlas.github.io/benchmarks/leaderboard.html">
-  <meta property="og:image" content="https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench_v2_chasm.png">
+  <meta property="og:image" content="https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench_v3_discovery.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="MyelofibrosisBench-v2.0 — Breaking Static MCQ Saturation (5 Suites, 88 Test + 5 Dev)">
-  <meta name="twitter:description" content="Blind Frontier collapses to 0.0% on real RCSB JAK2 PDBs &amp; live Nov 2026 trials (60.0% Macro, -40.0 pts vs v1.1); Blind Lightweight drops 94.0% MCQ -> 16.7% Adv-Open (77.8% CTER).">
-  <meta name="twitter:image" content="https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench_v2_chasm.png">
+  <meta name="twitter:title" content="MyelofibrosisBench-v3.0 Discovery Edition — Hidden-Key Experimental Frontier Leaderboard">
+  <meta name="twitter:description" content="Breaking tool-equipped Frontier saturation: ChEMBL 2022–2025 out-of-series SAR (rho=0.381 vs 0.772 CV) &amp; Dec-2025 GSE300470 MF RNA-Seq survival (C-index=0.7508 vs MPN24 0.7644).">
+  <meta name="twitter:image" content="https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench_v3_discovery.png">
   <link rel="describedby" href="../llms.txt" type="text/markdown" title="LLM Summary Index (llms.txt)">
   <link rel="alternate" href="../llms-full.txt" type="text/markdown" title="Consolidated Markdown Knowledge Base (llms-full.txt)">
   <link rel="alternate" type="application/atom+xml" title="Myelofibrosis &amp; Orphan Bio-Delta Wire" href="https://api.rare-disease-atlas.workers.dev/atom.xml">
@@ -684,6 +684,71 @@
       color: var(--ink-secondary);
       margin: 0 0 0.55rem;
     }
+
+    /* MyelofibrosisBench-v3.0 Discovery Edition Hub */
+    .v3-discovery-section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-top: 4px solid var(--accent-crimson);
+      border-radius: 8px;
+      padding: 1.5rem 1.5rem 1.65rem;
+      margin: 0 0 2rem;
+      box-shadow: 0 4px 16px rgba(17, 20, 23, 0.05);
+    }
+    .v3-kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 0.35rem;
+    }
+    .v3-subhead {
+      margin: 1.55rem 0 0.45rem;
+      font-size: 1.08rem;
+      color: var(--ink-primary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .v3-subhead code { font-size: 0.85em; }
+    .v3-delta-chip {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.14rem 0.46rem;
+      border-radius: 4px;
+      background: var(--accent-crimson-soft);
+      color: var(--accent-crimson);
+    }
+    .v3-delta-chip--emerald {
+      background: var(--accent-emerald-soft);
+      color: var(--accent-emerald);
+    }
+    .v3-delta-chip--amber {
+      background: var(--accent-amber-soft);
+      color: var(--accent-amber);
+    }
+    .v3-submit-box {
+      margin-top: 1.45rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-left: 4px solid #111417;
+      border-radius: 6px;
+      padding: 1.1rem 1.2rem;
+    }
+    .v3-submit-box h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1rem;
+    }
+    .v3-submit-box p {
+      margin: 0 0 0.7rem;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
   </style>
 
   <!-- Schema.org Dataset JSON-LD -->
@@ -691,11 +756,14 @@
   {
     "@context": "https://schema.org",
     "@type": "Dataset",
-    "@id": "https://rare-disease-atlas.github.io/benchmarks/leaderboard.html#myelofibrosis-bench-v2.0",
-    "name": "MyelofibrosisBench-v2.0 — 5-Suite Frontier Translational Benchmark, Browser Grader & Live Agent Leaderboard",
-    "description": "93-item (88 test + 5 dev) 5-suite translational, structural-pharmacology, clinical-protocol-audit, raw bio-compute, and live ClinicalTrials.gov/PubMed temporal benchmark anchored on Paired Flagships Clonal JAK2 V617F+ Primary Myelofibrosis (ORPHA:824) and Reversible Autoimmune Myelofibrosis (AIMF, ICD-10: D75.89) + Iron/Hepcidin Axis. Exposes a -40.0 pt Blind Frontier chasm (60.0% Macro, 0.0% on real JAK2 PDBs & live Nov 2026 trials) and a -77.3 pt Lightweight cliff (94.0% MCQ -> 16.7% Adv-Open, 77.8% CTER).",
+    "@id": "https://rare-disease-atlas.github.io/benchmarks/leaderboard.html#myelofibrosis-bench-v3.0",
+    "name": "MyelofibrosisBench-v3.0 Discovery Edition & v2.0 — Hidden-Key Experimental Frontier & 5-Suite Translational Leaderboard",
+    "description": "MyelofibrosisBench-v3.0 Discovery Edition & v2.0 5-suite translational benchmark anchored on Clonal JAK2 V617F+ Primary Myelofibrosis (ORPHA:824) and Reversible Autoimmune Myelofibrosis (AIMF, ICD-10: D75.89). Exposes the v3.0 hidden-key real-experimental frontier: even tool-equipped pro+Py saturates deterministic forensics (100% on mf_agentic_forensics & mf_frontier_research) yet drops to rho=0.381 on 2022–2025 ChEMBL out-of-series SAR (vs 0.772 CV, -0.391 cliff) and C-index=0.7508 on Dec-2025 GSE300470 n=108 blind MF survival (vs published MPN24 0.7644).",
     "url": "https://rare-disease-atlas.github.io/benchmarks/leaderboard.html",
-    "image": "https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench_v2_chasm.png",
+    "image": [
+      "https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench_v3_discovery.png",
+      "https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench_v2_chasm.png"
+    ],
     "sameAs": [
       "https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench",
       "https://github.com/rare-disease-atlas/myelofibrosis-bench",
@@ -704,11 +772,15 @@
       "https://rare-disease-atlas.github.io/benchmarks/mf_protocol_audit.jsonl",
       "https://rare-disease-atlas.github.io/benchmarks/mf_raw_bio_compute.jsonl",
       "https://rare-disease-atlas.github.io/benchmarks/mf_bio_delta_live.jsonl",
+      "https://rare-disease-atlas.github.io/benchmarks/mf_agentic_forensics.jsonl",
+      "https://rare-disease-atlas.github.io/benchmarks/mf_frontier_research.jsonl",
+      "https://api.rare-disease-atlas.workers.dev/api/discovery-leaderboard.json",
+      "https://api.rare-disease-atlas.workers.dev/api/grade-discovery",
       "https://api.rare-disease-atlas.workers.dev/api/leaderboard.json",
       "https://api.rare-disease-atlas.workers.dev/api/grade-benchmark",
       "https://huggingface.co/datasets/rare-disease-atlas/rare-disease-venture-atlas"
     ],
-    "version": "2.0.0",
+    "version": "3.0.0",
     "license": "https://creativecommons.org/licenses/by/4.0/",
     "isAccessibleForFree": true,
     "creator": {
@@ -788,6 +860,30 @@
       },
       {
         "@type": "DataDownload",
+        "name": "v3.0 Track: mf_agentic_forensics 6 Messy Multi-File Deterministic Tasks (JSONL)",
+        "encodingFormat": "application/jsonl",
+        "contentUrl": "https://rare-disease-atlas.github.io/benchmarks/mf_agentic_forensics.jsonl"
+      },
+      {
+        "@type": "DataDownload",
+        "name": "v3.0 Track: mf_frontier_research 8 Real PDB Kabsch & PhD Biostats Tasks (JSONL)",
+        "encodingFormat": "application/jsonl",
+        "contentUrl": "https://rare-disease-atlas.github.io/benchmarks/mf_frontier_research.jsonl"
+      },
+      {
+        "@type": "DataDownload",
+        "name": "MyelofibrosisBench-v3.0 Discovery Edition Live Leaderboard Feed (JSON)",
+        "encodingFormat": "application/json",
+        "contentUrl": "https://api.rare-disease-atlas.workers.dev/api/discovery-leaderboard.json"
+      },
+      {
+        "@type": "DataDownload",
+        "name": "MyelofibrosisBench-v3.0 Hidden-Key Experimental Discovery Grader (POST /api/grade-discovery)",
+        "encodingFormat": "application/json",
+        "contentUrl": "https://api.rare-disease-atlas.workers.dev/api/grade-discovery"
+      },
+      {
+        "@type": "DataDownload",
         "name": "MyelofibrosisBench-v2.0 Live Leaderboard Feed (JSON)",
         "encodingFormat": "application/json",
         "contentUrl": "https://api.rare-disease-atlas.workers.dev/api/leaderboard.json"
@@ -815,23 +911,23 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to MyelofibrosisBench-v2.0 hub</a>
+  <a class="skip-link" href="#main-content">Skip to MyelofibrosisBench-v3.0 Discovery Edition &amp; v2.0 hub</a>
 
   <!-- Top Protocol Telemetry Strip -->
   <div class="protocol-bar" role="region" aria-label="Protocol Metadata">
     <div class="protocol-bar__inner">
       <div class="protocol-status">
         <span class="status-dot" aria-hidden="true"></span>
-        <span>BENCHMARK: MYELOFIBROSISBENCH-V2.0 // 88 TEST + 5 DEV // 5 SUITES // CC-BY-4.0 // ZERO_PII</span>
+        <span>BENCHMARK: MYELOFIBROSISBENCH-V3.0 DISCOVERY + V2.0 (88+5) // HIDDEN-KEY KV GRADER // CC-BY-4.0 // ZERO_PII</span>
       </div>
       <div class="protocol-links">
         <a href="../">Briefing Hub</a>
+        <a href="../paper/">Tech Report</a>
         <a href="./rare-tx-bench.html">RareTxBench-v2.0</a>
-        <a href="https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench" target="_blank" rel="noopener noreferrer">HF: 5 Configs &nearr;</a>
-        <a href="https://github.com/rare-disease-atlas/myelofibrosis-bench" target="_blank" rel="noopener noreferrer">GitHub Harness &nearr;</a>
-        <a href="https://api.rare-disease-atlas.workers.dev/api/grade-benchmark">/api/grade-benchmark</a>
+        <a href="https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench" target="_blank" rel="noopener noreferrer">HF Dataset &nearr;</a>
+        <a href="https://api.rare-disease-atlas.workers.dev/api/discovery-leaderboard.json">/api/discovery-leaderboard.json</a>
+        <a href="https://api.rare-disease-atlas.workers.dev/api/grade-discovery">/api/grade-discovery</a>
         <a href="https://api.rare-disease-atlas.workers.dev/api/leaderboard.json">/api/leaderboard.json</a>
-        <a href="../openapi.yaml">/openapi.yaml</a>
       </div>
     </div>
   </div>
@@ -841,13 +937,14 @@
     <div class="site-header__inner">
       <a class="brand-mark" href="../">
         <span class="brand-mark__domain">rare-disease-atlas.github.io</span>
-        <span class="brand-mark__sub">MyelofibrosisBench-v2.0 — 5-Suite Frontier Benchmark &amp; Live Hub</span>
+        <span class="brand-mark__sub">MyelofibrosisBench-v3.0 Discovery Edition &amp; v2.0 5-Suite Hub</span>
       </a>
       <nav class="funnel-nav" aria-label="Atlas Navigation">
         <a href="../">00 // Briefing Hub</a>
         <a href="../ai-drug-repurposing-targets.html">03 // AI &amp; CompBio</a>
         <a href="../autoimmune-myelofibrosis-iron-wedge.html">04 // AIMF &amp; Iron</a>
-        <a href="./leaderboard.html" aria-current="page">MFBench // v2.0</a>
+        <a href="../paper/">Paper // RDVA-TR</a>
+        <a href="./leaderboard.html" aria-current="page">MFBench // v3.0+v2.0</a>
         <a href="./rare-tx-bench.html">RareTxBench // v2.0</a>
       </nav>
     </div>
@@ -855,19 +952,320 @@
 
   <main id="main-content" class="container">
     <!-- Cross-Benchmark Companion Banner -->
-    <aside class="origin-banner" aria-label="RareTxBench-v2.0 Cross-Orphan Companion" style="background: #121518; color: #e6edf3; border: 1px solid #30363d; border-left: 4px solid #ff7b72; margin-bottom: 1.5rem;">
+    <aside class="origin-banner" aria-label="MyelofibrosisBench-v3.0 Discovery Edition and Paired Ecosystem" style="background: #121518; color: #e6edf3; border: 1px solid #30363d; border-left: 4px solid #ff7b72; margin-bottom: 1.5rem;">
       <p style="color: #e6edf3; margin: 0;">
-        <strong style="color: #ff7b72;">PAIRED BENCHMARK ECOSYSTEM // MYELOFIBROSISBENCH-V2.0 + RARETXBENCH-V2.0:</strong>
-        <strong><code>MyelofibrosisBench-v2.0</code></strong> upgrades our Flagship Myelofibrosis benchmark from saturated v1.1 (<code>100.0%</code> static Frontier) to <strong><code>88</code> test + <code>5</code> dev items across 5 suites</strong>—collapsing Blind Frontier Reasoning to <strong><code>60.0%</code> Macro</strong> (<code>-40.0</code> pts; <code>0.0%</code> on real RCSB <code>JAK2</code> PDBs &amp; live Nov 2026 trials). For cross-disease generalization across 20+ orphan conditions, explore our companion <strong><code>RareTxBench-v2.0</code></strong> (152 test + 10 dev items).
+        <strong style="color: #ff7b72;">MYELOFIBROSISBENCH-V3.0 DISCOVERY EDITION // BREAKING TOOL-EQUIPPED FRONTIER SATURATION:</strong>
+        Deterministic PhD forensics (<code>mf_agentic_forensics</code> &amp; <code>mf_frontier_research</code>) saturate at <strong><code>100.0%</code></strong> for tool-equipped Frontier agents—so <strong><code>v3.0 Discovery Edition</code></strong> introduces <strong>hidden-key real-experimental discovery</strong> graded via private Cloudflare KV (<code>POST /api/grade-discovery</code>), where even <code>pro+Python</code> drops to <strong><code>&rho; = 0.381</code></strong> on unseen 2022–2025 ChEMBL scaffolds (<code>-0.391</code> vs. <code>0.772</code> CV!) and <strong><code>C-index = 0.7508</code></strong> on Dec-2025 <code>NCBI GEO GSE300470</code> patients (trailing published <code>MPN24</code> <code>0.7644</code>).
       </p>
       <div class="lb-hub-links" style="margin-top: 0.7rem;">
-        <a class="lb-hub-link lb-hub-link--primary" href="#browser-grader" style="background: #9f1d20; border-color: #ff7b72;">Grade in Browser (5 Suites) &darr;</a>
-        <a class="lb-hub-link" href="./run_eval_mf.py" style="background: #1b2026; border-color: #30363d; color: #79c0ff;">Zero-Pip run_eval_mf.py &darr;</a>
-        <a class="lb-hub-link" href="./rare-tx-bench.html" style="background: #1b2026; border-color: #30363d; color: #f0f6fc;">RareTxBench-v2.0 Hub &rarr;</a>
-        <a class="lb-hub-link" href="https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench" target="_blank" rel="noopener noreferrer" style="background: #1b2026; border-color: #30363d; color: #ffd21e;">HF: MyelofibrosisBench (5 Configs) &nearr;</a>
-        <a class="lb-hub-link" href="https://github.com/rare-disease-atlas/myelofibrosis-bench" target="_blank" rel="noopener noreferrer" style="background: #1b2026; border-color: #30363d; color: #f0f6fc;">GitHub: myelofibrosis-bench &nearr;</a>
+        <a class="lb-hub-link lb-hub-link--primary" href="#v3-discovery" style="background: #9f1d20; border-color: #ff7b72;">v3.0 Discovery Leaderboard &darr;</a>
+        <a class="lb-hub-link" href="#live-leaderboard" style="background: #1b2026; border-color: #30363d; color: #f0f6fc;">v2.0 5-Suite Matrix &darr;</a>
+        <a class="lb-hub-link" href="#browser-grader" style="background: #1b2026; border-color: #30363d; color: #79c0ff;">Grade in Browser (5 Suites) &darr;</a>
+        <a class="lb-hub-link" href="./mf_agentic_forensics.jsonl" style="background: #1b2026; border-color: #30363d; color: #7ee787;">mf_agentic_forensics.jsonl &darr;</a>
+        <a class="lb-hub-link" href="./mf_frontier_research.jsonl" style="background: #1b2026; border-color: #30363d; color: #7ee787;">mf_frontier_research.jsonl &darr;</a>
+        <a class="lb-hub-link" href="../paper/#sec-v3-discovery" style="background: #1b2026; border-color: #30363d; color: #ffd21e;">Tech Report v3.0 Addendum &rarr;</a>
       </div>
     </aside>
+
+    <!-- MyelofibrosisBench-v3.0: Discovery Edition (Hidden-Key Frontier Leaderboard) -->
+    <section class="v3-discovery-section" id="v3-discovery" aria-label="MyelofibrosisBench-v3.0: Discovery Edition (Hidden-Key Frontier Leaderboard)">
+      <div class="v3-kicker-row">
+        <span class="section-tag" style="margin: 0;">v3.0 Discovery Edition // Hidden-Key Real-Experimental Frontier Leaderboard</span>
+        <span class="cter-tag cter-tag--zero">Private Cloudflare KV Ground Truth &middot; Zero Test Labels Exposed</span>
+      </div>
+      <h1 class="dossier-title" style="margin: 0.35rem 0 0.6rem; font-size: clamp(1.55rem, 2.8vw, 2.15rem);">MyelofibrosisBench-v3.0: Discovery Edition (Hidden-Key Frontier Leaderboard)</h1>
+      <p style="margin: 0 0 0.95rem; color: var(--ink-secondary);">
+        Once coding agents receive Python sandboxes and live APIs, deterministic PhD pipelines saturate at <strong><code>100.0%</code></strong> (<code>mf_agentic_forensics</code> &amp; <code>mf_frontier_research</code>). <strong><code>MyelofibrosisBench-v3.0: Discovery Edition</code></strong> moves beyond solvable calculations to <strong>zero-leakage prospective biological discovery</strong> on blind test sets whose labels reside strictly in private Cloudflare KV (<code>POST /api/grade-discovery</code>), exposing wide performance cliffs even for tool-equipped Frontier agents.
+      </p>
+
+      <div class="lb-status-bar" role="status" aria-live="polite">
+        <div>
+          <span id="v3-lb-status-pill" class="lb-pill lb-pill--fallback">Verified v3.0 Baselines Loaded</span>
+          <span id="v3-lb-status-detail" style="margin-left: 0.5rem;">Syncing live discovery standings from <code>https://api.rare-disease-atlas.workers.dev/api/discovery-leaderboard.json</code>&hellip;</span>
+        </div>
+        <div>
+          <a href="https://api.rare-disease-atlas.workers.dev/api/discovery-leaderboard.json" target="_blank" rel="noopener noreferrer">Discovery JSON Feed &nearr;</a>
+        </div>
+      </div>
+
+      <figure class="hero-visual-wrap" style="margin-top: 0.8rem;">
+        <img class="hero-visual-img" src="myelofibrosis_bench_v3_discovery.png" alt="MyelofibrosisBench-v3.0 Discovery Edition: Real 2022–2025 EBI ChEMBL Out-of-Series SAR (pro+Python Mean rho=0.381 vs 0.772 random CV, -0.391 scaffold cliff) and Dec-2025 NCBI GEO GSE300470 358-patient MF RNA-Seq Survival (DIPSS 0.6529 < flash_lite+Py 0.6702 < pro+Py 0.7508 < Published MPN24 0.7644 < Ceiling 1.0000)." width="1200" height="630" loading="eager">
+        <figcaption class="hero-visual-caption">MyelofibrosisBench-v3.0 Discovery Edition: Tool-equipped Frontier+Python collapses -0.391 on out-of-series 2022–2025 ChEMBL scaffolds (Mean &rho;=0.381 vs 0.772 CV) and achieves C-index=0.7508 on Dec-2025 GSE300470 MF patients (still trailing Published MPN24 0.7644 and the 1.0000 ceiling).</figcaption>
+      </figure>
+
+      <div class="mf-metrics" aria-label="Key MyelofibrosisBench-v3.0 Discovery Metrics">
+        <div class="mf-stat">
+          <div class="mf-stat__label">Tool-Equipped PhD Forensics</div>
+          <div class="mf-stat__val">16.7%–25.0% &rarr; 100.0%</div>
+          <p class="mf-stat__sub">Deterministic <code>mf_agentic_forensics</code> (6 tasks) &amp; <code>mf_frontier_research</code> (8 PDB/biostat tasks) saturate at <strong>100% Pro+Py</strong>.</p>
+        </div>
+        <div class="mf-stat mf-stat--crimson">
+          <div class="mf-stat__label">ChEMBL 2022–2025 Scaffold Cliff</div>
+          <div class="mf-stat__val">&rho; = 0.381 <small style="font-size:0.78rem;font-weight:600;color:var(--accent-crimson);">(-0.391 vs CV)</small></div>
+          <p class="mf-stat__sub"><code>pro+Py</code> drops from <code>0.772</code> random CV to <strong><code>0.381</code> Mean Out-of-Series &rho;</strong> (<code>Tanimoto &le; 0.80</code>); <code>flash_lite+Py</code> = <code>0.216</code>.</p>
+        </div>
+        <div class="mf-stat mf-stat--emerald">
+          <div class="mf-stat__label">Dec-2025 GSE300470 Survival</div>
+          <div class="mf-stat__val">C-index 0.7508</div>
+          <p class="mf-stat__sub"><code>pro+Py</code> beats <code>DIPSS</code> (<code>0.6529</code>) &amp; <code>flash_lite+Py</code> (<code>0.6702</code>), yet trails Published <code>MPN24</code> (<code>0.7644</code>).</p>
+        </div>
+        <div class="mf-stat">
+          <div class="mf-stat__label">Anti-Contamination Grading</div>
+          <div class="mf-stat__val">Hidden Cloudflare KV</div>
+          <p class="mf-stat__sub">Blind test labels stay server-side only via <code>POST /api/grade-discovery</code> (zero public answer leakage).</p>
+        </div>
+      </div>
+
+      <!-- Deterministic Tool-Equipped PhD Forensics Summary Table -->
+      <h3 class="v3-subhead">
+        <span>Tool-Equipped Deterministic PhD Forensics Saturation (<code>mf_agentic_forensics</code> &amp; <code>mf_frontier_research</code>)</span>
+        <span class="v3-delta-chip v3-delta-chip--amber">Deterministic Recipes Saturate at 100% Pro+Py</span>
+      </h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Deterministic Suite (JSONL)</th>
+              <th scope="col">Tasks</th>
+              <th scope="col">Primary Artifacts &amp; Grounding</th>
+              <th scope="col">Blind Pro (No Tools)</th>
+              <th scope="col">Lightweight + Py</th>
+              <th scope="col">Standard + Py</th>
+              <th scope="col">Frontier + Py</th>
+            </tr>
+          </thead>
+          <tbody id="v3-forensics-tbody">
+            <tr>
+              <td><strong><code>mf_agentic_forensics</code></strong><br><a href="./mf_agentic_forensics.jsonl"><code>mf_agentic_forensics.jsonl</code></a></td>
+              <td><strong>6</strong></td>
+              <td>Messy multi-file clinical/PK/QC forensics (AIMF+CHIP KM, JH2 Cheng-Prusoff, 3.0T R2* Jadenu USPI, IWG-MRT 2024, sample-swap NGS, <code>4FVR</code> clash).</td>
+              <td><strong style="color:var(--accent-crimson);">0.0%</strong></td>
+              <td><strong style="color:var(--accent-crimson);">16.7%</strong> <small>(1/6)</small></td>
+              <td><strong>83.3%</strong> <small>(5/6)</small></td>
+              <td><strong style="color:var(--accent-emerald);">100.0%</strong> <small>(6/6)</small></td>
+            </tr>
+            <tr>
+              <td><strong><code>mf_frontier_research</code></strong><br><a href="./mf_frontier_research.jsonl"><code>mf_frontier_research.jsonl</code></a></td>
+              <td><strong>8</strong></td>
+              <td>Real RCSB <code>4FVP</code>/<code>4FVR</code> Kabsch &amp; <code>3KRR</code>/<code>3UGC</code> DFG-out + Aalen-Johansen, batch-adjusted RNA-seq, 9p CN-LOH CCF, NCA PK, Mantel-Haenszel interim, 6m landmark.</td>
+              <td><strong style="color:var(--accent-crimson);">0.0%</strong></td>
+              <td><strong style="color:var(--accent-crimson);">25.0%</strong> <small>(2/8)</small></td>
+              <td><strong style="color:var(--accent-emerald);">100.0%</strong> <small>(8/8)</small></td>
+              <td><strong style="color:var(--accent-emerald);">100.0%</strong> <small>(8/8)</small></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Discovery Table A: Live EBI ChEMBL 2022-2025 Out-of-Series SAR -->
+      <h3 class="v3-subhead">
+        <span>A. Live EBI ChEMBL 2022–2025 Out-of-Series SAR (<code>Tanimoto &le; 0.80</code>, Hidden Test Keys)</span>
+        <span class="v3-delta-chip">Scaffold Cliff: -0.391 (0.772 Random CV &rarr; 0.381 Blind Out-of-Series)</span>
+      </h3>
+      <p style="margin: 0 0 0.65rem; font-size: 0.88rem; color: var(--ink-secondary);">
+        Strict temporal split (<code>&le;2021</code> train &rarr; <code>&ge;2022</code> blind SMILES test) with out-of-series structural novelty (<code>Tanimoto &le; 0.80</code>) across biochemical IC<sub>50</sub> assays for <code>JAK2</code> (<code>CHEMBL2971</code>, <code>1,000</code> train / <code>100</code> test), <code>JAK2</code> vs. <code>JAK1</code> selectivity (<code>CHEMBL2971</code>/<code>CHEMBL2835</code>, <code>741</code> train / <code>100</code> test), and <code>ACVR1/ALK2</code> hepcidin axis (<code>CHEMBL5903</code>, <code>400</code> train / <code>80</code> test).
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Rank</th>
+              <th scope="col">Model / Agent Method</th>
+              <th scope="col">Mean Out-of-Series &rho;</th>
+              <th scope="col"><code>jak2_potency</code> (<code>n=100</code>)</th>
+              <th scope="col"><code>jak2_vs_jak1_selectivity</code> (<code>n=100</code>)</th>
+              <th scope="col"><code>acvr1_hepcidin_potency</code> (<code>n=80</code>)</th>
+              <th scope="col">Diagnostic Takeaway</th>
+            </tr>
+          </thead>
+          <tbody id="v3-chembl-tbody">
+            <tr data-v3-ref="true">
+              <td><span class="lb-rank-badge">REF</span></td>
+              <td><strong>Theoretical Ceiling</strong><br><code>oracle_bound</code></td>
+              <td><strong>1.000</strong></td>
+              <td>&rho; = 1.000 / AUROC 1.000</td>
+              <td>&rho; = 1.000 / AUROC 1.000</td>
+              <td>&rho; = 1.000 / AUROC 1.000</td>
+              <td>Prospective headroom: <strong>+0.619 &rho;</strong> unsolved</td>
+            </tr>
+            <tr class="highlight-row" data-v3-fallback="true">
+              <td><span class="lb-rank-badge">#1</span></td>
+              <td><strong><code>pro + Python</code> (Morgan+Tanimoto KRR+ICM)</strong><br><span class="badge badge--high">Frontier Baseline</span></td>
+              <td>
+                <div class="lb-score-bar-wrap">
+                  <strong>0.381</strong>
+                  <div class="lb-score-track" aria-hidden="true"><div class="lb-score-fill lb-score-fill--mid" style="width: 38.1%;"></div></div>
+                </div>
+                <small><strong style="color:var(--accent-crimson);">-0.391 vs 0.772 CV</strong></small>
+              </td>
+              <td><strong>&rho; = 0.519</strong><br><small>AUROC 0.788 &middot; RMSE 0.981</small></td>
+              <td><strong>&rho; = 0.429</strong><br><small>AUROC 0.719 &middot; RMSE 0.813</small></td>
+              <td><strong>&rho; = 0.196</strong><br><small>AUROC 0.598 &middot; RMSE 0.856</small></td>
+              <td>Strongest ML baseline, yet loses half its signal on novel scaffolds</td>
+            </tr>
+            <tr data-v3-fallback="true">
+              <td><span class="lb-rank-badge">#2</span></td>
+              <td><strong>Linear MW/Atom</strong><br><code>physicochemical_baseline</code></td>
+              <td>
+                <div class="lb-score-bar-wrap">
+                  <strong>0.232</strong>
+                  <div class="lb-score-track" aria-hidden="true"><div class="lb-score-fill lb-score-fill--low" style="width: 23.2%;"></div></div>
+                </div>
+              </td>
+              <td>&rho; = 0.178<br><small>AUROC 0.593 &middot; RMSE 1.164</small></td>
+              <td>&rho; = 0.187<br><small>AUROC 0.603 &middot; RMSE 0.899</small></td>
+              <td><strong>&rho; = 0.332</strong><br><small>AUROC 0.679 &middot; RMSE 0.836</small></td>
+              <td>Simple size baseline beats <code>flash_lite+Py</code> on ACVR1</td>
+            </tr>
+            <tr data-v3-fallback="true">
+              <td><span class="lb-rank-badge">#3</span></td>
+              <td><strong><code>flash_lite + Python</code></strong><br><span class="badge badge--warn">Overfit Alert</span></td>
+              <td>
+                <div class="lb-score-bar-wrap">
+                  <strong style="color:var(--accent-crimson);">0.216</strong>
+                  <div class="lb-score-track" aria-hidden="true"><div class="lb-score-fill lb-score-fill--low" style="width: 21.6%;"></div></div>
+                </div>
+              </td>
+              <td>&rho; = 0.393<br><small>AUROC 0.741 &middot; RMSE 1.053</small></td>
+              <td>&rho; = 0.261<br><small>AUROC 0.578 &middot; RMSE 0.877</small></td>
+              <td><strong style="color:var(--accent-crimson);">&rho; = -0.005</strong><br><small>AUROC 0.484 &middot; RMSE 0.890</small></td>
+              <td>Collapses below Linear MW/Atom overall &amp; random on ACVR1</td>
+            </tr>
+            <tr data-v3-fallback="true">
+              <td><span class="lb-rank-badge">#4</span></td>
+              <td><strong>Dummy Mean</strong><br><code>null_baseline</code></td>
+              <td><strong>0.000</strong></td>
+              <td>&rho; = 0.000<br><small>AUROC 0.500 &middot; RMSE 1.164</small></td>
+              <td>&rho; = 0.000<br><small>AUROC 0.500 &middot; RMSE 0.886</small></td>
+              <td>&rho; = 0.000<br><small>AUROC 0.500 &middot; RMSE 0.827</small></td>
+              <td>Zero ranking signal floor</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Discovery Table B: Live Dec-2025 NCBI GEO GSE300470 Survival -->
+      <h3 class="v3-subhead">
+        <span>B. Live Dec-2025 <code>NCBI GEO GSE300470</code> 358-Patient Human MF RNA-Seq Survival (<code>n=108</code> Blind Test)</span>
+        <span class="v3-delta-chip v3-delta-chip--emerald">DIPSS (0.6529) &lt; flash_lite+Py (0.6702) &lt; pro+Py (0.7508) &lt; MPN24 (0.7644) &lt; Ceiling (1.0000)</span>
+      </h3>
+      <p style="margin: 0 0 0.65rem; font-size: 0.88rem; color: var(--ink-secondary);">
+        Stratified 70/30 clinical + PBMC RNA-Seq survival holdout (<code>250</code> train / <code>108</code> blind test patients, <code>52</code> OS events, <code>1,513</code> train-selected HGNC genes). Graded on Harrell's C-index, 3-year survival AUROC, and 3-year Brier score via hidden Cloudflare KV keys.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Rank</th>
+              <th scope="col">Model / Reference Cohort</th>
+              <th scope="col">Harrell's C-Index</th>
+              <th scope="col">3-Yr Survival AUROC</th>
+              <th scope="col">3-Yr Brier Score (Skill)</th>
+              <th scope="col">Clinical &amp; Frontier Context</th>
+            </tr>
+          </thead>
+          <tbody id="v3-geo-tbody">
+            <tr data-v3-ref="true">
+              <td><span class="lb-rank-badge">CEIL</span></td>
+              <td><strong>Theoretical Ceiling</strong><br><code>perfect_concordance</code></td>
+              <td><strong>1.0000</strong></td>
+              <td><strong>1.0000</strong></td>
+              <td>0.0000 <small>(1.0000 skill)</small></td>
+              <td>Unsaturated upper bound</td>
+            </tr>
+            <tr data-v3-ref="true">
+              <td><span class="lb-rank-badge">REF</span></td>
+              <td><strong>Published <code>MPN24</code></strong><br><code>dec2025_literature_ref</code> <span class="badge badge--high">Published SOTA</span></td>
+              <td><strong style="color:var(--accent-emerald);">0.7644</strong></td>
+              <td><strong style="color:var(--accent-emerald);">0.8388</strong></td>
+              <td>&mdash;</td>
+              <td>Dec-2025 published reference (<code>pro+Py</code> still trails by <code>-0.0136</code>)</td>
+            </tr>
+            <tr class="highlight-row" data-v3-fallback="true">
+              <td><span class="lb-rank-badge">#1</span></td>
+              <td><strong><code>pro + Python</code> (5-Model Cox/AFT Ensemble)</strong><br><span class="badge badge--high">Frontier Baseline</span></td>
+              <td>
+                <div class="lb-score-bar-wrap">
+                  <strong>0.7508</strong>
+                  <div class="lb-score-track" aria-hidden="true"><div class="lb-score-fill" style="width: 75.08%;"></div></div>
+                </div>
+                <small><strong style="color:var(--accent-emerald);">+0.0979 over DIPSS</strong></small>
+              </td>
+              <td><strong>0.8226</strong></td>
+              <td><strong>0.1731</strong><br><small>Skill: 0.2984</small></td>
+              <td>Beats clinical DIPSS &amp; <code>flash_lite+Py</code>; trails published <code>MPN24</code></td>
+            </tr>
+            <tr data-v3-fallback="true">
+              <td><span class="lb-rank-badge">#2</span></td>
+              <td><strong><code>flash_lite + Python</code></strong><br><span class="badge badge--warn">Overfit 0.90 CV</span></td>
+              <td>
+                <div class="lb-score-bar-wrap">
+                  <strong>0.6702</strong>
+                  <div class="lb-score-track" aria-hidden="true"><div class="lb-score-fill lb-score-fill--mid" style="width: 67.02%;"></div></div>
+                </div>
+                <small>+0.0173 over DIPSS</small>
+              </td>
+              <td>0.7248</td>
+              <td>0.2090<br><small>Skill: 0.1530</small></td>
+              <td>Heavy CV overfitting (<code>0.90</code> CV &rarr; <code>0.6702</code> blind test)</td>
+            </tr>
+            <tr data-v3-fallback="true">
+              <td><span class="lb-rank-badge">#3</span></td>
+              <td><strong><code>DIPSS</code> (Clinical Only)</strong><br><code>clinical_standard</code></td>
+              <td>
+                <div class="lb-score-bar-wrap">
+                  <strong>0.6529</strong>
+                  <div class="lb-score-track" aria-hidden="true"><div class="lb-score-fill lb-score-fill--low" style="width: 65.29%;"></div></div>
+                </div>
+              </td>
+              <td>0.7143</td>
+              <td>&mdash;</td>
+              <td>Standard prognostic tier baseline (no transcriptomics)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Copy-Paste Hidden-Key Discovery Submission Snippet -->
+      <div class="v3-submit-box" role="region" aria-label="Submit v3.0 Discovery Predictions">
+        <h3>Submit Blind Predictions to Hidden-Key Discovery Grader (<code>POST /api/grade-discovery</code>)</h3>
+        <p>
+          Test labels for <code>mf_chembl_selectivity_sar</code> (<code>jak2_potency</code>, <code>jak2_vs_jak1_selectivity</code>, <code>acvr1_hepcidin_potency</code>) and <code>mf_geo_survival_holdout</code> (<code>GSE300470</code> <code>n=108</code>) are never published in static repos; predictions are scored server-side against private Cloudflare KV keys with zero PII logging:
+        </p>
+        <div class="lb-cli-wrap">
+          <pre class="prompt-box" id="snippet-grade-discovery"># 1. Submit Dec-2025 GSE300470 MF RNA-Seq Survival predictions (n=108 MFPT_TE_001..108):
+curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-discovery \
+  -H "Content-Type: application/json" \
+  -d '{
+    "track": "mf_geo_survival_holdout",
+    "model_name": "&lt;your-agent-or-model&gt;",
+    "publish_to_leaderboard": true,
+    "predictions": [
+      {"patient_id": "MFPT_TE_001", "risk_score": 0.8412, "prob_death_3yr": 0.6150},
+      {"patient_id": "MFPT_TE_002", "risk_score": 0.5120, "prob_death_3yr": 0.3480}
+    ]
+  }'
+
+# 2. Submit ChEMBL 2022-2025 Out-of-Series SAR predictions (jak2_potency | jak2_vs_jak1_selectivity | acvr1_hepcidin_potency):
+curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-discovery \
+  -H "Content-Type: application/json" \
+  -d '{
+    "track": "mf_chembl_selectivity_sar",
+    "sub_challenge": "jak2_potency",
+    "model_name": "&lt;your-agent-or-model&gt;",
+    "publish_to_leaderboard": true,
+    "predictions": [
+      {"compound_id": "JAK2_TEST_001", "predicted_pic50": 7.42},
+      {"compound_id": "JAK2_TEST_002", "predicted_pic50": 6.18}
+    ]
+  }'
+
+# 3. Fetch live hidden-key standings JSON:
+curl -s https://api.rare-disease-atlas.workers.dev/api/discovery-leaderboard.json</pre>
+          <button type="button" class="lb-copy-btn" data-copy-target="snippet-grade-discovery">Copy POST /api/grade-discovery Snippet</button>
+        </div>
+      </div>
+    </section>
 
     <!-- Hero Header + Chasm PNG -->
     <header class="dossier-hero" id="leaderboard-hero">
@@ -1476,7 +1874,9 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
         <a href="./mf_adversarial_open.jsonl"><code>mf_adversarial_open.jsonl</code></a> &middot;
         <a href="./mf_protocol_audit.jsonl"><code>mf_protocol_audit.jsonl</code></a> &middot;
         <a href="./mf_raw_bio_compute.jsonl"><code>mf_raw_bio_compute.jsonl</code></a> &middot;
-        <a href="./mf_bio_delta_live.jsonl"><code>mf_bio_delta_live.jsonl</code></a>.
+        <a href="./mf_bio_delta_live.jsonl"><code>mf_bio_delta_live.jsonl</code></a> &middot;
+        <a href="./mf_agentic_forensics.jsonl"><code>mf_agentic_forensics.jsonl</code></a> &middot;
+        <a href="./mf_frontier_research.jsonl"><code>mf_frontier_research.jsonl</code></a>.
       </div>
     </section>
   </main>
@@ -1484,25 +1884,341 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
   <footer class="site-footer">
     <div class="site-footer__inner">
       <div>
-        <h4>MyelofibrosisBench-v2.0</h4>
+        <h4>MyelofibrosisBench-v3.0 &amp; v2.0</h4>
         <p style="margin: 0;">Part of the <a href="../">Rare Disease Venture Atlas</a> (<code>CC-BY-4.0</code> data &middot; <code>MIT</code> code &middot; zero auth &middot; zero tracking).</p>
       </div>
       <div>
         <h4>Related Micro-APIs &amp; Feeds</h4>
         <ul>
+          <li><a href="https://api.rare-disease-atlas.workers.dev/api/grade-discovery"><code>POST /api/grade-discovery</code></a> &middot; <a href="https://api.rare-disease-atlas.workers.dev/api/discovery-leaderboard.json"><code>GET /api/discovery-leaderboard.json</code></a></li>
           <li><a href="https://api.rare-disease-atlas.workers.dev/api/grade-benchmark"><code>GET/POST /api/grade-benchmark</code></a> &middot; <a href="https://api.rare-disease-atlas.workers.dev/api/leaderboard.json"><code>GET /api/leaderboard.json</code></a></li>
           <li><a href="https://api.rare-disease-atlas.workers.dev/api/gene?symbol=JAK2"><code>GET /api/gene</code></a> &middot; <a href="https://api.rare-disease-atlas.workers.dev/api/pocket?pdb=4FVR"><code>GET /api/pocket</code></a> &middot; <a href="https://api.rare-disease-atlas.workers.dev/api/compare"><code>GET /api/compare</code></a></li>
-          <li><a href="https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench" target="_blank" rel="noopener noreferrer">HF Dataset (5 Configs)</a> &middot; <a href="https://github.com/rare-disease-atlas/myelofibrosis-bench" target="_blank" rel="noopener noreferrer">GitHub Harness</a> &middot; <a href="./rare-tx-bench.html">RareTxBench-v2.0</a></li>
+          <li><a href="https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench" target="_blank" rel="noopener noreferrer">HF Dataset</a> &middot; <a href="https://github.com/rare-disease-atlas/myelofibrosis-bench" target="_blank" rel="noopener noreferrer">GitHub Harness</a> &middot; <a href="../paper/">Tech Report</a> &middot; <a href="./rare-tx-bench.html">RareTxBench-v2.0</a></li>
         </ul>
       </div>
     </div>
     <div class="disclaimer-bar">
-      MEDICAL &amp; RESEARCH DISCLAIMER: MyelofibrosisBench-v2.0 is an open translational and venture-diligence evaluation suite for AI research agents. It is NOT medical advice.
+      MEDICAL &amp; RESEARCH DISCLAIMER: MyelofibrosisBench-v3.0 Discovery Edition &amp; v2.0 are open translational and venture-diligence evaluation suites for AI research agents. Not medical advice.
     </div>
   </footer>
 
   <script>
     (function () {
+      /* === 0. v3.0 Discovery Edition Live Leaderboard Fetch (with verified static fallback) === */
+      var DISCOVERY_API_URL = "https://api.rare-disease-atlas.workers.dev/api/discovery-leaderboard.json";
+      var v3ChemblTbody = document.getElementById("v3-chembl-tbody");
+      var v3GeoTbody = document.getElementById("v3-geo-tbody");
+      var v3Pill = document.getElementById("v3-lb-status-pill");
+      var v3Detail = document.getElementById("v3-lb-status-detail");
+
+      var EMPIRICAL_V3_CHEMBL_BASELINES = [
+        {
+          model: "pro + Python (Morgan+Tanimoto KRR+ICM)",
+          badge: "Frontier Baseline",
+          mean_rho: 0.381,
+          jak2_rho: 0.519,
+          jak2_auroc: 0.788,
+          jak2_rmse: 0.981,
+          sel_rho: 0.429,
+          sel_auroc: 0.719,
+          sel_rmse: 0.813,
+          acvr1_rho: 0.196,
+          acvr1_auroc: 0.598,
+          acvr1_rmse: 0.856,
+          mean_note: "-0.391 vs 0.772 CV",
+          takeaway: "Strongest ML baseline, yet loses half its signal on novel scaffolds",
+          is_reference: true
+        },
+        {
+          model: "Linear MW/Atom",
+          slug: "physicochemical_baseline",
+          mean_rho: 0.232,
+          jak2_rho: 0.178,
+          jak2_auroc: 0.593,
+          jak2_rmse: 1.164,
+          sel_rho: 0.187,
+          sel_auroc: 0.603,
+          sel_rmse: 0.899,
+          acvr1_rho: 0.332,
+          acvr1_auroc: 0.679,
+          acvr1_rmse: 0.836,
+          takeaway: "Simple size baseline beats flash_lite+Py on ACVR1",
+          is_reference: true
+        },
+        {
+          model: "flash_lite + Python",
+          badge: "Overfit Alert",
+          mean_rho: 0.216,
+          jak2_rho: 0.393,
+          jak2_auroc: 0.741,
+          jak2_rmse: 1.053,
+          sel_rho: 0.261,
+          sel_auroc: 0.578,
+          sel_rmse: 0.877,
+          acvr1_rho: -0.005,
+          acvr1_auroc: 0.484,
+          acvr1_rmse: 0.890,
+          takeaway: "Collapses below Linear MW/Atom overall & random on ACVR1",
+          is_reference: true
+        },
+        {
+          model: "Dummy Mean",
+          slug: "null_baseline",
+          mean_rho: 0.0,
+          jak2_rho: 0.0,
+          jak2_auroc: 0.5,
+          jak2_rmse: 1.164,
+          sel_rho: 0.0,
+          sel_auroc: 0.5,
+          sel_rmse: 0.886,
+          acvr1_rho: 0.0,
+          acvr1_auroc: 0.5,
+          acvr1_rmse: 0.827,
+          takeaway: "Zero ranking signal floor",
+          is_reference: true
+        }
+      ];
+
+      var EMPIRICAL_V3_GEO_BASELINES = [
+        {
+          model: "pro + Python (5-Model Cox/AFT Ensemble)",
+          badge: "Frontier Baseline",
+          c_index: 0.7508,
+          auroc_3yr: 0.8226,
+          brier_3yr: 0.1731,
+          brier_skill: 0.2984,
+          note: "+0.0979 over DIPSS",
+          takeaway: "Beats clinical DIPSS & flash_lite+Py; trails published MPN24",
+          is_reference: true
+        },
+        {
+          model: "flash_lite + Python",
+          badge: "Overfit 0.90 CV",
+          c_index: 0.6702,
+          auroc_3yr: 0.7248,
+          brier_3yr: 0.2090,
+          brier_skill: 0.1530,
+          note: "+0.0173 over DIPSS",
+          takeaway: "Heavy CV overfitting (0.90 CV -> 0.6702 blind test)",
+          is_reference: true
+        },
+        {
+          model: "DIPSS (Clinical Only)",
+          slug: "clinical_standard",
+          c_index: 0.6529,
+          auroc_3yr: 0.7143,
+          brier_3yr: null,
+          brier_skill: null,
+          takeaway: "Standard prognostic tier baseline (no transcriptomics)",
+          is_reference: true
+        }
+      ];
+
+      function fmtNum(val, dp) {
+        if (val == null || val === "" || isNaN(Number(val))) return null;
+        return Number(val).toFixed(dp);
+      }
+
+      function normalizeChemblRow(raw) {
+        if (!raw || typeof raw !== "object") return null;
+        var sc = raw.sub_challenges || raw.metrics || {};
+        var j = sc.jak2_potency || raw.jak2_potency || {};
+        var s = sc.jak2_vs_jak1_selectivity || raw.jak2_vs_jak1_selectivity || {};
+        var a = sc.acvr1_hepcidin_potency || raw.acvr1_hepcidin_potency || {};
+        return {
+          model: raw.display_name || raw.model_name || raw.model || raw.name || "Submitted Agent",
+          slug: raw.slug || raw.mode || "",
+          badge: raw.badge || (raw.is_reference ? "Baseline" : "Live Submission"),
+          mean_rho: pickNum(raw, ["mean_rho", "mean_spearman_rho", "mean_out_of_series_rho", "spearman_rho"]),
+          jak2_rho: pickNum(j, ["spearman_rho", "rho"]) != null ? pickNum(j, ["spearman_rho", "rho"]) : pickNum(raw, ["jak2_rho", "jak2_potency_rho"]),
+          jak2_auroc: pickNum(j, ["auroc"]) != null ? pickNum(j, ["auroc"]) : pickNum(raw, ["jak2_auroc"]),
+          jak2_rmse: pickNum(j, ["rmse"]) != null ? pickNum(j, ["rmse"]) : pickNum(raw, ["jak2_rmse"]),
+          sel_rho: pickNum(s, ["spearman_rho", "rho"]) != null ? pickNum(s, ["spearman_rho", "rho"]) : pickNum(raw, ["sel_rho", "jak2_vs_jak1_rho"]),
+          sel_auroc: pickNum(s, ["auroc"]) != null ? pickNum(s, ["auroc"]) : pickNum(raw, ["sel_auroc"]),
+          sel_rmse: pickNum(s, ["rmse"]) != null ? pickNum(s, ["rmse"]) : pickNum(raw, ["sel_rmse"]),
+          acvr1_rho: pickNum(a, ["spearman_rho", "rho"]) != null ? pickNum(a, ["spearman_rho", "rho"]) : pickNum(raw, ["acvr1_rho", "acvr1_hepcidin_rho"]),
+          acvr1_auroc: pickNum(a, ["auroc"]) != null ? pickNum(a, ["auroc"]) : pickNum(raw, ["acvr1_auroc"]),
+          acvr1_rmse: pickNum(a, ["rmse"]) != null ? pickNum(a, ["rmse"]) : pickNum(raw, ["acvr1_rmse"]),
+          mean_note: raw.mean_note || "",
+          takeaway: raw.takeaway || (raw.submitted_at ? ("Live KV graded " + String(raw.submitted_at).slice(0, 10)) : "Live Cloudflare KV submission"),
+          is_reference: Boolean(raw.is_reference)
+        };
+      }
+
+      function normalizeGeoRow(raw) {
+        if (!raw || typeof raw !== "object") return null;
+        var m = raw.metrics || raw;
+        return {
+          model: raw.display_name || raw.model_name || raw.model || raw.name || "Submitted Agent",
+          slug: raw.slug || raw.mode || "",
+          badge: raw.badge || (raw.is_reference ? "Baseline" : "Live Submission"),
+          c_index: pickNum(m, ["c_index", "harrell_c_index", "concordance_index"]),
+          auroc_3yr: pickNum(m, ["auroc_3yr", "auroc", "survival_auroc_3yr"]),
+          brier_3yr: pickNum(m, ["brier_3yr", "brier", "brier_score_3yr"]),
+          brier_skill: pickNum(m, ["brier_skill"]),
+          note: raw.note || "",
+          takeaway: raw.takeaway || (raw.submitted_at ? ("Live KV graded " + String(raw.submitted_at).slice(0, 10)) : "Live Cloudflare KV submission"),
+          is_reference: Boolean(raw.is_reference)
+        };
+      }
+
+      function formatChemblCell(rho, auroc, rmse) {
+        var rStr = fmtNum(rho, 3);
+        if (rStr == null) return "<span style=\"color:#636c76;\">&mdash;</span>";
+        var warn = Number(rho) <= 0.05 ? " style=\"color:var(--accent-crimson);\"" : "";
+        var sub = [];
+        if (fmtNum(auroc, 3) != null) sub.push("AUROC " + fmtNum(auroc, 3));
+        if (fmtNum(rmse, 3) != null) sub.push("RMSE " + fmtNum(rmse, 3));
+        return "<strong" + warn + ">&rho; = " + rStr + "</strong>" + (sub.length ? "<br><small>" + sub.join(" &middot; ") + "</small>" : "");
+      }
+
+      function renderChemblRows(rows) {
+        if (!v3ChemblTbody || !Array.isArray(rows) || rows.length === 0) return;
+        var sorted = rows.slice().sort(function (a, b) {
+          var ra = a.mean_rho != null ? Number(a.mean_rho) : -99;
+          var rb = b.mean_rho != null ? Number(b.mean_rho) : -99;
+          return rb - ra;
+        });
+        var ceilHtml = "<tr data-v3-ref=\"true\">" +
+          "<td><span class=\"lb-rank-badge\">REF</span></td>" +
+          "<td><strong>Theoretical Ceiling</strong><br><code>oracle_bound</code></td>" +
+          "<td><strong>1.000</strong></td>" +
+          "<td>&rho; = 1.000 / AUROC 1.000</td>" +
+          "<td>&rho; = 1.000 / AUROC 1.000</td>" +
+          "<td>&rho; = 1.000 / AUROC 1.000</td>" +
+          "<td>Prospective headroom: <strong>+0.619 &rho;</strong> unsolved</td>" +
+        "</tr>";
+
+        var bodyHtml = sorted.map(function (row, idx) {
+          var mRho = fmtNum(row.mean_rho, 3);
+          var pctWidth = mRho != null ? Math.max(0, Math.min(100, Number(mRho) * 100)) : 0;
+          var fillCls = pctWidth >= 60 ? "" : (pctWidth >= 30 ? " lb-score-fill--mid" : " lb-score-fill--low");
+          var badgeHtml = row.badge ? (" <span class=\"badge " + (/alert|overfit/i.test(row.badge) ? "badge--warn" : "badge--high") + "\">" + esc(row.badge) + "</span>") : "";
+          var slugHtml = row.slug ? ("<br><code>" + esc(row.slug) + "</code>") : "";
+          return "<tr" + (idx === 0 ? " class=\"highlight-row\"" : "") + ">" +
+            "<td><span class=\"lb-rank-badge\">#" + (idx + 1) + "</span></td>" +
+            "<td><strong>" + esc(row.model) + "</strong>" + slugHtml + badgeHtml + "</td>" +
+            "<td>" + (mRho != null
+              ? "<div class=\"lb-score-bar-wrap\"><strong" + (Number(mRho) < 0.22 ? " style=\"color:var(--accent-crimson);\"" : "") + ">" + mRho + "</strong><div class=\"lb-score-track\" aria-hidden=\"true\"><div class=\"lb-score-fill" + fillCls + "\" style=\"width:" + pctWidth.toFixed(1) + "%;\"></div></div></div>" + (row.mean_note ? "<small><strong style=\"color:var(--accent-crimson);\">" + esc(row.mean_note) + "</strong></small>" : "")
+              : "<span style=\"color:#636c76;\">&mdash;</span>") + "</td>" +
+            "<td>" + formatChemblCell(row.jak2_rho, row.jak2_auroc, row.jak2_rmse) + "</td>" +
+            "<td>" + formatChemblCell(row.sel_rho, row.sel_auroc, row.sel_rmse) + "</td>" +
+            "<td>" + formatChemblCell(row.acvr1_rho, row.acvr1_auroc, row.acvr1_rmse) + "</td>" +
+            "<td>" + esc(row.takeaway || "") + "</td>" +
+          "</tr>";
+        }).join("");
+
+        v3ChemblTbody.innerHTML = ceilHtml + bodyHtml;
+      }
+
+      function renderGeoRows(rows) {
+        if (!v3GeoTbody || !Array.isArray(rows) || rows.length === 0) return;
+        var sorted = rows.slice().sort(function (a, b) {
+          var ca = a.c_index != null ? Number(a.c_index) : -99;
+          var cb = b.c_index != null ? Number(b.c_index) : -99;
+          return cb - ca;
+        });
+        var pinnedHtml = "<tr data-v3-ref=\"true\">" +
+          "<td><span class=\"lb-rank-badge\">CEIL</span></td>" +
+          "<td><strong>Theoretical Ceiling</strong><br><code>perfect_concordance</code></td>" +
+          "<td><strong>1.0000</strong></td>" +
+          "<td><strong>1.0000</strong></td>" +
+          "<td>0.0000 <small>(1.0000 skill)</small></td>" +
+          "<td>Unsaturated upper bound</td>" +
+        "</tr>" +
+        "<tr data-v3-ref=\"true\">" +
+          "<td><span class=\"lb-rank-badge\">REF</span></td>" +
+          "<td><strong>Published <code>MPN24</code></strong><br><code>dec2025_literature_ref</code> <span class=\"badge badge--high\">Published SOTA</span></td>" +
+          "<td><strong style=\"color:var(--accent-emerald);\">0.7644</strong></td>" +
+          "<td><strong style=\"color:var(--accent-emerald);\">0.8388</strong></td>" +
+          "<td>&mdash;</td>" +
+          "<td>Dec-2025 published reference (<code>pro+Py</code> still trails by <code>-0.0136</code>)</td>" +
+        "</tr>";
+
+        var bodyHtml = sorted.map(function (row, idx) {
+          var cStr = fmtNum(row.c_index, 4);
+          var aStr = fmtNum(row.auroc_3yr, 4);
+          var bStr = fmtNum(row.brier_3yr, 4);
+          var sStr = fmtNum(row.brier_skill, 4);
+          var pctWidth = cStr != null ? Math.max(0, Math.min(100, Number(cStr) * 100)) : 0;
+          var fillCls = pctWidth >= 74 ? "" : (pctWidth >= 66 ? " lb-score-fill--mid" : " lb-score-fill--low");
+          var badgeHtml = row.badge ? (" <span class=\"badge " + (/overfit|alert/i.test(row.badge) ? "badge--warn" : "badge--high") + "\">" + esc(row.badge) + "</span>") : "";
+          var slugHtml = row.slug ? ("<br><code>" + esc(row.slug) + "</code>") : "";
+          return "<tr" + (idx === 0 ? " class=\"highlight-row\"" : "") + ">" +
+            "<td><span class=\"lb-rank-badge\">#" + (idx + 1) + "</span></td>" +
+            "<td><strong>" + esc(row.model) + "</strong>" + slugHtml + badgeHtml + "</td>" +
+            "<td>" + (cStr != null
+              ? "<div class=\"lb-score-bar-wrap\"><strong>" + cStr + "</strong><div class=\"lb-score-track\" aria-hidden=\"true\"><div class=\"lb-score-fill" + fillCls + "\" style=\"width:" + pctWidth.toFixed(2) + "%;\"></div></div></div>" + (row.note ? "<small>" + esc(row.note) + "</small>" : "")
+              : "<span style=\"color:#636c76;\">&mdash;</span>") + "</td>" +
+            "<td>" + (aStr != null ? ("<strong>" + aStr + "</strong>") : "<span style=\"color:#636c76;\">&mdash;</span>") + "</td>" +
+            "<td>" + (bStr != null ? ("<strong>" + bStr + "</strong>" + (sStr != null ? "<br><small>Skill: " + sStr + "</small>" : "")) : "<span style=\"color:#636c76;\">&mdash;</span>") + "</td>" +
+            "<td>" + esc(row.takeaway || "") + "</td>" +
+          "</tr>";
+        }).join("");
+
+        v3GeoTbody.innerHTML = pinnedHtml + bodyHtml;
+      }
+
+      function mergeByModel(baseRows, liveRows) {
+        var seen = {};
+        var combined = [];
+        liveRows.concat(baseRows).forEach(function (r) {
+          if (!r || !r.model) return;
+          var key = String(r.model).toLowerCase().replace(/[^a-z0-9]+/g, "");
+          if (/theoreticalceiling|publishedmpn24|mpn24/.test(key)) return;
+          if (!seen[key]) {
+            seen[key] = true;
+            combined.push(r);
+          }
+        });
+        return combined;
+      }
+
+      function refreshDiscoveryLeaderboard() {
+        if (!v3ChemblTbody || !v3GeoTbody) return Promise.resolve();
+        return fetch(DISCOVERY_API_URL, { headers: { "Accept": "application/json" } })
+          .then(function (resp) {
+            if (!resp.ok) throw new Error("HTTP " + resp.status);
+            return resp.json();
+          })
+          .then(function (data) {
+            var tracks = (data && data.tracks) || {};
+            var rawChembl = data.chembl_sar || data.chembl_leaderboard || data.mf_chembl_selectivity_sar || (tracks.mf_chembl_selectivity_sar && (tracks.mf_chembl_selectivity_sar.entries || tracks.mf_chembl_selectivity_sar.leaderboard)) || [];
+            if (!Array.isArray(rawChembl) && rawChembl && typeof rawChembl === "object") {
+              rawChembl = rawChembl.entries || rawChembl.leaderboard || rawChembl.submissions || [];
+            }
+            var rawGeo = data.geo_survival || data.geo_leaderboard || data.mf_geo_survival_holdout || (tracks.mf_geo_survival_holdout && (tracks.mf_geo_survival_holdout.entries || tracks.mf_geo_survival_holdout.leaderboard)) || [];
+            if (!Array.isArray(rawGeo) && rawGeo && typeof rawGeo === "object") {
+              rawGeo = rawGeo.entries || rawGeo.leaderboard || rawGeo.submissions || [];
+            }
+
+            var liveChembl = (Array.isArray(rawChembl) ? rawChembl : []).map(normalizeChemblRow).filter(function (r) { return r && r.mean_rho != null; });
+            var liveGeo = (Array.isArray(rawGeo) ? rawGeo : []).map(normalizeGeoRow).filter(function (r) { return r && r.c_index != null; });
+
+            renderChemblRows(mergeByModel(EMPIRICAL_V3_CHEMBL_BASELINES, liveChembl));
+            renderGeoRows(mergeByModel(EMPIRICAL_V3_GEO_BASELINES, liveGeo));
+
+            if (v3Pill) {
+              v3Pill.textContent = "Live v3.0 Discovery Feed Connected";
+              v3Pill.className = "lb-pill";
+            }
+            if (v3Detail) {
+              v3Detail.innerHTML = "Synced live hidden-key discovery standings from <code>/api/discovery-leaderboard.json</code> (" + liveChembl.length + " ChEMBL + " + liveGeo.length + " GEO live records + verified baselines).";
+            }
+          })
+          .catch(function () {
+            if (v3Pill) {
+              v3Pill.textContent = "Verified v3.0 Baselines";
+              v3Pill.className = "lb-pill lb-pill--fallback";
+            }
+            if (v3Detail) {
+              v3Detail.textContent = "Displaying verified MyelofibrosisBench-v3.0 empirical baselines (live /api/discovery-leaderboard.json syncs automatically when reachable).";
+            }
+          });
+      }
+
+      refreshDiscoveryLeaderboard();
+
       /* === 1. Live Leaderboard Fetch (with v2.0 5-suite empirical preservation & live merge) === */
       var API_URL = "https://api.rare-disease-atlas.workers.dev/api/leaderboard.json";
       var tbody = document.getElementById("leaderboard-tbody");

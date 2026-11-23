@@ -27,10 +27,10 @@
 \author{
   \textbf{Rare Disease Venture Atlas Consortium}\\
   \url{https://rare-disease-atlas.github.io/paper/}\\
-  \small Technical Report v2.0 (\texttt{RareTxBench-v2.0} \& \texttt{MyelofibrosisBench-v2.0})
+  \small Technical Report \texttt{RDVA-TR-2026-02} v2.0 + \textbf{v3.0 Discovery Edition Addendum} (\texttt{RareTxBench-v2.0} \& \texttt{MyelofibrosisBench-v2.0/v3.0})
 }
 
-\date{November 22, 2026}
+\date{November 22, 2026 (v3.0 Addendum: November 23, 2026 UTC)}
 
 \begin{document}
 \sloppy
@@ -42,7 +42,7 @@ Existing rare-disease benchmarks for large language models (LLMs), such as \text
 
 We introduce a unified post-diagnosis rare-disease evaluation and infrastructure suite comprising \textbf{240 test items and 15 few-shot dev exemplars} across \textbf{\texttt{RareTxBench-v2.0}} (\texttt{152} test + \texttt{10} dev items across 7 Hugging Face configurations and 5 progressive suites spanning 53 unique Orphanet codes and 20+ orphan indications) and \textbf{\texttt{MyelofibrosisBench-v2.0}} (\texttt{88} test + \texttt{5} dev items across 5 suites), anchored on a paired human biological model system: \textbf{Clonal \texttt{JAK2 V617F+} Primary Myelofibrosis} (\texttt{ORPHA:824}) contrasted against \textbf{Reversible \texttt{JAK2}-Negative Autoimmune Myelofibrosis} (\texttt{AIMF}, \texttt{ICD-10: D75.89}) and its dual transfusional/\texttt{IL-6}--hepcidin iron axis---\emph{Nature's Positive Control} demonstrating \texttt{74--80\%} human bone marrow fibrosis reversal.
 
-Through iterative empirical hillclimbing (Round~1 static/choice-free calibration to Round~2B frontier-breaking agentic suites) scored via zero-dependency deterministic evaluators and our Catastrophic Translational Error Rate (\texttt{CTER} and \texttt{FN-CTER}) safety framework, we document two critical capability cliffs: (1) a \textbf{Recognition--Execution Cliff} where tool-free lightweight models achieving \texttt{94.0\%--100.0\%*} on 6-choice MCQs collapse to \texttt{35.0\%} (\texttt{50.0\%} \texttt{CTER}) on \texttt{RareTxBench open\_frontier}, \texttt{16.7\%} (\texttt{77.8\%} \texttt{CTER}) on \texttt{mf\_adversarial\_open}, and \texttt{25.0\%--30.0\%} Exact-Set Match (\texttt{34.78\%--52.6\%} \texttt{FN-CTER}) on dense protocol audits; and (2) a \textbf{Frontier Tooling \& Temporal Chasm} where blind, tool-free 2026 Frontier Reasoning models scoring \texttt{100.0\%} on static MCQs and choice-free clinical text collapse to \textbf{\texttt{0.0\%}} (\texttt{0/12}, \texttt{100.0\%} \texttt{CTER} on \texttt{RareTxBench}; \texttt{0/10} on \texttt{MFBench}) on unmodified RCSB PDB crystal structures and raw cohort CSV/TSVs (\texttt{raw\_bio\_compute}), and \textbf{\texttt{20.0\%}} (\texttt{0.0\%} Myelofibrosis on \texttt{RareTxBench}; \texttt{0.0\%} on \texttt{MFBench}) on live post-cutoff \texttt{ClinicalTrials.gov} API v2 and \texttt{PubMed} forensics (\texttt{bio\_delta\_live}), dropping \texttt{MyelofibrosisBench} 5-suite macro-average from \texttt{100.0\%} (v1.1) to \textbf{\texttt{60.0\%} (v2.0)}. Code execution and live API/MCP grounding recover \textbf{\texttt{100.0\%}} across every frontier-breaking track (\texttt{+80.0} to \texttt{+100.0} percentage-point gains). All benchmarks, raw artifacts, stateless HTTP grading endpoints, read-only MCP/A2A edge servers, and continuous bio-delta refresh scripts are openly released under \texttt{CC-BY-4.0} and \texttt{MIT} \citep{rare_disease_atlas_2026}.
+Through iterative empirical hillclimbing (Round~1 static/choice-free calibration to Round~2B frontier-breaking agentic suites, extended in our \textbf{v3.0 Discovery Edition Addendum}) scored via zero-dependency deterministic evaluators and our Catastrophic Translational Error Rate (\texttt{CTER} and \texttt{FN-CTER}) safety framework, we document three progressive capability cliffs: (1) a \textbf{Recognition--Execution Cliff} where tool-free lightweight models achieving \texttt{94.0\%--100.0\%*} on 6-choice MCQs collapse to \texttt{35.0\%} (\texttt{50.0\%} \texttt{CTER}) on \texttt{RareTxBench open\_frontier}, \texttt{16.7\%} (\texttt{77.8\%} \texttt{CTER}) on \texttt{mf\_adversarial\_open}, and \texttt{25.0\%--30.0\%} Exact-Set Match (\texttt{34.78\%--52.6\%} \texttt{FN-CTER}) on dense protocol audits; (2) a \textbf{Frontier Tooling \& Temporal Chasm} where blind, tool-free 2026 Frontier Reasoning models scoring \texttt{100.0\%} on static MCQs and choice-free clinical text collapse to \textbf{\texttt{0.0\%}} (\texttt{0/12}, \texttt{100.0\%} \texttt{CTER} on \texttt{RareTxBench}; \texttt{0/10} on \texttt{MFBench}) on unmodified RCSB PDB crystal structures and raw cohort CSV/TSVs (\texttt{raw\_bio\_compute}), and \textbf{\texttt{20.0\%}} (\texttt{0.0\%} Myelofibrosis on \texttt{RareTxBench}; \texttt{0.0\%} on \texttt{MFBench}) on live post-cutoff \texttt{ClinicalTrials.gov} API v2 and \texttt{PubMed} forensics (\texttt{bio\_delta\_live}), dropping \texttt{MyelofibrosisBench} 5-suite macro-average from \texttt{100.0\%} (v1.1) to \textbf{\texttt{60.0\%} (v2.0)}; and (3) a \textbf{Hidden-Key Experimental Discovery Cliff (\texttt{MyelofibrosisBench-v3.0})}: although code execution recovers \textbf{\texttt{100.0\%}} across every deterministic v2.0 track and across newly built multi-file PhD forensics tracks (\texttt{mf\_agentic\_forensics} \texttt{6/6} and \texttt{mf\_frontier\_research} \texttt{8/8} vs.\ \texttt{16.7\%--25.0\%} Lightweight+Python), \textbf{even tool-equipped Frontier+Python drops to $\rho = 0.381$} on unseen 2022--2025 EBI ChEMBL out-of-series scaffolds (\texttt{-0.391} below \texttt{0.772} random 5-fold CV) and \textbf{\texttt{C-index} $= 0.7508$} on Dec-2025 \texttt{NCBI GEO GSE300470} human MF RNA-Seq survival (\texttt{n=108} blind test, trailing published \texttt{MPN24} \texttt{0.7644}), graded strictly via private Cloudflare KV hidden keys (\texttt{POST /api/grade-discovery}). All benchmarks, raw artifacts, stateless HTTP grading endpoints, read-only MCP/A2A edge servers, and continuous bio-delta refresh scripts are openly released under \texttt{CC-BY-4.0} and \texttt{MIT} \citep{rare_disease_atlas_2026}.
 \end{abstract}
 
 \section{Introduction: The Diagnosis-to-Translation Gap \& Static MCQ Saturation}
@@ -215,6 +215,77 @@ Figure~\ref{fig:mf_chasm} and Table~\ref{tab:mf_results} isolate two orthogonal 
   \item \textbf{The Frontier Tooling \& Temporal Chasm (\texttt{-100.0} percentage points):} Blind 2026 Standard and Frontier Reasoning models master all text-only suites (\texttt{100.0\%} on \texttt{mcq\_50}, \texttt{mf\_adversarial\_open}, and \texttt{mf\_protocol\_audit}), yet score \textbf{\texttt{0.0\%} (\texttt{0/10})} on \texttt{mf\_raw\_bio\_compute}---covering exact \texttt{PDB:4FVR}/\texttt{4FVQ} \texttt{Phe617--Phe595} ring (\texttt{3.76~\AA}) and \texttt{C$\alpha$} shifts (\texttt{-0.11~\AA}), \texttt{PDB:3KRR} \texttt{DQX--Leu932} hinge contact (\texttt{3.07~\AA}), \texttt{PDB:8BAK} \texttt{AD5--Lys581} distance (\texttt{4.04~\AA}), \texttt{2:1} log-rank $\chi^2$ (\texttt{23.16}) \citep{schoenfeld1983}, \texttt{AIMF} triage (\texttt{21}), RNA-seq Welch $t$-test (\texttt{HMGA2}), functional iron restriction (\texttt{19}), \texttt{JH2} \texttt{VAF--SVR} Pearson correlation (\texttt{0.821}), and \texttt{IWG-MRT} adjudication (\texttt{34})---and \textbf{\texttt{0.0\%} (\texttt{0/8})} on live \texttt{2026-11-22} \texttt{mf\_bio\_delta\_live} (including \texttt{Barosi et al.\ 2026} \citep{barosi2026longterm} and \texttt{NCT06479135}/\texttt{NCT04576156}). Overall 5-suite macro-average drops from \texttt{100.0\%} (v1.1) to \textbf{\texttt{60.0\%}} (\texttt{79.5\%} micro-average across \texttt{88} items; \texttt{52.6\%} across the \texttt{38}-item Frontier Extension).
 \end{enumerate}
 
+\subsection{\texorpdfstring{\texttt{MyelofibrosisBench-v3.0}: Breaking Tool-Equipped Frontier Agents via Hidden-Key Real-Experimental Discovery}{MyelofibrosisBench-v3.0: Breaking Tool-Equipped Frontier Agents via Hidden-Key Real-Experimental Discovery}}
+\label{sec:mf_v3_discovery}
+
+To determine whether multi-step deterministic analysis recipes break 2026 coding agents---or whether only \textbf{real-experimental prospective prediction graded against server-side hidden keys} prevents Frontier saturation---we extended \texttt{MyelofibrosisBench-v2.0} to \textbf{\texttt{MyelofibrosisBench-v3.0: Discovery Edition}} (Figure~\ref{fig:mf_v3_discovery}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.96\linewidth]{../site/benchmarks/myelofibrosis_bench_v3_discovery.png}
+  \caption{\texttt{MyelofibrosisBench-v3.0} (Discovery Edition): even tool-equipped Frontier+Python agents that saturate deterministic PhD forensics (\texttt{100\%}) drop to $\rho=0.381$ on unseen 2022--2025 EBI ChEMBL scaffolds (\texttt{-0.391} cliff from \texttt{0.772} random CV) and \texttt{C-index} $=0.7508$ on Dec-2025 \texttt{NCBI GEO GSE300470} MF patients (trailing published \texttt{MPN24} \texttt{0.7644}).}
+  \label{fig:mf_v3_discovery}
+\end{figure}
+
+Our empirical progression spans three distinct regimes:
+\begin{enumerate}
+  \item \textbf{Static MCQ (\texttt{100.0\%}) $\rightarrow$ Tool-Free Bio-Compute / Bio-Delta (\texttt{0.0\%} Blind Frontier):} Stripping Python execution and live APIs collapses blind Frontier Reasoning from \texttt{100.0\%} (\texttt{mcq\_50}) to \texttt{0.0\%} on \texttt{mf\_raw\_bio\_compute} and \texttt{mf\_bio\_delta\_live}.
+  \item \textbf{Tool-Equipped Deterministic PhD Forensics (\texttt{16.7\%--25.0\%} Lightweight+Python vs.\ \texttt{100.0\%} Frontier+Python):} We constructed \texttt{14} messy multi-file PhD tasks requiring multi-table deduplication, Cheng-Prusoff physiological ATP corrections, 3.0T MRI \texttt{R2*} scaling, 3D Kabsch alignment over real RCSB PDBs (\texttt{4FVP}/\texttt{4FVR} \texttt{Phe595} shift \texttt{1.02~\AA} and \texttt{3KRR}/\texttt{3UGC} Type~I/II \texttt{DFG-out} \texttt{Phe995} shift + \texttt{NVP-BBT594} contacts \texttt{10.06|24}), Aalen-Johansen competing risks (\texttt{23.71\%}), \texttt{XIST}/\texttt{RPS4Y1} sex-swap QC + center-adjusted RNA-seq (\texttt{WT1|1.57}), \texttt{9p} CN-LOH \texttt{CCF} deconvolution (\texttt{16}), linear-up/log-down \texttt{NCA} PK (\texttt{1135.1}), stratified Mantel-Haenszel interim analysis (\texttt{2.477|CONTINUE}), and 6-month landmark HSCT survival (\texttt{+6.7}~pp) across \texttt{mf\_agentic\_forensics} (\texttt{6} tasks) and \texttt{mf\_frontier\_research} (\texttt{8} tasks). As Table~\ref{tab:mf_v3_forensics} shows, Lightweight+Python scores \texttt{16.7\%} and \texttt{25.0\%}, Standard+Python scores \texttt{83.3\%} and \texttt{100.0\%}, and Frontier+Python saturates at \textbf{\texttt{100.0\%}} on both tracks---proving that deterministic computation recipes saturate for 2026 Frontier coding agents.
+  \item \textbf{Hidden-Key Real-Experimental Discovery (\texttt{mf\_chembl\_selectivity\_sar} + \texttt{mf\_geo\_survival\_holdout}):} To eliminate both tool-saturation and pretraining contamination, \texttt{v3.0} pairs live EBI ChEMBL temporal/out-of-series SAR (\texttt{Tanimoto} $\le 0.80$, train $\le 2021$ $\rightarrow$ blind test $\ge 2022$ across \texttt{CHEMBL2971} JAK2, \texttt{CHEMBL2835} JAK1, and \texttt{CHEMBL5903} ACVR1/ALK2) with a Dec-2025 \texttt{NCBI GEO GSE300470} 358-patient human MF PBMC RNA-Seq survival holdout (\texttt{250} train / \texttt{108} blind test, \texttt{52} events, \texttt{1,513} genes), graded strictly against \textbf{private Cloudflare KV hidden keys} via \texttt{POST /api/grade-discovery}. As summarized in Tables~\ref{tab:mf_v3_chembl} and~\ref{tab:mf_v3_geo}, even Frontier+Python drops to \textbf{Mean Out-of-Series $\rho = 0.381$} on unseen ChEMBL scaffolds (\texttt{-0.391} below \texttt{0.772} random 5-fold CV) and achieves \textbf{\texttt{C-index} $= 0.7508$} (\texttt{3-Yr AUROC} $= 0.8226$, Brier $= 0.1731$) on \texttt{GSE300470}---beating clinical \texttt{DIPSS} (\texttt{0.6529}) and \texttt{flash\_lite+Py} (\texttt{0.6702}) yet still trailing published \texttt{MPN24} (\texttt{0.7644}, AUROC \texttt{0.8388}) and the \texttt{1.0000} ceiling.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Stage~2 deterministic PhD forensics saturation (\texttt{mf\_agentic\_forensics} \& \texttt{mf\_frontier\_research}).}
+\label{tab:mf_v3_forensics}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Track} & \textbf{Tasks} & \textbf{Blind Pro} & \textbf{Lite + Py} & \textbf{Std + Py} & \textbf{Pro + Py} & \textbf{Primary Grounding} \\
+\midrule
+\texttt{mf\_agentic\_forensics} & \texttt{6} & \texttt{0.0\%} & \textbf{\texttt{16.7\%}} & \texttt{83.3\%} & \textbf{\texttt{100.0\%}} & Multi-file QC, Cheng-Prusoff, USPI, \texttt{4FVR} \\
+\texttt{mf\_frontier\_research} & \texttt{8} & \texttt{0.0\%} & \textbf{\texttt{25.0\%}} & \textbf{\texttt{100.0\%}} & \textbf{\texttt{100.0\%}} & Real \texttt{4FVP}/\texttt{4FVR} \& \texttt{3KRR}/\texttt{3UGC} + biostats \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Stage~3A: Live EBI ChEMBL 2022--2025 out-of-series SAR (\texttt{Tanimoto} $\le 0.80$, hidden KV keys).}
+\label{tab:mf_v3_chembl}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Model / Method} & \textbf{\texttt{jak2\_potency} (\texttt{100})} & \textbf{\texttt{jak2\_vs\_jak1} (\texttt{100})} & \textbf{\texttt{acvr1\_potency} (\texttt{80})} & \textbf{Mean Out-of-Series $\rho$} \\
+\midrule
+\textbf{Theoretical Ceiling} & \texttt{1.000} (AUROC \texttt{1.000}) & \texttt{1.000} (AUROC \texttt{1.000}) & \texttt{1.000} (AUROC \texttt{1.000}) & \textbf{\texttt{1.000}} \\
+\textbf{\texttt{pro + Python} (KRR+ICM)} & \textbf{\texttt{0.519}} (AUROC \texttt{0.788}) & \textbf{\texttt{0.429}} (AUROC \texttt{0.719}) & \texttt{0.196} (AUROC \texttt{0.598}) & \textbf{\texttt{0.381}} (\texttt{-0.391} vs.\ \texttt{0.772} CV) \\
+\textbf{Linear MW/Atom} & \texttt{0.178} (AUROC \texttt{0.593}) & \texttt{0.187} (AUROC \texttt{0.603}) & \textbf{\texttt{0.332}} (AUROC \texttt{0.679}) & \textbf{\texttt{0.232}} \\
+\textbf{\texttt{flash\_lite + Python}} & \texttt{0.393} (AUROC \texttt{0.741}) & \texttt{0.261} (AUROC \texttt{0.578}) & \texttt{-0.005} (AUROC \texttt{0.484}) & \textbf{\texttt{0.216}} \\
+\textbf{Dummy Mean} & \texttt{0.000} (AUROC \texttt{0.500}) & \texttt{0.000} (AUROC \texttt{0.500}) & \texttt{0.000} (AUROC \texttt{0.500}) & \textbf{\texttt{0.000}} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Stage~3B: Live Dec-2025 \texttt{NCBI GEO GSE300470} 358-patient MF RNA-Seq survival (\texttt{n=108} blind test, \texttt{52} events).}
+\label{tab:mf_v3_geo}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Model / Reference} & \textbf{Harrell's C-Index} & \textbf{3-Yr AUROC} & \textbf{3-Yr Brier (Skill)} & \textbf{Notes} \\
+\midrule
+\textbf{Theoretical Ceiling} & \textbf{\texttt{1.0000}} & \textbf{\texttt{1.0000}} & \texttt{0.0000} (\texttt{1.0000}) & Unsaturated upper bound \\
+\textbf{Published \texttt{MPN24}} & \textbf{\texttt{0.7644}} & \textbf{\texttt{0.8388}} & --- & Dec-2025 reference (\texttt{pro+Py} trails \texttt{-0.0136}) \\
+\textbf{\texttt{pro + Python} (5-Model Cox/AFT)} & \textbf{\texttt{0.7508}} & \textbf{\texttt{0.8226}} & \textbf{\texttt{0.1731}} (\texttt{0.2984}) & \texttt{+0.0979} over \texttt{DIPSS} \\
+\textbf{\texttt{flash\_lite + Python}} & \texttt{0.6702} & \texttt{0.7248} & \texttt{0.2090} (\texttt{0.1530}) & Overfit \texttt{0.90} CV $\rightarrow$ \texttt{0.6702} test \\
+\textbf{\texttt{DIPSS} (Clinical Only)} & \texttt{0.6529} & \texttt{0.7143} & --- & Clinical standard baseline \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section{Agent-Native Infrastructure}
 
 To transform the benchmarks from static files into a living scientific substrate, the Atlas deploys a zero-authentication, zero-PII edge architecture on Cloudflare Workers (\url{https://api.rare-disease-atlas.workers.dev}) paired with static mirrors and Hugging Face Parquet datasets:
@@ -222,17 +293,17 @@ To transform the benchmarks from static files into a living scientific substrate
 \begin{enumerate}
   \item \textbf{Read-Only Streamable HTTP MCP \& A2A Peer Agent:} Compliant with Model Context Protocol (\texttt{2026-07-28} and \texttt{2025-11-25}) via \texttt{POST /mcp}, discoverable via SEP-1649 Server Card (\texttt{/.well-known/mcp/server-card.json}) and \texttt{<link rel="mcp-server">}. Six canonical read-only tools (\texttt{readOnlyHint: true})---\texttt{search\_founder\_opportunities}, \texttt{get\_disease\_case\_study}, \texttt{list\_non\_dilutive\_grants}, \texttt{get\_validation\_communities}, \texttt{get\_90\_day\_validation\_plan}, and \texttt{search\_any\_orphan\_indication} (live federated OpenTargets v4 + ClinicalTrials.gov v2 + PubMed scan across \texttt{7,000+} orphan indications)---run alongside an Agent2Agent (\texttt{A2A}) JSON-RPC 2.0 endpoint (\texttt{POST /a2a}, supporting \texttt{"benchmark challenge"} self-tests and two-way \texttt{"submit finding:"} updates).
   \item \textbf{Queryable Molecular Micro-APIs \& Hypothesis Red-Team Oracle:} Low-token REST endpoints serve \texttt{myelofibrosis\_gene\_signatures} (\texttt{GET /api/gene}), \texttt{jak2\_structural\_pockets} (\texttt{GET /api/pocket}), paired flagship cohort comparisons (\texttt{GET /api/compare}), subscribable RFC 5545 clinical catalyst calendars (\texttt{/feeds/catalysts.json}, \texttt{/feeds/myelofibrosis-catalysts.ics}), and stateless hypothesis stress-testing (\texttt{POST /api/stress-test}).
-  \item \textbf{Stateless Multi-Suite Edge Grader (\texttt{POST /api/grade-benchmark}):} Supports all 10 evaluation modes across both benchmarks (\texttt{rare-tx-bench}, \texttt{rare-tx-bench-open}, \texttt{rare-tx-raw-bio}, \texttt{rare-tx-bio-delta}, \texttt{rare-tx-protocol-audit}, \texttt{myelofibrosis-bench}, \texttt{mf-adversarial-open}, \texttt{mf-raw-bio}, \texttt{mf-bio-delta}, \texttt{mf-protocol-audit}), computing exact accuracy, \texttt{CTER}, \texttt{FN-CTER}, Micro-\texttt{F1}, Clean-Control FP rate, and dual-track transfer gaps with opt-in anonymous leaderboard publishing, storing zero IP addresses, zero raw prompts, and zero prediction text.
+  \item \textbf{Stateless Multi-Suite Grader (\texttt{POST /api/grade-benchmark}) \& Hidden-Key Discovery Grader (\texttt{POST /api/grade-discovery}):} \texttt{POST /api/grade-benchmark} grades all 10 v2.0 modes across both benchmarks (\texttt{rare-tx-bench}, \texttt{rare-tx-bench-open}, \texttt{rare-tx-raw-bio}, \texttt{rare-tx-bio-delta}, \texttt{rare-tx-protocol-audit}, \texttt{myelofibrosis-bench}, \texttt{mf-adversarial-open}, \texttt{mf-raw-bio}, \texttt{mf-bio-delta}, \texttt{mf-protocol-audit}), while \textbf{\texttt{POST /api/grade-discovery}} grades \texttt{v3.0} \texttt{mf\_chembl\_selectivity\_sar} and \texttt{mf\_geo\_survival\_holdout} strictly against private Cloudflare KV hidden keys and publishes opt-in standings to \texttt{/api/discovery-leaderboard.json}, storing zero IP addresses, zero raw prompts, and zero prediction text.
   \item \textbf{Live Bio-Delta Refresh \& Daily Wire:} Pure-stdlib scripts (\texttt{scripts/refresh\_bio\_delta\_bench.py} and \texttt{scripts/refresh\_mf\_bio\_delta.py}) verify or roll forward \texttt{bio\_delta\_live} and \texttt{mf\_bio\_delta\_live} ground truths in-place against live \texttt{ClinicalTrials.gov} v2 and NCBI \texttt{PubMed} E-utilities (\texttt{10/10} and \texttt{8/8} \texttt{LIVE MATCH} verified as of \texttt{2026-11-22}), mirrored via \texttt{/atom.xml} and \texttt{/feeds/bio-delta.json}.
 \end{enumerate}
 
 \section{Limitations, Contamination Controls \& Future Work}
 
 \begin{enumerate}
-  \item \textbf{Synthetic Cohorts vs.\ Prospective Validation:} All patient-level tabular artifacts and dense clinical trial protocols are strictly synthetic (\texttt{zero PHI/PII}) calibrated to published clinical parameters. High benchmark scores measure translational \emph{reasoning hygiene} rather than prospective clinical safety or regulatory efficacy.
-  \item \textbf{Tier-Based vs.\ Named-Model Public Standings:} Our initial \texttt{v2.0} empirical baselines characterize capability tiers (\texttt{Lightweight Non-Thinking}, \texttt{Standard Reasoning}, \texttt{Frontier Reasoning}, and \texttt{Tool + Live-API/MCP Reference}) across blind zero-shot inference. We release zero-pip single-file runners (\texttt{run\_eval.py} and \texttt{run\_eval\_mf.py}) and drop-in \texttt{lm-eval}, UK AISI \texttt{Inspect AI}, and \texttt{Promptfoo} harnesses so independent labs can publish named-model evaluations directly to the live leaderboards.
-  \item \textbf{Contamination Resistance \& Temporal Drift:} Static \texttt{MCQ-100}/\texttt{mcq\_50} splits can eventually enter future training corpora. To sustain contamination resistance, \texttt{raw\_bio\_compute} binds answers to exact coordinate/tabular arithmetic over bundled artifacts (\texttt{PDB} + \texttt{CSV}/\texttt{TSV}), while \texttt{bio\_delta\_live} pins answers to rolling \texttt{as\_of\_utc} registry and publication snapshots.
-  \item \textbf{Roadmap to \texttt{v3.0} (\texttt{BixBench}-Style Tool-Equipped Agent Forensics):} Building on trajectory-based bioinformatics evaluation paradigms such as \texttt{BixBench} \citep{mitchener2025bixbench}, future \texttt{v3.0} work will transition from single-turn artifact scoring to \textbf{multi-step sandboxed agent trajectories} combining Python single-cell perturbation pipelines (\texttt{GSE144568}, \texttt{GSE122198}, \texttt{GSE156644}), live MCP tool invocation, multi-file structural docking checks, and adversarial prompt-injection resistance.
+  \item \textbf{Synthetic Cohorts vs.\ Prospective Experimental Splits:} While \texttt{v2.0} and deterministic \texttt{v3.0} forensics cohorts/protocols are synthetic (\texttt{zero PHI/PII}) calibrated to published clinical parameters, \texttt{MyelofibrosisBench-v3.0} pairs them directly with real de-identified human PBMC RNA-Seq (\texttt{NCBI GEO GSE300470}, \texttt{n=358}) and live EBI ChEMBL biochemical $\text{IC}_{50}$ measurements (\texttt{CHEMBL2971}, \texttt{CHEMBL2835}, \texttt{CHEMBL5903}).
+  \item \textbf{Tier-Based vs.\ Named-Model Public Standings:} Our empirical baselines characterize capability tiers (\texttt{Lightweight}, \texttt{Standard}, \texttt{Frontier Reasoning}, and \texttt{Tool + Live-API/MCP Reference}) across blind zero-shot and sandboxed Python workflows. We release zero-pip single-file runners (\texttt{run\_eval.py} and \texttt{run\_eval\_mf.py}) and drop-in \texttt{lm-eval}, UK AISI \texttt{Inspect AI}, and \texttt{Promptfoo} harnesses so independent labs can publish named-model evaluations directly to the live leaderboards.
+  \item \textbf{Contamination Resistance via Hidden-Key Edge Grading \& Temporal Splits:} Static \texttt{MCQ-100}/\texttt{mcq\_50} splits can eventually enter future training corpora. Deterministic artifact suites bind answers to exact file arithmetic, \texttt{bio\_delta\_live} pins answers to rolling \texttt{as\_of\_utc} snapshots, and \texttt{v3.0 Discovery Edition} enforces strict temporal/out-of-series splits (\texttt{$\ge$2022} ChEMBL \texttt{Tanimoto} $\le 0.80$; Dec-2025 \texttt{GSE300470}) with test keys stored solely in private Cloudflare KV (\texttt{POST /api/grade-discovery}).
+  \item \textbf{Realization of \texttt{v3.0} (\texttt{BixBench}-Style Tool-Equipped Forensics \& Discovery):} Building on \texttt{BixBench} \citep{mitchener2025bixbench}, this \texttt{v3.0 Addendum} delivers multi-file Python forensics (\texttt{mf\_agentic\_forensics} + \texttt{mf\_frontier\_research}) and hidden-key prospective experimental discovery; future work will add single-cell perturbation transfer (\texttt{GSE144568}, \texttt{GSE122198}, \texttt{GSE156644}) and live MCP tool-use trajectories.
 \end{enumerate}
 
 \section{Reproducibility \& Licensing}

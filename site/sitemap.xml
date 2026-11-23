@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://rare-disease-atlas.github.io/llms.txt</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -80,7 +80,7 @@
   </url>
   <url>
     <loc>https://rare-disease-atlas.github.io/paper/</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
   </url>
@@ -134,8 +134,26 @@
   </url>
   <url>
     <loc>https://rare-disease-atlas.github.io/benchmarks/leaderboard.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench_v3_discovery.png</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://rare-disease-atlas.github.io/benchmarks/mf_agentic_forensics.jsonl</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://rare-disease-atlas.github.io/benchmarks/mf_frontier_research.jsonl</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
