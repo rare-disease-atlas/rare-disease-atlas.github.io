@@ -11,37 +11,35 @@ info:
     4 comparative hematology/immunology cohorts, live 7,000-orphan-disease MCP diligence (`https://api.rare-disease-atlas.workers.dev/mcp`,
     canonical v1.6.0 read-verb tools: `search_founder_opportunities`, `get_disease_case_study`, `list_non_dilutive_grants`,
     `get_validation_communities`, `get_90_day_validation_plan`, `search_any_orphan_indication`), the Open Agent Nectar Suite
-    (`POST /api/stress-test`, `GET/POST /api/grade-benchmark`, `GET /api/gene`, `GET /api/pocket`, `GET /api/compare`,
+    (`POST /api/stress-test`, `GET/POST /api/grade-discovery`, `GET /api/discovery-leaderboard.json`,
+    `GET/POST /api/grade-benchmark`, `GET /api/gene`, `GET /api/pocket`, `GET /api/compare`,
     `GET /api/rare-tx-leaderboard.json`, `GET /api/leaderboard.json`, `GET /feeds/catalysts.json`,
-    `GET /feeds/myelofibrosis-catalysts.ics`, `/benchmarks/rare-tx-bench.html`, `/benchmarks/rare_tx_raw_bio_compute.jsonl`,
-    `/benchmarks/rare_tx_bio_delta_live.jsonl`, `/benchmarks/rare_tx_protocol_audit.jsonl`,
-    `/benchmarks/rare_tx_open_frontier.jsonl`, `/benchmarks/rare_tx_bench.jsonl`, `/benchmarks/leaderboard.html`,
-    `/benchmarks/myelofibrosis_bench.jsonl`, `/benchmarks/mf_adversarial_open.jsonl`, `/benchmarks/mf_protocol_audit.jsonl`,
-    `/benchmarks/mf_raw_bio_compute.jsonl`, `/benchmarks/mf_bio_delta_live.jsonl`, `/benchmarks/run_eval_mf.py`,
-    `/open-problems.json`, `/feeds/bio-delta.json`, `/atom.xml`,
-    `/.well-known/x402.json`, `/CITATION.cff`), RareTxBench-v2.0 (152 test + 10 dev items across 7 Hugging Face configs
-    and 5 suites—frontier-breaking `raw_bio_compute` [12 real RCSB PDB 4FVR/4FVQ/5MO4 + patient CSV/TSV tasks],
-    `bio_delta_live` [10 live ClinicalTrials.gov v2 & PubMed temporal forensics tasks], `protocol_audit` [10 dense Phase 2/3
-    protocols with 2 clean 0-flaw controls across a 16-code taxonomy], `open_frontier` [20 choice-free exact derivations],
-    and `all` MCQ-100 [100 6-choice A–F + 10 dev with 50 CTER traps]—on
-    `huggingface.co/datasets/rare-disease-atlas/RareTxBench` and `github.com/rare-disease-atlas/rare-tx-bench`),
-    MyelofibrosisBench-v2.0 (88 test + 5 dev items across 5 suites—`mcq_50` [50 6-choice A–F + 5 dev], `mf_adversarial_open` [12],
-    `mf_protocol_audit` [8], `mf_raw_bio_compute` [10], `mf_bio_delta_live` [8]—on
-    `huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench` and `github.com/rare-disease-atlas/myelofibrosis-bench`
-    with EleutherAI `lm-eval`, UK AISI `Inspect AI`, `Promptfoo`, and `run_eval.py`), and 3 Hugging Face Parquet tables (`myelofibrosis_gene_signatures`,
-    `jak2_structural_pockets`, `myelofibrosis_clinical_trials` on `huggingface.co/datasets/rare-disease-atlas/rare-disease-venture-atlas`).
+    `GET /feeds/myelofibrosis-catalysts.ics`, `/paper/`, `/benchmarks/quick_eval.py`, `/benchmarks/rare-tx-bench.html`,
+    `/benchmarks/rare_tx_raw_bio_compute.jsonl`, `/benchmarks/rare_tx_bio_delta_live.jsonl`,
+    `/benchmarks/rare_tx_protocol_audit.jsonl`, `/benchmarks/rare_tx_open_frontier.jsonl`, `/benchmarks/rare_tx_bench.jsonl`,
+    `/benchmarks/leaderboard.html`, `/benchmarks/myelofibrosis_bench.jsonl`, `/benchmarks/mf_adversarial_open.jsonl`,
+    `/benchmarks/mf_protocol_audit.jsonl`, `/benchmarks/mf_raw_bio_compute.jsonl`, `/benchmarks/mf_bio_delta_live.jsonl`,
+    `/benchmarks/mf_agentic_forensics.jsonl`, `/benchmarks/mf_frontier_research.jsonl`, `/benchmarks/run_eval_mf.py`,
+    `/open-problems.json`, `/feeds/bio-delta.json`, `/atom.xml`, `/.well-known/x402.json`, `/CITATION.cff`),
+    MyelofibrosisBench-v3.0 (Discovery Edition: Kaggle/Polaris-style hidden-key EBI ChEMBL out-of-series scaffold SAR
+    [`jak2_potency`, `jak2_vs_jak1_selectivity`, `acvr1_hepcidin_potency`] + Dec-2025 NCBI GEO `GSE300470` `n=108` blind
+    PBMC RNA-Seq overall survival holdout + 14 deterministic PhD forensics + 88 test / 5 dev v2.0 suites on
+    `https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench`), RareTxBench-v2.0 (152 test + 10 dev items
+    across 7 Hugging Face configs and 5 suites on `https://huggingface.co/datasets/rare-disease-atlas/RareTxBench`),
+    and 3 Hugging Face Parquet tables (`myelofibrosis_gene_signatures`, `jak2_structural_pockets`,
+    `myelofibrosis_clinical_trials` on `https://huggingface.co/datasets/rare-disease-atlas/rare-disease-venture-atlas`).
   contact:
     name: Rare Disease Venture Atlas
-    url: https://rare-disease-atlas.github.io
+    url: https://atlas.rare-disease-atlas.workers.dev
   license:
     name: CC-BY-4.0
     url: https://creativecommons.org/licenses/by/4.0/
 
 servers:
-  - url: https://rare-disease-atlas.github.io
-    description: Production static GitHub Pages distribution
+  - url: https://atlas.rare-disease-atlas.workers.dev
+    description: Sovereign Cloudflare Edge static distribution (zero GitHub dependency, live HTTP 200)
   - url: https://api.rare-disease-atlas.workers.dev
-    description: Cloudflare Edge Streamable HTTP MCP (`/mcp`), A2A peer endpoint (`/a2a`), and persona router
+    description: Cloudflare Edge Streamable HTTP MCP (`/mcp`), A2A peer endpoint (`/a2a`), hidden-key Discovery grader (`/api/grade-discovery`), and benchmark/micro-API router
 
 paths:
   /opportunities.json:
@@ -463,6 +461,94 @@ paths:
               schema:
                 type: object
 
+  /api/grade-discovery:
+    get:
+      operationId: getDiscoveryChallengeSchema
+      summary: Fetch MyelofibrosisBench-v3.0 (Discovery Edition) challenge metadata, live Hugging Face train/blind-test CSV URLs, and submission schema (zero auth, $0 USD).
+      description: >
+        Returns the 4 hidden-key experimental discovery challenges in MyelofibrosisBench-v3.0:
+        3 out-of-series EBI ChEMBL SAR challenges (`jak2_potency`, `jak2_vs_jak1_selectivity`, `acvr1_hepcidin_potency`,
+        Tanimoto <= 0.80 temporal/scaffold split) and 1 real-patient Dec-2025 NCBI GEO `GSE300470` PBMC RNA-Seq overall
+        survival holdout (`geo_survival_holdout`, n=108). Ground-truth test keys are isolated strictly in Cloudflare Workers KV.
+      servers:
+        - url: https://api.rare-disease-atlas.workers.dev
+          description: Cloudflare Edge Hidden-Key Discovery Grader
+      responses:
+        "200":
+          description: MyelofibrosisBench-v3.0 challenge manifest, Hugging Face URLs, and grading schema.
+          content:
+            application/json:
+              schema:
+                type: object
+    post:
+      operationId: gradeDiscoveryPredictions
+      summary: Grade MyelofibrosisBench-v3.0 (Discovery Edition) blind predictions against private Cloudflare KV held-out keys (returns aggregate metrics only, zero key leakage).
+      description: >
+        Evaluates submitted blind predictions for `jak2_potency` (n=100), `jak2_vs_jak1_selectivity` (n=100),
+        `acvr1_hepcidin_potency` (n=80), or `geo_survival_holdout` (n=108). Returns aggregate metrics only
+        (`spearman_rho`, `pearson_r`, `rmse`, `mae`, `auroc`, `precision_at_10` for ChEMBL SAR; `c_index`, `auroc_3yr`,
+        `brier_3yr`, `brier_skill_vs_null`, `delta_c_vs_dipss`, `delta_c_vs_mpn24` for GSE300470 survival).
+        Set `publish_to_leaderboard: true` to record zero-PII aggregate metrics on `/api/discovery-leaderboard.json`.
+      servers:
+        - url: https://api.rare-disease-atlas.workers.dev
+          description: Cloudflare Edge Hidden-Key Discovery Grader
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - challenge
+                - model_name
+                - predictions
+              properties:
+                challenge:
+                  type: string
+                  enum:
+                    - jak2_potency
+                    - jak2_vs_jak1_selectivity
+                    - acvr1_hepcidin_potency
+                    - geo_survival_holdout
+                model_name:
+                  type: string
+                  description: Model or autonomous agent identifier for leaderboard attribution.
+                publish_to_leaderboard:
+                  type: boolean
+                  default: false
+                  description: Opt-in flag to publish aggregate metrics to GET /api/discovery-leaderboard.json (zero PII).
+                predictions:
+                  type: array
+                  items:
+                    type: object
+                    additionalProperties: true
+      responses:
+        "200":
+          description: Aggregate discovery evaluation metrics (Spearman rho / Harrell C-index / AUROC / Brier) and leaderboard status.
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /api/discovery-leaderboard.json:
+    get:
+      operationId: getDiscoveryV3Leaderboard
+      summary: Retrieve live MyelofibrosisBench-v3.0 (Discovery Edition) standings across ChEMBL out-of-series SAR and Dec-2025 GSE300470 survival (zero PII, CC-BY-4.0).
+      description: >
+        Returns aggregate standings for MyelofibrosisBench-v3.0 hidden-key experimental discovery challenges across
+        empirical baselines (`pro + Python` Spearman rho 0.381 / C-index 0.7508, `flash_lite + Python` rho 0.216 / C-index 0.6702,
+        Published `MPN24` C-index 0.7644, `DIPSS Only` 0.6529, `Linear MW/Atom` 0.232) and opt-in community submissions.
+      servers:
+        - url: https://api.rare-disease-atlas.workers.dev
+          description: Cloudflare Edge Discovery Leaderboard API
+      responses:
+        "200":
+          description: Live MyelofibrosisBench-v3.0 Discovery Edition leaderboard JSON.
+          content:
+            application/json:
+              schema:
+                type: object
+
   /api/leaderboard.json:
     get:
       operationId: getMyelofibrosisBenchLeaderboard
@@ -674,6 +760,54 @@ paths:
           description: Newline-delimited JSON (JSONL) MyelofibrosisBench-v2.0 mf_bio_delta_live items.
           content:
             application/jsonl:
+              schema:
+                type: string
+
+  /benchmarks/mf_agentic_forensics.jsonl:
+    get:
+      operationId: getMyelofibrosisBenchV3AgenticForensics
+      summary: Download MyelofibrosisBench-v3.0 deterministic PhD forensics suite mf_agentic_forensics (6 items in JSONL).
+      responses:
+        "200":
+          description: Newline-delimited JSON (JSONL) MyelofibrosisBench-v3.0 mf_agentic_forensics items.
+          content:
+            application/jsonl:
+              schema:
+                type: string
+
+  /benchmarks/mf_frontier_research.jsonl:
+    get:
+      operationId: getMyelofibrosisBenchV3FrontierResearch
+      summary: Download MyelofibrosisBench-v3.0 deterministic structural/translational forensics suite mf_frontier_research (8 items with real PDB 4FVP/4FVR & 3KRR/3UGC).
+      responses:
+        "200":
+          description: Newline-delimited JSON (JSONL) MyelofibrosisBench-v3.0 mf_frontier_research items.
+          content:
+            application/jsonl:
+              schema:
+                type: string
+
+  /benchmarks/quick_eval.py:
+    get:
+      operationId: getZeroDependencyQuickEvalCli
+      summary: Download zero-dependency Python 3 stdlib quick evaluator & Hugging Face/Sovereign Edge mirror pull CLI (`quick_eval.py`).
+      responses:
+        "200":
+          description: Self-contained Python 3 stdlib CLI script (`curl -sSL .../quick_eval.py | python3 - --list`).
+          content:
+            text/x-python:
+              schema:
+                type: string
+
+  /paper/:
+    get:
+      operationId: getTechnicalReportHtml
+      summary: Read hosted Technical Report RDVA-TR-2026-02 (v2.0 + v3.0 Discovery Edition Addendum) on Sovereign Edge.
+      responses:
+        "200":
+          description: Publication-grade HTML technical report and methodology paper.
+          content:
+            text/html:
               schema:
                 type: string
 

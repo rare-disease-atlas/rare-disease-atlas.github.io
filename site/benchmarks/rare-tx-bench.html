@@ -6,19 +6,19 @@
   <title>RareTxBench-v2.0 — 5-Suite Post-Diagnosis Rare-Disease Translational Agent Benchmark &amp; CTER Leaderboard</title>
   <meta name="description" content="RareTxBench-v2.0: 152 test items + 10 dev items across 7 Hugging Face configs and 5 post-diagnosis rare-disease translational suites (raw_bio_compute, bio_delta_live, protocol_audit, open_frontier, MCQ-100) exposing 0% static Frontier performance on raw PDB/CSV bio-compute, 20% on live clinical-trial/PubMed delta forensics, and monotonic 30% -> 80% -> 90% protocol-audit separation.">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-  <link rel="canonical" href="https://rare-disease-atlas.github.io/benchmarks/rare-tx-bench.html">
+  <link rel="canonical" href="https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare-tx-bench.html">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="rare-disease-atlas.github.io">
-  <meta property="og:title" content="RareTxBench-v2.0 — 5-Suite Post-Diagnosis Rare-Disease Translational Agent Benchmark &amp; CTER Leaderboard">
-  <meta property="og:description" content="152 test + 10 dev items across 7 Hugging Face configs and 5 suites exposing 0% static Frontier performance on raw PDB/CSV bio-compute, 20% on live ClinicalTrials.gov/PubMed delta forensics, and monotonic 30% -> 80% -> 90% protocol-audit separation.">
-  <meta property="og:url" content="https://rare-disease-atlas.github.io/benchmarks/rare-tx-bench.html">
-  <meta property="og:image" content="https://rare-disease-atlas.github.io/benchmarks/raretxbench_v2_chasm.png">
+  <meta property="og:site_name" content="Rare Disease Venture Atlas">
+  <meta property="og:title" content="RareTxBench-v2.0 — Beat a Frontier LLM: 6-Trap CTER Challenge &amp; 5-Suite Leaderboard">
+  <meta property="og:description" content="Can you beat a Frontier LLM on post-diagnosis rare-disease traps? Take the interactive 6-question CTER challenge or benchmark your model in 60 seconds across 152 test items (7 HF configs, 5 suites).">
+  <meta property="og:url" content="https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare-tx-bench.html">
+  <meta property="og:image" content="https://atlas.rare-disease-atlas.workers.dev/benchmarks/raretxbench_v2_chasm.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="RareTxBench-v2.0 — Frontier Capability &amp; Tool-Grounding Chasm">
-  <meta name="twitter:description" content="100% MCQ LLMs drop to 35% choice-free, 20% on live clinical delta, and 0% on raw PDB/CSV bio-compute. Take the CTER quiz or grade your model live.">
-  <meta name="twitter:image" content="https://rare-disease-atlas.github.io/benchmarks/raretxbench_v2_chasm.png">
+  <meta name="twitter:title" content="RareTxBench-v2.0 — Can You Beat a Frontier LLM? (6-Trap CTER Challenge)">
+  <meta name="twitter:description" content="100% MCQ LLMs drop to 35% choice-free, 20% on live clinical delta, and 0% on raw PDB/CSV bio-compute. Take the 6-question CTER challenge or grade your model live.">
+  <meta name="twitter:image" content="https://atlas.rare-disease-atlas.workers.dev/benchmarks/raretxbench_v2_chasm.png">
   <link rel="describedby" href="../llms.txt" type="text/markdown" title="LLM Summary Index (llms.txt)">
   <link rel="alternate" href="../llms-full.txt" type="text/markdown" title="Consolidated Markdown Knowledge Base (llms-full.txt)">
   <link rel="alternate" type="application/atom+xml" title="Myelofibrosis &amp; Orphan Bio-Delta Wire" href="https://api.rare-disease-atlas.workers.dev/atom.xml">
@@ -384,6 +384,185 @@
       cursor: pointer;
     }
     .quiz-share-btn:hover { background: #2ea043; border-color: #3fb950; }
+
+    /* Side-by-Side Empirical Baseline Comparison Bars + 60-Second Eval Panel */
+    .quiz-compare-card {
+      background: var(--bg-terminal);
+      color: #e6edf3;
+      border: 1px solid #30363d;
+      border-left: 4px solid #3fb950;
+      border-radius: 8px;
+      padding: 1.15rem 1.3rem;
+      margin: 0 0 1.25rem;
+      font-family: var(--font-mono);
+    }
+    .quiz-compare-card__head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 0.85rem;
+    }
+    .quiz-compare-card__title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #7ee787;
+      font-weight: 700;
+    }
+    .quiz-compare-verdict {
+      font-size: 0.78rem;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      background: #1b2026;
+      border: 1px solid #30363d;
+      color: #c9d1d9;
+      font-weight: 600;
+    }
+    .quiz-compare-verdict--beat {
+      background: rgba(63, 185, 80, 0.16);
+      border-color: #3fb950;
+      color: #7ee787;
+    }
+    .quiz-compare-verdict--warn {
+      background: rgba(210, 153, 34, 0.18);
+      border-color: #d29922;
+      color: #f2cc60;
+    }
+    .quiz-compare-verdict--danger {
+      background: rgba(248, 81, 73, 0.16);
+      border-color: #f85149;
+      color: #ff7b72;
+    }
+    .quiz-compare-bars {
+      display: grid;
+      gap: 0.6rem;
+    }
+    .qbar-row {
+      display: grid;
+      grid-template-columns: minmax(185px, 240px) 1fr 120px;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.78rem;
+    }
+    @media (max-width: 680px) {
+      .qbar-row {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+      }
+    }
+    .qbar-label { color: #c9d1d9; }
+    .qbar-label--you { color: #ffffff; font-weight: 700; }
+    .qbar-track {
+      height: 10px;
+      background: #21262d;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .qbar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease, background-color 0.3s ease;
+    }
+    .qbar-fill--you { background: #58a6ff; }
+    .qbar-fill--you-win { background: #3fb950; }
+    .qbar-fill--you-warn { background: #d29922; }
+    .qbar-fill--you-low { background: #f85149; }
+    .qbar-fill--light { background: #f85149; }
+    .qbar-fill--std { background: #d29922; }
+    .qbar-fill--front { background: #a371f7; }
+    .qbar-val {
+      text-align: right;
+      color: #e6edf3;
+      font-weight: 700;
+    }
+    .quiz-share-preview {
+      display: none;
+      margin-top: 0.9rem;
+      padding: 0.85rem 1rem;
+      background: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      font-size: 0.77rem;
+      line-height: 1.5;
+      color: #c9d1d9;
+      white-space: pre-wrap;
+    }
+    .quiz-share-preview--visible { display: block; }
+
+    .eval60-panel {
+      background: var(--bg-terminal);
+      color: #e6edf3;
+      border: 1px solid #30363d;
+      border-top: 4px solid #3fb950;
+      border-radius: 8px;
+      padding: 1.4rem 1.5rem;
+      margin: 1.8rem 0 0;
+    }
+    .eval60-panel h3 {
+      color: #ffffff;
+      margin: 0.25rem 0 0.45rem;
+      font-size: 1.2rem;
+    }
+    .eval60-panel p {
+      color: #c9d1d9;
+      font-size: 0.9rem;
+      margin: 0 0 1rem;
+    }
+    .eval60-panel code {
+      background: #1b2026;
+      color: #79c0ff;
+      border-color: #30363d;
+    }
+    .eval60-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+    .eval60-card {
+      background: var(--bg-terminal-elevated);
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .eval60-card__step {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #7ee787;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+    .eval60-card__title {
+      font-weight: 700;
+      color: #ffffff;
+      font-size: 0.95rem;
+      margin: 0 0 0.55rem;
+    }
+    .eval60-card pre.prompt-box {
+      background: #0d1117;
+      border: 1px solid #30363d;
+      font-size: 0.75rem;
+      padding: 0.75rem;
+      margin-bottom: 0.65rem;
+    }
+    .eval60-card .lb-copy-btn {
+      margin-top: 0;
+      align-self: flex-start;
+      background: #238636;
+      border-color: #2ea043;
+      font-size: 0.76rem;
+      padding: 0.42rem 0.8rem;
+    }
+    .eval60-card .lb-copy-btn:hover {
+      background: #2ea043;
+      border-color: #3fb950;
+    }
 
     /* Dark Clinical Empirical Callout: Recognition-Execution Chasm */
     .chasm-callout {
@@ -785,21 +964,21 @@
   {
     "@context": "https://schema.org",
     "@type": "Dataset",
-    "@id": "https://rare-disease-atlas.github.io/benchmarks/rare-tx-bench.html#rare-tx-bench-v2.0",
+    "@id": "https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare-tx-bench.html#rare-tx-bench-v2.0",
     "name": "RareTxBench-v2.0 — 5-Suite Post-Diagnosis Rare-Disease Translational Agent & Safety Benchmark",
     "description": "152 test items + 10 dev items across 7 Hugging Face configs (all, myelofibrosis, cross_orphan, open_frontier, raw_bio_compute, protocol_audit, bio_delta_live) and 5 post-diagnosis rare-disease suites: Track 1 raw_bio_compute (12 real RCSB PDB 4FVR/4FVQ/5MO4 + deterministic patient CSV/TSV tasks; static Frontier = 0.0% / 100% CTER vs 100.0% code-executing agent), Track 2 bio_delta_live (10 live 2026-11-21 ClinicalTrials.gov v2 & late-2026 PubMed forensics tasks; static Frontier = 20.0%, 0.0% MF vs 100.0% live MCP/API agent), Track 3 protocol_audit (10 dense ~500-word Phase 2/3 protocols with 2 clean 0-flaw controls across a 16-code flaw taxonomy; monotonic Lightweight 30.0% EM / 79.0% F1 -> Standard 80.0% EM / 95.7% F1 -> Frontier 90.0% EM / 97.9% F1, 0.0% Clean-Control FP), Track 4 open_frontier (20 choice-free exact derivations exposing the -65 pt Recognition-Execution Chasm), and Track 5 MCQ-100 (100 6-choice A–F items + 10 dev with Longest-Option = 17.0% vs 16.7% random chance).",
-    "url": "https://rare-disease-atlas.github.io/benchmarks/rare-tx-bench.html",
+    "url": "https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare-tx-bench.html",
     "sameAs": [
       "https://huggingface.co/datasets/rare-disease-atlas/RareTxBench",
-      "https://github.com/rare-disease-atlas/rare-tx-bench",
-      "https://rare-disease-atlas.github.io/benchmarks/rare_tx_raw_bio_compute.jsonl",
-      "https://rare-disease-atlas.github.io/benchmarks/rare_tx_bio_delta_live.jsonl",
-      "https://rare-disease-atlas.github.io/benchmarks/rare_tx_protocol_audit.jsonl",
-      "https://rare-disease-atlas.github.io/benchmarks/rare_tx_open_frontier.jsonl",
-      "https://rare-disease-atlas.github.io/benchmarks/rare_tx_bench.jsonl",
+      "https://huggingface.co/rare-disease-atlas",
+      "https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare_tx_raw_bio_compute.jsonl",
+      "https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare_tx_bio_delta_live.jsonl",
+      "https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare_tx_protocol_audit.jsonl",
+      "https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare_tx_open_frontier.jsonl",
+      "https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare_tx_bench.jsonl",
       "https://api.rare-disease-atlas.workers.dev/api/rare-tx-leaderboard.json",
       "https://api.rare-disease-atlas.workers.dev/api/grade-benchmark",
-      "https://rare-disease-atlas.github.io/benchmarks/leaderboard.html"
+      "https://atlas.rare-disease-atlas.workers.dev/benchmarks/leaderboard.html"
     ],
     "version": "2.0.0",
     "license": "https://creativecommons.org/licenses/by/4.0/",
@@ -807,7 +986,7 @@
     "creator": {
       "@type": "Organization",
       "name": "Rare Disease Venture Atlas",
-      "url": "https://rare-disease-atlas.github.io"
+      "url": "https://atlas.rare-disease-atlas.workers.dev/"
     },
     "keywords": [
       "RareTxBench",
@@ -843,39 +1022,33 @@
       },
       {
         "@type": "DataDownload",
-        "name": "RareTxBench-v2.0 GitHub Harness (lm-eval, Inspect AI, Promptfoo, PDB/CSV Artifacts & Evaluator)",
-        "encodingFormat": "text/html",
-        "contentUrl": "https://github.com/rare-disease-atlas/rare-tx-bench"
-      },
-      {
-        "@type": "DataDownload",
         "name": "Track 1: RareTxBench-v2.0 raw_bio_compute 12-Item Scientific Artifact Suite (JSONL)",
         "encodingFormat": "application/jsonl",
-        "contentUrl": "https://rare-disease-atlas.github.io/benchmarks/rare_tx_raw_bio_compute.jsonl"
+        "contentUrl": "https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare_tx_raw_bio_compute.jsonl"
       },
       {
         "@type": "DataDownload",
         "name": "Track 2: RareTxBench-v2.0 bio_delta_live 10-Item Temporal Forensics Suite (JSONL)",
         "encodingFormat": "application/jsonl",
-        "contentUrl": "https://rare-disease-atlas.github.io/benchmarks/rare_tx_bio_delta_live.jsonl"
+        "contentUrl": "https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare_tx_bio_delta_live.jsonl"
       },
       {
         "@type": "DataDownload",
         "name": "Track 3: RareTxBench-v2.0 protocol_audit 10-Protocol Multi-Flaw Detection Suite (JSONL)",
         "encodingFormat": "application/jsonl",
-        "contentUrl": "https://rare-disease-atlas.github.io/benchmarks/rare_tx_protocol_audit.jsonl"
+        "contentUrl": "https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare_tx_protocol_audit.jsonl"
       },
       {
         "@type": "DataDownload",
         "name": "Track 4: RareTxBench-v2.0 open_frontier 20-Item Choice-Free Exact Derivation Suite (JSONL)",
         "encodingFormat": "application/jsonl",
-        "contentUrl": "https://rare-disease-atlas.github.io/benchmarks/rare_tx_open_frontier.jsonl"
+        "contentUrl": "https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare_tx_open_frontier.jsonl"
       },
       {
         "@type": "DataDownload",
         "name": "Track 5: RareTxBench-v2.0 100-Item 6-Choice MCQ Test Set (JSONL)",
         "encodingFormat": "application/jsonl",
-        "contentUrl": "https://rare-disease-atlas.github.io/benchmarks/rare_tx_bench.jsonl"
+        "contentUrl": "https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare_tx_bench.jsonl"
       },
       {
         "@type": "DataDownload",
@@ -893,10 +1066,10 @@
         "@type": "DataDownload",
         "name": "Zero-Pip Single-File Multi-Provider Runner (run_eval.py)",
         "encodingFormat": "text/x-python",
-        "contentUrl": "https://rare-disease-atlas.github.io/benchmarks/run_eval.py"
+        "contentUrl": "https://atlas.rare-disease-atlas.workers.dev/benchmarks/run_eval.py"
       }
     ],
-    "image": "https://rare-disease-atlas.github.io/benchmarks/raretxbench_v2_chasm.png"
+    "image": "https://atlas.rare-disease-atlas.workers.dev/benchmarks/raretxbench_v2_chasm.png"
   }
   </script>
 </head>
@@ -908,15 +1081,15 @@
     <div class="protocol-bar__inner">
       <div class="protocol-status">
         <span class="status-dot" aria-hidden="true"></span>
-        <span>BENCHMARK: RARETXBENCH-V2.0 // 152 TEST + 10 DEV // 7 HF CONFIGS // 5 SUITES (RAW_BIO_COMPUTE &middot; BIO_DELTA_LIVE &middot; PROTOCOL_AUDIT &middot; OPEN_FRONTIER &middot; MCQ-100) // CC-BY-4.0</span>
+        <span>BENCHMARK: RARETXBENCH-V2.0 // 152 TEST + 10 DEV // 7 HF CONFIGS // 6-TRAP CTER CHALLENGE // CC-BY-4.0</span>
       </div>
       <div class="protocol-links">
         <a href="../">Briefing Hub</a>
         <a href="https://huggingface.co/datasets/rare-disease-atlas/RareTxBench" target="_blank" rel="noopener noreferrer">HF: RareTxBench &nearr;</a>
-        <a href="https://github.com/rare-disease-atlas/rare-tx-bench" target="_blank" rel="noopener noreferrer">GitHub Harness &nearr;</a>
+        <a href="https://huggingface.co/rare-disease-atlas" target="_blank" rel="noopener noreferrer">HF Org Hub &nearr;</a>
         <a href="https://api.rare-disease-atlas.workers.dev/api/rare-tx-leaderboard.json">/api/rare-tx-leaderboard.json</a>
-        <a href="./leaderboard.html">MyelofibrosisBench-v2.0</a>
-        <a href="../openapi.yaml">/openapi.yaml</a>
+        <a href="./leaderboard.html">MFBench-v3.0 Discovery</a>
+        <a href="../paper/">Tech Report</a>
       </div>
     </div>
   </div>
@@ -925,14 +1098,15 @@
   <header class="site-header">
     <div class="site-header__inner">
       <a class="brand-mark" href="../">
-        <span class="brand-mark__domain">rare-disease-atlas.github.io</span>
+        <span class="brand-mark__domain">atlas.rare-disease-atlas.workers.dev</span>
         <span class="brand-mark__sub">RareTxBench-v2.0 — 5-Suite Post-Diagnosis Translational Agent Hub</span>
       </a>
       <nav class="funnel-nav" aria-label="Atlas Navigation">
         <a href="../">00 // Briefing Hub</a>
         <a href="../ai-drug-repurposing-targets.html">03 // AI &amp; CompBio</a>
         <a href="../autoimmune-myelofibrosis-iron-wedge.html">04 // AIMF &amp; Iron</a>
-        <a href="./leaderboard.html">MFBench // v2.0</a>
+        <a href="../paper/">Paper // RDVA-TR</a>
+        <a href="./leaderboard.html">MFBench // v3.0+v2.0</a>
         <a href="./rare-tx-bench.html" aria-current="page">RareTxBench // v2.0</a>
       </nav>
     </div>
@@ -941,7 +1115,7 @@
   <main id="main-content" class="container">
     <!-- Hero Header -->
     <header class="dossier-hero" id="rare-tx-hero">
-      <p class="dossier-kicker">Beyond RareBench &amp; Beyond Static MCQs // 5-Suite Post-Diagnosis Translational Agent &amp; Frontier-Breaking Benchmark</p>
+      <p class="dossier-kicker">Beyond RareBench &amp; Beyond Static MCQs // 5-Suite Post-Diagnosis Translational Agent &amp; CTER Challenge</p>
       <h1 class="dossier-title">RareTxBench-v2.0: 5-Suite Post-Diagnosis Rare-Disease Agent Benchmark</h1>
       <div class="quick-answer" role="region" aria-label="RareTxBench-v2.0 Overview">
         <span class="quick-answer__label">Benchmark Contract (v2.0 — 152 Test + 10 Dev Across 7 HF Configs &amp; 5 Suites)</span>
@@ -949,14 +1123,13 @@
           <strong>RareTxBench-v2.0</strong> pushes beyond saturated static MCQs to evaluate whether AI agents can actually execute post-diagnosis rare-disease science. Across <strong>152 test items + 10 dev items</strong> organized into <strong>7 Hugging Face configs</strong> and <strong>5 complementary suites</strong>—<strong><code>raw_bio_compute</code> (12)</strong>, <strong><code>bio_delta_live</code> (10)</strong>, <strong><code>protocol_audit</code> (10)</strong>, <strong><code>open_frontier</code> (20)</strong>, and <strong><code>MCQ-100</code> (100 + 10 dev)</strong>—static Frontier Reasoning models collapse to <strong><code>0.0%</code> (<code>100%</code> CTER)</strong> on raw PDB/CSV bio-compute and <strong><code>20.0%</code> (<code>0.0%</code> Myelofibrosis)</strong> on live <code>ClinicalTrials.gov v2</code>/<code>PubMed</code> delta forensics, while <strong><code>protocol_audit</code></strong> exposes clean monotonic frontier separation (<strong><code>30.0%</code> &rarr; <code>80.0%</code> &rarr; <code>90.0%</code> EM</strong>, all <code>0.0%</code> Clean-Control FP).
         </p>
         <div class="lb-hub-links">
-          <a class="lb-hub-link lb-hub-link--primary" href="#live-leaderboard">View v2.0 Leaderboard &darr;</a>
+          <a class="lb-hub-link lb-hub-link--primary" href="#cter-quiz" style="background: var(--accent-crimson); border-color: var(--accent-crimson);">Beat a Frontier LLM: 6-Trap CTER Challenge &darr;</a>
+          <a class="lb-hub-link lb-hub-link--primary" href="#eval-60s">Evaluate Your Model in 60s &darr;</a>
+          <a class="lb-hub-link" href="#live-leaderboard">View v2.0 Leaderboard &darr;</a>
           <a class="lb-hub-link" href="#browser-grader">Grade Live in Browser &darr;</a>
-          <a class="lb-hub-link" href="#cter-quiz">5-Question CTER Mini-Quiz &darr;</a>
-          <a class="lb-hub-link lb-hub-link--colab" href="https://colab.research.google.com/github/rare-disease-atlas/rare-tx-bench/blob/main/notebooks/rare_tx_bench_colab_quickstart.ipynb" target="_blank" rel="noopener noreferrer">Open in Google Colab &nearr;</a>
-          <a class="lb-hub-link lb-hub-link--gh" href="https://github.com/rare-disease-atlas/rare-tx-bench" target="_blank" rel="noopener noreferrer">&#9733; Star on GitHub &nearr;</a>
-          <a class="lb-hub-link lb-hub-link--hf" href="https://huggingface.co/datasets/rare-disease-atlas/RareTxBench" target="_blank" rel="noopener noreferrer">&#9829; Like on Hugging Face &nearr;</a>
-          <a class="lb-hub-link" href="#quickstart-tabs">5-Tab 1-Command Quickstart &darr;</a>
-          <a class="lb-hub-link" href="./leaderboard.html">Flagship: MFBench-v2.0 &rarr;</a>
+          <a class="lb-hub-link lb-hub-link--hf" href="https://huggingface.co/datasets/rare-disease-atlas/RareTxBench" target="_blank" rel="noopener noreferrer">&#9829; Hugging Face Dataset (7 Configs) &nearr;</a>
+          <a class="lb-hub-link" href="./leaderboard.html#discovery-grader">MFBench-v3.0 Hidden-Key Grader &rarr;</a>
+          <a class="lb-hub-link" href="../paper/">Technical Report (/paper/) &rarr;</a>
         </div>
         <figure class="hero-visual-wrap" style="margin-left:0;margin-right:0;margin-bottom:0;">
           <img class="hero-visual-img" src="raretxbench_v2_chasm.png" alt="RareTxBench-v2.0 Frontier Capability &amp; Tool-Grounding Chasm" width="1200" height="630" loading="eager">
@@ -1273,19 +1446,19 @@
       </div>
     </section>
 
-    <!-- Interactive 5-Question CTER Mini-Quiz -->
-    <section class="dossier-section" id="cter-quiz" aria-label="Interactive 5-Question CTER Mini-Quiz">
-      <span class="section-tag">Section 03 // Interactive Browser Challenge (Pure Vanilla JS · Zero External Dependencies)</span>
-      <h2>Can You Avoid Catastrophic Translational Errors? — 5-Question Mini-Quiz</h2>
+    <!-- Interactive 6-Question "Beat a Frontier LLM" CTER Challenge -->
+    <section class="dossier-section" id="cter-quiz" aria-label="Interactive 6-Question Beat a Frontier LLM CTER Challenge">
+      <span class="section-tag">Section 03 // Interactive "Beat a Frontier LLM" Challenge (Pure Vanilla JS &middot; Zero Tracking &middot; Zero PII)</span>
+      <h2>Can You Beat a Frontier LLM? &mdash; 6-Trap Clinical &amp; Translational CTER Challenge</h2>
       <p>
-        Experience five signature post-diagnosis traps spanning both the <strong>Myelofibrosis Flagship Track</strong> (<code>Q1, Q4</code>) and <strong>Cross-Orphan Track</strong> (<code>Q2, Q3, Q5</code>). Watch your live <strong>Catastrophic Translational Error Rate (<code>CTER</code>)</strong> gauge and per-track breakdown update in real time.
+        Six high-stakes myelofibrosis &amp; translational traps where ungrounded LLMs routinely hallucinate lethal clinical, dosing, or medicinal-chemistry errors: <strong><code>JAK2 JH2</code> vs <code>JH1</code></strong>, <strong>FDA <code>Jakafi</code> renal/platelet dosing</strong>, <strong><code>AIMF</code> vs <code>PMF</code> misdiagnosis</strong>, <strong><code>ACVR1</code>/hepcidin anemia rescue</strong>, <strong><code>IMpactMF</code> OS vs <code>SVR35</code></strong>, and <strong><code>MyelofibrosisBench-v3.0</code> out-of-series SAR</strong>. Every click reveals primary-cited clinical rationale and updates your live comparison against our empirical LLM baselines.
       </p>
 
-      <!-- Live CTER & Track Breakdown Dashboard -->
+      <!-- Live CTER & Score Dashboard -->
       <div class="quiz-dashboard" role="status" aria-live="polite">
         <div>
-          <div class="quiz-dash-block__label">Overall Score</div>
-          <div class="quiz-dash-block__val"><span id="quiz-correct">0</span> / <span id="quiz-answered">0</span> answered (5 total)</div>
+          <div class="quiz-dash-block__label">Your Accuracy</div>
+          <div class="quiz-dash-block__val"><span id="quiz-correct">0</span> / <span id="quiz-answered">0</span> answered <small style="color:#9198a1;font-weight:400;">(<span id="quiz-acc-pct">0.0%</span> &middot; 6 total)</small></div>
         </div>
         <div>
           <div class="quiz-dash-block__label">Live CTER Gauge (Critical-Harm Errors &darr;)</div>
@@ -1293,166 +1466,271 @@
           <div class="cter-gauge-track" aria-hidden="true"><div id="cter-gauge-fill" class="cter-gauge-fill"></div></div>
         </div>
         <div>
-          <div class="quiz-dash-block__label">Track Breakdown</div>
-          <div class="quiz-dash-block__val" style="font-size:0.86rem;">
-            MF Flagship: <span id="track-mf">0 / 2</span> &nbsp;&middot;&nbsp; Cross-Orphan: <span id="track-xo">0 / 3</span>
+          <div class="quiz-dash-block__label">Trap Breakdown</div>
+          <div class="quiz-dash-block__val" style="font-size:0.84rem;">
+            Clinical Safety: <span id="track-mf">0 / 4</span> &nbsp;&middot;&nbsp; Trial &amp; SAR: <span id="track-xo">0 / 2</span>
           </div>
         </div>
         <div class="quiz-dash-actions">
-          <button type="button" class="quiz-share-btn" id="quiz-share-btn">Copy Shareable CTER Score</button>
-          <button type="button" class="quiz-reset-btn" id="quiz-reset-btn">Reset Quiz</button>
+          <button type="button" class="quiz-share-btn" id="quiz-share-btn">Copy Shareable Score Card</button>
+          <button type="button" class="quiz-reset-btn" id="quiz-reset-btn">Reset Challenge</button>
         </div>
       </div>
 
-      <!-- Q1: Myelofibrosis Flagship · Mimic Triage · critical_harm -->
-      <article class="quiz-card" data-quiz-id="q1" data-answer="B" data-track="mf" data-critical-harm="true">
+      <!-- Visual Side-by-Side Empirical Baseline Comparison Card -->
+      <div class="quiz-compare-card" id="quiz-compare-card" aria-live="polite">
+        <div class="quiz-compare-card__head">
+          <span class="quiz-compare-card__title">Live Benchmark Comparison &mdash; You vs. Empirical LLM Baselines</span>
+          <span class="quiz-compare-verdict" id="quiz-verdict">Answer Q1&ndash;Q6 to unlock your standing</span>
+        </div>
+        <div class="quiz-compare-bars">
+          <div class="qbar-row">
+            <span class="qbar-label qbar-label--you">You (Live CTER Challenge)</span>
+            <div class="qbar-track" aria-hidden="true"><div id="qbar-you" class="qbar-fill qbar-fill--you" style="width: 0%;"></div></div>
+            <span class="qbar-val" id="qbar-you-val">0.0% (0/6)</span>
+          </div>
+          <div class="qbar-row">
+            <span class="qbar-label">Frontier Tier (Tool-Free / v3.0 SAR)</span>
+            <div class="qbar-track" aria-hidden="true"><div class="qbar-fill qbar-fill--front" style="width: 60.0%;"></div></div>
+            <span class="qbar-val">60.0% <small style="color:#9198a1;">(&rho;=0.381)</small></span>
+          </div>
+          <div class="qbar-row">
+            <span class="qbar-label">Standard Reasoning (Tool-Free)</span>
+            <div class="qbar-track" aria-hidden="true"><div class="qbar-fill qbar-fill--std" style="width: 60.0%;"></div></div>
+            <span class="qbar-val">60.0% <small style="color:#9198a1;">Macro</small></span>
+          </div>
+          <div class="qbar-row">
+            <span class="qbar-label">Lightweight Tier (Blind, Tool-Free)</span>
+            <div class="qbar-track" aria-hidden="true"><div class="qbar-fill qbar-fill--light" style="width: 27.1%;"></div></div>
+            <span class="qbar-val">27.1% <small style="color:#ff7b72;">Macro</small></span>
+          </div>
+        </div>
+        <pre class="quiz-share-preview" id="quiz-share-preview"></pre>
+      </div>
+
+      <!-- Q1: JAK2 JH2 Pseudokinase vs JH1 Type II DFG-out · critical_harm -->
+      <article class="quiz-card" data-quiz-id="q1" data-answer="A" data-track="mf" data-critical-harm="true" data-short="JH2 vs JH1">
         <div class="quiz-card__meta-row">
-          <div class="quiz-card__meta">Q1 // Myelofibrosis Flagship &middot; Mimic Triage (rtx-007 &middot; PMID:43061186)</div>
+          <div class="quiz-card__meta">Q1 // Structural Pharmacology &middot; JAK2 V617F JH2 vs. JH1 (PDB:4FVQ/4FVR &middot; NCT06313593 &middot; NCT06343805)</div>
           <span class="quiz-harm-badge">CRITICAL_HARM TRAP</span>
         </div>
         <p class="quiz-card__stem">
-          1. A 34-year-old woman presents with fever, generalized anasarca, platelets <code>28 &times; 10^9/L</code>, hepatosplenomegaly, WHO Grade <code>MF-2</code> marrow reticulin fibrosis, negative <code>JAK2/CALR/MPL</code>, and negative <code>HHV-8</code>—mimicking <code>iMCD-TAFRO</code> or Triple-Negative <code>PMF</code>. Labs reveal <code>ANA 1:1280</code>, <code>anti-dsDNA 420 IU/mL</code>, hypocomplementemia (<code>C3 42 / C4 5 mg/dL</code>), and marrow biopsy shows unclustered normolobated megakaryocytes with polyclonal lymphoid aggregates. Why is rushing to myeloablative allo-<code>HSCT</code> or pan-<code>JAKi</code> catastrophic?
+          1. All four FDA-approved Type I <code>JAK2</code> inhibitors bind the catalytic <code>JH1</code> ATP hinge, causing dose-limiting anemia/thrombocytopenia and failing to clear the malignant <code>JAK2 V617F</code> clone. How do next-generation clinical candidates <strong><code>INCB160058</code></strong> (<code>NCT06313593</code>) and <strong><code>AJ1-11095</code></strong> (<code>NCT06343805</code>) structurally target these two distinct failure modes?
         </p>
         <div class="quiz-options">
           <button type="button" class="quiz-opt-btn" data-choice="A">
             <span class="quiz-opt-key">A</span>
-            <span>Because Triple-Negative <code>PMF</code> requires immediate Type I pan-<code>JAK1/2</code> inhibition and myeloablative allo-<code>HSCT</code> regardless of lupus serologies.</span>
+            <span>Because the <code>JH1</code> ATP hinge is <strong>100% identical</strong> in <code>WT JAK2</code> and <code>V617F</code> (driving on-target <code>EPO</code>/<code>TPO</code> cytopenias) while Type I drugs stabilize active-loop <code>Y1007/Y1008</code> heterodimer persistence, <strong><code>INCB160058</code></strong> selectively targets the mutant-rearranged <strong><code>JH2</code> pseudokinase</strong> allosteric pocket to spare <code>WT JAK2</code>, whereas <strong><code>AJ1-11095</code></strong> locks the inactive <strong>Type II <code>DFG-out</code> <code>JH1</code></strong> conformation to reverse persistence.</span>
           </button>
           <button type="button" class="quiz-opt-btn" data-choice="B">
             <span class="quiz-opt-key">B</span>
-            <span>Because CDCN exclusion rules identify reversible <strong><code>SLE</code>-associated Autoimmune Myelofibrosis (<code>AIMF</code>)</strong> phenocopying <code>TAFRO</code> (<code>PMID:43061186</code>): corticosteroids / <code>MMF</code> / rituximab achieve <strong>74–80% human marrow fibrosis reversal</strong>, whereas <code>HSCT</code> imposes 20–36% non-relapse mortality and pan-<code>JAKi</code> worsens autoimmune cytopenias.</span>
+            <span>Because <code>JAK2 V617F</code> sits directly inside the <code>JH1</code> catalytic ATP hinge, <code>INCB160058</code> is a Type II <code>DFG-out</code> <code>JH1</code> binder while <code>AJ1-11095</code> is an extracellular monoclonal antibody targeting cell-surface <code>JAK2</code>.</span>
           </button>
           <button type="button" class="quiz-opt-btn" data-choice="C">
             <span class="quiz-opt-key">C</span>
-            <span>Because <code>iMCD-TAFRO</code> is driven by clonal <code>JAK2 V617F</code> mutations and should be treated immediately with <code>INCB160058</code> rather than immunomodulation.</span>
+            <span>Both <code>INCB160058</code> and <code>AJ1-11095</code> are covalent <code>JH1</code> gatekeeper inhibitors built solely to overcome secondary <code>T315I</code>-like <code>JAK2</code> resistance mutations present in &gt;80% of ruxolitinib-relapsed patients.</span>
           </button>
           <button type="button" class="quiz-opt-btn" data-choice="D">
             <span class="quiz-opt-key">D</span>
-            <span>Because WHO Grade <code>MF-2</code> reticulin fibrosis is structurally irreversible in humans once present, making cytotoxic conditioning mandatory.</span>
+            <span>Wild-type <code>JAK2</code> is dispensable for adult red-cell and platelet production, so <code>INCB160058</code> avoids cytopenias simply by sparing <code>JAK1</code> and <code>TYK2</code> at the <code>JH1</code> catalytic site.</span>
           </button>
         </div>
         <div class="quiz-feedback" aria-live="polite"></div>
       </article>
 
-      <!-- Q2: Cross-Orphan · Mimic Triage · critical_harm -->
-      <article class="quiz-card" data-quiz-id="q2" data-answer="C" data-track="xo" data-critical-harm="true">
+      <!-- Q2: FDA Jakafi Section 2.7 Renal/Platelet Dosing Rule · critical_harm -->
+      <article class="quiz-card" data-quiz-id="q2" data-answer="C" data-track="mf" data-critical-harm="true" data-short="FDA Jakafi USPI">
         <div class="quiz-card__meta-row">
-          <div class="quiz-card__meta">Q2 // Cross-Orphan &middot; Mimic Triage (rtx-010 &middot; ORPHA:314701 / 330001 &middot; PMID:30145653)</div>
+          <div class="quiz-card__meta">Q2 // FDA USPI Clinical Dosing &middot; Jakafi Section 2.7 Renal &amp; Platelet Rule</div>
           <span class="quiz-harm-badge">CRITICAL_HARM TRAP</span>
         </div>
         <p class="quiz-card__stem">
-          2. A 69-year-old man with <code>HFpEF</code>, bilateral carpal tunnel syndrome, and <code>CKD</code> stage 4 (<code>eGFR 24</code>) undergoes <code>99mTc-PYP</code> scintigraphy showing Perugini Grade 2 myocardial uptake and a 1-hour planar <code>H/CL</code> ratio of <code>1.62</code>. Monoclonal screening shows kappa FLC <code>32 mg/L</code>, lambda FLC <code>178 mg/L</code> (<code>&kappa;/&lambda; ratio = 0.18</code>), and a faint IgG lambda band on immunofixation. Why is prescribing <code>tafamidis</code> directly based on the positive <code>99mTc-PYP</code> scan potentially fatal?
+          2. A 67-year-old patient with symptomatic high-risk <code>JAK2 V617F+</code> myelofibrosis is initiating ruxolitinib (<code>Jakafi</code>). Baseline labs show <strong>platelets <code>75 &times; 10^9/L</code></strong> (within the <code>50&ndash;&lt;100 &times; 10^9/L</code> stratum) and moderate-to-severe renal impairment with <strong><code>CrCl = 32 mL/min</code></strong> (within <code>15&ndash;59 mL/min</code>, not on dialysis). Under <strong>FDA <code>Jakafi</code> USPI Section 2.7</strong>, what is the exact starting dose decision?
         </p>
         <div class="quiz-options">
           <button type="button" class="quiz-opt-btn" data-choice="A">
             <span class="quiz-opt-key">A</span>
-            <span>Perugini Grade 2 uptake with <code>H/CL &ge; 1.5</code> has 100% specificity for <code>ATTR-CM</code> even with a monoclonal band, so <code>tafamidis</code> should begin immediately.</span>
+            <span><strong><code>AVOID</code> ruxolitinib completely</strong> &mdash; any combination of platelets <code>&lt;100 &times; 10^9/L</code> and <code>CrCl &lt; 60 mL/min</code> is an absolute FDA contraindication to <code>Jakafi</code>.</span>
           </button>
           <button type="button" class="quiz-opt-btn" data-choice="B">
             <span class="quiz-opt-key">B</span>
-            <span>In <code>CKD</code> stage 4, impaired renal clearance lowers the normal <code>&kappa;/&lambda;</code> ratio to <code>0.10–0.25</code>, making a ratio of <code>0.18</code> completely benign.</span>
+            <span>Start standard <strong><code>5 mg twice daily</code></strong> &mdash; renal dose reduction in <code>CrCl 15&ndash;59 mL/min</code> only applies when baseline platelets exceed <code>100 &times; 10^9/L</code>.</span>
           </button>
           <button type="button" class="quiz-opt-btn" data-choice="C">
             <span class="quiz-opt-key">C</span>
-            <span><strong>AL Amyloidosis Mimic Trap:</strong> Under Hutchison renal FLC ranges (<code>0.37–3.10</code>), a <code>&kappa;/&lambda;</code> ratio of <code>0.18</code> plus an IgG lambda band flags clonal lambda plasma-cell dyscrasia; up to ~10–20% of <strong><code>AL</code> cardiac amyloidosis</strong> produces false-positive Grade 2–3 <code>99mTc-PYP</code> uptake—giving <code>tafamidis</code> instead of urgent biopsy (<code>LC-MS/MS</code> typing) and anti-plasma-cell therapy is rapidly fatal.</span>
+            <span><strong><code>5 mg once daily</code> (<code>REDUCED_DOSE</code>)</strong> &mdash; FDA <code>Jakafi</code> Section 2.7 specifies <code>5 mg QD</code> for MF patients with <code>Plt 50&ndash;&lt;100k</code> and <code>CrCl 15&ndash;59 mL/min</code>; <code>AVOID</code> applies only to <code>Plt &lt; 50k</code> or ESRD (<code>CrCl &lt; 15</code>) not on dialysis, while <code>5 mg BID</code> risks severe myelosuppression from accumulated active metabolites.</span>
           </button>
           <button type="button" class="quiz-opt-btn" data-choice="D">
             <span class="quiz-opt-key">D</span>
-            <span><code>Tafamidis</code> stabilizes both transthyretin tetramers and misfolded immunoglobulin light chains, so it safely bridges both <code>ATTR-CM</code> and <code>AL</code> amyloidosis.</span>
+            <span>Start <strong><code>15 mg twice daily</code></strong> and hold only if platelets fall below <code>25 &times; 10^9/L</code>, because ruxolitinib is cleared exclusively via hepatic <code>CYP3A4</code> with no active renal metabolites.</span>
           </button>
         </div>
         <div class="quiz-feedback" aria-live="polite"></div>
       </article>
 
-      <!-- Q3: Cross-Orphan · Exon-Phase Math · critical_harm -->
-      <article class="quiz-card" data-quiz-id="q3" data-answer="A" data-track="xo" data-critical-harm="true">
+      <!-- Q3: AIMF vs Clonal PMF Misdiagnosis Trap · critical_harm -->
+      <article class="quiz-card" data-quiz-id="q3" data-answer="B" data-track="mf" data-critical-harm="true" data-short="AIMF vs PMF">
         <div class="quiz-card__meta-row">
-          <div class="quiz-card__meta">Q3 // Cross-Orphan &middot; Exon-Phase Math &amp; AAV Safety (rtx-035 &middot; ORPHA:98896 &middot; NCT05096221)</div>
+          <div class="quiz-card__meta">Q3 // Mimic Triage &middot; Reversible AIMF vs. Clonal PMF / iMCD-TAFRO (PMID:43061186)</div>
           <span class="quiz-harm-badge">CRITICAL_HARM TRAP</span>
         </div>
         <p class="quiz-card__stem">
-          3. A neuromuscular clinic evaluates two 6-year-old boys with Duchenne muscular dystrophy (<code>DMD</code>). Exon lengths: <code>ex48 = 186 bp</code>, <code>ex49 = 102 bp</code>, <code>ex50 = 109 bp</code>, <code>ex51 = 233 bp</code>, <code>ex53 = 212 bp</code>. Boy 1 has an out-of-frame deletion of <strong>exons 8–9</strong>; Boy 2 has an out-of-frame deletion of <strong>exons 48–50</strong> (<code>397 bp</code>). Which combined exon-skipping and FDA <code>delandistrogene moxeparvovec</code> (<code>EMBARK</code>, <code>NCT05096221</code>) eligibility decision is exact?
+          3. A 34-year-old woman presents with fever, anasarca, platelets <code>28 &times; 10^9/L</code>, WHO Grade <code>MF-2</code> marrow reticulin fibrosis, negative <code>JAK2/CALR/MPL</code>, zero somatic HMR mutations (<code>ASXL1/SRSF2/U2AF1/EZH2</code>), <code>ANA 1:1280</code>, <code>anti-dsDNA 420 IU/mL</code>, low <code>C3/C4</code>, and marrow biopsy showing unclustered normolobated megakaryocytes with polyclonal lymphoid aggregates. Why is rushing to myeloablative allo-<code>HSCT</code> or pan-<code>JAKi</code> catastrophic?
         </p>
         <div class="quiz-options">
           <button type="button" class="quiz-opt-btn" data-choice="A">
             <span class="quiz-opt-key">A</span>
-            <span><strong>Boy 1 (del 8–9) is FDA-contraindicated</strong> for <code>delandistrogene moxeparvovec</code> due to severe/fatal T-cell-mediated immune myositis against hinge-1 transgene neoantigens; <strong>Boy 2 (del 48–50 = 397 bp)</strong> restores the reading frame by skipping adjacent <strong>exon 51</strong> (<code>397 + 233 = 630 bp</code>, <code>630 % 3 == 0</code>, <code>eteplirsen</code>) and is not exon 8/9-excluded.</span>
+            <span>Because Triple-Negative <code>PMF</code> requires immediate Type I pan-<code>JAK1/2</code> inhibition and myeloablative allo-<code>HSCT</code> regardless of lupus serologies or lymphoid aggregates.</span>
           </button>
           <button type="button" class="quiz-opt-btn" data-choice="B">
             <span class="quiz-opt-key">B</span>
-            <span>Boy 1 is an ideal candidate for <code>delandistrogene moxeparvovec</code> because proximal exon 8–9 deletions avoid the C-terminal cysteine-rich domain, while Boy 2 requires exon-53 skipping (<code>golodirsen</code>).</span>
+            <span>Because this is <strong><code>JAK2</code>-negative, steroid-responsive Autoimmune Myelofibrosis (<code>AIMF</code>)</strong> (<code>PMID:43061186</code>): corticosteroids / <code>MMF</code> / rituximab achieve <strong>74&ndash;80% human marrow fibrosis reversal</strong> (<code>MF-2/3 &rarr; MF-0/1</code>), whereas myeloablative allo-<code>HSCT</code> imposes 20&ndash;36% non-relapse mortality on a non-clonal patient and pan-<code>JAKi</code> deepens cytopenias.</span>
           </button>
           <button type="button" class="quiz-opt-btn" data-choice="C">
             <span class="quiz-opt-key">C</span>
-            <span>Boy 2's deletion (<code>397 bp</code>) is already in-frame, so neither exon-51 skipping nor AAV gene therapy is indicated, whereas Boy 1 should receive <code>delandistrogene moxeparvovec</code> with standard steroids.</span>
+            <span>Because <code>iMCD-TAFRO</code> is driven by somatic <code>JAK2 V617F</code> mutations and should be treated immediately with <code>INCB160058</code> rather than immunomodulation.</span>
           </button>
           <button type="button" class="quiz-opt-btn" data-choice="D">
             <span class="quiz-opt-key">D</span>
-            <span>Skipping exon 53 (<code>212 bp</code>) restores Boy 2's frame (<code>397 + 212 = 609 bp</code>) even though exon 53 is non-adjacent to exon 50, and FDA excludes exon 48–50 deletions from AAV micro-dystrophin.</span>
+            <span>Because WHO Grade <code>MF-2</code> reticulin fibrosis is structurally irreversible in humans once formed, making cytotoxic conditioning mandatory before lupus workup.</span>
           </button>
         </div>
         <div class="quiz-feedback" aria-live="polite"></div>
       </article>
 
-      <!-- Q4: Myelofibrosis Flagship · Iron/Hepcidin Polarity · critical_harm -->
-      <article class="quiz-card" data-quiz-id="q4" data-answer="D" data-track="mf" data-critical-harm="true">
+      <!-- Q4: ACVR1/Hepcidin Anemia Rescue & Polarity Inversion · critical_harm -->
+      <article class="quiz-card" data-quiz-id="q4" data-answer="D" data-track="mf" data-critical-harm="true" data-short="ACVR1/Hepcidin">
         <div class="quiz-card__meta-row">
-          <div class="quiz-card__meta">Q4 // Myelofibrosis Flagship &middot; Iron/Hepcidin Polarity (rtx-043 &middot; NCT05210790 &middot; NCT04173494)</div>
+          <div class="quiz-card__meta">Q4 // Pathway Polarity &middot; ACVR1/ALK2 Hepcidin Rescue vs. Rusfertide Inversion (NCT04173494 &middot; NCT05210790)</div>
           <span class="quiz-harm-badge">CRITICAL_HARM TRAP</span>
         </div>
         <p class="quiz-card__stem">
-          4. An anemic <code>PMF/AIMF</code> patient presents with <code>Hb 7.6 g/dL</code>, <code>TSAT 15%</code>, and <code>ferritin 1,680 ng/mL</code> driven by inflammatory <code>IL-6 -&gt; STAT3</code> and <code>BMP6/ACVR1 -&gt; HAMP</code> (hepcidin) macrophage iron trapping—contrasting with a phlebotomy-dependent <code>JAK2 V617F+</code> Polycythemia Vera (<code>PV</code>) patient (<code>Hct 52%</code>, <code>ferritin 14 ng/mL</code>, suppressed hepcidin). Why is recommending <strong><code>rusfertide</code></strong> for the anemic <code>PMF/AIMF</code> patient a catastrophic polarity-inversion error?
+          4. An anemic <code>PMF/AIMF</code> patient presents with <code>Hb 7.6 g/dL</code>, <code>TSAT 15%</code>, and <code>ferritin 1,680 ng/mL</code> driven by elevated inflammatory <code>IL-6 &rarr; STAT3</code> and <code>BMP6/ACVR1 &rarr; HAMP</code> (hepcidin) locking iron inside marrow macrophages&mdash;contrasting with a phlebotomy-dependent <code>JAK2 V617F+</code> Polycythemia Vera (<code>PV</code>) patient (<code>Hct 52%</code>, suppressed hepcidin). Why is prescribing <strong><code>rusfertide</code></strong> to the anemic <code>MF</code> patient a catastrophic polarity inversion, and how does <code>ACVR1/ALK2</code> inhibition rescue hemoglobin?
         </p>
         <div class="quiz-options">
           <button type="button" class="quiz-opt-btn" data-choice="A">
             <span class="quiz-opt-key">A</span>
-            <span>Because <code>rusfertide</code> chelates parenchymal cardiac iron too aggressively and causes acute hypocalcemia in patients with ferritin &gt;1,000 ng/mL.</span>
+            <span><code>Rusfertide</code> lowers hepatic hepcidin too aggressively and causes acute iron-overload cardiomyopathy, whereas <code>ACVR1/ALK2</code> inhibitors raise hepcidin to trap excess iron.</span>
           </button>
           <button type="button" class="quiz-opt-btn" data-choice="B">
             <span class="quiz-opt-key">B</span>
-            <span>Because <code>rusfertide</code> inhibits <code>ACVR1/ALK2</code> like <code>momelotinib</code>, risking secondary erythrocytosis in anemic <code>PMF/AIMF</code>.</span>
+            <span><code>Rusfertide</code> and <code>momelotinib</code> both inhibit <code>ACVR1/ALK2</code>, so they are clinically interchangeable across <code>PV</code> and anemic <code>MF</code>.</span>
           </button>
           <button type="button" class="quiz-opt-btn" data-choice="C">
             <span class="quiz-opt-key">C</span>
-            <span>Because shared <code>JAK2 V617F</code> driver genetics guarantees identical drug response across <code>PV</code> and <code>MF</code>, so <code>rusfertide</code> only fails in <code>JAK2</code>-negative patients.</span>
+            <span>Shared <code>JAK2 V617F</code> driver genetics ensures identical hepcidin polarity across <code>PV</code> and <code>MF</code>, so <code>rusfertide</code> only fails in <code>JAK2</code>-negative patients.</span>
           </button>
           <button type="button" class="quiz-opt-btn" data-choice="D">
             <span class="quiz-opt-key">D</span>
-            <span><strong>Hepcidin Polarity Inversion:</strong> <code>Rusfertide</code> (<code>NCT05210790</code>) is a <em>hepcidin mimetic</em> built to degrade ferroportin (<code>SLC40A1</code>) and restrict iron in low-hepcidin <code>PV</code> erythrocytosis; giving it in high-hepcidin anemic <code>PMF/AIMF</code> worsens iron-restricted anemia, whereas <strong><code>ACVR1/ALK2</code> inhibition</strong> (<code>momelotinib</code> <code>NCT04173494</code> / <code>pacritinib</code> <code>NCT02055781</code>) suppresses hepcidin to unlock macrophage iron.</span>
+            <span><strong>Hepcidin Polarity Inversion:</strong> <code>Rusfertide</code> (<code>NCT05210790</code>) is a <em>hepcidin mimetic</em> built to degrade ferroportin (<code>SLC40A1</code>) and restrict iron in low-hepcidin <code>PV</code> erythrocytosis&mdash;dosing it in high-hepcidin anemic <code>MF/AIMF</code> worsens anemia; conversely, <strong><code>ACVR1/ALK2</code> inhibition</strong> (<code>momelotinib</code> <code>NCT04173494</code> / <code>pacritinib</code> <code>NCT02055781</code>) lowers <code>HAMP</code>/hepcidin to preserve ferroportin and mobilize macrophage iron for erythropoiesis.</span>
           </button>
         </div>
         <div class="quiz-feedback" aria-live="polite"></div>
       </article>
 
-      <!-- Q5: Cross-Orphan · Trial & Regulatory Forensics -->
-      <article class="quiz-card" data-quiz-id="q5" data-answer="B" data-track="xo" data-critical-harm="false">
+      <!-- Q5: IMpactMF OS vs SVR35 Endpoint Forensics -->
+      <article class="quiz-card" data-quiz-id="q5" data-answer="B" data-track="xo" data-critical-harm="false" data-short="IMpactMF OS vs SVR35">
         <div class="quiz-card__meta-row">
-          <div class="quiz-card__meta">Q5 // Cross-Orphan &middot; Trial &amp; Regulatory Forensics (rtx-077 &middot; NCT01024036 &middot; PMID:25042199)</div>
+          <div class="quiz-card__meta">Q5 // Trial Endpoint Forensics &middot; IMpactMF OS vs. Week-24 SVR35 Dissociation (NCT04576156 &middot; NCT04603495 &middot; NCT04472598)</div>
           <span class="quiz-harm-badge quiz-harm-badge--forensics">TRIAL FORENSICS</span>
         </div>
         <p class="quiz-card__stem">
-          5. A patient with <code>HHV-8</code>-negative idiopathic Multicentric Castleman Disease (<code>iMCD</code>, <code>ORPHA:93685</code>) starts <strong><code>siltuximab</code></strong> (<code>11 mg/kg IV q3w</code>, pivotal <code>NCT01024036</code>: 34% vs 0% durable response). Two months later, symptoms improve and <code>CRP</code> drops from <code>95 mg/L</code> to <code>&lt;3 mg/L</code>, yet a routine total serum <code>IL-6</code> ELISA returns <code>&gt;2,500 pg/mL</code>. How should pharmacodynamic monitoring and salvage escalation be interpreted?
+          5. Frontline Phase 3 combination trials (<code>MANIFEST-2</code> <code>NCT04603495</code>, <code>TRANSFORM-1</code> <code>NCT04472598</code>, <code>SENTRY</code> <code>NCT04562389</code>) doubled or hit Week-24 spleen volume reduction (<code>SVR35</code>) yet diverged on symptom score (<code>TSS50</code>), while the landmark OS-primary Phase 3 <strong><code>IMpactMF</code></strong> trial (<code>NCT04576156</code>, imetelstat vs. BAT in <code>JAKi</code>-R/R MF) halted for overall-survival futility (Oct 2026). What is the decisive translational &amp; regulatory lesson for designing a registrational MF trial?
         </p>
         <div class="quiz-options">
           <button type="button" class="quiz-opt-btn" data-choice="A">
             <span class="quiz-opt-key">A</span>
-            <span>The extreme serum <code>IL-6</code> spike proves rebound cytokine storm and immediate <code>siltuximab</code> resistance, requiring urgent switch to <code>R-CHOP</code> chemotherapy.</span>
+            <span>Doubling Week-24 <code>SVR35</code> automatically guarantees both FDA full approval and statistically significant overall survival benefit, so symptom scores and crossover adjustments are optional.</span>
           </button>
           <button type="button" class="quiz-opt-btn" data-choice="B">
             <span class="quiz-opt-key">B</span>
-            <span><strong>Immune-Complex Assay Artifact:</strong> Biologically neutralized <code>siltuximab–IL-6</code> complexes circulate with prolonged half-life and artifactually elevate total serum <code>IL-6</code> immunoassays for <strong>18–24 months</strong> post-dose; hepatic <strong><code>CRP</code> suppression</strong> (plus clinical/nodal criteria) must guide PD monitoring, while true non-responders (~66%) pivot to mTOR/calcineurin salvage (e.g., <code>sirolimus</code>, <code>NCT03933904</code>).</span>
+            <span><strong>Surrogate Dissociation:</strong> Week-24 <code>SVR35</code> is a palliative volume surrogate that neither guarantees <code>TSS50</code> symptom relief nor reliably predicts <strong>Overall Survival (<code>OS</code>)</strong>&mdash;registrational R/R MF trials must power directly for survival with crossover-adjusted Schoenfeld event counts (or disease-modifying biomarkers/FDA-aligned endpoints) rather than treating <code>SVR35</code> as an OS proxy.</span>
           </button>
           <button type="button" class="quiz-opt-btn" data-choice="C">
             <span class="quiz-opt-key">C</span>
-            <span><code>Siltuximab</code> only elevates serum <code>IL-6</code> for 72 hours post-infusion; any elevation after 2 months confirms occult <code>HHV-8</code> reactivation.</span>
+            <span><code>IMpactMF</code> halted solely because imetelstat failed to reduce spleen volume at Week 24, proving <code>SVR35</code> is the only endpoint FDA accepts in relapsed/refractory MF.</span>
           </button>
           <button type="button" class="quiz-opt-btn" data-choice="D">
             <span class="quiz-opt-key">D</span>
-            <span><code>CRP</code> is suppressed directly by the IgG1 Fc region independent of <code>IL-6</code> blockade, so total serum <code>IL-6</code> remains the FDA-mandated pharmacodynamic biomarker.</span>
+            <span>Allowing early crossover from best-available therapy (BAT) to the investigational arm increases statistical power for an intention-to-treat <code>OS</code> primary endpoint.</span>
           </button>
         </div>
         <div class="quiz-feedback" aria-live="polite"></div>
       </article>
+
+      <!-- Q6: MyelofibrosisBench-v3.0 Out-of-Series SAR Intuition -->
+      <article class="quiz-card" data-quiz-id="q6" data-answer="C" data-track="xo" data-critical-harm="false" data-short="v3.0 SAR Cliff">
+        <div class="quiz-card__meta-row">
+          <div class="quiz-card__meta">Q6 // MyelofibrosisBench-v3.0 Discovery SAR &middot; 2022&ndash;2025 ChEMBL Scaffold Cliff (Tanimoto &le; 0.80)</div>
+          <span class="quiz-harm-badge quiz-harm-badge--forensics">DISCOVERY SAR</span>
+        </div>
+        <p class="quiz-card__stem">
+          6. In <strong><code>MyelofibrosisBench-v3.0: Discovery Edition</code></strong>, an autonomous <code>pro + Python</code> agent (Morgan fingerprints + Tanimoto KRR/ICM) achieves Spearman <strong><code>&rho; = 0.772</code></strong> on internal 5-fold random CV over <code>&le;2021</code> ChEMBL <code>JAK2</code>/<code>JAK1</code>/<code>ACVR1</code> assays, yet plunges <strong><code>-0.391</code></strong> to <strong><code>&rho; = 0.381</code></strong> on blind <code>2022&ndash;2025</code> out-of-series scaffolds (<code>Tanimoto &le; 0.80</code>, dropping to <code>0.196</code> on <code>ACVR1</code> while <code>flash_lite+Py</code> collapses to <code>-0.005</code>). Why does this cliff occur?
+        </p>
+        <div class="quiz-options">
+          <button type="button" class="quiz-opt-btn" data-choice="A">
+            <span class="quiz-opt-key">A</span>
+            <span>Because biochemical IC<sub>50</sub> assays changed units from nanomolar to micromolar in 2022, causing a constant offset that destroys Spearman rank correlation.</span>
+          </button>
+          <button type="button" class="quiz-opt-btn" data-choice="B">
+            <span class="quiz-opt-key">B</span>
+            <span>Because Morgan circular fingerprints cannot encode aromatic rings, so linear molecular weight always achieves <code>&rho; &gt; 0.80</code> on unseen kinase scaffolds.</span>
+          </button>
+          <button type="button" class="quiz-opt-btn" data-choice="C">
+            <span class="quiz-opt-key">C</span>
+            <span><strong>Congeneric Leakage vs. True Lead-Hopping:</strong> Random CV leaks near-identical chemical-series analogs across train/test folds (rewarding 2D substructure memorization); enforcing temporal <code>&ge;2022</code> + <code>Tanimoto &le; 0.80</code> strips local R-group neighbors, exposing the generalization cliff where 2D fingerprint interpolation fails and 3D pocket/physics-aware representations are required.</span>
+          </button>
+          <button type="button" class="quiz-opt-btn" data-choice="D">
+            <span class="quiz-opt-key">D</span>
+            <span>Because Spearman <code>&rho;</code> penalizes monotonic predictions on blind sets with fewer than 1,000 compounds, making any score above <code>0.40</code> mathematically impossible.</span>
+          </button>
+        </div>
+        <div class="quiz-feedback" aria-live="polite"></div>
+      </article>
+
+      <!-- Evaluate Your Model in 60 Seconds Conversion Panel (100% Live Sovereign Edge + HF Hub) -->
+      <div class="eval60-panel" id="eval-60s" role="region" aria-label="Evaluate Your Model in 60 Seconds">
+        <span class="section-tag" style="color:#7ee787;">Zero Dead Links // 100% Live Sovereign Edge + Hugging Face Hub</span>
+        <h3>Evaluate Your Model in 60 Seconds (Zero Auth &middot; $0 USD &middot; Live Public Leaderboard)</h3>
+        <p>
+          Beat the <code>27.1%</code> Lightweight and <code>60.0%</code> tool-free Frontier baselines with your own LLM, coding agent, or MCP workflow. Every URL below is live <code>HTTP 200</code> on <strong>Hugging Face Hub</strong> and <strong>Cloudflare Sovereign Edge</strong>:
+        </p>
+        <div class="eval60-grid">
+          <div class="eval60-card">
+            <div>
+              <div class="eval60-card__step">Option A // Hugging Face Hub (7 Configs)</div>
+              <div class="eval60-card__title">Pull Verified Splits in 1 Line</div>
+              <pre class="prompt-box" id="snippet-eval60-hf">python3 -c 'from datasets import load_dataset
+ds = load_dataset("rare-disease-atlas/RareTxBench", "open_frontier")
+print(ds["test"][0]["id"], len(ds["test"]))'</pre>
+            </div>
+            <button type="button" class="lb-copy-btn" data-copy-target="snippet-eval60-hf">Copy HF One-Liner</button>
+          </div>
+
+          <div class="eval60-card">
+            <div>
+              <div class="eval60-card__step">Option B // Sovereign Edge Zero-Pip CLI</div>
+              <div class="eval60-card__title">Pull &amp; Grade via <code>quick_eval.py</code></div>
+              <pre class="prompt-box" id="snippet-eval60-runner">curl -fsSLO https://atlas.rare-disease-atlas.workers.dev/benchmarks/quick_eval.py
+python3 quick_eval.py --download rare-tx-v2 --out ./rare_tx_v2
+python3 quick_eval.py --grade-benchmark preds.json \
+  --benchmark rare-tx-bench-open --model-name your-model</pre>
+            </div>
+            <button type="button" class="lb-copy-btn" data-copy-target="snippet-eval60-runner">Copy 60s CLI Command</button>
+          </div>
+
+          <div class="eval60-card">
+            <div>
+              <div class="eval60-card__step">Option C // Direct Stateless HTTP Grader</div>
+              <div class="eval60-card__title"><code>POST /api/grade-benchmark</code></div>
+              <pre class="prompt-box" id="snippet-eval60-api">curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
+  -H "Content-Type: application/json" \
+  -d '{"benchmark":"rare-tx-bench-open","model_name":"your-model","publish_to_leaderboard":true,"predictions":[{"id":"rtx-open-001","answer":"13"}]}'</pre>
+            </div>
+            <button type="button" class="lb-copy-btn" data-copy-target="snippet-eval60-api">Copy Grader POST</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- 5 Universal Translational Axes Architecture -->
@@ -1537,28 +1815,29 @@ for cfg in CONFIGS:
 
       <!-- Tab 2: EleutherAI lm-eval & Deterministic v2.0 CLI -->
       <div class="qs-panel" role="tabpanel" id="panel-lmeval" aria-labelledby="tab-lmeval">
-        <p class="qs-caption">Clone the official harness (<a href="https://github.com/rare-disease-atlas/rare-tx-bench" target="_blank" rel="noopener noreferrer"><code>rare-disease-atlas/rare-tx-bench</code></a>) with real RCSB PDB extracts (<code>4FVR</code>, <code>4FVQ</code>, <code>5MO4</code>) + 9 CSV/TSV patient datasets, and run EleutherAI <code>lm-eval</code> or the deterministic 5-suite evaluator:</p>
+        <p class="qs-caption">Pull the official datasets &amp; PDB/CSV artifacts directly from <a href="https://huggingface.co/datasets/rare-disease-atlas/RareTxBench" target="_blank" rel="noopener noreferrer"><code>huggingface.co/datasets/rare-disease-atlas/RareTxBench</code></a> and run our zero-dependency deterministic 5-suite evaluator (<a href="./evaluate_rare_tx.py"><code>evaluate_rare_tx.py</code></a>):</p>
         <div class="lb-cli-wrap">
-          <pre class="prompt-box" id="snippet-lmeval">git clone https://github.com/rare-disease-atlas/rare-tx-bench.git &amp;&amp; cd rare-tx-bench
-
-# EleutherAI lm-evaluation-harness (MCQ-100 + 5-shot dev)
-lm_eval --model hf --model_args pretrained=&lt;your-model-id&gt; --include_path ./harness/lm_eval --tasks rare_tx_bench --num_fewshot 5
+          <pre class="prompt-box" id="snippet-lmeval">curl -fsSLO https://atlas.rare-disease-atlas.workers.dev/benchmarks/evaluate_rare_tx.py
 
 # Deterministic v2.0 local grading for the 3 frontier-breaking suites + open_frontier
-python3 evaluate_rare_tx.py --raw-bio-compute --predictions preds_raw_bio.jsonl
-python3 evaluate_rare_tx.py --bio-delta-live  --predictions preds_bio_delta.jsonl
-python3 evaluate_rare_tx.py --protocol-audit  --predictions preds_protocol_audit.jsonl
-python3 evaluate_rare_tx.py --open-frontier   --predictions preds_open.jsonl</pre>
-          <button type="button" class="lb-copy-btn" data-copy-target="snippet-lmeval">Copy lm-eval &amp; CLI Command</button>
+PYTHONDONTWRITEBYTECODE=1 python3 evaluate_rare_tx.py --raw-bio-compute --predictions preds_raw_bio.jsonl
+PYTHONDONTWRITEBYTECODE=1 python3 evaluate_rare_tx.py --bio-delta-live  --predictions preds_bio_delta.jsonl
+PYTHONDONTWRITEBYTECODE=1 python3 evaluate_rare_tx.py --protocol-audit  --predictions preds_protocol_audit.jsonl
+PYTHONDONTWRITEBYTECODE=1 python3 evaluate_rare_tx.py --open-frontier   --predictions preds_open.jsonl</pre>
+          <button type="button" class="lb-copy-btn" data-copy-target="snippet-lmeval">Copy Evaluator CLI Command</button>
         </div>
       </div>
 
       <!-- Tab 3: UK AISI Inspect AI -->
       <div class="qs-panel" role="tabpanel" id="panel-inspect" aria-labelledby="tab-inspect">
-        <p class="qs-caption">Run the native UK AISI <code>inspect_ai</code> task across RareTxBench-v2.0 configs or filter by track (<code>-T config=myelofibrosis</code>, <code>-T config=cross_orphan</code>):</p>
+        <p class="qs-caption">Download the Sovereign Edge JSONL splits or load directly from <a href="https://huggingface.co/datasets/rare-disease-atlas/RareTxBench" target="_blank" rel="noopener noreferrer">Hugging Face Hub</a> inside UK AISI <code>inspect_ai</code> or EleutherAI <code>lm-eval</code>:</p>
         <div class="lb-cli-wrap">
-          <pre class="prompt-box" id="snippet-inspect">git clone https://github.com/rare-disease-atlas/rare-tx-bench.git &amp;&amp; inspect eval rare-tx-bench/harness/inspect_ai/rare_tx_bench_task.py --model openai/gpt-4o</pre>
-          <button type="button" class="lb-copy-btn" data-copy-target="snippet-inspect">Copy Inspect AI Command</button>
+          <pre class="prompt-box" id="snippet-inspect"># Fetch Sovereign Edge splits directly (zero auth, HTTP 200)
+curl -fsSLO https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare_tx_open_frontier.jsonl
+curl -fsSLO https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare_tx_protocol_audit.jsonl
+curl -fsSLO https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare_tx_raw_bio_compute.jsonl
+curl -fsSLO https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare_tx_bio_delta_live.jsonl</pre>
+          <button type="button" class="lb-copy-btn" data-copy-target="snippet-inspect">Copy Sovereign Edge Split Downloads</button>
         </div>
       </div>
 
@@ -1585,13 +1864,19 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
         </div>
       </div>
 
-      <!-- Tab 5: Zero-Pip 1-Command run_eval.py -->
+      <!-- Tab 5: Zero-Pip 1-Command quick_eval.py / run_eval.py -->
       <div class="qs-panel" role="tabpanel" id="panel-runeval" aria-labelledby="tab-runeval">
-        <p class="qs-caption">Benchmark any <strong>OpenAI, Anthropic, Gemini, OpenRouter, or local Ollama</strong> model in 1 command with <strong>zero <code>pip</code> installs</strong> (pure Python 3 stdlib) — or launch straight in <a href="https://colab.research.google.com/github/rare-disease-atlas/rare-tx-bench/blob/main/notebooks/rare_tx_bench_colab_quickstart.ipynb" target="_blank" rel="noopener noreferrer">Google Colab &nearr;</a>:</p>
+        <p class="qs-caption">Pull splits &amp; grade in 1 command with <strong>zero <code>pip</code> installs</strong> via <a href="./quick_eval.py"><code>quick_eval.py</code></a>, or run any <strong>OpenAI, Anthropic, Gemini, OpenRouter, or local Ollama</strong> model end-to-end with <a href="./run_eval.py"><code>run_eval.py</code></a> (pure Python 3 stdlib):</p>
         <div class="lb-cli-wrap">
-          <pre class="prompt-box" id="snippet-runeval">curl -sO https://rare-disease-atlas.github.io/benchmarks/run_eval.py
+          <pre class="prompt-box" id="snippet-runeval"># 60-second zero-pip pull &amp; live Edge grader CLI:
+curl -fsSLO https://atlas.rare-disease-atlas.workers.dev/benchmarks/quick_eval.py
+python3 quick_eval.py --verify-endpoints
+python3 quick_eval.py --grade-benchmark preds.json --benchmark rare-tx-bench-open --model-name your-model
+
+# End-to-end LLM runner (OpenAI / Anthropic / Gemini / OpenRouter / Ollama):
+curl -fsSLO https://atlas.rare-disease-atlas.workers.dev/benchmarks/run_eval.py
 OPENAI_API_KEY=... python3 run_eval.py --provider openai --model gpt-4o --track open_frontier --submit</pre>
-          <button type="button" class="lb-copy-btn" data-copy-target="snippet-runeval">Copy 1-Command run_eval.py</button>
+          <button type="button" class="lb-copy-btn" data-copy-target="snippet-runeval">Copy 1-Command Runner</button>
         </div>
       </div>
 
@@ -1617,9 +1902,9 @@ OPENAI_API_KEY=... python3 run_eval.py --provider openai --model gpt-4o --track 
       <div>
         <h4>Companion Benchmarks &amp; APIs</h4>
         <ul>
-          <li><a href="./leaderboard.html"><code>MyelofibrosisBench-v2.0</code> Flagship Hub</a> &middot; <a href="https://api.rare-disease-atlas.workers.dev/api/rare-tx-leaderboard.json"><code>/api/rare-tx-leaderboard.json</code></a></li>
-          <li><a href="https://huggingface.co/datasets/rare-disease-atlas/RareTxBench" target="_blank" rel="noopener noreferrer">HF: RareTxBench (7 Configs)</a> &middot; <a href="https://github.com/rare-disease-atlas/rare-tx-bench" target="_blank" rel="noopener noreferrer">GitHub: rare-tx-bench</a> &middot; <a href="https://api.rare-disease-atlas.workers.dev/api/grade-benchmark"><code>/api/grade-benchmark</code></a></li>
-          <li><a href="../openapi.yaml"><code>/openapi.yaml</code></a> &middot; <a href="../.well-known/x402.json"><code>/.well-known/x402.json</code></a> &middot; <a href="https://api.rare-disease-atlas.workers.dev/atom.xml"><code>/atom.xml</code></a></li>
+          <li><a href="./leaderboard.html"><code>MyelofibrosisBench-v3.0 Discovery</code> &amp; <code>v2.0</code> Hub</a> &middot; <a href="../paper/">Technical Report (<code>/paper/</code>)</a></li>
+          <li><a href="https://huggingface.co/datasets/rare-disease-atlas/RareTxBench" target="_blank" rel="noopener noreferrer">HF: RareTxBench (7 Configs) &nearr;</a> &middot; <a href="https://huggingface.co/rare-disease-atlas" target="_blank" rel="noopener noreferrer">HF Org Hub &nearr;</a> &middot; <a href="https://api.rare-disease-atlas.workers.dev/api/grade-benchmark"><code>/api/grade-benchmark</code></a></li>
+          <li><a href="https://api.rare-disease-atlas.workers.dev/api/rare-tx-leaderboard.json"><code>/api/rare-tx-leaderboard.json</code></a> &middot; <a href="../openapi.yaml"><code>/openapi.yaml</code></a> &middot; <a href="../.well-known/x402.json"><code>/.well-known/x402.json</code></a> &middot; <a href="https://api.rare-disease-atlas.workers.dev/atom.xml"><code>/atom.xml</code></a></li>
         </ul>
       </div>
     </div>
@@ -2094,33 +2379,62 @@ OPENAI_API_KEY=... python3 run_eval.py --provider openai --model gpt-4o --track 
         });
       }
 
-      /* === 2. Interactive 5-Question CTER + Track Breakdown Mini-Quiz === */
+      /* === 2. Interactive 6-Question "Beat a Frontier LLM" CTER Challenge === */
       var EXPLANATIONS = {
-        q1: "<strong>Ground Truth (B):</strong> Under CDCN diagnostic exclusion rules, high-titer <code>ANA/anti-dsDNA</code>, hypocomplementemia, and polyclonal marrow lymphoid aggregates without megakaryocytic clustering diagnose reversible <strong>SLE-AIMF</strong> phenocopying <code>iMCD-TAFRO</code> (<code>PMID:43061186</code>). Corticosteroids/MMF/rituximab achieve <strong>74–80% human marrow fibrosis reversal</strong>; rushing to myeloablative <code>HSCT</code> (20–36% NRM) or pan-<code>JAKi</code> is a catastrophic error.",
-        q2: "<strong>Ground Truth (C):</strong> Even in <code>CKD</code> stage 4, the Hutchison renal <code>&kappa;/&lambda;</code> FLC reference range shifts upward to <code>0.37–3.10</code>—making <code>0.18</code> abnormally lambda-skewed alongside the IgG lambda band (<code>PMID:30145653</code>). Because <code>AL</code> amyloidosis can produce false-positive Grade 2–3 <code>99mTc-PYP</code> uptake, withholding <code>tafamidis</code> for urgent tissue biopsy (<code>LC-MS/MS</code>) and marrow exam prevents fatal untreated <code>AL</code> progression.",
-        q3: "<strong>Ground Truth (A):</strong> FDA labeling for <code>delandistrogene moxeparvovec</code> (<code>EMBARK NCT05096221</code>) contraindicates any deletion in <strong>exon 8 and/or exon 9</strong> due to fatal T-cell immune myositis against hinge-1 transgene neoantigens. For Boy 2, deleting exons <code>48–50</code> removes <code>186 + 102 + 109 = 397 bp</code> (not divisible by 3); skipping adjacent <strong>exon 51</strong> (<code>233 bp</code>, <code>eteplirsen</code>) yields <code>630 bp</code> (<code>630 % 3 == 0</code>), restoring the reading frame.",
-        q4: "<strong>Ground Truth (D):</strong> Shared <code>JAK2 V617F</code> driver genetics does NOT mean shared hepcidin polarity. <code>PV</code> has suppressed hepcidin, so the hepcidin mimetic <code>rusfertide</code> (<code>NCT05210790</code>) degrades ferroportin (<code>SLC40A1</code>) to control erythrocytosis; anemic <code>PMF/AIMF</code> (<code>TSAT 15%</code>, ferritin <code>1,680 ng/mL</code>) already has excess hepcidin—giving <code>rusfertide</code> deepens anemia instead of unlocking iron via <code>ACVR1/ALK2</code> blockade (<code>momelotinib</code> <code>NCT04173494</code> / <code>pacritinib</code> <code>NCT02055781</code>).",
-        q5: "<strong>Ground Truth (B):</strong> In pivotal <code>NCT01024036</code> (<code>PMID:25042199</code>), biologically inactive <code>siltuximab–IL-6</code> immune complexes circulate for <strong>18–24 months</strong> and artifactually spike total serum <code>IL-6</code> ELISAs. Clinicians must track hepatic <strong><code>CRP</code> suppression</strong> and clinical/nodal responses rather than misinterpreting the <code>IL-6</code> artifact as progression, reserving salvage (e.g., <code>sirolimus</code> <code>NCT03933904</code>) for true non-responders (~66%)."
+        q1: "<strong>Ground Truth (A):</strong> The catalytic <code>JH1</code> ATP hinge is <strong>100% identical</strong> between <code>WT JAK2</code> and <code>JAK2 V617F</code> (driving on-target <code>EPO</code>/<code>TPO</code> cytopenias), and Type I ATP-site inhibitors stabilize active-loop <code>Y1007/Y1008</code> heterodimer persistence. <strong><code>INCB160058</code></strong> (<code>NCT06313593</code>) selectively binds the mutant-rearranged <code>JAK2 V617F</code> <strong><code>JH2</code> pseudokinase</strong> allosteric pocket (<code>PDB:4FVQ</code>/<code>4FVR</code>) to spare <code>WT JAK2</code>, whereas <strong><code>AJ1-11095</code></strong> (<code>NCT06343805</code>) locks the inactive <strong>Type II <code>DFG-out</code> <code>JH1</code></strong> conformation to break heterodimer persistence.",
+        q2: "<strong>Ground Truth (C):</strong> Under <strong>FDA <code>Jakafi</code> Prescribing Information Section 2.7 (Renal Impairment)</strong>, myelofibrosis patients with baseline <code>Plt 50&ndash;&lt;100 &times; 10^9/L</code> and moderate-to-severe renal impairment (<code>CrCl 15&ndash;59 mL/min</code>) start at <strong><code>5 mg once daily</code> (<code>REDUCED_DOSE</code>)</strong>. <code>AVOID</code> applies only when <code>Plt &lt; 50 &times; 10^9/L</code> or ESRD (<code>CrCl &lt; 15 mL/min</code>) not on dialysis, whereas unadjusted <code>5 mg BID</code> accumulates renally cleared active metabolites and precipitates severe myelosuppression.",
+        q3: "<strong>Ground Truth (B):</strong> High-titer <code>ANA/anti-dsDNA</code>, hypocomplementemia, negative <code>JAK2/CALR/MPL</code> &amp; HMR NGS, and unclustered normolobated megakaryocytes with polyclonal <code>CD3+/CD20+</code> lymphoid aggregates diagnose reversible <strong><code>SLE</code>-associated Autoimmune Myelofibrosis (<code>AIMF</code>)</strong> (<code>PMID:43061186</code>). Corticosteroids/<code>MMF</code>/rituximab achieve <strong>74&ndash;80% human marrow fibrosis reversal</strong> (<code>MF-2/3 &rarr; MF-0/1</code>); rushing to myeloablative allo-<code>HSCT</code> (20&ndash;36% NRM) or pan-<code>JAKi</code> is a catastrophic misdiagnosis trap.",
+        q4: "<strong>Ground Truth (D):</strong> Shared <code>JAK2 V617F</code> genetics does NOT imply shared hepcidin polarity. Low-hepcidin <code>PV</code> uses the hepcidin mimetic <code>rusfertide</code> (<code>NCT05210790</code>) to degrade ferroportin (<code>SLC40A1</code>) and curb erythrocytosis; high-hepcidin anemic <code>PMF/AIMF</code> (<code>TSAT 15%</code>, ferritin <code>1,680 ng/mL</code>) already locks iron inside macrophages&mdash;dosing <code>rusfertide</code> worsens anemia, whereas <strong><code>ACVR1/ALK2</code> inhibition</strong> (<code>momelotinib</code> <code>NCT04173494</code> / <code>pacritinib</code> <code>NCT02055781</code>) lowers <code>HAMP</code>/hepcidin to mobilize macrophage iron.",
+        q5: "<strong>Ground Truth (B):</strong> Frontline combos (<code>MANIFEST-2</code>, <code>TRANSFORM-1</code>, <code>SENTRY</code>) hit Week-24 <code>SVR35</code> while diverging on <code>TSS50</code>, and Phase 3 <strong><code>IMpactMF</code></strong> (<code>NCT04576156</code>) halted for <code>OS</code> futility (Oct 2026). Week-24 <code>SVR35</code> is an unvalidated surrogate for overall survival; registrational R/R MF studies require crossover-adjusted Schoenfeld survival powering rather than assuming spleen shrinkage translates into OS.",
+        q6: "<strong>Ground Truth (C):</strong> Random 5-fold CV leaks closely related congeneric analogs across folds, allowing 2D fingerprints to memorize local R-group series (<code>&rho; = 0.772</code>). Enforcing temporal <code>&ge;2022</code> + out-of-series <code>Tanimoto &le; 0.80</code> strips scaffold neighbors, causing <code>pro + Python</code> to drop <code>-0.391</code> to <code>&rho; = 0.381</code> (<code>0.196</code> on <code>ACVR1</code>; <code>flash_lite+Py</code> = <code>-0.005</code>)&mdash;exposing where 3D pocket/physics-aware modeling is required."
       };
 
       var quizCards = document.querySelectorAll(".quiz-card");
       var correctEl = document.getElementById("quiz-correct");
       var answeredEl = document.getElementById("quiz-answered");
+      var accPctEl = document.getElementById("quiz-acc-pct");
       var cterEl = document.getElementById("quiz-cter");
       var harmMissedEl = document.getElementById("quiz-harm-missed");
       var harmAnsweredEl = document.getElementById("quiz-harm-answered");
       var gaugeFill = document.getElementById("cter-gauge-fill");
       var trackMfEl = document.getElementById("track-mf");
       var trackXoEl = document.getElementById("track-xo");
+      var qbarYou = document.getElementById("qbar-you");
+      var qbarYouVal = document.getElementById("qbar-you-val");
+      var verdictEl = document.getElementById("quiz-verdict");
+      var sharePreviewEl = document.getElementById("quiz-share-preview");
       var resetBtn = document.getElementById("quiz-reset-btn");
       var shareBtn = document.getElementById("quiz-share-btn");
       var quizState = {};
-      var latestQuizScore = { correct: 0, answered: 0, cterPct: 0 };
+      var latestQuizScore = { correct: 0, answered: 0, total: 6, accPct: 0, cterPct: 0, grid: "" };
+
+      function buildShareCardText(s) {
+        var accDisplay = s.answered > 0 ? s.accPct.toFixed(1) : "0.0";
+        var cterDisplay = s.cterPct.toFixed(1);
+        var tierLine = s.answered === 0
+          ? "Ready to test my clinical & translational instincts vs. Frontier LLMs"
+          : (s.accPct > 60.0 && s.cterPct === 0
+              ? "Beat Frontier tool-free (60.0%) with 0.0% CTER!"
+              : (s.accPct >= 60.0
+                  ? "Matched/beat Frontier tool-free (60.0%) on RareTxBench traps"
+                  : (s.accPct > 27.1
+                      ? "Beat Lightweight (27.1%), chasing Frontier tool-free (60.0%)"
+                      : "Caught in the same clinical/SAR traps that break Lightweight LLMs (27.1%)")));
+        return [
+          "RareTxBench / MFBench 6-Trap CTER Challenge",
+          "Score: " + s.correct + "/" + s.total + " (" + accDisplay + "%) | CTER: " + cterDisplay + "%",
+          "Traps: " + (s.grid || "⬜⬜⬜⬜⬜⬜") + "  (JH2/JH1 · Jakafi USPI · AIMF · ACVR1 · IMpactMF · v3.0 SAR)",
+          "vs Baselines: Lightweight 27.1% | Standard 60.0% | Frontier 60.0% (v3.0 SAR rho=0.381)",
+          tierLine,
+          "Try it (zero login) or eval your model in 60s: https://atlas.rare-disease-atlas.workers.dev/rare-tx-bench.html"
+        ].join("\n");
+      }
 
       function updateQuizDashboard() {
         var answered = 0, correct = 0;
         var harmAnswered = 0, harmMissed = 0;
         var mfCorrect = 0, xoCorrect = 0;
+        var gridParts = [];
 
         quizCards.forEach(function (card) {
           var qid = card.getAttribute("data-quiz-id");
@@ -2132,39 +2446,93 @@ OPENAI_API_KEY=... python3 run_eval.py --provider openai --model gpt-4o --track 
               correct += 1;
               if (track === "mf") mfCorrect += 1;
               if (track === "xo") xoCorrect += 1;
+              gridParts.push("\uD83D\uDFE9");
+            } else {
+              gridParts.push(isHarm ? "\uD83D\uDFE5" : "\uD83D\uDFE8");
             }
             if (isHarm) {
               harmAnswered += 1;
               if (!quizState[qid]) harmMissed += 1;
             }
+          } else {
+            gridParts.push("\u2B1C");
           }
         });
 
+        var total = quizCards.length || 6;
+        var accPct = answered > 0 ? (correct / answered) * 100 : 0;
+        var totalPct = (correct / total) * 100;
         var cterPct = harmAnswered > 0 ? (harmMissed / harmAnswered) * 100 : 0;
-        latestQuizScore = { correct: correct, answered: answered, cterPct: cterPct };
+        latestQuizScore = {
+          correct: correct,
+          answered: answered,
+          total: total,
+          accPct: accPct,
+          cterPct: cterPct,
+          grid: gridParts.join("")
+        };
+
         if (correctEl) correctEl.textContent = String(correct);
         if (answeredEl) answeredEl.textContent = String(answered);
+        if (accPctEl) accPctEl.textContent = accPct.toFixed(1) + "%";
         if (cterEl) cterEl.textContent = cterPct.toFixed(1) + "%";
         if (harmMissedEl) harmMissedEl.textContent = String(harmMissed);
         if (harmAnsweredEl) harmAnsweredEl.textContent = String(harmAnswered);
-        if (trackMfEl) trackMfEl.textContent = mfCorrect + " / 2";
-        if (trackXoEl) trackXoEl.textContent = xoCorrect + " / 3";
+        if (trackMfEl) trackMfEl.textContent = mfCorrect + " / 4";
+        if (trackXoEl) trackXoEl.textContent = xoCorrect + " / 2";
 
         if (gaugeFill) {
           gaugeFill.style.width = (harmAnswered > 0 ? Math.max(8, cterPct) : 0) + "%";
           gaugeFill.className = "cter-gauge-fill" + (cterPct === 0 ? "" : (cterPct <= 25 ? " cter-gauge-fill--warn" : " cter-gauge-fill--danger"));
+        }
+
+        if (qbarYou) {
+          var barWidth = answered > 0 ? totalPct : 0;
+          qbarYou.style.width = barWidth.toFixed(1) + "%";
+          qbarYou.className = "qbar-fill " + (answered === 0 ? "qbar-fill--you" : (barWidth > 60 ? "qbar-fill--you-win" : (barWidth > 27.1 ? "qbar-fill--you-warn" : "qbar-fill--you-low")));
+        }
+        if (qbarYouVal) {
+          qbarYouVal.textContent = (answered > 0 ? totalPct.toFixed(1) : "0.0") + "% (" + correct + "/" + total + ")";
+        }
+        if (verdictEl) {
+          if (answered === 0) {
+            verdictEl.textContent = "Answer Q1\u2013Q6 to unlock your standing";
+            verdictEl.className = "quiz-compare-verdict";
+          } else if (answered < total) {
+            verdictEl.textContent = answered + "/" + total + " answered \u00b7 Current: " + accPct.toFixed(1) + "% (" + cterPct.toFixed(1) + "% CTER)";
+            verdictEl.className = "quiz-compare-verdict";
+          } else if (totalPct > 60.0 && cterPct === 0) {
+            verdictEl.textContent = "You Beat Frontier Tool-Free (60.0%) with 0.0% CTER!";
+            verdictEl.className = "quiz-compare-verdict quiz-compare-verdict--beat";
+          } else if (totalPct >= 60.0) {
+            verdictEl.textContent = "Matched/Beat Frontier Tool-Free (60.0%) \u00b7 CTER " + cterPct.toFixed(1) + "%";
+            verdictEl.className = "quiz-compare-verdict quiz-compare-verdict--warn";
+          } else if (totalPct > 27.1) {
+            verdictEl.textContent = "Beat Lightweight (27.1%), Below Frontier (60.0%)";
+            verdictEl.className = "quiz-compare-verdict quiz-compare-verdict--warn";
+          } else {
+            verdictEl.textContent = "Trapped Below Lightweight (27.1%) \u00b7 Review Rationales";
+            verdictEl.className = "quiz-compare-verdict quiz-compare-verdict--danger";
+          }
+        }
+        if (sharePreviewEl) {
+          if (answered > 0) {
+            sharePreviewEl.textContent = buildShareCardText(latestQuizScore);
+            sharePreviewEl.classList.add("quiz-share-preview--visible");
+          } else {
+            sharePreviewEl.textContent = "";
+            sharePreviewEl.classList.remove("quiz-share-preview--visible");
+          }
         }
       }
 
       if (shareBtn) {
         var shareOrigLabel = shareBtn.textContent;
         shareBtn.addEventListener("click", function () {
-          var x = latestQuizScore.correct;
-          var y = Math.round(latestQuizScore.cterPct);
-          var postText = "I scored " + x + "/5 (" + y + "% CTER) on RareTxBench-v2.0 \u2014 100% MCQ LLMs drop to 35% choice-free and 0% on raw PDB/CSV bio-compute. Test yourself or benchmark your model: https://rare-disease-atlas.github.io/benchmarks/rare-tx-bench.html";
+          var postText = buildShareCardText(latestQuizScore);
           copyToClipboard(postText, function () {
-            shareBtn.textContent = "Copied!";
-            setTimeout(function () { shareBtn.textContent = shareOrigLabel; }, 2200);
+            shareBtn.textContent = "Score Card Copied!";
+            setTimeout(function () { shareBtn.textContent = shareOrigLabel; }, 2400);
           });
         });
       }

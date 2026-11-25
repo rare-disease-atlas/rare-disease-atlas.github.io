@@ -2,15 +2,15 @@
   "schema_version": "v1",
   "name_for_human": "Orphan Disease Venture Atlas",
   "name_for_model": "orphan_disease_venture_atlas",
-  "description_for_human": "Citation-verified rare disease startup blueprints, Clonal JAK2+ & Reversible Autoimmune Myelofibrosis (AIMF) playbooks, grants, and live 7,000-disease MCP.",
-  "description_for_model": "Query structured startup/research opportunities (v1.6.0) anchored on Paired Flagships Clonal JAK2 V617F+ Primary Myelofibrosis (jak2-myelofibrosis) and Reversible Autoimmune Myelofibrosis + dual iron overload (autoimmune-myelofibrosis), including FDA Orphan Drug economics, non-dilutive grants (SBIR, ARPA-H, MPNRF, Blood Cancer United TAP), open GEO/PDB datasets, 90-day validation plans, and ethical patient communities.",
+  "description_for_human": "Citation-verified rare disease startup blueprints, Clonal JAK2+ & Reversible Autoimmune Myelofibrosis (AIMF) playbooks, MyelofibrosisBench-v3.0 Discovery Edition, RareTxBench-v2.0, grants, and live 7,000-disease MCP.",
+  "description_for_model": "Query structured startup/research opportunities (v1.6.0) anchored on Paired Flagships Clonal JAK2 V617F+ Primary Myelofibrosis (jak2-myelofibrosis) and Reversible Autoimmune Myelofibrosis + dual iron overload (autoimmune-myelofibrosis), including FDA Orphan Drug economics, non-dilutive grants (SBIR, ARPA-H, MPNRF, Blood Cancer United TAP), open GEO/PDB datasets, 90-day validation plans, ethical patient communities, and live benchmark/discovery grading (MyelofibrosisBench-v3.0 & RareTxBench-v2.0).",
   "auth": {
     "type": "none"
   },
   "api": {
     "type": "openapi",
-    "url": "https://rare-disease-atlas.github.io/openapi.yaml"
+    "url": "https://atlas.rare-disease-atlas.workers.dev/openapi.yaml"
   },
   "contact_email": "research@rare-disease-atlas.github.io",
-  "legal_info_url": "https://rare-disease-atlas.github.io/"
+  "legal_info_url": "https://atlas.rare-disease-atlas.workers.dev/"
 }

@@ -6,19 +6,19 @@
   <title>MyelofibrosisBench-v3.0 Discovery Edition &amp; v2.0 5-Suite Hub — Hidden-Key Frontier Leaderboard</title>
   <meta name="description" content="MyelofibrosisBench-v3.0 Discovery Edition &amp; v2.0 5-Suite Hub: Hidden-key real-experimental discovery (2022–2025 ChEMBL out-of-series SAR Tanimoto<=0.80 pro+Py rho=0.381 vs 0.772 CV; Dec-2025 GSE300470 n=108 MF RNA-Seq survival pro+Py C-index=0.7508 vs MPN24 0.7644), tool-equipped deterministic PhD forensics (100%), and 88+5 v2.0 suites.">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-  <link rel="canonical" href="https://rare-disease-atlas.github.io/benchmarks/leaderboard.html">
+  <link rel="canonical" href="https://atlas.rare-disease-atlas.workers.dev/benchmarks/leaderboard.html">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="rare-disease-atlas.github.io">
-  <meta property="og:title" content="MyelofibrosisBench-v3.0 Discovery Edition &amp; v2.0 — Hidden-Key Frontier Leaderboard">
-  <meta property="og:description" content="Even tool-equipped Frontier+Python drops to rho=0.381 on unseen 2022–2025 ChEMBL scaffolds (-0.391 scaffold cliff) and C-index=0.7508 on Dec-2025 GSE300470 MF patients (vs MPN24 0.7644), graded via private Cloudflare KV hidden keys (POST /api/grade-discovery).">
-  <meta property="og:url" content="https://rare-disease-atlas.github.io/benchmarks/leaderboard.html">
-  <meta property="og:image" content="https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench_v3_discovery.png">
+  <meta property="og:site_name" content="Rare Disease Venture Atlas">
+  <meta property="og:title" content="MyelofibrosisBench-v3.0 Discovery Edition — Live Hidden-Key Grader &amp; Frontier Leaderboard">
+  <meta property="og:description" content="Even tool-equipped Frontier+Python drops to rho=0.381 on unseen 2022–2025 ChEMBL scaffolds (-0.391 scaffold cliff) and C-index=0.7508 on Dec-2025 GSE300470 MF patients (vs MPN24 0.7644). Grade blind CSV/JSON predictions live in your browser against private Cloudflare KV keys.">
+  <meta property="og:url" content="https://atlas.rare-disease-atlas.workers.dev/benchmarks/leaderboard.html">
+  <meta property="og:image" content="https://atlas.rare-disease-atlas.workers.dev/benchmarks/myelofibrosis_bench_v3_discovery.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="MyelofibrosisBench-v3.0 Discovery Edition — Hidden-Key Experimental Frontier Leaderboard">
-  <meta name="twitter:description" content="Breaking tool-equipped Frontier saturation: ChEMBL 2022–2025 out-of-series SAR (rho=0.381 vs 0.772 CV) &amp; Dec-2025 GSE300470 MF RNA-Seq survival (C-index=0.7508 vs MPN24 0.7644).">
-  <meta name="twitter:image" content="https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench_v3_discovery.png">
+  <meta name="twitter:title" content="MyelofibrosisBench-v3.0 Discovery Edition — Hidden-Key Grader &amp; Frontier Leaderboard">
+  <meta name="twitter:description" content="Breaking tool-equipped Frontier saturation: ChEMBL 2022–2025 out-of-series SAR (rho=0.381 vs 0.772 CV) &amp; Dec-2025 GSE300470 MF RNA-Seq survival (C-index=0.7508 vs MPN24 0.7644). Grade live in browser.">
+  <meta name="twitter:image" content="https://atlas.rare-disease-atlas.workers.dev/benchmarks/myelofibrosis_bench_v3_discovery.png">
   <link rel="describedby" href="../llms.txt" type="text/markdown" title="LLM Summary Index (llms.txt)">
   <link rel="alternate" href="../llms-full.txt" type="text/markdown" title="Consolidated Markdown Knowledge Base (llms-full.txt)">
   <link rel="alternate" type="application/atom+xml" title="Myelofibrosis &amp; Orphan Bio-Delta Wire" href="https://api.rare-disease-atlas.workers.dev/atom.xml">
@@ -749,6 +749,64 @@
       font-size: 0.88rem;
       color: var(--ink-secondary);
     }
+    /* Live In-Browser Discovery Grader Card */
+    .v3-grader-card {
+      margin-top: 1.55rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-top: 4px solid #116329;
+      border-radius: 8px;
+      padding: 1.35rem 1.45rem;
+      box-shadow: 0 3px 12px rgba(17, 20, 23, 0.04);
+    }
+    .v3-dl-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 0.85rem;
+      margin: 0 0 0.95rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+    .v3-dl-bar__label {
+      font-weight: 700;
+      color: var(--ink-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .v3-dl-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.24rem 0.58rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-hairline);
+      background: #ffffff;
+      color: var(--ink-primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .v3-dl-link:hover {
+      border-color: var(--accent-crimson);
+      color: var(--accent-crimson);
+    }
+    .v3-file-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      margin-bottom: 0.45rem;
+    }
+    .v3-file-input {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-secondary);
+    }
   </style>
 
   <!-- Schema.org Dataset JSON-LD -->
@@ -756,24 +814,24 @@
   {
     "@context": "https://schema.org",
     "@type": "Dataset",
-    "@id": "https://rare-disease-atlas.github.io/benchmarks/leaderboard.html#myelofibrosis-bench-v3.0",
+    "@id": "https://atlas.rare-disease-atlas.workers.dev/benchmarks/leaderboard.html#myelofibrosis-bench-v3.0",
     "name": "MyelofibrosisBench-v3.0 Discovery Edition & v2.0 — Hidden-Key Experimental Frontier & 5-Suite Translational Leaderboard",
     "description": "MyelofibrosisBench-v3.0 Discovery Edition & v2.0 5-suite translational benchmark anchored on Clonal JAK2 V617F+ Primary Myelofibrosis (ORPHA:824) and Reversible Autoimmune Myelofibrosis (AIMF, ICD-10: D75.89). Exposes the v3.0 hidden-key real-experimental frontier: even tool-equipped pro+Py saturates deterministic forensics (100% on mf_agentic_forensics & mf_frontier_research) yet drops to rho=0.381 on 2022–2025 ChEMBL out-of-series SAR (vs 0.772 CV, -0.391 cliff) and C-index=0.7508 on Dec-2025 GSE300470 n=108 blind MF survival (vs published MPN24 0.7644).",
-    "url": "https://rare-disease-atlas.github.io/benchmarks/leaderboard.html",
+    "url": "https://atlas.rare-disease-atlas.workers.dev/benchmarks/leaderboard.html",
     "image": [
-      "https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench_v3_discovery.png",
-      "https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench_v2_chasm.png"
+      "https://atlas.rare-disease-atlas.workers.dev/benchmarks/myelofibrosis_bench_v3_discovery.png",
+      "https://atlas.rare-disease-atlas.workers.dev/benchmarks/myelofibrosis_bench_v2_chasm.png"
     ],
     "sameAs": [
       "https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench",
-      "https://github.com/rare-disease-atlas/myelofibrosis-bench",
-      "https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench.jsonl",
-      "https://rare-disease-atlas.github.io/benchmarks/mf_adversarial_open.jsonl",
-      "https://rare-disease-atlas.github.io/benchmarks/mf_protocol_audit.jsonl",
-      "https://rare-disease-atlas.github.io/benchmarks/mf_raw_bio_compute.jsonl",
-      "https://rare-disease-atlas.github.io/benchmarks/mf_bio_delta_live.jsonl",
-      "https://rare-disease-atlas.github.io/benchmarks/mf_agentic_forensics.jsonl",
-      "https://rare-disease-atlas.github.io/benchmarks/mf_frontier_research.jsonl",
+      "https://huggingface.co/rare-disease-atlas",
+      "https://atlas.rare-disease-atlas.workers.dev/benchmarks/myelofibrosis_bench.jsonl",
+      "https://atlas.rare-disease-atlas.workers.dev/benchmarks/mf_adversarial_open.jsonl",
+      "https://atlas.rare-disease-atlas.workers.dev/benchmarks/mf_protocol_audit.jsonl",
+      "https://atlas.rare-disease-atlas.workers.dev/benchmarks/mf_raw_bio_compute.jsonl",
+      "https://atlas.rare-disease-atlas.workers.dev/benchmarks/mf_bio_delta_live.jsonl",
+      "https://atlas.rare-disease-atlas.workers.dev/benchmarks/mf_agentic_forensics.jsonl",
+      "https://atlas.rare-disease-atlas.workers.dev/benchmarks/mf_frontier_research.jsonl",
       "https://api.rare-disease-atlas.workers.dev/api/discovery-leaderboard.json",
       "https://api.rare-disease-atlas.workers.dev/api/grade-discovery",
       "https://api.rare-disease-atlas.workers.dev/api/leaderboard.json",
@@ -786,7 +844,7 @@
     "creator": {
       "@type": "Organization",
       "name": "Rare Disease Venture Atlas",
-      "url": "https://rare-disease-atlas.github.io"
+      "url": "https://atlas.rare-disease-atlas.workers.dev/"
     },
     "keywords": [
       "MyelofibrosisBench-v2.0",
@@ -812,63 +870,57 @@
     "distribution": [
       {
         "@type": "DataDownload",
-        "name": "MyelofibrosisBench-v2.0 Hugging Face Dataset (5 Configs, 88 Test + 5 Dev)",
+        "name": "MyelofibrosisBench-v2.0 Hugging Face Dataset (5 Configs, 88 Test + 5 Dev + v3.0 Discovery Artifacts)",
         "encodingFormat": "application/x-parquet",
         "contentUrl": "https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench"
       },
       {
         "@type": "DataDownload",
-        "name": "MyelofibrosisBench-v2.0 GitHub Harness (lm-eval, Inspect AI, Promptfoo, PDB/CSV Artifacts)",
-        "encodingFormat": "text/html",
-        "contentUrl": "https://github.com/rare-disease-atlas/myelofibrosis-bench"
-      },
-      {
-        "@type": "DataDownload",
         "name": "Suite 1: mcq_50 6-Choice A-F Test Split (JSONL)",
         "encodingFormat": "application/jsonl",
-        "contentUrl": "https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench.jsonl"
+        "contentUrl": "https://atlas.rare-disease-atlas.workers.dev/benchmarks/myelofibrosis_bench.jsonl"
       },
       {
         "@type": "DataDownload",
         "name": "Suite 1 Dev: mcq_50 5-Shot Calibration Split (JSONL)",
         "encodingFormat": "application/jsonl",
-        "contentUrl": "https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench_dev.jsonl"
+        "contentUrl": "https://atlas.rare-disease-atlas.workers.dev/benchmarks/myelofibrosis_bench_dev.jsonl"
       },
       {
         "@type": "DataDownload",
         "name": "Suite 2: mf_adversarial_open 12 Choice-Free Derivations (JSONL)",
         "encodingFormat": "application/jsonl",
-        "contentUrl": "https://rare-disease-atlas.github.io/benchmarks/mf_adversarial_open.jsonl"
+        "contentUrl": "https://atlas.rare-disease-atlas.workers.dev/benchmarks/mf_adversarial_open.jsonl"
       },
       {
         "@type": "DataDownload",
         "name": "Suite 3: mf_protocol_audit 8 Dense Clinical Protocols (JSONL)",
         "encodingFormat": "application/jsonl",
-        "contentUrl": "https://rare-disease-atlas.github.io/benchmarks/mf_protocol_audit.jsonl"
+        "contentUrl": "https://atlas.rare-disease-atlas.workers.dev/benchmarks/mf_protocol_audit.jsonl"
       },
       {
         "@type": "DataDownload",
         "name": "Suite 4: mf_raw_bio_compute 10 Real RCSB JAK2 PDB & CSV/TSV Tasks (JSONL)",
         "encodingFormat": "application/jsonl",
-        "contentUrl": "https://rare-disease-atlas.github.io/benchmarks/mf_raw_bio_compute.jsonl"
+        "contentUrl": "https://atlas.rare-disease-atlas.workers.dev/benchmarks/mf_raw_bio_compute.jsonl"
       },
       {
         "@type": "DataDownload",
         "name": "Suite 5: mf_bio_delta_live 8 Live Nov 2026 CT.gov v2 & PubMed Tasks (JSONL)",
         "encodingFormat": "application/jsonl",
-        "contentUrl": "https://rare-disease-atlas.github.io/benchmarks/mf_bio_delta_live.jsonl"
+        "contentUrl": "https://atlas.rare-disease-atlas.workers.dev/benchmarks/mf_bio_delta_live.jsonl"
       },
       {
         "@type": "DataDownload",
         "name": "v3.0 Track: mf_agentic_forensics 6 Messy Multi-File Deterministic Tasks (JSONL)",
         "encodingFormat": "application/jsonl",
-        "contentUrl": "https://rare-disease-atlas.github.io/benchmarks/mf_agentic_forensics.jsonl"
+        "contentUrl": "https://atlas.rare-disease-atlas.workers.dev/benchmarks/mf_agentic_forensics.jsonl"
       },
       {
         "@type": "DataDownload",
         "name": "v3.0 Track: mf_frontier_research 8 Real PDB Kabsch & PhD Biostats Tasks (JSONL)",
         "encodingFormat": "application/jsonl",
-        "contentUrl": "https://rare-disease-atlas.github.io/benchmarks/mf_frontier_research.jsonl"
+        "contentUrl": "https://atlas.rare-disease-atlas.workers.dev/benchmarks/mf_frontier_research.jsonl"
       },
       {
         "@type": "DataDownload",
@@ -898,13 +950,13 @@
         "@type": "DataDownload",
         "name": "Zero-Pip Multi-Provider 1-Command Runner (run_eval_mf.py)",
         "encodingFormat": "text/x-python",
-        "contentUrl": "https://rare-disease-atlas.github.io/benchmarks/run_eval_mf.py"
+        "contentUrl": "https://atlas.rare-disease-atlas.workers.dev/benchmarks/run_eval_mf.py"
       },
       {
         "@type": "DataDownload",
         "name": "Zero-Dependency Deterministic Evaluator (evaluate_agent.py)",
         "encodingFormat": "text/x-python",
-        "contentUrl": "https://rare-disease-atlas.github.io/benchmarks/evaluate_agent.py"
+        "contentUrl": "https://atlas.rare-disease-atlas.workers.dev/benchmarks/evaluate_agent.py"
       }
     ]
   }
@@ -923,11 +975,10 @@
       <div class="protocol-links">
         <a href="../">Briefing Hub</a>
         <a href="../paper/">Tech Report</a>
-        <a href="./rare-tx-bench.html">RareTxBench-v2.0</a>
+        <a href="./rare-tx-bench.html#cter-quiz">6-Trap CTER Challenge</a>
         <a href="https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench" target="_blank" rel="noopener noreferrer">HF Dataset &nearr;</a>
         <a href="https://api.rare-disease-atlas.workers.dev/api/discovery-leaderboard.json">/api/discovery-leaderboard.json</a>
         <a href="https://api.rare-disease-atlas.workers.dev/api/grade-discovery">/api/grade-discovery</a>
-        <a href="https://api.rare-disease-atlas.workers.dev/api/leaderboard.json">/api/leaderboard.json</a>
       </div>
     </div>
   </div>
@@ -936,7 +987,7 @@
   <header class="site-header">
     <div class="site-header__inner">
       <a class="brand-mark" href="../">
-        <span class="brand-mark__domain">rare-disease-atlas.github.io</span>
+        <span class="brand-mark__domain">atlas.rare-disease-atlas.workers.dev</span>
         <span class="brand-mark__sub">MyelofibrosisBench-v3.0 Discovery Edition &amp; v2.0 5-Suite Hub</span>
       </a>
       <nav class="funnel-nav" aria-label="Atlas Navigation">
@@ -958,12 +1009,12 @@
         Deterministic PhD forensics (<code>mf_agentic_forensics</code> &amp; <code>mf_frontier_research</code>) saturate at <strong><code>100.0%</code></strong> for tool-equipped Frontier agents—so <strong><code>v3.0 Discovery Edition</code></strong> introduces <strong>hidden-key real-experimental discovery</strong> graded via private Cloudflare KV (<code>POST /api/grade-discovery</code>), where even <code>pro+Python</code> drops to <strong><code>&rho; = 0.381</code></strong> on unseen 2022–2025 ChEMBL scaffolds (<code>-0.391</code> vs. <code>0.772</code> CV!) and <strong><code>C-index = 0.7508</code></strong> on Dec-2025 <code>NCBI GEO GSE300470</code> patients (trailing published <code>MPN24</code> <code>0.7644</code>).
       </p>
       <div class="lb-hub-links" style="margin-top: 0.7rem;">
+        <a class="lb-hub-link lb-hub-link--primary" href="#discovery-grader" style="background: #116329; border-color: #3fb950;">Live Hidden-Key Discovery Grader &darr;</a>
         <a class="lb-hub-link lb-hub-link--primary" href="#v3-discovery" style="background: #9f1d20; border-color: #ff7b72;">v3.0 Discovery Leaderboard &darr;</a>
-        <a class="lb-hub-link" href="#live-leaderboard" style="background: #1b2026; border-color: #30363d; color: #f0f6fc;">v2.0 5-Suite Matrix &darr;</a>
-        <a class="lb-hub-link" href="#browser-grader" style="background: #1b2026; border-color: #30363d; color: #79c0ff;">Grade in Browser (5 Suites) &darr;</a>
-        <a class="lb-hub-link" href="./mf_agentic_forensics.jsonl" style="background: #1b2026; border-color: #30363d; color: #7ee787;">mf_agentic_forensics.jsonl &darr;</a>
-        <a class="lb-hub-link" href="./mf_frontier_research.jsonl" style="background: #1b2026; border-color: #30363d; color: #7ee787;">mf_frontier_research.jsonl &darr;</a>
-        <a class="lb-hub-link" href="../paper/#sec-v3-discovery" style="background: #1b2026; border-color: #30363d; color: #ffd21e;">Tech Report v3.0 Addendum &rarr;</a>
+        <a class="lb-hub-link lb-hub-link--hf" href="https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench" target="_blank" rel="noopener noreferrer">&#9829; HF: MyelofibrosisBench &nearr;</a>
+        <a class="lb-hub-link" href="./rare-tx-bench.html#cter-quiz" style="background: #1b2026; border-color: #30363d; color: #ffd21e;">6-Trap CTER Challenge &rarr;</a>
+        <a class="lb-hub-link" href="#browser-grader" style="background: #1b2026; border-color: #30363d; color: #79c0ff;">v2.0 5-Suite Browser Grader &darr;</a>
+        <a class="lb-hub-link" href="../paper/#sec-v3-discovery" style="background: #1b2026; border-color: #30363d; color: #7ee787;">Tech Report v3.0 Addendum &rarr;</a>
       </div>
     </aside>
 
@@ -1226,23 +1277,111 @@
         </table>
       </div>
 
-      <!-- Copy-Paste Hidden-Key Discovery Submission Snippet -->
-      <div class="v3-submit-box" role="region" aria-label="Submit v3.0 Discovery Predictions">
-        <h3>Submit Blind Predictions to Hidden-Key Discovery Grader (<code>POST /api/grade-discovery</code>)</h3>
+      <!-- Live In-Browser Discovery Grader (MyelofibrosisBench-v3.0 Private Cloudflare KV Keys) -->
+      <div class="v3-grader-card" id="discovery-grader" role="region" aria-label="Live In-Browser Discovery Grader">
+        <span class="section-tag" style="color: var(--accent-emerald);">Live In-Browser Discovery Grader // MyelofibrosisBench-v3.0 (POST /api/grade-discovery)</span>
+        <h3 style="margin: 0.25rem 0 0.45rem; font-size: 1.2rem;">Grade Blind Predictions Live Against Private Cloudflare KV Keys (Zero Auth &middot; $0 USD &middot; Zero PII)</h3>
+        <p style="margin: 0 0 0.9rem; font-size: 0.9rem; color: var(--ink-secondary);">
+          Select any of the <strong>4 hidden-key discovery challenges</strong>, download the blinded Hugging Face test CSVs, upload your prediction CSV or paste CSV/JSON predictions&mdash;or click <strong>Load Example Format (Full-N Dry-Run)</strong>&mdash;and grade live against server-side private Cloudflare KV test labels. Raw labels are never exposed; only aggregate metrics (Spearman <code>&rho;</code> / AUROC / RMSE / Precision@10 or Harrell's C-index / 3-Yr AUROC / Brier Skill) are returned.
+        </p>
+
+        <div class="grader-grid">
+          <div class="grader-field">
+            <label for="disc-challenge">Hidden-Key Discovery Challenge</label>
+            <select id="disc-challenge" class="grader-select">
+              <option value="jak2_potency">jak2_potency &mdash; ChEMBL JAK2 Potency (CHEMBL2971, n=100)</option>
+              <option value="jak2_vs_jak1_selectivity">jak2_vs_jak1_selectivity &mdash; ChEMBL JAK2 vs JAK1 Delta pIC50 (n=100)</option>
+              <option value="acvr1_hepcidin_potency">acvr1_hepcidin_potency &mdash; ChEMBL ACVR1/ALK2 Hepcidin Potency (n=80)</option>
+              <option value="geo_survival_holdout">geo_survival_holdout &mdash; Dec-2025 GSE300470 MF RNA-Seq Survival (n=108)</option>
+            </select>
+          </div>
+          <div class="grader-field">
+            <label for="disc-model-name">Model / System Name (Optional &mdash; defaults to browser-discovery-test)</label>
+            <input id="disc-model-name" class="grader-input" type="text" placeholder="e.g. my-chemprop-v2, cox-gnn-ensemble">
+          </div>
+        </div>
+
+        <div class="v3-dl-bar" id="disc-download-bar" aria-label="Direct Hugging Face Dataset Downloads">
+          <span class="v3-dl-bar__label">Blinded HF Splits:</span>
+          <a id="disc-dl-train" class="v3-dl-link" href="https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench/resolve/main/artifacts/mf_discovery_v3/chembl_sar/jak2_train.csv" target="_blank" rel="noopener noreferrer">Download Train CSV &nearr;</a>
+          <a id="disc-dl-test" class="v3-dl-link" href="https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench/resolve/main/artifacts/mf_discovery_v3/chembl_sar/jak2_test_blind.csv" target="_blank" rel="noopener noreferrer">Download Blind Test CSV &nearr;</a>
+          <a id="disc-dl-extra1" class="v3-dl-link" style="display:none;" href="#" target="_blank" rel="noopener noreferrer">Train Expr TSV.gz &nearr;</a>
+          <a id="disc-dl-extra2" class="v3-dl-link" style="display:none;" href="#" target="_blank" rel="noopener noreferrer">Blind Test Expr TSV.gz &nearr;</a>
+          <span id="disc-schema-hint" style="color:var(--ink-muted);margin-left:auto;">Expected: <code>n=100</code> (<code>JAK2_TEST_001..100</code>) &middot; cols: <code>compound_id,prediction</code></span>
+        </div>
+
+        <div class="grader-field">
+          <div class="v3-file-row">
+            <label for="disc-payload" style="margin-bottom:0;">Predictions (Upload CSV/JSON or Paste CSV, TSV, JSON Array, or JSONL)</label>
+            <input id="disc-file-input" class="v3-file-input" type="file" accept=".csv,.tsv,.json,.jsonl,.txt" aria-label="Upload predictions CSV or JSON file">
+          </div>
+          <textarea id="disc-payload" class="grader-textarea" spellcheck="false" placeholder="compound_id,prediction&#10;JAK2_TEST_001,6.6357&#10;JAK2_TEST_002,7.1200&#10;... (all 100 blind test IDs)"></textarea>
+        </div>
+
+        <div class="grader-controls-row">
+          <label class="grader-checkbox-label" for="disc-publish">
+            <input id="disc-publish" type="checkbox">
+            <span>Publish aggregate metrics to live v3.0 Discovery Leaderboard <small style="color:var(--ink-muted);">(unchecked by default for safe dry-runs)</small></span>
+          </label>
+          <div class="grader-btn-group">
+            <button type="button" class="grader-btn" id="disc-load-example-btn">Load Example Format (Full-N Dry-Run)</button>
+            <button type="button" class="grader-btn grader-btn--primary" id="disc-submit-btn" style="background: var(--accent-emerald); border-color: var(--accent-emerald);">Grade Against Private Cloudflare KV Keys</button>
+          </div>
+        </div>
+
+        <div class="grader-status" id="disc-status" role="status" aria-live="polite">
+          Ready &mdash; select a challenge, upload or paste predictions (or click <strong>Load Example Format</strong>), and click <strong>Grade Against Private Cloudflare KV Keys</strong>.
+        </div>
+
+        <div class="grader-scorecard" id="disc-scorecard" aria-live="polite">
+          <div class="grader-scorecard__head">
+            <strong id="disc-sc-title">Discovery Scorecard</strong>
+            <span id="disc-sc-badge" class="lb-pill">Graded Against Private KV</span>
+          </div>
+          <div class="grader-metric-grid">
+            <div class="grader-metric-card">
+              <div class="grader-metric-card__label" id="disc-sc-m1-label">Spearman &rho;</div>
+              <div class="grader-metric-card__val" id="disc-sc-m1">--</div>
+              <div class="grader-metric-card__sub" id="disc-sc-m1-sub">Primary ranking metric</div>
+            </div>
+            <div class="grader-metric-card">
+              <div class="grader-metric-card__label" id="disc-sc-m2-label">AUROC</div>
+              <div class="grader-metric-card__val" id="disc-sc-m2">--</div>
+              <div class="grader-metric-card__sub" id="disc-sc-m2-sub">Binary active separation</div>
+            </div>
+            <div class="grader-metric-card">
+              <div class="grader-metric-card__label" id="disc-sc-m3-label">RMSE / MAE</div>
+              <div class="grader-metric-card__val" id="disc-sc-m3">--</div>
+              <div class="grader-metric-card__sub" id="disc-sc-m3-sub">Calibration error</div>
+            </div>
+            <div class="grader-metric-card">
+              <div class="grader-metric-card__label" id="disc-sc-m4-label">Precision@10 / Status</div>
+              <div class="grader-metric-card__val" id="disc-sc-m4">--</div>
+              <div class="grader-metric-card__sub" id="disc-sc-m4-sub">Top-10 hit enrichment</div>
+            </div>
+          </div>
+          <button type="button" class="grader-raw-toggle" id="disc-raw-toggle" aria-expanded="false">Show Raw Edge API JSON</button>
+          <pre class="grader-raw-pre" id="disc-raw-pre"></pre>
+        </div>
+      </div>
+
+      <!-- Copy-Paste Hidden-Key Discovery Submission Snippet (Exact Worker JSON Contract) -->
+      <div class="v3-submit-box" role="region" aria-label="Programmatic Hidden-Key Discovery API Contract">
+        <h3>Programmatic CLI / Agent Submission (<code>POST /api/grade-discovery</code>)</h3>
         <p>
-          Test labels for <code>mf_chembl_selectivity_sar</code> (<code>jak2_potency</code>, <code>jak2_vs_jak1_selectivity</code>, <code>acvr1_hepcidin_potency</code>) and <code>mf_geo_survival_holdout</code> (<code>GSE300470</code> <code>n=108</code>) are never published in static repos; predictions are scored server-side against private Cloudflare KV keys with zero PII logging:
+          Test labels for <code>jak2_potency</code> (<code>n=100</code>), <code>jak2_vs_jak1_selectivity</code> (<code>n=100</code>), <code>acvr1_hepcidin_potency</code> (<code>n=80</code>), and <code>geo_survival_holdout</code> (<code>n=108</code>) reside strictly in private Cloudflare KV. Submit all <code>n</code> predictions programmatically with zero auth and zero PII:
         </p>
         <div class="lb-cli-wrap">
-          <pre class="prompt-box" id="snippet-grade-discovery"># 1. Submit Dec-2025 GSE300470 MF RNA-Seq Survival predictions (n=108 MFPT_TE_001..108):
+          <pre class="prompt-box" id="snippet-grade-discovery"># 1. Submit Dec-2025 GSE300470 MF RNA-Seq Survival predictions (all n=108 MFPT_TE_001..108):
 curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-discovery \
   -H "Content-Type: application/json" \
   -d '{
-    "track": "mf_geo_survival_holdout",
+    "challenge": "geo_survival_holdout",
     "model_name": "&lt;your-agent-or-model&gt;",
     "publish_to_leaderboard": true,
     "predictions": [
-      {"patient_id": "MFPT_TE_001", "risk_score": 0.8412, "prob_death_3yr": 0.6150},
-      {"patient_id": "MFPT_TE_002", "risk_score": 0.5120, "prob_death_3yr": 0.3480}
+      {"patient_id": "MFPT_TE_001", "risk_score": 0.0382, "prob_death_3yr": 0.3419},
+      {"patient_id": "MFPT_TE_002", "risk_score": 0.5120, "prob_death_3yr": 0.5480}
     ]
   }'
 
@@ -1250,17 +1389,17 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-discovery \
 curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-discovery \
   -H "Content-Type: application/json" \
   -d '{
-    "track": "mf_chembl_selectivity_sar",
-    "sub_challenge": "jak2_potency",
+    "challenge": "jak2_potency",
     "model_name": "&lt;your-agent-or-model&gt;",
     "publish_to_leaderboard": true,
     "predictions": [
-      {"compound_id": "JAK2_TEST_001", "predicted_pic50": 7.42},
-      {"compound_id": "JAK2_TEST_002", "predicted_pic50": 6.18}
+      {"compound_id": "JAK2_TEST_001", "prediction": 6.6357},
+      {"compound_id": "JAK2_TEST_002", "prediction": 7.1800}
     ]
   }'
 
-# 3. Fetch live hidden-key standings JSON:
+# 3. Inspect full schema &amp; live hidden-key standings JSON:
+curl -s https://api.rare-disease-atlas.workers.dev/api/grade-discovery
 curl -s https://api.rare-disease-atlas.workers.dev/api/discovery-leaderboard.json</pre>
           <button type="button" class="lb-copy-btn" data-copy-target="snippet-grade-discovery">Copy POST /api/grade-discovery Snippet</button>
         </div>
@@ -1278,10 +1417,10 @@ curl -s https://api.rare-disease-atlas.workers.dev/api/discovery-leaderboard.jso
         </p>
         <div class="lb-hub-links">
           <a class="lb-hub-link lb-hub-link--primary" href="#live-leaderboard">5-Suite Baseline Matrix &darr;</a>
-          <a class="lb-hub-link" href="#browser-grader">Live Browser Grader &darr;</a>
-          <a class="lb-hub-link" href="#mini-quiz">3-Trap Mini-Quiz &darr;</a>
-          <a class="lb-hub-link lb-hub-link--hf" href="https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench" target="_blank" rel="noopener noreferrer">HF Dataset (5 Configs) &nearr;</a>
-          <a class="lb-hub-link lb-hub-link--gh" href="https://github.com/rare-disease-atlas/myelofibrosis-bench" target="_blank" rel="noopener noreferrer">GitHub: myelofibrosis-bench &nearr;</a>
+          <a class="lb-hub-link" href="#browser-grader">Live v2.0 Browser Grader &darr;</a>
+          <a class="lb-hub-link" href="./rare-tx-bench.html#cter-quiz">6-Trap CTER Challenge &rarr;</a>
+          <a class="lb-hub-link lb-hub-link--hf" href="https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench" target="_blank" rel="noopener noreferrer">&#9829; HF Dataset (5 Configs + v3.0) &nearr;</a>
+          <a class="lb-hub-link" href="https://huggingface.co/rare-disease-atlas" target="_blank" rel="noopener noreferrer">HF Org Hub &nearr;</a>
           <a class="lb-hub-link" href="#quickstart-tabs">1-Command Quickstarts &darr;</a>
         </div>
         <figure class="hero-visual-wrap">
@@ -1786,17 +1925,17 @@ curl -s https://api.rare-disease-atlas.workers.dev/api/discovery-leaderboard.jso
         <button type="button" class="qs-tab" role="tab" id="tab-http" aria-selected="false" aria-controls="panel-http">5. Zero-Install HTTP POST</button>
       </div>
 
-      <!-- Tab 1: 1-Command run_eval.py -->
+      <!-- Tab 1: 1-Command run_eval_mf.py -->
       <div class="qs-panel qs-panel--active" role="tabpanel" id="panel-runeval" aria-labelledby="tab-runeval">
-        <p class="qs-caption">Evaluate OpenAI, Anthropic, Gemini, OpenRouter, or local Ollama across any of the 5 suites with <strong>zero <code>pip</code> installs</strong> (<a href="./run_eval_mf.py"><code>run_eval_mf.py</code></a> &middot; <a href="https://github.com/rare-disease-atlas/myelofibrosis-bench" target="_blank" rel="noopener noreferrer"><code>rare-disease-atlas/myelofibrosis-bench</code></a>):</p>
+        <p class="qs-caption">Evaluate OpenAI, Anthropic, Gemini, OpenRouter, or local Ollama across any of the 5 suites with <strong>zero <code>pip</code> installs</strong> directly from Sovereign Edge (<a href="./run_eval_mf.py"><code>run_eval_mf.py</code></a> &middot; <a href="https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench" target="_blank" rel="noopener noreferrer">HF: <code>rare-disease-atlas/MyelofibrosisBench</code> &nearr;</a>):</p>
         <div class="lb-cli-wrap">
-          <pre class="prompt-box" id="snippet-runeval">git clone https://github.com/rare-disease-atlas/myelofibrosis-bench.git &amp;&amp; cd myelofibrosis-bench
+          <pre class="prompt-box" id="snippet-runeval">curl -fsSLO https://atlas.rare-disease-atlas.workers.dev/benchmarks/run_eval_mf.py
 
-OPENAI_API_KEY=...    python3 run_eval.py --provider openai    --model gpt-4o             --suite mf_adversarial_open --submit
-ANTHROPIC_API_KEY=... python3 run_eval.py --provider anthropic --model claude-sonnet-4-5  --suite mf_protocol_audit   --submit
-GEMINI_API_KEY=...    python3 run_eval.py --provider gemini    --model gemini-2.5-pro     --suite mf_bio_delta_live   --submit
-python3 run_eval.py --provider ollama --model qwen2.5:32b --suite mcq_50 --submit</pre>
-          <button type="button" class="lb-copy-btn" data-copy-target="snippet-runeval">Copy 1-Command run_eval.py</button>
+OPENAI_API_KEY=...    python3 run_eval_mf.py --provider openai    --model gpt-4o             --suite mf_adversarial_open --submit
+ANTHROPIC_API_KEY=... python3 run_eval_mf.py --provider anthropic --model claude-sonnet-4-5  --suite mf_protocol_audit   --submit
+GEMINI_API_KEY=...    python3 run_eval_mf.py --provider gemini    --model gemini-2.5-pro     --suite mf_bio_delta_live   --submit
+python3 run_eval_mf.py --provider ollama --model qwen2.5:32b --suite mcq_50 --submit</pre>
+          <button type="button" class="lb-copy-btn" data-copy-target="snippet-runeval">Copy 1-Command run_eval_mf.py</button>
         </div>
       </div>
 
@@ -1838,12 +1977,14 @@ PYTHONDONTWRITEBYTECODE=1 python3 evaluate_agent.py --bio-delta-live   --predict
 
       <!-- Tab 4: Third-Party Eval Harnesses (lm-eval, Inspect AI, Promptfoo) -->
       <div class="qs-panel" role="tabpanel" id="panel-lmeval" aria-labelledby="tab-lmeval">
-        <p class="qs-caption">Run directly inside EleutherAI <code>lm-eval</code>, UK AISI <code>Inspect AI</code>, or <code>Promptfoo</code> from <a href="https://github.com/rare-disease-atlas/myelofibrosis-bench" target="_blank" rel="noopener noreferrer"><code>rare-disease-atlas/myelofibrosis-bench</code></a>:</p>
+        <p class="qs-caption">Pull splits directly from <a href="https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench" target="_blank" rel="noopener noreferrer">Hugging Face Hub</a> or Sovereign Edge to plug into EleutherAI <code>lm-eval</code>, UK AISI <code>Inspect AI</code>, or <code>Promptfoo</code>:</p>
         <div class="lb-cli-wrap">
-          <pre class="prompt-box" id="snippet-lmeval">lm_eval --model hf --model_args pretrained=meta-llama/Llama-3.1-8B-Instruct --include_path harness/lm_eval --tasks myelofibrosis_bench --num_fewshot 5
-inspect eval harness/inspect_ai/myelofibrosis_bench_task.py --model openai/gpt-4o
-npx promptfoo@latest eval -c harness/promptfoo/promptfooconfig.yaml</pre>
-          <button type="button" class="lb-copy-btn" data-copy-target="snippet-lmeval">Copy Harness Commands</button>
+          <pre class="prompt-box" id="snippet-lmeval"># Download Sovereign Edge JSONL splits &amp; zero-dependency evaluator (HTTP 200):
+curl -fsSLO https://atlas.rare-disease-atlas.workers.dev/benchmarks/evaluate_agent.py
+curl -fsSLO https://atlas.rare-disease-atlas.workers.dev/benchmarks/myelofibrosis_bench.jsonl
+curl -fsSLO https://atlas.rare-disease-atlas.workers.dev/benchmarks/mf_adversarial_open.jsonl
+curl -fsSLO https://atlas.rare-disease-atlas.workers.dev/benchmarks/mf_protocol_audit.jsonl</pre>
+          <button type="button" class="lb-copy-btn" data-copy-target="snippet-lmeval">Copy Sovereign Edge Downloads</button>
         </div>
       </div>
 
@@ -1893,7 +2034,7 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
           <li><a href="https://api.rare-disease-atlas.workers.dev/api/grade-discovery"><code>POST /api/grade-discovery</code></a> &middot; <a href="https://api.rare-disease-atlas.workers.dev/api/discovery-leaderboard.json"><code>GET /api/discovery-leaderboard.json</code></a></li>
           <li><a href="https://api.rare-disease-atlas.workers.dev/api/grade-benchmark"><code>GET/POST /api/grade-benchmark</code></a> &middot; <a href="https://api.rare-disease-atlas.workers.dev/api/leaderboard.json"><code>GET /api/leaderboard.json</code></a></li>
           <li><a href="https://api.rare-disease-atlas.workers.dev/api/gene?symbol=JAK2"><code>GET /api/gene</code></a> &middot; <a href="https://api.rare-disease-atlas.workers.dev/api/pocket?pdb=4FVR"><code>GET /api/pocket</code></a> &middot; <a href="https://api.rare-disease-atlas.workers.dev/api/compare"><code>GET /api/compare</code></a></li>
-          <li><a href="https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench" target="_blank" rel="noopener noreferrer">HF Dataset</a> &middot; <a href="https://github.com/rare-disease-atlas/myelofibrosis-bench" target="_blank" rel="noopener noreferrer">GitHub Harness</a> &middot; <a href="../paper/">Tech Report</a> &middot; <a href="./rare-tx-bench.html">RareTxBench-v2.0</a></li>
+          <li><a href="https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench" target="_blank" rel="noopener noreferrer">HF: MyelofibrosisBench &nearr;</a> &middot; <a href="https://huggingface.co/rare-disease-atlas" target="_blank" rel="noopener noreferrer">HF Org Hub &nearr;</a> &middot; <a href="../paper/">Tech Report</a> &middot; <a href="./rare-tx-bench.html#cter-quiz">RareTxBench-v2.0 &amp; CTER Quiz</a></li>
         </ul>
       </div>
     </div>
@@ -2021,44 +2162,64 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
 
       function normalizeChemblRow(raw) {
         if (!raw || typeof raw !== "object") return null;
-        var sc = raw.sub_challenges || raw.metrics || {};
+        var sc = raw.challenges || raw.sub_challenges || raw.metrics || {};
         var j = sc.jak2_potency || raw.jak2_potency || {};
         var s = sc.jak2_vs_jak1_selectivity || raw.jak2_vs_jak1_selectivity || {};
         var a = sc.acvr1_hepcidin_potency || raw.acvr1_hepcidin_potency || {};
+        var jRho = pickNum(j, ["spearman_rho", "rho"]);
+        if (jRho == null) jRho = pickNum(raw, ["jak2_potency_spearman_rho", "jak2_rho", "jak2_potency_rho"]);
+        var sRho = pickNum(s, ["spearman_rho", "rho"]);
+        if (sRho == null) sRho = pickNum(raw, ["jak2_vs_jak1_spearman_rho", "sel_rho", "jak2_vs_jak1_rho"]);
+        var aRho = pickNum(a, ["spearman_rho", "rho"]);
+        if (aRho == null) aRho = pickNum(raw, ["acvr1_spearman_rho", "acvr1_rho", "acvr1_hepcidin_rho"]);
+        var meanRho = pickNum(raw, ["mean_sar_spearman_rho", "mean_rho", "mean_spearman_rho", "mean_out_of_series_rho", "spearman_rho"]);
+        if (meanRho == null) {
+          var avail = [jRho, sRho, aRho].filter(function (v) { return v != null; });
+          if (avail.length > 0) meanRho = avail.reduce(function (x, y) { return x + y; }, 0) / avail.length;
+        }
+        if (meanRho == null && jRho == null && sRho == null && aRho == null) return null;
+        var isRef = Boolean(raw.is_reference || /reference|baseline/i.test(String(raw.type || raw.tier || "")));
         return {
           model: raw.display_name || raw.model_name || raw.model || raw.name || "Submitted Agent",
           slug: raw.slug || raw.mode || "",
-          badge: raw.badge || (raw.is_reference ? "Baseline" : "Live Submission"),
-          mean_rho: pickNum(raw, ["mean_rho", "mean_spearman_rho", "mean_out_of_series_rho", "spearman_rho"]),
-          jak2_rho: pickNum(j, ["spearman_rho", "rho"]) != null ? pickNum(j, ["spearman_rho", "rho"]) : pickNum(raw, ["jak2_rho", "jak2_potency_rho"]),
-          jak2_auroc: pickNum(j, ["auroc"]) != null ? pickNum(j, ["auroc"]) : pickNum(raw, ["jak2_auroc"]),
-          jak2_rmse: pickNum(j, ["rmse"]) != null ? pickNum(j, ["rmse"]) : pickNum(raw, ["jak2_rmse"]),
-          sel_rho: pickNum(s, ["spearman_rho", "rho"]) != null ? pickNum(s, ["spearman_rho", "rho"]) : pickNum(raw, ["sel_rho", "jak2_vs_jak1_rho"]),
-          sel_auroc: pickNum(s, ["auroc"]) != null ? pickNum(s, ["auroc"]) : pickNum(raw, ["sel_auroc"]),
-          sel_rmse: pickNum(s, ["rmse"]) != null ? pickNum(s, ["rmse"]) : pickNum(raw, ["sel_rmse"]),
-          acvr1_rho: pickNum(a, ["spearman_rho", "rho"]) != null ? pickNum(a, ["spearman_rho", "rho"]) : pickNum(raw, ["acvr1_rho", "acvr1_hepcidin_rho"]),
+          badge: raw.badge || (isRef ? "Verified Baseline" : "Live KV Submission"),
+          mean_rho: meanRho,
+          jak2_rho: jRho,
+          jak2_auroc: pickNum(j, ["auroc"]) != null ? pickNum(j, ["auroc"]) : pickNum(raw, ["jak2_potency_auroc", "jak2_auroc"]),
+          jak2_rmse: pickNum(j, ["rmse"]) != null ? pickNum(j, ["rmse"]) : pickNum(raw, ["jak2_potency_rmse", "jak2_rmse"]),
+          sel_rho: sRho,
+          sel_auroc: pickNum(s, ["auroc"]) != null ? pickNum(s, ["auroc"]) : pickNum(raw, ["jak2_vs_jak1_auroc", "sel_auroc"]),
+          sel_rmse: pickNum(s, ["rmse"]) != null ? pickNum(s, ["rmse"]) : pickNum(raw, ["jak2_vs_jak1_rmse", "sel_rmse"]),
+          acvr1_rho: aRho,
           acvr1_auroc: pickNum(a, ["auroc"]) != null ? pickNum(a, ["auroc"]) : pickNum(raw, ["acvr1_auroc"]),
           acvr1_rmse: pickNum(a, ["rmse"]) != null ? pickNum(a, ["rmse"]) : pickNum(raw, ["acvr1_rmse"]),
-          mean_note: raw.mean_note || "",
-          takeaway: raw.takeaway || (raw.submitted_at ? ("Live KV graded " + String(raw.submitted_at).slice(0, 10)) : "Live Cloudflare KV submission"),
-          is_reference: Boolean(raw.is_reference)
+          mean_note: raw.mean_note || (jRho != null && sRho != null && aRho != null ? "" : "Partial SAR tracks"),
+          takeaway: raw.takeaway || raw.notes || (raw.submitted_at ? ("Live KV graded " + String(raw.submitted_at).slice(0, 10)) : "Live Cloudflare KV submission"),
+          is_reference: isRef
         };
       }
 
       function normalizeGeoRow(raw) {
         if (!raw || typeof raw !== "object") return null;
-        var m = raw.metrics || raw;
+        var sc = raw.challenges || {};
+        var g = sc.geo_survival_holdout || raw.metrics || raw;
+        var cIdx = pickNum(g, ["c_index", "harrell_c_index", "concordance_index"]);
+        if (cIdx == null) cIdx = pickNum(raw, ["geo_survival_c_index", "c_index"]);
+        if (cIdx == null) return null;
+        var isRef = Boolean(raw.is_reference || /reference|baseline/i.test(String(raw.type || raw.tier || "")));
+        var deltaDipss = pickNum(g, ["delta_c_vs_dipss"]);
+        var noteStr = raw.note || (deltaDipss != null && deltaDipss > 0 ? ("+" + Number(deltaDipss).toFixed(4) + " over DIPSS") : "");
         return {
           model: raw.display_name || raw.model_name || raw.model || raw.name || "Submitted Agent",
           slug: raw.slug || raw.mode || "",
-          badge: raw.badge || (raw.is_reference ? "Baseline" : "Live Submission"),
-          c_index: pickNum(m, ["c_index", "harrell_c_index", "concordance_index"]),
-          auroc_3yr: pickNum(m, ["auroc_3yr", "auroc", "survival_auroc_3yr"]),
-          brier_3yr: pickNum(m, ["brier_3yr", "brier", "brier_score_3yr"]),
-          brier_skill: pickNum(m, ["brier_skill"]),
-          note: raw.note || "",
-          takeaway: raw.takeaway || (raw.submitted_at ? ("Live KV graded " + String(raw.submitted_at).slice(0, 10)) : "Live Cloudflare KV submission"),
-          is_reference: Boolean(raw.is_reference)
+          badge: raw.badge || (isRef ? "Verified Baseline" : "Live KV Submission"),
+          c_index: cIdx,
+          auroc_3yr: pickNum(g, ["auroc_3yr", "auroc", "survival_auroc_3yr"]) != null ? pickNum(g, ["auroc_3yr", "auroc", "survival_auroc_3yr"]) : pickNum(raw, ["geo_survival_auroc_3yr"]),
+          brier_3yr: pickNum(g, ["brier_3yr", "brier", "brier_score_3yr"]) != null ? pickNum(g, ["brier_3yr", "brier", "brier_score_3yr"]) : pickNum(raw, ["geo_survival_brier_3yr"]),
+          brier_skill: pickNum(g, ["brier_skill_vs_null", "brier_skill"]) != null ? pickNum(g, ["brier_skill_vs_null", "brier_skill"]) : pickNum(raw, ["geo_survival_brier_skill"]),
+          note: noteStr,
+          takeaway: raw.takeaway || raw.notes || (raw.submitted_at ? ("Live KV graded " + String(raw.submitted_at).slice(0, 10)) : "Live Cloudflare KV submission"),
+          is_reference: isRef
         };
       }
 
@@ -2162,9 +2323,18 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
       function mergeByModel(baseRows, liveRows) {
         var seen = {};
         var combined = [];
-        liveRows.concat(baseRows).forEach(function (r) {
+        function canonicalKey(name) {
+          var k = String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+          if (k.indexOf("propython") === 0) return "propython";
+          if (k.indexOf("flashlitepython") === 0) return "flashlitepython";
+          if (k.indexOf("dipss") === 0) return "dipss";
+          if (k.indexOf("linearmwatom") === 0) return "linearmwatom";
+          if (k.indexOf("dummymean") === 0) return "dummymean";
+          return k;
+        }
+        baseRows.concat(liveRows).forEach(function (r) {
           if (!r || !r.model) return;
-          var key = String(r.model).toLowerCase().replace(/[^a-z0-9]+/g, "");
+          var key = canonicalKey(r.model);
           if (/theoreticalceiling|publishedmpn24|mpn24/.test(key)) return;
           if (!seen[key]) {
             seen[key] = true;
@@ -2182,12 +2352,17 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
             return resp.json();
           })
           .then(function (data) {
+            var unifiedEntries = Array.isArray(data && data.entries) ? data.entries : [];
             var tracks = (data && data.tracks) || {};
-            var rawChembl = data.chembl_sar || data.chembl_leaderboard || data.mf_chembl_selectivity_sar || (tracks.mf_chembl_selectivity_sar && (tracks.mf_chembl_selectivity_sar.entries || tracks.mf_chembl_selectivity_sar.leaderboard)) || [];
+            var rawChembl = unifiedEntries.length > 0
+              ? unifiedEntries
+              : (data.chembl_sar || data.chembl_leaderboard || data.mf_chembl_selectivity_sar || (tracks.mf_chembl_selectivity_sar && (tracks.mf_chembl_selectivity_sar.entries || tracks.mf_chembl_selectivity_sar.leaderboard)) || []);
             if (!Array.isArray(rawChembl) && rawChembl && typeof rawChembl === "object") {
               rawChembl = rawChembl.entries || rawChembl.leaderboard || rawChembl.submissions || [];
             }
-            var rawGeo = data.geo_survival || data.geo_leaderboard || data.mf_geo_survival_holdout || (tracks.mf_geo_survival_holdout && (tracks.mf_geo_survival_holdout.entries || tracks.mf_geo_survival_holdout.leaderboard)) || [];
+            var rawGeo = unifiedEntries.length > 0
+              ? unifiedEntries
+              : (data.geo_survival || data.geo_leaderboard || data.mf_geo_survival_holdout || (tracks.mf_geo_survival_holdout && (tracks.mf_geo_survival_holdout.entries || tracks.mf_geo_survival_holdout.leaderboard)) || []);
             if (!Array.isArray(rawGeo) && rawGeo && typeof rawGeo === "object") {
               rawGeo = rawGeo.entries || rawGeo.leaderboard || rawGeo.submissions || [];
             }
@@ -2203,7 +2378,7 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
               v3Pill.className = "lb-pill";
             }
             if (v3Detail) {
-              v3Detail.innerHTML = "Synced live hidden-key discovery standings from <code>/api/discovery-leaderboard.json</code> (" + liveChembl.length + " ChEMBL + " + liveGeo.length + " GEO live records + verified baselines).";
+              v3Detail.innerHTML = "Synced live hidden-key discovery standings from <code>/api/discovery-leaderboard.json</code> (" + liveChembl.length + " ChEMBL + " + liveGeo.length + " GEO records).";
             }
           })
           .catch(function () {
@@ -2218,6 +2393,403 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
       }
 
       refreshDiscoveryLeaderboard();
+
+      /* === 0b. Live In-Browser Hidden-Key Discovery Grader (#discovery-grader -> POST /api/grade-discovery) === */
+      var DISCOVERY_GRADE_URL = "https://api.rare-disease-atlas.workers.dev/api/grade-discovery";
+      var DISCOVERY_HF_BASE = "https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench/resolve/main/artifacts/mf_discovery_v3";
+      var DISCOVERY_META = {
+        jak2_potency: {
+          kind: "chembl_sar",
+          n: 100,
+          idPrefix: "JAK2_TEST_",
+          idField: "compound_id",
+          defaultVal: "6.8500",
+          proBaseline: "0.5193",
+          trainUrl: DISCOVERY_HF_BASE + "/chembl_sar/jak2_train.csv",
+          testUrl: DISCOVERY_HF_BASE + "/chembl_sar/jak2_test_blind.csv",
+          hint: "Expected: n=100 (JAK2_TEST_001..100) · cols: compound_id,prediction"
+        },
+        jak2_vs_jak1_selectivity: {
+          kind: "chembl_sar",
+          n: 100,
+          idPrefix: "SEL_TEST_",
+          idField: "compound_id",
+          defaultVal: "0.3500",
+          proBaseline: "0.4290",
+          trainUrl: DISCOVERY_HF_BASE + "/chembl_sar/jak2_jak1_train.csv",
+          testUrl: DISCOVERY_HF_BASE + "/chembl_sar/jak2_jak1_test_blind.csv",
+          hint: "Expected: n=100 (SEL_TEST_001..100) · cols: compound_id,prediction (Delta pIC50)"
+        },
+        acvr1_hepcidin_potency: {
+          kind: "chembl_sar",
+          n: 80,
+          idPrefix: "ACVR1_TEST_",
+          idField: "compound_id",
+          defaultVal: "7.0500",
+          proBaseline: "0.1959",
+          trainUrl: DISCOVERY_HF_BASE + "/chembl_sar/acvr1_train.csv",
+          testUrl: DISCOVERY_HF_BASE + "/chembl_sar/acvr1_test_blind.csv",
+          hint: "Expected: n=80 (ACVR1_TEST_001..080) · cols: compound_id,prediction"
+        },
+        geo_survival_holdout: {
+          kind: "survival",
+          n: 108,
+          idPrefix: "MFPT_TE_",
+          idField: "patient_id",
+          defaultRisk: "0.0000",
+          defaultProb: "0.4500",
+          proBaseline: "0.7508",
+          trainUrl: DISCOVERY_HF_BASE + "/geo_survival/train_clinical.csv",
+          testUrl: DISCOVERY_HF_BASE + "/geo_survival/test_clinical_blind.csv",
+          extra1Url: DISCOVERY_HF_BASE + "/geo_survival/train_expr_log2cpm.tsv.gz",
+          extra2Url: DISCOVERY_HF_BASE + "/geo_survival/test_expr_log2cpm.tsv.gz",
+          hint: "Expected: n=108 (MFPT_TE_001..108) · cols: patient_id,risk_score,prob_death_3yr"
+        }
+      };
+
+      var discChallengeEl = document.getElementById("disc-challenge");
+      var discModelEl = document.getElementById("disc-model-name");
+      var discFileEl = document.getElementById("disc-file-input");
+      var discPayloadEl = document.getElementById("disc-payload");
+      var discPublishEl = document.getElementById("disc-publish");
+      var discLoadBtn = document.getElementById("disc-load-example-btn");
+      var discSubmitBtn = document.getElementById("disc-submit-btn");
+      var discStatusEl = document.getElementById("disc-status");
+      var discScorecardEl = document.getElementById("disc-scorecard");
+      var discDlTrain = document.getElementById("disc-dl-train");
+      var discDlTest = document.getElementById("disc-dl-test");
+      var discDlExtra1 = document.getElementById("disc-dl-extra1");
+      var discDlExtra2 = document.getElementById("disc-dl-extra2");
+      var discSchemaHint = document.getElementById("disc-schema-hint");
+      var discScTitle = document.getElementById("disc-sc-title");
+      var discScBadge = document.getElementById("disc-sc-badge");
+      var discScM1Label = document.getElementById("disc-sc-m1-label");
+      var discScM1 = document.getElementById("disc-sc-m1");
+      var discScM1Sub = document.getElementById("disc-sc-m1-sub");
+      var discScM2Label = document.getElementById("disc-sc-m2-label");
+      var discScM2 = document.getElementById("disc-sc-m2");
+      var discScM2Sub = document.getElementById("disc-sc-m2-sub");
+      var discScM3Label = document.getElementById("disc-sc-m3-label");
+      var discScM3 = document.getElementById("disc-sc-m3");
+      var discScM3Sub = document.getElementById("disc-sc-m3-sub");
+      var discScM4Label = document.getElementById("disc-sc-m4-label");
+      var discScM4 = document.getElementById("disc-sc-m4");
+      var discScM4Sub = document.getElementById("disc-sc-m4-sub");
+      var discRawToggle = document.getElementById("disc-raw-toggle");
+      var discRawPre = document.getElementById("disc-raw-pre");
+
+      function pad3(num) {
+        var s = String(num);
+        while (s.length < 3) s = "0" + s;
+        return s;
+      }
+
+      function syncDiscoveryChallengeUI() {
+        if (!discChallengeEl) return;
+        var key = discChallengeEl.value;
+        var meta = DISCOVERY_META[key] || DISCOVERY_META.jak2_potency;
+        if (discDlTrain) {
+          discDlTrain.href = meta.trainUrl;
+          discDlTrain.textContent = meta.kind === "survival" ? "Train Clinical CSV \u2197" : "Train CSV \u2197";
+        }
+        if (discDlTest) {
+          discDlTest.href = meta.testUrl;
+          discDlTest.textContent = meta.kind === "survival" ? "Blind Test Clinical CSV \u2197" : "Blind Test CSV \u2197";
+        }
+        if (discDlExtra1 && discDlExtra2) {
+          if (meta.extra1Url) {
+            discDlExtra1.href = meta.extra1Url;
+            discDlExtra2.href = meta.extra2Url;
+            discDlExtra1.style.display = "inline-flex";
+            discDlExtra2.style.display = "inline-flex";
+          } else {
+            discDlExtra1.style.display = "none";
+            discDlExtra2.style.display = "none";
+          }
+        }
+        if (discSchemaHint) discSchemaHint.textContent = meta.hint;
+        if (discPayloadEl) {
+          discPayloadEl.placeholder = meta.kind === "survival"
+            ? "patient_id,risk_score,prob_death_3yr\nMFPT_TE_001,0.0382,0.3419\nMFPT_TE_002,0.5120,0.5480\n... (all 108 blind patient IDs)"
+            : "compound_id,prediction\n" + meta.idPrefix + "001," + meta.defaultVal + "\n" + meta.idPrefix + "002," + meta.defaultVal + "\n... (all " + meta.n + " blind compound IDs)";
+        }
+      }
+
+      function buildDiscoveryExampleCsv(key) {
+        var meta = DISCOVERY_META[key] || DISCOVERY_META.jak2_potency;
+        var lines = [];
+        if (meta.kind === "survival") {
+          lines.push("patient_id,risk_score,prob_death_3yr");
+          for (var i = 1; i <= meta.n; i++) {
+            lines.push(meta.idPrefix + pad3(i) + "," + meta.defaultRisk + "," + meta.defaultProb);
+          }
+        } else {
+          lines.push("compound_id,prediction");
+          for (var j = 1; j <= meta.n; j++) {
+            lines.push(meta.idPrefix + pad3(j) + "," + meta.defaultVal);
+          }
+        }
+        return lines.join("\n");
+      }
+
+      function parseDiscoveryInput(rawText, challengeKey) {
+        var trimmed = (rawText || "").trim();
+        if (!trimmed) throw new Error("Predictions input is empty. Upload a CSV/JSON file, paste predictions, or click 'Load Example Format'.");
+        var meta = DISCOVERY_META[challengeKey] || DISCOVERY_META.jak2_potency;
+
+        /* Try JSON array / wrapper object / JSONL first if input starts with [ or { */
+        if (trimmed[0] === "[" || trimmed[0] === "{") {
+          try {
+            var parsed = JSON.parse(trimmed);
+            if (Array.isArray(parsed)) return parsed;
+            if (parsed && Array.isArray(parsed.predictions)) return parsed.predictions;
+          } catch (e) {
+            var jLines = trimmed.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+            var jRows = [];
+            for (var ji = 0; ji < jLines.length; ji++) {
+              jRows.push(JSON.parse(jLines[ji]));
+            }
+            if (jRows.length > 0) return jRows;
+          }
+        }
+
+        /* Parse CSV or TSV */
+        var lines = trimmed.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+        if (lines.length === 0) throw new Error("No rows found in CSV/TSV input.");
+        var delim = lines[0].indexOf("\t") !== -1 ? "\t" : ",";
+        var splitLine = function (line) {
+          return line.split(delim).map(function (cell) {
+            return cell.trim().replace(/^"(.*)"$/, "$1").trim();
+          });
+        };
+
+        var firstCols = splitLine(lines[0]);
+        var firstLower = firstCols.map(function (c) { return c.toLowerCase(); });
+        var hasHeader = firstLower.some(function (h) {
+          return /^(compound_id|patient_id|id|prediction|pred|y_pred|score|pchembl|delta_pic50|risk_score|prob_death_3yr)/.test(h);
+        });
+        var startIdx = hasHeader ? 1 : 0;
+        var rows = [];
+
+        if (meta.kind === "survival") {
+          var idIdx = 0, riskIdx = 1, probIdx = 2;
+          if (hasHeader) {
+            for (var hi = 0; hi < firstLower.length; hi++) {
+              if (firstLower[hi] === "patient_id" || firstLower[hi] === "id") idIdx = hi;
+              else if (firstLower[hi] === "risk_score" || firstLower[hi] === "risk") riskIdx = hi;
+              else if (firstLower[hi] === "prob_death_3yr" || firstLower[hi] === "prob_3yr" || firstLower[hi] === "prob") probIdx = hi;
+            }
+          }
+          for (var si = startIdx; si < lines.length; si++) {
+            var cols = splitLine(lines[si]);
+            if (cols.length < 3) throw new Error("Row " + (si + 1) + " needs 3 columns: patient_id,risk_score,prob_death_3yr.");
+            rows.push({
+              patient_id: cols[idIdx],
+              risk_score: Number(cols[riskIdx]),
+              prob_death_3yr: Number(cols[probIdx])
+            });
+          }
+        } else {
+          var cIdIdx = 0, valIdx = 1;
+          if (hasHeader) {
+            for (var ci = 0; ci < firstLower.length; ci++) {
+              if (firstLower[ci] === "compound_id" || firstLower[ci] === "id") cIdIdx = ci;
+              else if (/^(prediction|pred|y_pred|score|pchembl_jak2|pred_pchembl_jak2|delta_pic50|pred_delta_pic50|pchembl_acvr1|pred_pchembl_acvr1)/.test(firstLower[ci])) valIdx = ci;
+            }
+          }
+          for (var ri = startIdx; ri < lines.length; ri++) {
+            var rCols = splitLine(lines[ri]);
+            if (rCols.length < 2) throw new Error("Row " + (ri + 1) + " needs 2 columns: compound_id,prediction.");
+            rows.push({
+              compound_id: rCols[cIdIdx],
+              prediction: Number(rCols[valIdx])
+            });
+          }
+        }
+
+        if (rows.length === 0) throw new Error("Header found, but zero prediction rows followed.");
+        return rows;
+      }
+
+      function renderDiscoveryScorecard(data, challengeKey) {
+        var meta = DISCOVERY_META[challengeKey] || DISCOVERY_META.jak2_potency;
+        var m = data.metrics || data;
+        if (discScTitle) {
+          discScTitle.textContent = (data.challenge_name || challengeKey) + " — " + (data.model_name || "model");
+        }
+        if (discScBadge) {
+          discScBadge.textContent = data.published_to_leaderboard ? "Graded & Published to KV" : "Graded Against Private KV (Dry-Run)";
+          discScBadge.className = "lb-pill" + (data.published_to_leaderboard ? "" : " lb-pill--fallback");
+        }
+
+        if (meta.kind === "survival") {
+          if (discScM1Label) discScM1Label.textContent = "Harrell's C-Index";
+          if (discScM1) {
+            discScM1.textContent = fmtNum(m.c_index, 4) || "N/A";
+            discScM1.style.color = m.c_index >= 0.7508 ? "#3fb950" : (m.c_index >= 0.6529 ? "#d29922" : "#ff7b72");
+          }
+          if (discScM1Sub) discScM1Sub.textContent = "\u0394 vs DIPSS: " + (m.delta_c_vs_dipss >= 0 ? "+" : "") + (fmtNum(m.delta_c_vs_dipss, 4) || "N/A") + " · \u0394 vs MPN24: " + (fmtNum(m.delta_c_vs_mpn24, 4) || "N/A");
+
+          if (discScM2Label) discScM2Label.textContent = "3-Yr Survival AUROC";
+          if (discScM2) {
+            discScM2.textContent = fmtNum(m.auroc_3yr, 4) || "N/A";
+            discScM2.style.color = m.auroc_3yr >= 0.80 ? "#3fb950" : "#e6edf3";
+          }
+          if (discScM2Sub) discScM2Sub.textContent = (m.n_3yr_evaluable || "?") + " evaluable / " + (m.n_test || 108) + " test patients";
+
+          if (discScM3Label) discScM3Label.textContent = "3-Yr Brier Score (Skill)";
+          if (discScM3) {
+            discScM3.textContent = fmtNum(m.brier_3yr, 4) || "N/A";
+            discScM3.style.color = m.brier_skill_vs_null > 0.2 ? "#3fb950" : "#e6edf3";
+          }
+          if (discScM3Sub) discScM3Sub.textContent = "Skill vs null: " + (fmtNum(m.brier_skill_vs_null, 4) || "N/A");
+
+          if (discScM4Label) discScM4Label.textContent = "Leaderboard Status";
+          if (discScM4) {
+            discScM4.textContent = data.published_to_leaderboard ? "Published Live" : "Dry-Run";
+            discScM4.style.color = data.published_to_leaderboard ? "#3fb950" : "#c9d1d9";
+          }
+          if (discScM4Sub) discScM4Sub.textContent = data.leaderboard_publish_note || "Private KV keys · zero PII";
+        } else {
+          if (discScM1Label) discScM1Label.textContent = "Spearman \u03c1 (Out-of-Series)";
+          if (discScM1) {
+            discScM1.textContent = fmtNum(m.spearman_rho, 4) || "N/A";
+            discScM1.style.color = m.spearman_rho >= Number(meta.proBaseline) ? "#3fb950" : (m.spearman_rho > 0.15 ? "#d29922" : "#ff7b72");
+          }
+          if (discScM1Sub) discScM1Sub.textContent = "Pearson r: " + (fmtNum(m.pearson_r, 4) || "N/A") + " · pro+Py ref: " + meta.proBaseline;
+
+          if (discScM2Label) discScM2Label.textContent = "Binary AUROC";
+          if (discScM2) {
+            discScM2.textContent = fmtNum(m.auroc, 4) || "N/A";
+            discScM2.style.color = m.auroc >= 0.70 ? "#3fb950" : "#e6edf3";
+          }
+          if (discScM2Sub) discScM2Sub.textContent = (m.n_pos || "?") + " actives / " + (m.n_test || meta.n) + " test compounds";
+
+          if (discScM3Label) discScM3Label.textContent = "RMSE / MAE";
+          if (discScM3) {
+            discScM3.textContent = (fmtNum(m.rmse, 4) || "N/A") + " / " + (fmtNum(m.mae, 4) || "N/A");
+            discScM3.style.color = "#e6edf3";
+          }
+          if (discScM3Sub) discScM3Sub.textContent = "pChEMBL / Delta pIC50 calibration";
+
+          if (discScM4Label) discScM4Label.textContent = "Precision@10 / Status";
+          if (discScM4) {
+            discScM4.textContent = m.precision_at_10 != null ? (Number(m.precision_at_10) * 100).toFixed(1) + "%" : "N/A";
+            discScM4.style.color = data.published_to_leaderboard ? "#3fb950" : "#79c0ff";
+          }
+          if (discScM4Sub) discScM4Sub.textContent = data.published_to_leaderboard ? "Published live to KV leaderboard" : (data.leaderboard_publish_note || "Dry-run · private KV keys");
+        }
+
+        if (discRawPre) discRawPre.textContent = JSON.stringify(data, null, 2);
+        if (discScorecardEl) discScorecardEl.classList.add("grader-scorecard--visible");
+      }
+
+      if (discChallengeEl) {
+        syncDiscoveryChallengeUI();
+        discChallengeEl.addEventListener("change", syncDiscoveryChallengeUI);
+      }
+
+      if (discFileEl) {
+        discFileEl.addEventListener("change", function () {
+          var file = discFileEl.files && discFileEl.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            if (discPayloadEl) discPayloadEl.value = String(ev.target.result || "");
+            if (discStatusEl) {
+              discStatusEl.className = "grader-status";
+              discStatusEl.innerHTML = "Loaded file <code>" + esc(file.name) + "</code> (" + file.size + " bytes). Click <strong>Grade Against Private Cloudflare KV Keys</strong>.";
+            }
+          };
+          reader.readAsText(file);
+        });
+      }
+
+      if (discLoadBtn) {
+        discLoadBtn.addEventListener("click", function () {
+          var key = discChallengeEl ? discChallengeEl.value : "jak2_potency";
+          var meta = DISCOVERY_META[key] || DISCOVERY_META.jak2_potency;
+          if (discPayloadEl) discPayloadEl.value = buildDiscoveryExampleCsv(key);
+          if (discStatusEl) {
+            discStatusEl.className = "grader-status";
+            discStatusEl.innerHTML = "Loaded valid full-N (<code>n=" + meta.n + "</code>) constant-baseline example CSV for <code>" + esc(key) + "</code>. Click <strong>Grade Against Private Cloudflare KV Keys</strong> to test live grading.";
+          }
+        });
+      }
+
+      if (discRawToggle && discRawPre) {
+        discRawToggle.addEventListener("click", function () {
+          var isVisible = discRawPre.classList.toggle("grader-raw-pre--visible");
+          discRawToggle.setAttribute("aria-expanded", String(isVisible));
+          discRawToggle.textContent = isVisible ? "Hide Raw Edge API JSON" : "Show Raw Edge API JSON";
+        });
+      }
+
+      if (discSubmitBtn) {
+        discSubmitBtn.addEventListener("click", function () {
+          var challengeKey = discChallengeEl ? discChallengeEl.value : "jak2_potency";
+          var modelName = (discModelEl ? discModelEl.value : "").trim() || "browser-discovery-test";
+          var publish = Boolean(discPublishEl && discPublishEl.checked);
+          var predictions;
+          try {
+            predictions = parseDiscoveryInput(discPayloadEl ? discPayloadEl.value : "", challengeKey);
+          } catch (err) {
+            if (discStatusEl) {
+              discStatusEl.className = "grader-status grader-status--error";
+              discStatusEl.textContent = "Parse error: " + err.message;
+            }
+            return;
+          }
+
+          discSubmitBtn.disabled = true;
+          discSubmitBtn.textContent = "Grading Against Private KV...";
+          if (discStatusEl) {
+            discStatusEl.className = "grader-status";
+            discStatusEl.innerHTML = "Submitting <strong>" + predictions.length + "</strong> predictions for <code>" + esc(challengeKey) + "</code> to <code>" + DISCOVERY_GRADE_URL + "</code>...";
+          }
+
+          fetch(DISCOVERY_GRADE_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({
+              challenge: challengeKey,
+              model_name: modelName,
+              publish_to_leaderboard: publish,
+              predictions: predictions
+            })
+          })
+            .then(function (resp) {
+              return resp.json().then(function (body) {
+                if (!resp.ok) {
+                  var msg = body.error || ("HTTP " + resp.status);
+                  if (body.missing_sample && body.missing_sample.length) msg += " (missing e.g. " + body.missing_sample.join(", ") + ")";
+                  throw new Error(msg);
+                }
+                return body;
+              });
+            })
+            .then(function (data) {
+              renderDiscoveryScorecard(data, challengeKey);
+              if (discStatusEl) {
+                discStatusEl.className = "grader-status";
+                discStatusEl.innerHTML = "Graded <strong>" + esc(data.graded_count) + "</strong> blind test items against private Cloudflare KV for <code>" + esc(challengeKey) + "</code>." + (data.published_to_leaderboard ? " Published — refreshing v3.0 Discovery tables..." : "");
+              }
+              if (data.published_to_leaderboard) {
+                refreshDiscoveryLeaderboard();
+              }
+            })
+            .catch(function (err) {
+              if (discStatusEl) {
+                discStatusEl.className = "grader-status grader-status--error";
+                discStatusEl.textContent = "Discovery Grader error: " + (err && err.message ? err.message : String(err));
+              }
+            })
+            .finally(function () {
+              discSubmitBtn.disabled = false;
+              discSubmitBtn.textContent = "Grade Against Private Cloudflare KV Keys";
+            });
+        });
+      }
 
       /* === 1. Live Leaderboard Fetch (with v2.0 5-suite empirical preservation & live merge) === */
       var API_URL = "https://api.rare-disease-atlas.workers.dev/api/leaderboard.json";

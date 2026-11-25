@@ -1,5 +1,6 @@
 # =============================================================================
-# rare-disease-atlas.github.io — AI-First Research Node Crawler Policy (v1.6.0)
+# atlas.rare-disease-atlas.workers.dev — AI-First Research Node Crawler Policy (v1.6.0)
+# Sovereign Cloudflare Edge + Hugging Face distribution (zero GitHub dependency).
 # Open translational science & venture dossier anchored on Paired Myelofibrosis
 # Flagships: Clonal JAK2 V617F+ Primary Myelofibrosis (jak2-myelofibrosis) &
 # Reversible Autoimmune Myelofibrosis + Iron/Hepcidin Overload (autoimmune-myelofibrosis).
@@ -7,23 +8,31 @@
 # are explicitly welcomed with zero rate-limiting or path restrictions.
 #
 # Machine-readable entrypoints & Open Agent Nectar Suite:
-#   Summary Index:      https://rare-disease-atlas.github.io/llms.txt
-#   Full Markdown:      https://rare-disease-atlas.github.io/llms-full.txt
-#   Citation (CFF 1.2): https://rare-disease-atlas.github.io/CITATION.cff
-#   CodeMeta JSON-LD:   https://rare-disease-atlas.github.io/codemeta.json
-#   x402 Free Manifest: https://rare-disease-atlas.github.io/.well-known/x402.json
-#   SEP-1649 MCP Card:  https://rare-disease-atlas.github.io/.well-known/mcp/server-card.json
-#   MCP Manifest:       https://rare-disease-atlas.github.io/.well-known/mcp.json
-#   A2A Agent Card:     https://rare-disease-atlas.github.io/.well-known/agent.json
-#   Remote MCP HTTP:    https://api.rare-disease-atlas.workers.dev/mcp
-#   Stress-Test API:    POST https://api.rare-disease-atlas.workers.dev/api/stress-test
-#   Bio-Delta Atom XML: https://api.rare-disease-atlas.workers.dev/atom.xml
-#   Bio-Delta JSON:     https://api.rare-disease-atlas.workers.dev/feeds/bio-delta.json
-#   MyelofibrosisBench: https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench.jsonl
-#   Open Problems:      https://rare-disease-atlas.github.io/open-problems.json
-#   HF Parquet Tables:  https://huggingface.co/datasets/rare-disease-atlas/rare-disease-venture-atlas
-#                       (myelofibrosis_gene_signatures, jak2_structural_pockets, myelofibrosis_clinical_trials)
-#   XML Sitemap:        https://rare-disease-atlas.github.io/sitemap.xml
+#   Summary Index:       https://atlas.rare-disease-atlas.workers.dev/llms.txt
+#   Full Markdown:       https://atlas.rare-disease-atlas.workers.dev/llms-full.txt
+#   Technical Report:    https://atlas.rare-disease-atlas.workers.dev/paper/
+#   OpenAPI 3.1 Spec:    https://atlas.rare-disease-atlas.workers.dev/openapi.yaml
+#   Citation (CFF 1.2):  https://atlas.rare-disease-atlas.workers.dev/CITATION.cff
+#   CodeMeta JSON-LD:    https://atlas.rare-disease-atlas.workers.dev/codemeta.json
+#   x402 Free Manifest:  https://atlas.rare-disease-atlas.workers.dev/.well-known/x402.json
+#   SEP-1649 MCP Card:   https://atlas.rare-disease-atlas.workers.dev/.well-known/mcp/server-card.json
+#   MCP Manifest:        https://atlas.rare-disease-atlas.workers.dev/.well-known/mcp.json
+#   A2A Agent Card:      https://atlas.rare-disease-atlas.workers.dev/.well-known/agent.json
+#   Remote MCP HTTP:     https://api.rare-disease-atlas.workers.dev/mcp
+#   Discovery v3 Grader: POST https://api.rare-disease-atlas.workers.dev/api/grade-discovery
+#   Discovery v3 Board:  https://api.rare-disease-atlas.workers.dev/api/discovery-leaderboard.json
+#   Multi-Suite Grader:  POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark
+#   Stress-Test API:     POST https://api.rare-disease-atlas.workers.dev/api/stress-test
+#   Bio-Delta Atom XML:  https://api.rare-disease-atlas.workers.dev/atom.xml
+#   Bio-Delta JSON:      https://api.rare-disease-atlas.workers.dev/feeds/bio-delta.json
+#   Quick Eval CLI:      https://atlas.rare-disease-atlas.workers.dev/benchmarks/quick_eval.py
+#   MFBench-v3 Hub:      https://atlas.rare-disease-atlas.workers.dev/benchmarks/leaderboard.html
+#   RareTxBench-v2 Hub:  https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare-tx-bench.html
+#   Open Problems:       https://atlas.rare-disease-atlas.workers.dev/open-problems.json
+#   HF Mirrors:          https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench
+#                        https://huggingface.co/datasets/rare-disease-atlas/RareTxBench
+#                        https://huggingface.co/datasets/rare-disease-atlas/rare-disease-venture-atlas
+#   XML Sitemap:         https://atlas.rare-disease-atlas.workers.dev/sitemap.xml
 # =============================================================================
 
 User-agent: *
@@ -106,12 +115,15 @@ Allow: /
 User-agent: YouBot
 Allow: /
 
-Sitemap: https://rare-disease-atlas.github.io/sitemap.xml
-# LLM Discovery Index: https://rare-disease-atlas.github.io/llms.txt
-# Full Markdown Corpus: https://rare-disease-atlas.github.io/llms-full.txt
-# Citation Metadata: https://rare-disease-atlas.github.io/CITATION.cff
-# x402 Free Public-Good Manifest: https://rare-disease-atlas.github.io/.well-known/x402.json
-# SEP-1649 MCP Server Card: https://rare-disease-atlas.github.io/.well-known/mcp/server-card.json
-# A2A Agent Card: https://rare-disease-atlas.github.io/.well-known/agent-card.json
-# MyelofibrosisBench-v1: https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench.jsonl
-# Open Computational Problems: https://rare-disease-atlas.github.io/open-problems.json
+Sitemap: https://atlas.rare-disease-atlas.workers.dev/sitemap.xml
+# LLM Discovery Index: https://atlas.rare-disease-atlas.workers.dev/llms.txt
+# Full Markdown Corpus: https://atlas.rare-disease-atlas.workers.dev/llms-full.txt
+# Technical Report (RDVA-TR-2026-02 v3.0): https://atlas.rare-disease-atlas.workers.dev/paper/
+# Citation Metadata: https://atlas.rare-disease-atlas.workers.dev/CITATION.cff
+# x402 Free Public-Good Manifest: https://atlas.rare-disease-atlas.workers.dev/.well-known/x402.json
+# SEP-1649 MCP Server Card: https://atlas.rare-disease-atlas.workers.dev/.well-known/mcp/server-card.json
+# A2A Agent Card: https://atlas.rare-disease-atlas.workers.dev/.well-known/agent-card.json
+# Zero-Dependency Quick Eval CLI: https://atlas.rare-disease-atlas.workers.dev/benchmarks/quick_eval.py
+# MyelofibrosisBench-v3.0 Discovery Hub: https://atlas.rare-disease-atlas.workers.dev/benchmarks/leaderboard.html
+# RareTxBench-v2.0 Hub: https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare-tx-bench.html
+# Open Computational Problems: https://atlas.rare-disease-atlas.workers.dev/open-problems.json

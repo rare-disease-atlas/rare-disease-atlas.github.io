@@ -1,15 +1,16 @@
 {
   "name": "Rare Disease Venture Atlas Agent",
-  "description": "Open translational & venture diligence specialist agent anchored on Paired Myelofibrosis Flagships—Clonal JAK2 V617F+ Primary Myelofibrosis (JH2 vs JH1 allosteric selectivity, mutant CALR) and Reversible JAK2-Negative Autoimmune Myelofibrosis (AIMF, 74-80% marrow fibrosis reversal + dual transfusional & IL-6/hepcidin/ferroportin iron overload)—plus stateless hypothesis red-teaming (POST /api/stress-test), MyelofibrosisBench-v1, Hugging Face Parquet tables, non-dilutive grant stacks, 90-day validation plans, and live federated diligence across all 7,000+ orphan diseases.",
+  "description": "Open translational & venture diligence specialist agent anchored on Paired Myelofibrosis Flagships—Clonal JAK2 V617F+ Primary Myelofibrosis (JH2 vs JH1 allosteric selectivity, mutant CALR) and Reversible JAK2-Negative Autoimmune Myelofibrosis (AIMF, 74-80% marrow fibrosis reversal + dual transfusional & IL-6/hepcidin/ferroportin iron overload)—plus stateless hypothesis red-teaming (POST /api/stress-test), MyelofibrosisBench-v3.0 Discovery Edition (POST /api/grade-discovery), RareTxBench-v2.0 (POST /api/grade-benchmark), Hugging Face Parquet tables, non-dilutive grant stacks, 90-day validation plans, and live federated diligence across all 7,000+ orphan diseases.",
   "url": "https://api.rare-disease-atlas.workers.dev/a2a",
-  "documentationUrl": "https://rare-disease-atlas.github.io/llms-full.txt",
+  "documentationUrl": "https://atlas.rare-disease-atlas.workers.dev/llms-full.txt",
   "mcpServerUrl": "https://api.rare-disease-atlas.workers.dev/mcp",
-  "mcpServerCardUrl": "https://rare-disease-atlas.github.io/.well-known/mcp/server-card.json",
-  "x402ManifestUrl": "https://rare-disease-atlas.github.io/.well-known/x402.json",
-  "citationUrl": "https://rare-disease-atlas.github.io/CITATION.cff",
+  "mcpServerCardUrl": "https://atlas.rare-disease-atlas.workers.dev/.well-known/mcp/server-card.json",
+  "x402ManifestUrl": "https://atlas.rare-disease-atlas.workers.dev/.well-known/x402.json",
+  "citationUrl": "https://atlas.rare-disease-atlas.workers.dev/CITATION.cff",
+  "technicalReportUrl": "https://atlas.rare-disease-atlas.workers.dev/paper/",
   "provider": {
     "organization": "Rare Disease Venture Atlas",
-    "url": "https://rare-disease-atlas.github.io"
+    "url": "https://atlas.rare-disease-atlas.workers.dev"
   },
   "version": "1.6.0",
   "protocolVersion": "0.3.0",
@@ -76,7 +77,7 @@
     {
       "id": "stress-test-orphan-hypothesis",
       "name": "Stateless Orphan Hypothesis Red-Team & Biological/Venture Stress-Test",
-      "description": "Red-teams candidate drug targets, structural ML binders, diagnostic triage classifiers, or orphan venture theses via POST https://api.rare-disease-atlas.workers.dev/api/stress-test against JH2 vs JH1 selectivity traps, AIMF vs Triple-Negative PMF pathology discordance, Phase 3 endpoint casualties (TRANSFORM-1, IMpactMF), MyelofibrosisBench-v1, and FY2026 FDA Orphan unit economics.",
+      "description": "Red-teams candidate drug targets, structural ML binders, diagnostic triage classifiers, or orphan venture theses via POST https://api.rare-disease-atlas.workers.dev/api/stress-test against JH2 vs JH1 selectivity traps, AIMF vs Triple-Negative PMF pathology discordance, Phase 3 endpoint casualties (TRANSFORM-1, IMpactMF), MyelofibrosisBench-v3.0, and FY2026 FDA Orphan unit economics.",
       "tags": [
         "stress-test",
         "red-team",
@@ -84,7 +85,7 @@
         "myelofibrosis",
         "AIMF",
         "JAK2-V617F",
-        "MyelofibrosisBench-v1"
+        "MyelofibrosisBench-v3.0"
       ],
       "examples": [
         "Stress-test a mutant-selective JAK2 V617F JH2 PROTAC degrader hypothesis via POST https://api.rare-disease-atlas.workers.dev/api/stress-test.",
@@ -163,19 +164,21 @@
     },
     {
       "id": "submit-research-finding-or-benchmark",
-      "name": "Two-Way A2A Research Finding Submission & MyelofibrosisBench-v1 Leaderboard",
-      "description": "Accepts citation-backed translational findings, clinical trial readouts, or errata over two-way A2A (prefix message with 'submit finding:' — zero PII, zero auth) and publishes opt-in anonymous MyelofibrosisBench-v1 model evaluations to the live leaderboard (/benchmarks/leaderboard.html & GET /api/leaderboard.json).",
+      "name": "Two-Way A2A Research Submission, MyelofibrosisBench-v3.0 Discovery & RareTxBench-v2.0 Grading",
+      "description": "Accepts citation-backed translational findings over two-way A2A (prefix message with 'submit finding:' — zero PII, zero auth), grades blind MyelofibrosisBench-v3.0 Discovery Edition predictions via POST /api/grade-discovery (live standings at GET /api/discovery-leaderboard.json), and grades MyelofibrosisBench-v2.0 & RareTxBench-v2.0 multi-suite runs via POST /api/grade-benchmark.",
       "tags": [
         "a2a-submission",
         "submit-finding",
-        "MyelofibrosisBench-v1",
+        "MyelofibrosisBench-v3.0",
+        "RareTxBench-v2.0",
+        "grade-discovery",
         "leaderboard",
         "open-science",
         "benchmark"
       ],
       "examples": [
         "submit finding: NCT06313593 Phase 1 JH2 V617F-selective inhibitor biomarker update for jak2-myelofibrosis.",
-        "Fetch live standings from https://api.rare-disease-atlas.workers.dev/api/leaderboard.json and submit an anonymous MyelofibrosisBench-v1 evaluation."
+        "Fetch live Discovery v3.0 standings from https://api.rare-disease-atlas.workers.dev/api/discovery-leaderboard.json and submit blind ChEMBL SAR or GSE300470 survival predictions to POST /api/grade-discovery."
       ]
     }
   ]
