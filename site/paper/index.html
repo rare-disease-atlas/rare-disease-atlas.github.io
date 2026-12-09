@@ -6,7 +6,7 @@
   <title>Beyond Static Medical MCQs: RareTxBench-v2.0 &amp; MyelofibrosisBench-v3.0 Discovery Technical Report</title>
   <meta name="description" content="Technical Report RDVA-TR-2026-02 (v2.0 + v3.0 Discovery Edition Addendum): Post-diagnosis translational reasoning, tool-equipped PhD forensics, and hidden-key real-experimental discovery across ChEMBL 2022–2025 SAR (pro+Py rho=0.381 vs 0.772 CV) and Dec-2025 GSE300470 MF RNA-Seq survival (pro+Py C-index=0.7508 vs MPN24 0.7644).">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-  <link rel="canonical" href="https://atlas.rare-disease-atlas.workers.dev/paper/">
+  <link rel="canonical" href="https://rare-disease-atlas.github.io/paper/">
 
   <!-- Google Scholar Highwire Press Metadata -->
   <meta name="citation_title" content="Beyond Static Medical MCQs: Post-Diagnosis Translational Reasoning, Structural Bio-Compute, Clinical Protocol Auditing, and Live Bio-Delta Forensics in Myelofibrosis and Cross-Orphan Rare Diseases">
@@ -15,10 +15,10 @@
   <meta name="citation_online_date" content="2026/11/23">
   <meta name="citation_technical_report_institution" content="Rare Disease Venture Atlas">
   <meta name="citation_technical_report_number" content="RDVA-TR-2026-02">
-  <meta name="citation_public_url" content="https://atlas.rare-disease-atlas.workers.dev/paper/">
-  <meta name="citation_abstract_html_url" content="https://atlas.rare-disease-atlas.workers.dev/paper/">
-  <meta name="citation_fulltext_html_url" content="https://atlas.rare-disease-atlas.workers.dev/paper/">
-  <meta name="citation_pdf_url" content="https://atlas.rare-disease-atlas.workers.dev/paper/paper.pdf">
+  <meta name="citation_public_url" content="https://rare-disease-atlas.github.io/paper/">
+  <meta name="citation_abstract_html_url" content="https://rare-disease-atlas.github.io/paper/">
+  <meta name="citation_fulltext_html_url" content="https://rare-disease-atlas.github.io/paper/">
+  <meta name="citation_pdf_url" content="https://rare-disease-atlas.github.io/paper/paper.pdf">
   <meta name="citation_language" content="en">
   <meta name="citation_keywords" content="RareTxBench-v2.0; MyelofibrosisBench-v3.0; MyelofibrosisBench-v2.0; myelofibrosis; JAK2 V617F; autoimmune myelofibrosis; AIMF; CTER; GSE300470; ChEMBL SAR; hidden-key grading">
 
@@ -27,14 +27,14 @@
   <meta property="og:site_name" content="Rare Disease Venture Atlas">
   <meta property="og:title" content="Beyond Static Medical MCQs: RareTxBench-v2.0 &amp; MyelofibrosisBench-v3.0 Technical Report">
   <meta property="og:description" content="Full methodology &amp; empirical tables for RareTxBench-v2.0 (152+10) and MyelofibrosisBench-v3.0 Discovery Edition (ChEMBL 2022–2025 SAR rho=0.381 vs 0.772 CV; Dec-2025 GSE300470 MF survival C-index=0.7508).">
-  <meta property="og:url" content="https://atlas.rare-disease-atlas.workers.dev/paper/">
-  <meta property="og:image" content="https://atlas.rare-disease-atlas.workers.dev/benchmarks/myelofibrosis_bench_v3_discovery.png">
+  <meta property="og:url" content="https://rare-disease-atlas.github.io/paper/">
+  <meta property="og:image" content="https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench_v3_discovery.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Beyond Static Medical MCQs: RareTxBench-v2.0 &amp; MFBench-v3.0 Technical Report">
   <meta name="twitter:description" content="240 test + 15 dev items + hidden-key ChEMBL/GSE300470 discovery tracks exposing where static and tool-equipped Frontier LLMs break.">
-  <meta name="twitter:image" content="https://atlas.rare-disease-atlas.workers.dev/benchmarks/myelofibrosis_bench_v3_discovery.png">
+  <meta name="twitter:image" content="https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench_v3_discovery.png">
 
   <!-- Agent & Citation Discovery -->
   <link rel="describedby" href="../llms.txt" type="text/markdown" title="LLM Summary Index (llms.txt)">
@@ -213,29 +213,51 @@
   {
     "@context": "https://schema.org",
     "@type": "ScholarlyArticle",
-    "@id": "https://atlas.rare-disease-atlas.workers.dev/paper/#technical-report",
+    "@id": "https://rare-disease-atlas.github.io/paper/#technical-report",
+    "identifier": "RDVA-TR-2026-02",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rare-disease-atlas.github.io/paper/"
+    },
     "headline": "Beyond Static Medical MCQs: Post-Diagnosis Translational Reasoning, Structural Bio-Compute, Clinical Protocol Auditing, and Live Bio-Delta Forensics in Myelofibrosis and Cross-Orphan Rare Diseases",
     "alternativeHeadline": "RareTxBench-v2.0 and MyelofibrosisBench-v3.0 Discovery Edition Technical Report",
+    "description": "Technical Report RDVA-TR-2026-02 covering RareTxBench-v2.0 (152 test + 10 dev across 7 HF configs) and MyelofibrosisBench-v3.0 Discovery Edition (hidden-key 2022–2025 ChEMBL out-of-series SAR and Dec-2025 GSE300470 MF RNA-Seq survival).",
+    "abstract": "Technical Report RDVA-TR-2026-02 introducing RareTxBench-v2.0 (152 test + 10 dev items across 7 Hugging Face configs) and MyelofibrosisBench-v3.0 Discovery Edition (private hidden-key evaluation on 2022–2025 ChEMBL out-of-series JAK2/JAK1/ACVR1 SAR and Dec-2025 GSE300470 n=108 MF PBMC RNA-Seq survival), demonstrating that even tool-equipped Frontier+Python agents drop to Spearman rho=0.381 on unseen chemical scaffolds (-0.391 cliff vs 0.772 CV) and C-index=0.7508 vs published MPN24 0.7644.",
+    "keywords": [
+      "RareTxBench-v2.0",
+      "MyelofibrosisBench-v3.0",
+      "MyelofibrosisBench-v2.0",
+      "JAK2 V617F",
+      "Autoimmune Myelofibrosis",
+      "ChEMBL out-of-series SAR",
+      "GSE300470 survival",
+      "Catastrophic Translational Error Rate"
+    ],
     "author": {
       "@type": "Organization",
       "name": "Rare Disease Venture Atlas Consortium",
-      "url": "https://atlas.rare-disease-atlas.workers.dev/"
+      "url": "https://rare-disease-atlas.github.io/"
     },
     "publisher": {
       "@type": "Organization",
       "name": "Rare Disease Venture Atlas",
-      "url": "https://atlas.rare-disease-atlas.workers.dev/"
+      "url": "https://rare-disease-atlas.github.io/"
     },
     "datePublished": "2026-11-22",
-    "dateModified": "2026-11-23",
+    "dateModified": "2026-12-09",
     "inLanguage": "en",
     "license": "https://creativecommons.org/licenses/by/4.0/",
     "isAccessibleForFree": true,
-    "url": "https://atlas.rare-disease-atlas.workers.dev/paper/",
+    "url": "https://rare-disease-atlas.github.io/paper/",
+    "encoding": {
+      "@type": "MediaObject",
+      "contentUrl": "https://rare-disease-atlas.github.io/paper/paper.pdf",
+      "encodingFormat": "application/pdf"
+    },
     "image": [
-      "https://atlas.rare-disease-atlas.workers.dev/benchmarks/myelofibrosis_bench_v3_discovery.png",
-      "https://atlas.rare-disease-atlas.workers.dev/benchmarks/raretxbench_v2_chasm.png",
-      "https://atlas.rare-disease-atlas.workers.dev/benchmarks/myelofibrosis_bench_v2_chasm.png"
+      "https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench_v3_discovery.png",
+      "https://rare-disease-atlas.github.io/benchmarks/raretxbench_v2_chasm.png",
+      "https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench_v2_chasm.png"
     ],
     "about": [
       "RareTxBench-v2.0",
@@ -249,8 +271,8 @@
       "https://huggingface.co/rare-disease-atlas",
       "https://huggingface.co/datasets/rare-disease-atlas/RareTxBench",
       "https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench",
-      "https://atlas.rare-disease-atlas.workers.dev/benchmarks/leaderboard.html",
-      "https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare-tx-bench.html"
+      "https://rare-disease-atlas.github.io/benchmarks/leaderboard.html",
+      "https://rare-disease-atlas.github.io/benchmarks/rare-tx-bench.html"
     ]
   }
   </script>
@@ -739,7 +761,7 @@
   year        = {2026},
   month       = nov,
   number      = {RDVA-TR-2026-02},
-  url         = {https://atlas.rare-disease-atlas.workers.dev/paper/},
+  url         = {https://rare-disease-atlas.github.io/paper/},
   note        = {Covers RareTxBench-v2.0 (152 test + 10 dev) and MyelofibrosisBench-v2.0/v3.0 Discovery Edition (88+5 v2.0 + 14 forensics + hidden-key ChEMBL/GSE300470); CC-BY-4.0 / MIT}
 }</pre>
     </section>

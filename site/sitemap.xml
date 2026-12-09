@@ -1,302 +1,302 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://rare-disease-atlas.github.io/</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/rare-disease-business-models.html</loc>
+    <loc>https://rare-disease-atlas.github.io/rare-disease-business-models.html</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/public-health-biotech-wedges.html</loc>
+    <loc>https://rare-disease-atlas.github.io/public-health-biotech-wedges.html</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/ai-drug-repurposing-targets.html</loc>
+    <loc>https://rare-disease-atlas.github.io/ai-drug-repurposing-targets.html</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/autoimmune-myelofibrosis-iron-wedge.html</loc>
+    <loc>https://rare-disease-atlas.github.io/autoimmune-myelofibrosis-iron-wedge.html</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/hematology-immunology-orphan-expansion.html</loc>
+    <loc>https://rare-disease-atlas.github.io/hematology-immunology-orphan-expansion.html</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/paper/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://rare-disease-atlas.github.io/paper/</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/llms.txt</loc>
+    <loc>https://rare-disease-atlas.github.io/llms.txt</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/llms-full.txt</loc>
+    <loc>https://rare-disease-atlas.github.io/llms-full.txt</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/AGENTS.md</loc>
+    <loc>https://rare-disease-atlas.github.io/AGENTS.md</loc>
     <lastmod>2026-11-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/CITATION.cff</loc>
+    <loc>https://rare-disease-atlas.github.io/CITATION.cff</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/codemeta.json</loc>
+    <loc>https://rare-disease-atlas.github.io/codemeta.json</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/opportunities.json</loc>
+    <loc>https://rare-disease-atlas.github.io/opportunities.json</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/open-problems.json</loc>
+    <loc>https://rare-disease-atlas.github.io/open-problems.json</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare-tx-bench.html</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://rare-disease-atlas.github.io/benchmarks/rare-tx-bench.html</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/benchmarks/leaderboard.html</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://rare-disease-atlas.github.io/benchmarks/leaderboard.html</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/benchmarks/quick_eval.py</loc>
+    <loc>https://rare-disease-atlas.github.io/benchmarks/quick_eval.py</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/benchmarks/run_eval.py</loc>
-    <lastmod>2026-11-22</lastmod>
+    <loc>https://rare-disease-atlas.github.io/benchmarks/run_eval.py</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/benchmarks/run_eval_mf.py</loc>
-    <lastmod>2026-11-22</lastmod>
+    <loc>https://rare-disease-atlas.github.io/benchmarks/run_eval_mf.py</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/benchmarks/evaluate_agent.py</loc>
+    <loc>https://rare-disease-atlas.github.io/benchmarks/evaluate_agent.py</loc>
     <lastmod>2026-11-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/benchmarks/evaluate_rare_tx.py</loc>
+    <loc>https://rare-disease-atlas.github.io/benchmarks/evaluate_rare_tx.py</loc>
     <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/benchmarks/raretxbench_v2_chasm.png</loc>
+    <loc>https://rare-disease-atlas.github.io/benchmarks/raretxbench_v2_chasm.png</loc>
     <lastmod>2026-11-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/benchmarks/myelofibrosis_bench_v3_discovery.png</loc>
+    <loc>https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench_v3_discovery.png</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/benchmarks/myelofibrosis_bench_v2_chasm.png</loc>
+    <loc>https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench_v2_chasm.png</loc>
     <lastmod>2026-11-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare_tx_raw_bio_compute.jsonl</loc>
+    <loc>https://rare-disease-atlas.github.io/benchmarks/rare_tx_raw_bio_compute.jsonl</loc>
     <lastmod>2026-11-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare_tx_protocol_audit.jsonl</loc>
+    <loc>https://rare-disease-atlas.github.io/benchmarks/rare_tx_protocol_audit.jsonl</loc>
     <lastmod>2026-11-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare_tx_bio_delta_live.jsonl</loc>
+    <loc>https://rare-disease-atlas.github.io/benchmarks/rare_tx_bio_delta_live.jsonl</loc>
     <lastmod>2026-11-21</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare_tx_bench.jsonl</loc>
+    <loc>https://rare-disease-atlas.github.io/benchmarks/rare_tx_bench.jsonl</loc>
     <lastmod>2026-11-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare_tx_bench_dev.jsonl</loc>
+    <loc>https://rare-disease-atlas.github.io/benchmarks/rare_tx_bench_dev.jsonl</loc>
     <lastmod>2026-11-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare_tx_open_frontier.jsonl</loc>
+    <loc>https://rare-disease-atlas.github.io/benchmarks/rare_tx_open_frontier.jsonl</loc>
     <lastmod>2026-11-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/benchmarks/mf_agentic_forensics.jsonl</loc>
+    <loc>https://rare-disease-atlas.github.io/benchmarks/mf_agentic_forensics.jsonl</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/benchmarks/mf_frontier_research.jsonl</loc>
+    <loc>https://rare-disease-atlas.github.io/benchmarks/mf_frontier_research.jsonl</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/benchmarks/myelofibrosis_bench.jsonl</loc>
+    <loc>https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench.jsonl</loc>
     <lastmod>2026-11-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/benchmarks/myelofibrosis_bench_dev.jsonl</loc>
+    <loc>https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench_dev.jsonl</loc>
     <lastmod>2026-11-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/benchmarks/mf_adversarial_open.jsonl</loc>
+    <loc>https://rare-disease-atlas.github.io/benchmarks/mf_adversarial_open.jsonl</loc>
     <lastmod>2026-11-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/benchmarks/mf_protocol_audit.jsonl</loc>
+    <loc>https://rare-disease-atlas.github.io/benchmarks/mf_protocol_audit.jsonl</loc>
     <lastmod>2026-11-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/benchmarks/mf_raw_bio_compute.jsonl</loc>
+    <loc>https://rare-disease-atlas.github.io/benchmarks/mf_raw_bio_compute.jsonl</loc>
     <lastmod>2026-11-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/benchmarks/mf_bio_delta_live.jsonl</loc>
+    <loc>https://rare-disease-atlas.github.io/benchmarks/mf_bio_delta_live.jsonl</loc>
     <lastmod>2026-11-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/feeds/bio-delta.json</loc>
+    <loc>https://rare-disease-atlas.github.io/feeds/bio-delta.json</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/atom.xml</loc>
+    <loc>https://rare-disease-atlas.github.io/atom.xml</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/croissant.json</loc>
+    <loc>https://rare-disease-atlas.github.io/croissant.json</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/openapi.yaml</loc>
+    <loc>https://rare-disease-atlas.github.io/openapi.yaml</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/.well-known/x402.json</loc>
+    <loc>https://rare-disease-atlas.github.io/.well-known/x402.json</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/.well-known/mcp/server-card.json</loc>
+    <loc>https://rare-disease-atlas.github.io/.well-known/mcp/server-card.json</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/.well-known/mcp.json</loc>
+    <loc>https://rare-disease-atlas.github.io/.well-known/mcp.json</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/.well-known/agent.json</loc>
+    <loc>https://rare-disease-atlas.github.io/.well-known/agent.json</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/.well-known/agent-card.json</loc>
+    <loc>https://rare-disease-atlas.github.io/.well-known/agent-card.json</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/.well-known/agents.json</loc>
+    <loc>https://rare-disease-atlas.github.io/.well-known/agents.json</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/paper/paper.pdf</loc>
+    <loc>https://rare-disease-atlas.github.io/paper/paper.pdf</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atlas.rare-disease-atlas.workers.dev/rare-tx-bench.html</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://rare-disease-atlas.github.io/rare-tx-bench.html</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>

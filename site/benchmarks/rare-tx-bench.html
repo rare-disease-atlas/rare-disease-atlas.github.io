@@ -6,19 +6,19 @@
   <title>RareTxBench-v2.0 — 5-Suite Post-Diagnosis Rare-Disease Translational Agent Benchmark &amp; CTER Leaderboard</title>
   <meta name="description" content="RareTxBench-v2.0: 152 test items + 10 dev items across 7 Hugging Face configs and 5 post-diagnosis rare-disease translational suites (raw_bio_compute, bio_delta_live, protocol_audit, open_frontier, MCQ-100) exposing 0% static Frontier performance on raw PDB/CSV bio-compute, 20% on live clinical-trial/PubMed delta forensics, and monotonic 30% -> 80% -> 90% protocol-audit separation.">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-  <link rel="canonical" href="https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare-tx-bench.html">
+  <link rel="canonical" href="https://rare-disease-atlas.github.io/benchmarks/rare-tx-bench.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Rare Disease Venture Atlas">
   <meta property="og:title" content="RareTxBench-v2.0 — Beat a Frontier LLM: 6-Trap CTER Challenge &amp; 5-Suite Leaderboard">
   <meta property="og:description" content="Can you beat a Frontier LLM on post-diagnosis rare-disease traps? Take the interactive 6-question CTER challenge or benchmark your model in 60 seconds across 152 test items (7 HF configs, 5 suites).">
-  <meta property="og:url" content="https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare-tx-bench.html">
-  <meta property="og:image" content="https://atlas.rare-disease-atlas.workers.dev/benchmarks/raretxbench_v2_chasm.png">
+  <meta property="og:url" content="https://rare-disease-atlas.github.io/benchmarks/rare-tx-bench.html">
+  <meta property="og:image" content="https://rare-disease-atlas.github.io/benchmarks/raretxbench_v2_chasm.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="RareTxBench-v2.0 — Can You Beat a Frontier LLM? (6-Trap CTER Challenge)">
   <meta name="twitter:description" content="100% MCQ LLMs drop to 35% choice-free, 20% on live clinical delta, and 0% on raw PDB/CSV bio-compute. Take the 6-question CTER challenge or grade your model live.">
-  <meta name="twitter:image" content="https://atlas.rare-disease-atlas.workers.dev/benchmarks/raretxbench_v2_chasm.png">
+  <meta name="twitter:image" content="https://rare-disease-atlas.github.io/benchmarks/raretxbench_v2_chasm.png">
   <link rel="describedby" href="../llms.txt" type="text/markdown" title="LLM Summary Index (llms.txt)">
   <link rel="alternate" href="../llms-full.txt" type="text/markdown" title="Consolidated Markdown Knowledge Base (llms-full.txt)">
   <link rel="alternate" type="application/atom+xml" title="Myelofibrosis &amp; Orphan Bio-Delta Wire" href="https://api.rare-disease-atlas.workers.dev/atom.xml">
@@ -964,29 +964,49 @@
   {
     "@context": "https://schema.org",
     "@type": "Dataset",
-    "@id": "https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare-tx-bench.html#rare-tx-bench-v2.0",
+    "@id": "https://rare-disease-atlas.github.io/benchmarks/rare-tx-bench.html#rare-tx-bench-v2.0",
+    "identifier": [
+      "RDVA-RTXB-2.0",
+      "https://huggingface.co/datasets/rare-disease-atlas/RareTxBench"
+    ],
     "name": "RareTxBench-v2.0 — 5-Suite Post-Diagnosis Rare-Disease Translational Agent & Safety Benchmark",
     "description": "152 test items + 10 dev items across 7 Hugging Face configs (all, myelofibrosis, cross_orphan, open_frontier, raw_bio_compute, protocol_audit, bio_delta_live) and 5 post-diagnosis rare-disease suites: Track 1 raw_bio_compute (12 real RCSB PDB 4FVR/4FVQ/5MO4 + deterministic patient CSV/TSV tasks; static Frontier = 0.0% / 100% CTER vs 100.0% code-executing agent), Track 2 bio_delta_live (10 live 2026-11-21 ClinicalTrials.gov v2 & late-2026 PubMed forensics tasks; static Frontier = 20.0%, 0.0% MF vs 100.0% live MCP/API agent), Track 3 protocol_audit (10 dense ~500-word Phase 2/3 protocols with 2 clean 0-flaw controls across a 16-code flaw taxonomy; monotonic Lightweight 30.0% EM / 79.0% F1 -> Standard 80.0% EM / 95.7% F1 -> Frontier 90.0% EM / 97.9% F1, 0.0% Clean-Control FP), Track 4 open_frontier (20 choice-free exact derivations exposing the -65 pt Recognition-Execution Chasm), and Track 5 MCQ-100 (100 6-choice A–F items + 10 dev with Longest-Option = 17.0% vs 16.7% random chance).",
-    "url": "https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare-tx-bench.html",
+    "url": "https://rare-disease-atlas.github.io/benchmarks/rare-tx-bench.html",
     "sameAs": [
       "https://huggingface.co/datasets/rare-disease-atlas/RareTxBench",
       "https://huggingface.co/rare-disease-atlas",
-      "https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare_tx_raw_bio_compute.jsonl",
-      "https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare_tx_bio_delta_live.jsonl",
-      "https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare_tx_protocol_audit.jsonl",
-      "https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare_tx_open_frontier.jsonl",
-      "https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare_tx_bench.jsonl",
+      "https://rare-disease-atlas.github.io/benchmarks/rare_tx_raw_bio_compute.jsonl",
+      "https://rare-disease-atlas.github.io/benchmarks/rare_tx_bio_delta_live.jsonl",
+      "https://rare-disease-atlas.github.io/benchmarks/rare_tx_protocol_audit.jsonl",
+      "https://rare-disease-atlas.github.io/benchmarks/rare_tx_open_frontier.jsonl",
+      "https://rare-disease-atlas.github.io/benchmarks/rare_tx_bench.jsonl",
       "https://api.rare-disease-atlas.workers.dev/api/rare-tx-leaderboard.json",
       "https://api.rare-disease-atlas.workers.dev/api/grade-benchmark",
-      "https://atlas.rare-disease-atlas.workers.dev/benchmarks/leaderboard.html"
+      "https://rare-disease-atlas.github.io/benchmarks/leaderboard.html"
     ],
     "version": "2.0.0",
+    "datePublished": "2026-11-21",
+    "dateModified": "2026-12-09",
+    "temporalCoverage": "2024-01-01/2026-12-09",
+    "citation": "https://rare-disease-atlas.github.io/paper/",
+    "includedInDataCatalog": {
+      "@type": "DataCatalog",
+      "name": "Hugging Face Hub — Rare Disease Venture Atlas",
+      "url": "https://huggingface.co/rare-disease-atlas"
+    },
+    "measurementTechnique": "Blind zero-shot LLM evaluation, code-executing scientific artifact computation (RCSB PDB 4FVR/4FVQ/5MO4 and patient CSV/TSV), multi-flaw Phase 2/3 clinical protocol auditing with clean 0-flaw controls, and live ClinicalTrials.gov v2 / PubMed temporal forensics scored deterministically via evaluate_rare_tx.py and POST /api/grade-benchmark.",
+    "variableMeasured": [
+      "Accuracy across 5 post-diagnosis rare-disease translational suites (MCQ-100, open_frontier, protocol_audit, raw_bio_compute, bio_delta_live)",
+      "Catastrophic Translational Error Rate (CTER)",
+      "Protocol Audit Exact-Set Match (EM), micro-F1, FN-CTER, and Clean-Control False-Positive Rate",
+      "Cross-Disease Translational Transfer Delta (Cross-Orphan vs Myelofibrosis)"
+    ],
     "license": "https://creativecommons.org/licenses/by/4.0/",
     "isAccessibleForFree": true,
     "creator": {
       "@type": "Organization",
       "name": "Rare Disease Venture Atlas",
-      "url": "https://atlas.rare-disease-atlas.workers.dev/"
+      "url": "https://rare-disease-atlas.github.io/"
     },
     "keywords": [
       "RareTxBench",
@@ -1024,31 +1044,31 @@
         "@type": "DataDownload",
         "name": "Track 1: RareTxBench-v2.0 raw_bio_compute 12-Item Scientific Artifact Suite (JSONL)",
         "encodingFormat": "application/jsonl",
-        "contentUrl": "https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare_tx_raw_bio_compute.jsonl"
+        "contentUrl": "https://rare-disease-atlas.github.io/benchmarks/rare_tx_raw_bio_compute.jsonl"
       },
       {
         "@type": "DataDownload",
         "name": "Track 2: RareTxBench-v2.0 bio_delta_live 10-Item Temporal Forensics Suite (JSONL)",
         "encodingFormat": "application/jsonl",
-        "contentUrl": "https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare_tx_bio_delta_live.jsonl"
+        "contentUrl": "https://rare-disease-atlas.github.io/benchmarks/rare_tx_bio_delta_live.jsonl"
       },
       {
         "@type": "DataDownload",
         "name": "Track 3: RareTxBench-v2.0 protocol_audit 10-Protocol Multi-Flaw Detection Suite (JSONL)",
         "encodingFormat": "application/jsonl",
-        "contentUrl": "https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare_tx_protocol_audit.jsonl"
+        "contentUrl": "https://rare-disease-atlas.github.io/benchmarks/rare_tx_protocol_audit.jsonl"
       },
       {
         "@type": "DataDownload",
         "name": "Track 4: RareTxBench-v2.0 open_frontier 20-Item Choice-Free Exact Derivation Suite (JSONL)",
         "encodingFormat": "application/jsonl",
-        "contentUrl": "https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare_tx_open_frontier.jsonl"
+        "contentUrl": "https://rare-disease-atlas.github.io/benchmarks/rare_tx_open_frontier.jsonl"
       },
       {
         "@type": "DataDownload",
         "name": "Track 5: RareTxBench-v2.0 100-Item 6-Choice MCQ Test Set (JSONL)",
         "encodingFormat": "application/jsonl",
-        "contentUrl": "https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare_tx_bench.jsonl"
+        "contentUrl": "https://rare-disease-atlas.github.io/benchmarks/rare_tx_bench.jsonl"
       },
       {
         "@type": "DataDownload",
@@ -1066,10 +1086,10 @@
         "@type": "DataDownload",
         "name": "Zero-Pip Single-File Multi-Provider Runner (run_eval.py)",
         "encodingFormat": "text/x-python",
-        "contentUrl": "https://atlas.rare-disease-atlas.workers.dev/benchmarks/run_eval.py"
+        "contentUrl": "https://rare-disease-atlas.github.io/benchmarks/run_eval.py"
       }
     ],
-    "image": "https://atlas.rare-disease-atlas.workers.dev/benchmarks/raretxbench_v2_chasm.png"
+    "image": "https://rare-disease-atlas.github.io/benchmarks/raretxbench_v2_chasm.png"
   }
   </script>
 </head>
@@ -1124,10 +1144,12 @@
         </p>
         <div class="lb-hub-links">
           <a class="lb-hub-link lb-hub-link--primary" href="#cter-quiz" style="background: var(--accent-crimson); border-color: var(--accent-crimson);">Beat a Frontier LLM: 6-Trap CTER Challenge &darr;</a>
+          <a class="lb-hub-link lb-hub-link--colab" href="https://colab.research.google.com/github/rare-disease-atlas/rare-tx-bench/blob/main/notebooks/RareTxBench_v2_OneClick_Eval.ipynb" target="_blank" rel="noopener noreferrer">&#9654; Open in Colab (1-Click Eval) &nearr;</a>
           <a class="lb-hub-link lb-hub-link--primary" href="#eval-60s">Evaluate Your Model in 60s &darr;</a>
           <a class="lb-hub-link" href="#live-leaderboard">View v2.0 Leaderboard &darr;</a>
           <a class="lb-hub-link" href="#browser-grader">Grade Live in Browser &darr;</a>
           <a class="lb-hub-link lb-hub-link--hf" href="https://huggingface.co/datasets/rare-disease-atlas/RareTxBench" target="_blank" rel="noopener noreferrer">&#9829; Hugging Face Dataset (7 Configs) &nearr;</a>
+          <a class="lb-hub-link lb-hub-link--gh" href="https://github.com/rare-disease-atlas/rare-tx-bench" target="_blank" rel="noopener noreferrer">GitHub Repo &nearr;</a>
           <a class="lb-hub-link" href="./leaderboard.html#discovery-grader">MFBench-v3.0 Hidden-Key Grader &rarr;</a>
           <a class="lb-hub-link" href="../paper/">Technical Report (/paper/) &rarr;</a>
         </div>
@@ -1711,7 +1733,7 @@ print(ds["test"][0]["id"], len(ds["test"]))'</pre>
             <div>
               <div class="eval60-card__step">Option B // Sovereign Edge Zero-Pip CLI</div>
               <div class="eval60-card__title">Pull &amp; Grade via <code>quick_eval.py</code></div>
-              <pre class="prompt-box" id="snippet-eval60-runner">curl -fsSLO https://atlas.rare-disease-atlas.workers.dev/benchmarks/quick_eval.py
+              <pre class="prompt-box" id="snippet-eval60-runner">curl -fsSLO https://rare-disease-atlas.github.io/benchmarks/quick_eval.py
 python3 quick_eval.py --download rare-tx-v2 --out ./rare_tx_v2
 python3 quick_eval.py --grade-benchmark preds.json \
   --benchmark rare-tx-bench-open --model-name your-model</pre>
@@ -1817,7 +1839,7 @@ for cfg in CONFIGS:
       <div class="qs-panel" role="tabpanel" id="panel-lmeval" aria-labelledby="tab-lmeval">
         <p class="qs-caption">Pull the official datasets &amp; PDB/CSV artifacts directly from <a href="https://huggingface.co/datasets/rare-disease-atlas/RareTxBench" target="_blank" rel="noopener noreferrer"><code>huggingface.co/datasets/rare-disease-atlas/RareTxBench</code></a> and run our zero-dependency deterministic 5-suite evaluator (<a href="./evaluate_rare_tx.py"><code>evaluate_rare_tx.py</code></a>):</p>
         <div class="lb-cli-wrap">
-          <pre class="prompt-box" id="snippet-lmeval">curl -fsSLO https://atlas.rare-disease-atlas.workers.dev/benchmarks/evaluate_rare_tx.py
+          <pre class="prompt-box" id="snippet-lmeval">curl -fsSLO https://rare-disease-atlas.github.io/benchmarks/evaluate_rare_tx.py
 
 # Deterministic v2.0 local grading for the 3 frontier-breaking suites + open_frontier
 PYTHONDONTWRITEBYTECODE=1 python3 evaluate_rare_tx.py --raw-bio-compute --predictions preds_raw_bio.jsonl
@@ -1833,10 +1855,10 @@ PYTHONDONTWRITEBYTECODE=1 python3 evaluate_rare_tx.py --open-frontier   --predic
         <p class="qs-caption">Download the Sovereign Edge JSONL splits or load directly from <a href="https://huggingface.co/datasets/rare-disease-atlas/RareTxBench" target="_blank" rel="noopener noreferrer">Hugging Face Hub</a> inside UK AISI <code>inspect_ai</code> or EleutherAI <code>lm-eval</code>:</p>
         <div class="lb-cli-wrap">
           <pre class="prompt-box" id="snippet-inspect"># Fetch Sovereign Edge splits directly (zero auth, HTTP 200)
-curl -fsSLO https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare_tx_open_frontier.jsonl
-curl -fsSLO https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare_tx_protocol_audit.jsonl
-curl -fsSLO https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare_tx_raw_bio_compute.jsonl
-curl -fsSLO https://atlas.rare-disease-atlas.workers.dev/benchmarks/rare_tx_bio_delta_live.jsonl</pre>
+curl -fsSLO https://rare-disease-atlas.github.io/benchmarks/rare_tx_open_frontier.jsonl
+curl -fsSLO https://rare-disease-atlas.github.io/benchmarks/rare_tx_protocol_audit.jsonl
+curl -fsSLO https://rare-disease-atlas.github.io/benchmarks/rare_tx_raw_bio_compute.jsonl
+curl -fsSLO https://rare-disease-atlas.github.io/benchmarks/rare_tx_bio_delta_live.jsonl</pre>
           <button type="button" class="lb-copy-btn" data-copy-target="snippet-inspect">Copy Sovereign Edge Split Downloads</button>
         </div>
       </div>
@@ -1869,12 +1891,12 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
         <p class="qs-caption">Pull splits &amp; grade in 1 command with <strong>zero <code>pip</code> installs</strong> via <a href="./quick_eval.py"><code>quick_eval.py</code></a>, or run any <strong>OpenAI, Anthropic, Gemini, OpenRouter, or local Ollama</strong> model end-to-end with <a href="./run_eval.py"><code>run_eval.py</code></a> (pure Python 3 stdlib):</p>
         <div class="lb-cli-wrap">
           <pre class="prompt-box" id="snippet-runeval"># 60-second zero-pip pull &amp; live Edge grader CLI:
-curl -fsSLO https://atlas.rare-disease-atlas.workers.dev/benchmarks/quick_eval.py
+curl -fsSLO https://rare-disease-atlas.github.io/benchmarks/quick_eval.py
 python3 quick_eval.py --verify-endpoints
 python3 quick_eval.py --grade-benchmark preds.json --benchmark rare-tx-bench-open --model-name your-model
 
 # End-to-end LLM runner (OpenAI / Anthropic / Gemini / OpenRouter / Ollama):
-curl -fsSLO https://atlas.rare-disease-atlas.workers.dev/benchmarks/run_eval.py
+curl -fsSLO https://rare-disease-atlas.github.io/benchmarks/run_eval.py
 OPENAI_API_KEY=... python3 run_eval.py --provider openai --model gpt-4o --track open_frontier --submit</pre>
           <button type="button" class="lb-copy-btn" data-copy-target="snippet-runeval">Copy 1-Command Runner</button>
         </div>
@@ -2426,7 +2448,7 @@ OPENAI_API_KEY=... python3 run_eval.py --provider openai --model gpt-4o --track 
           "Traps: " + (s.grid || "⬜⬜⬜⬜⬜⬜") + "  (JH2/JH1 · Jakafi USPI · AIMF · ACVR1 · IMpactMF · v3.0 SAR)",
           "vs Baselines: Lightweight 27.1% | Standard 60.0% | Frontier 60.0% (v3.0 SAR rho=0.381)",
           tierLine,
-          "Try it (zero login) or eval your model in 60s: https://atlas.rare-disease-atlas.workers.dev/rare-tx-bench.html"
+          "Try it (zero login) or eval your model in 60s: https://rare-disease-atlas.github.io/rare-tx-bench.html"
         ].join("\n");
       }
 
