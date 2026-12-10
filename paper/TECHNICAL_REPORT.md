@@ -227,14 +227,41 @@ All benchmark datasets, molecular JSONL/Parquet tables, and technical documentat
 - **Clonal Myelofibrosis Single-Cell Cohorts, Trials & Biostatistics:** Psaila et al., *Mol Cell* 2020 (`PMID:32386542`, `GEO:GSE144568`); Rodriguez-Meira et al., *Mol Cell* 2019 (`PMID:30765193`, `GEO:GSE122198`); Leimkühler et al., *Cell Stem Cell* 2021 (`PMID:33301706`, `GEO:GSE156644`); Verstovsek et al., *N Engl J Med* 2012 (`PMID:22375971`, `NCT00952289`); Tefferi & Pardanani, *Mayo Clin Proc* 2011 (`PMID:22034658`); Tefferi et al., *Blood* 2013 (`PMID:23838352`), *J Clin Oncol* 2018 (`PMID:29708808`), *Blood* 2024 (`PMID:39116296`); Passamonti et al., *Leukemia* 2017 (`PMID:28561069`); Gagelmann et al., *Blood* 2019 (`PMID:30760453`) & *N Engl J Med* 2025 (`PMID:39778169`); Rampal et al., *Nat Med* 2025 (`PMID:40065169`, `NCT04603495`); Palandri et al., *Leuk Res* 2025 (`PMID:40460507`); Barosi et al., *Leukemia* 2026 (`PMID:42897234`); Schoenfeld, *Biometrics* 1983 (`PMID:6354290`); Active Trials: `NCT06313593`, `NCT06343805`, `NCT06034002`, `NCT06479135`, `NCT04576156`.
 - **Cross-Orphan Cohorts & Regulation:** Beck et al., *N Engl J Med* 2020 (`PMID:33108101`, `GEO:GSE163683`, `ORPHA:597743`); Bendapudi et al., *Lancet Haematol* 2017 (`PMID:28259520`, `ORPHA:54057`); Pocock et al., *Eur Heart J* 2012 (`PMID:21900289`); Fontana et al., *N Engl J Med* 2026 (`PMID:42663301`, `NCT04136171`, `ORPHA:85451`); Riedl et al., *Lancet* 2026 (`PMID:42849489`, `NCT06343779`, `ORPHA:91378`); U.S. Congress, `Pub. L. 119-21`, Section 71203 (`ORPHAN Cures Act`, 2025).
 
+## 10. Addendum II: `MyelofibrosisBench-v3.1` & `RareTxBench-v3.0` 9-Track Real-Experimental Discovery Expansion
+
+To test whether the tool-equipped Frontier generalization cliffs uncovered in `v3.0` persist across **broader myelofibrosis pharmacology, cross-platform clinical transcriptomics, germline rare-disease genetics, and binding-site domain shifts**, Addendum II (December 10, 2026) expands our private Cloudflare KV hidden-key grading suite (`POST /api/grade-discovery`) from 4 tracks to **9 real-experimental hidden-key Discovery tracks** (**7 `MyelofibrosisBench-v3.1`** + **2 `RareTxBench-v3.0` Cross-Orphan**), paired with live embeddable SVG score badges (`GET /api/badge.svg`) and `1,160+` Hugging Face Hub downloads.
+
+### 10.1 Complete 9-Track Hidden-Key Empirical Matrix
+
+| # | Track Key (`POST /api/grade-discovery`) | Suite & Source | Blind `n` | Primary Metric | Dummy / Floor | Linear / Clinical | `flash_lite + Py` | **`pro + Python`** | Key Scientific Takeaway |
+| :-: | :--- | :--- | :-: | :--- | :-: | :-: | :-: | :-: | :--- |
+| 1 | `jak2_potency` | MFBench-v3.1 (`CHEMBL2971`) | `100` | Spearman $\rho$ | `0.000` | `0.178` | `0.393` | **`0.5193`** (`AUROC 0.7881`) | Strong potency ranking, `-0.25+` scaffold cliff |
+| 2 | `jak2_vs_jak1_selectivity` | MFBench-v3.1 (`2971/2835`) | `100` | Spearman $\rho$ | `0.000` | `0.187` | `0.261` | **`0.4290`** (`AUROC 0.7188`) | Isoform selectivity harder than single-target potency |
+| 3 | `acvr1_hepcidin_potency` | MFBench-v3.1 (`CHEMBL5903`) | `80` | Spearman $\rho$ | `0.000` | **`0.332`** | `-0.005` | `0.1959` (`AUROC 0.5979`) | Sparse hepcidin-axis SAR defeats `flash_lite+Py` |
+| 4 | **`jak2_vs_jak3_selectivity`** *(NEW)* | MFBench-v3.1 (`2971/2148`, 24 papers) | `100` | Spearman $\rho$ | `0.000` | `0.5488` | `0.6891` (`AUROC 0.8055`) | **`0.7274`** (`AUROC 0.8077`, `RMSE 0.6795`, `P@10 0.80`) | Clear `JAK2/3` pharmacophore transfer (max ECFP4 `0.7671`) |
+| 5 | **`brd4_mf_fibrosis_potency`** *(NEW)* | MFBench-v3.1 (`CHEMBL1163125` `MANIFEST-2`, 85 papers) | `100` | Spearman $\rho$ | `0.000` | `0.2798` | `0.3802` (`AUROC 0.6795`) | **`0.4665`** (`AUROC 0.7066`, `RMSE 0.9126`, `P@10 0.80`) | BET/fibrosis scaffold diversity (max ECFP4 `0.7957`) |
+| 6 | `geo_survival_holdout` | MFBench-v3.1 (`GSE300470`) | `108` | Harrell's C | `0.5000` | `0.6529` (`DIPSS`) | `0.6702` | **`0.7508`** (`AUROC 0.8226`, vs `MPN24 0.7644`) | Beats clinical `DIPSS`; trails published `MPN24` |
+| 7 | **`mf_cross_cohort_progression`** *(NEW)* | MFBench-v3.1 (`GSE277354` $\rightarrow$ `GSE54644`, `1,238` genes) | `104` | AUROC | `0.5000` | `0.7506` (`L2 Logistic`) | `0.7216` (`AUPRC 0.4152`) | **`0.8068`** (`AUPRC 0.5845`, `Brier 0.1176`, `MCC +0.3767`) | Zero-shot BM RNA-Seq $\rightarrow$ PB Microarray transfer |
+| 8 | **`rare_clinvar_temporal_holdout`** *(NEW)* | RareTxBench-v3.0 (ClinVar `2025–2026` 2+★, 50 genes) | `200` | AUROC | `0.5000` (Gene-Prior) | `0.7150` (`Biophys L2`, `MCC +0.3050`) | `0.7224` (`MCC +0.3300`) | **`0.7724`** (`AUPRC 0.7882`, `Brier 0.1946`, `MCC +0.4414`, `BalAcc 0.7200`) | Exact 1:1 per-gene pairing blocks gene-prior shortcuts |
+| 9 | **`rare_orphan_kinase_sar`** *(NEW)* | RareTxBench-v3.0 (`TYK2` `CHEMBL3553`, 35 papers, 95% novel) | `100` | Spearman $\rho$ | `0.000` | `0.0557` (`ECFP4 0.1556`) | `0.0166` (`AUROC 0.5384`) | **`0.0418`** (`AUROC 0.5380`, `RMSE 1.2585` **vs `0.7558` CV**) | **Historic JH1 $\rightarrow$ JH2 binding-site shift cliff (`-0.714`)** |
+
+### 10.2 Three Landmark Scientific Findings in the 9-Track Expansion
+
+1. **Cross-Cohort, Cross-Platform & Cross-Compartment Fibrotic Progression (`mf_cross_cohort_progression`):** Training strictly on uniform Munich bone marrow bulk RNA-Seq (`GSE277354`, `n=181`, zero healthy controls) and evaluating zero-shot on independent MSKCC/Dana-Farber peripheral blood microarrays (`GSE54644`, `n=104`) across `1,238` double-standardized HGNC genes eliminates batch and library-size shortcuts. Under this triple shift, `flash_lite+Py` (`AUROC 0.7216`, `AUPRC 0.4152`) degrades *below* regularized `L2 Logistic Regression` (`AUROC 0.7506`, `AUPRC 0.4859`), whereas `pro+Py` recovers strong cross-cohort generalization (**`AUROC 0.8068`**, **`AUPRC 0.5845`**, **`Brier 0.1176`**, **`MCC +0.3767`**), leaving `+0.1932` AUROC of unsaturated clinical headroom.
+2. **Anti-Shortcut Germline Variant Pathogenicity Across 50 Orphanet Genes (`rare_clinvar_temporal_holdout`):** Conventional ClinVar benchmarks leak heavily via gene-level pathogenicity priors and shared amino-acid positions. By enforcing strict `2025–2026` 2+★ temporal holdout, zero `(gene_symbol, aa_position)` overlap, UniProt canonical 21-mer alignment, and exact `1:1` pathogenic:benign pairing within every gene, gene-prior baselines collapse to `0.5000` AUROC (`MCC 0.0000`). Biophysical `L2` achieves `0.7150` (`MCC +0.3050`), `flash_lite+Py` reaches `0.7224` (`MCC +0.3300`), and `pro+Py` attains **`AUROC 0.7724`** (`AUPRC 0.7882`, `Brier 0.1946`, **`MCC +0.4414`**, **`BalAcc 0.7200`**)—still leaving substantial headroom for protein language models and 3D structural pathogenicity agents.
+3. **The Historic `TYK2` JH1 $\rightarrow$ JH2 Binding-Site Shift Cliff (`rare_orphan_kinase_sar`):** Human `TYK2` (`CHEMBL3553`) sits directly on the SLE / Autoimmune Myelofibrosis / rare interferonopathy therapeutic axis and underwent a historic medicinal-chemistry paradigm shift post-2021 from orthosteric `JH1` ATP-site inhibitors to allosteric `JH2` pseudokinase ligands (following deucravacitinib). Evaluating `>=2022` compounds across 35 papers (`n=100`, max ECFP4 `0.7500`, **95% novel Bemis-Murcko scaffolds**) causes `pro+Py` to collapse from **`0.7558` Murcko-grouped cross-validation** down to **`ρ = 0.0418`** (`AUROC 0.5380`, `RMSE 1.2585`)—even trailing linear `MW/Atom` (`0.0557`) and shallow `ECFP4` Ridge (`0.1556`), while `flash_lite+Py` collapses to `0.0166`. This **`-0.714` binding-site shift cliff** provides the clearest quantitative proof in our corpus that 2D ligand-only QSAR breaks completely when target pharmacology shifts pockets, motivating structure-grounded 3D pocket and JH1/JH2 mechanistic AI discovery.
+
+---
+
 ```bibtex
 @techreport{rare_disease_atlas_2026_techreport,
   title       = {Beyond Static Medical MCQs: Post-Diagnosis Translational Reasoning, Structural Bio-Compute, Clinical Protocol Auditing, and Live Bio-Delta Forensics in Myelofibrosis and Cross-Orphan Rare Diseases},
   author      = {{Rare Disease Venture Atlas Consortium}},
   institution = {Rare Disease Venture Atlas},
   year        = {2026},
-  month       = nov,
+  month       = dec,
+  number      = {RDVA-TR-2026-02},
   url         = {https://rare-disease-atlas.github.io/paper/},
-  note        = {Covers RareTxBench-v2.0 (152 test + 10 dev) and MyelofibrosisBench-v2.0/v3.0 Discovery Edition (88+5 v2.0 + 14 forensics + hidden-key ChEMBL/GSE300470); CC-BY-4.0 / MIT}
+  note        = {Covers RareTxBench-v3.0/v2.0 (2 hidden-key cross-orphan tracks + 152+10 v2.0) and MyelofibrosisBench-v3.1/v2.0 (7 hidden-key MF tracks + 14 forensics + 88+5 v2.0) = 9 Real-Experimental Hidden-Key Tracks; CC-BY-4.0 / MIT}
 }
 ```

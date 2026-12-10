@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Beyond Static Medical MCQs: RareTxBench-v2.0 &amp; MyelofibrosisBench-v3.0 Discovery Technical Report</title>
-  <meta name="description" content="Technical Report RDVA-TR-2026-02 (v2.0 + v3.0 Discovery Edition Addendum): Post-diagnosis translational reasoning, tool-equipped PhD forensics, and hidden-key real-experimental discovery across ChEMBL 2022–2025 SAR (pro+Py rho=0.381 vs 0.772 CV) and Dec-2025 GSE300470 MF RNA-Seq survival (pro+Py C-index=0.7508 vs MPN24 0.7644).">
+  <title>Beyond Static Medical MCQs: RDVA-TR-2026-02 (v3.1 9-Track Real-Experimental Discovery Expansion)</title>
+  <meta name="description" content="Technical Report RDVA-TR-2026-02 (v3.1): 9 real-experimental hidden-key Discovery tracks across MyelofibrosisBench-v3.1 (7 tracks incl. GSE277354->GSE54644 progression AUROC=0.8068) &amp; RareTxBench-v3.0 (ClinVar 2025-2026 AUROC=0.7724 &amp; TYK2 JH1->JH2 shift cliff 0.7558 CV -> 0.0418 blind).">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://rare-disease-atlas.github.io/paper/">
 
@@ -12,7 +12,7 @@
   <meta name="citation_title" content="Beyond Static Medical MCQs: Post-Diagnosis Translational Reasoning, Structural Bio-Compute, Clinical Protocol Auditing, and Live Bio-Delta Forensics in Myelofibrosis and Cross-Orphan Rare Diseases">
   <meta name="citation_author" content="Rare Disease Venture Atlas Consortium">
   <meta name="citation_publication_date" content="2026/11/22">
-  <meta name="citation_online_date" content="2026/11/23">
+  <meta name="citation_online_date" content="2026/12/10">
   <meta name="citation_technical_report_institution" content="Rare Disease Venture Atlas">
   <meta name="citation_technical_report_number" content="RDVA-TR-2026-02">
   <meta name="citation_public_url" content="https://rare-disease-atlas.github.io/paper/">
@@ -20,20 +20,20 @@
   <meta name="citation_fulltext_html_url" content="https://rare-disease-atlas.github.io/paper/">
   <meta name="citation_pdf_url" content="https://rare-disease-atlas.github.io/paper/paper.pdf">
   <meta name="citation_language" content="en">
-  <meta name="citation_keywords" content="RareTxBench-v2.0; MyelofibrosisBench-v3.0; MyelofibrosisBench-v2.0; myelofibrosis; JAK2 V617F; autoimmune myelofibrosis; AIMF; CTER; GSE300470; ChEMBL SAR; hidden-key grading">
+  <meta name="citation_keywords" content="MyelofibrosisBench-v3.1; RareTxBench-v3.0; RareTxBench-v2.0; MyelofibrosisBench-v2.0; myelofibrosis; JAK2 V617F; TYK2 JH1 JH2; ClinVar 2025-2026; GSE277354; GSE54644; GSE300470; CTER; hidden-key grading">
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Rare Disease Venture Atlas">
-  <meta property="og:title" content="Beyond Static Medical MCQs: RareTxBench-v2.0 &amp; MyelofibrosisBench-v3.0 Technical Report">
-  <meta property="og:description" content="Full methodology &amp; empirical tables for RareTxBench-v2.0 (152+10) and MyelofibrosisBench-v3.0 Discovery Edition (ChEMBL 2022–2025 SAR rho=0.381 vs 0.772 CV; Dec-2025 GSE300470 MF survival C-index=0.7508).">
+  <meta property="og:title" content="RDVA-TR-2026-02 (v3.1): 9-Track Real-Experimental Discovery Expansion Technical Report">
+  <meta property="og:description" content="Full methodology &amp; 9-track hidden-key empirical matrix: MFBench-v3.1 (7 tracks incl. JAK2/JAK3, BRD4, GSE277354->GSE54644) + RareTxBench-v3.0 (ClinVar 2025-2026 &amp; TYK2 JH1->JH2 shift cliff).">
   <meta property="og:url" content="https://rare-disease-atlas.github.io/paper/">
   <meta property="og:image" content="https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench_v3_discovery.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Beyond Static Medical MCQs: RareTxBench-v2.0 &amp; MFBench-v3.0 Technical Report">
-  <meta name="twitter:description" content="240 test + 15 dev items + hidden-key ChEMBL/GSE300470 discovery tracks exposing where static and tool-equipped Frontier LLMs break.">
+  <meta name="twitter:title" content="RDVA-TR-2026-02 (v3.1): 9-Track Hidden-Key Discovery Technical Report">
+  <meta name="twitter:description" content="9 real-experimental hidden-key tracks exposing the GSE277354->GSE54644 shift, ClinVar 2025-2026 50-gene anti-shortcut, and TYK2 JH1->JH2 cliff (0.7558 CV -> 0.0418 blind).">
   <meta name="twitter:image" content="https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench_v3_discovery.png">
 
   <!-- Agent & Citation Discovery -->
@@ -244,7 +244,7 @@
       "url": "https://rare-disease-atlas.github.io/"
     },
     "datePublished": "2026-11-22",
-    "dateModified": "2026-12-09",
+    "dateModified": "2026-12-10",
     "inLanguage": "en",
     "license": "https://creativecommons.org/licenses/by/4.0/",
     "isAccessibleForFree": true,
@@ -260,11 +260,14 @@
       "https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench_v2_chasm.png"
     ],
     "about": [
+      "MyelofibrosisBench-v3.1",
+      "RareTxBench-v3.0",
       "RareTxBench-v2.0",
-      "MyelofibrosisBench-v3.0",
       "MyelofibrosisBench-v2.0",
       "JAK2 V617F+ Primary Myelofibrosis (ORPHA:824)",
       "Autoimmune Myelofibrosis (AIMF, ICD-10: D75.89)",
+      "TYK2 JH1 to JH2 Binding-Site Shift Cliff",
+      "ClinVar 2025-2026 Temporal Pathogenicity Holdout",
       "Catastrophic Translational Error Rate (CTER)"
     ],
     "sameAs": [
@@ -285,12 +288,12 @@
     <div class="protocol-bar__inner">
       <div class="protocol-status">
         <span class="status-dot" aria-hidden="true"></span>
-        <span>PREPRINT // RDVA-TR-2026-02 // RARETXBENCH-V2.0 (152+10) + MFBENCH-V3.0 DISCOVERY &amp; V2.0 // CC-BY-4.0 / MIT</span>
+        <span>PREPRINT // RDVA-TR-2026-02 (v3.1) // 9 HIDDEN-KEY DISCOVERY TRACKS (MF-V3.1 + RARETX-V3.0) + V2.0 // CC-BY-4.0 / MIT</span>
       </div>
       <div class="protocol-links">
         <a href="../">Briefing Hub</a>
-        <a href="../benchmarks/rare-tx-bench.html#cter-quiz">6-Trap CTER Challenge</a>
-        <a href="../benchmarks/leaderboard.html#discovery-grader">MFBench-v3.0 Grader</a>
+        <a href="../benchmarks/leaderboard.html#discovery-grader">MFBench-v3.1 (7 Tracks)</a>
+        <a href="../benchmarks/rare-tx-bench.html#v3-discovery">RareTxBench-v3.0 (2 Tracks)</a>
         <a href="https://huggingface.co/rare-disease-atlas" target="_blank" rel="noopener noreferrer">HF Org Hub &nearr;</a>
         <a href="../CITATION.cff">/CITATION.cff</a>
       </div>
@@ -302,13 +305,13 @@
     <div class="site-header__inner">
       <a class="brand-mark" href="../">
         <span class="brand-mark__domain">atlas.rare-disease-atlas.workers.dev</span>
-        <span class="brand-mark__sub">Technical Report RDVA-TR-2026-02 // v2.0 + v3.0 Discovery Addendum</span>
+        <span class="brand-mark__sub">Technical Report RDVA-TR-2026-02 // v3.1 9-Track Discovery Expansion</span>
       </a>
       <nav class="funnel-nav" aria-label="Atlas Navigation">
         <a href="../">00 // Briefing Hub</a>
         <a href="../autoimmune-myelofibrosis-iron-wedge.html">04 // AIMF &amp; Iron</a>
-        <a href="../benchmarks/rare-tx-bench.html">RareTxBench // v2.0</a>
-        <a href="../benchmarks/leaderboard.html">MFBench // v3.0+v2.0</a>
+        <a href="../benchmarks/rare-tx-bench.html">RareTxBench // v3.0+v2.0</a>
+        <a href="../benchmarks/leaderboard.html">MFBench // v3.1+v2.0</a>
         <a href="./" aria-current="page">Paper // Tech Report</a>
       </nav>
     </div>
@@ -317,23 +320,22 @@
   <main id="main-content" class="container">
     <!-- Manuscript Header -->
     <header class="dossier-hero">
-      <p class="dossier-kicker">Technical Report // RDVA-TR-2026-02 // v2.0 Specification + v3.0 Discovery Edition Addendum</p>
+      <p class="dossier-kicker">Technical Report // RDVA-TR-2026-02 // v2.0 + v3.0 Addendum I + v3.1 9-Track Discovery Expansion (Addendum II)</p>
       <h1 class="dossier-title">Beyond Static Medical MCQs: Post-Diagnosis Translational Reasoning, Structural Bio-Compute, Clinical Protocol Auditing, and Live Bio-Delta Forensics in Myelofibrosis and Cross-Orphan Rare Diseases</h1>
       <div class="paper-meta-strip">
         <span><strong>Authors:</strong> Rare Disease Venture Atlas Consortium</span>
-        <span><strong>Date:</strong> November 22, 2026 (v3.0 Addendum: Nov 23, 2026 UTC)</span>
-        <span><strong>Corpus:</strong> 240 Test + 15 Dev (v2.0) + 14 PhD Forensics &amp; Hidden-Key ChEMBL/GSE300470 (v3.0)</span>
+        <span><strong>Date:</strong> Nov 22, 2026 (v3.1 Addendum II: Dec 10, 2026 UTC)</span>
+        <span><strong>Corpus:</strong> 9 Real-Experimental Hidden-Key Tracks (7 MFBench-v3.1 + 2 RareTxBench-v3.0) + 240+15 v2.0 + 14 PhD Forensics</span>
         <span><strong>License:</strong> CC-BY-4.0 (Data) / MIT (Code)</span>
       </div>
       <div class="paper-actions">
-        <a class="paper-pill-btn paper-pill-btn--primary" href="./paper.pdf" target="_blank" rel="noopener noreferrer">Download PDF (15pp) &darr;</a>
-        <a class="paper-pill-btn" href="#sec-v3-discovery">Jump to v3.0 Discovery Addendum &darr;</a>
+        <a class="paper-pill-btn paper-pill-btn--primary" href="./paper.pdf" target="_blank" rel="noopener noreferrer">Download PDF (17pp) &darr;</a>
+        <a class="paper-pill-btn paper-pill-btn--primary" href="#sec-v31-expansion" style="background: #116329; border-color: #116329;">NEW Section 10: 9-Track Expansion &darr;</a>
+        <a class="paper-pill-btn" href="#sec-v3-discovery">v3.0 Addendum I &darr;</a>
         <a class="paper-pill-btn" href="#bibtex-citation">1-Click BibTeX Citation &darr;</a>
-        <a class="paper-pill-btn paper-pill-btn--primary" href="../benchmarks/rare-tx-bench.html#cter-quiz" style="background: var(--accent-crimson); border-color: var(--accent-crimson);">Beat a Frontier LLM: 6-Trap CTER Quiz &rarr;</a>
-        <a class="paper-pill-btn" href="../benchmarks/leaderboard.html#discovery-grader">Live Hidden-Key Discovery Grader &rarr;</a>
-        <a class="paper-pill-btn" href="https://huggingface.co/datasets/rare-disease-atlas/RareTxBench" target="_blank" rel="noopener noreferrer">&#9829; HF: RareTxBench &nearr;</a>
-        <a class="paper-pill-btn" href="https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench" target="_blank" rel="noopener noreferrer">&#9829; HF: MyelofibrosisBench &nearr;</a>
-        <a class="paper-pill-btn" href="https://huggingface.co/rare-disease-atlas" target="_blank" rel="noopener noreferrer">HF Org Hub &nearr;</a>
+        <a class="paper-pill-btn" href="../benchmarks/leaderboard.html#discovery-grader">MFBench-v3.1 Live Grader &rarr;</a>
+        <a class="paper-pill-btn" href="../benchmarks/rare-tx-bench.html#v3-discovery">RareTxBench-v3.0 Live Grader &rarr;</a>
+        <a class="paper-pill-btn" href="https://huggingface.co/rare-disease-atlas" target="_blank" rel="noopener noreferrer">&#9829; HF Org Hub (1,160+ DL) &nearr;</a>
       </div>
     </header>
 
@@ -360,6 +362,7 @@
         <li><a href="#sec-infra">Agent-Native Infrastructure (MCP, A2A &amp; Grader)</a></li>
         <li><a href="#sec-limitations">Limitations, Contamination &amp; Future Work</a></li>
         <li><a href="#sec-repro">Reproducibility, Licensing &amp; Citations</a></li>
+        <li><a href="#sec-v31-expansion"><strong>10. Addendum II: v3.1 &amp; RareTxBench-v3.0 9-Track Expansion</strong></a></li>
         <li><a href="#bibtex-citation">1-Click BibTeX &amp; Zenodo Metadata</a></li>
       </ol>
     </nav>
@@ -748,6 +751,131 @@
       </ol>
     </section>
 
+    <!-- Section 10 / Addendum II: 9-Track Real-Experimental Discovery Expansion -->
+    <section class="dossier-section" id="sec-v31-expansion">
+      <span class="section-tag" style="color: var(--accent-emerald);">Section 10 // Addendum II (December 10, 2026) // 9 Real-Experimental Hidden-Key Discovery Tracks</span>
+      <h2>10. Addendum II: <code>MyelofibrosisBench-v3.1</code> &amp; <code>RareTxBench-v3.0</code> 9-Track Real-Experimental Discovery Expansion</h2>
+      <p>
+        To evaluate whether the tool-equipped Frontier cliffs discovered in <code>v3.0</code> generalize across expanded myelofibrosis pharmacology, cross-platform clinical transcriptomics, germline rare-disease genetics, and binding-site pocket transitions, Addendum II expands our private Cloudflare KV hidden-key grading suite (<code>POST /api/grade-discovery</code>) from 4 to <strong>9 real-experimental hidden-key Discovery tracks</strong>: <strong>7 <code>MyelofibrosisBench-v3.1</code> tracks</strong> (5 out-of-series ChEMBL SAR assays + 2 real-patient GEO transcriptomic cohorts) paired with <strong>2 brand-new cross-orphan <code>RareTxBench-v3.0</code> tracks</strong>, alongside live embeddable SVG score badges (<code>GET /api/badge.svg</code>) and <strong>1,160+ Hugging Face Hub downloads</strong>.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Track Key (<code>POST /api/grade-discovery</code>)</th>
+              <th scope="col">Suite &amp; Source</th>
+              <th scope="col">Blind <code>n</code></th>
+              <th scope="col">Dummy</th>
+              <th scope="col">Linear / Clin.</th>
+              <th scope="col"><code>flash_lite+Py</code></th>
+              <th scope="col"><strong><code>pro+Python</code></strong></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td><code>jak2_potency</code></td>
+              <td>MFBench-v3.1 (<code>CHEMBL2971</code>)</td>
+              <td><code>100</code></td>
+              <td><code>0.000</code></td>
+              <td><code>0.178</code></td>
+              <td><code>0.393</code></td>
+              <td><strong><code>&rho;=0.5193</code></strong> <small>(AUROC <code>0.7881</code>)</small></td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td><code>jak2_vs_jak1_selectivity</code></td>
+              <td>MFBench-v3.1 (<code>2971/2835</code>)</td>
+              <td><code>100</code></td>
+              <td><code>0.000</code></td>
+              <td><code>0.187</code></td>
+              <td><code>0.261</code></td>
+              <td><strong><code>&rho;=0.4290</code></strong> <small>(AUROC <code>0.7188</code>)</small></td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td><code>acvr1_hepcidin_potency</code></td>
+              <td>MFBench-v3.1 (<code>CHEMBL5903</code>)</td>
+              <td><code>80</code></td>
+              <td><code>0.000</code></td>
+              <td><strong><code>0.332</code></strong></td>
+              <td><code>-0.005</code></td>
+              <td><code>&rho;=0.1959</code> <small>(AUROC <code>0.5979</code>)</small></td>
+            </tr>
+            <tr class="highlight-row">
+              <td>4</td>
+              <td><strong><code>jak2_vs_jak3_selectivity</code></strong> <em>(NEW)</em></td>
+              <td>MFBench-v3.1 (<code>2971/2148</code>, 24 papers, max ECFP4 <code>0.7671</code>)</td>
+              <td><code>100</code></td>
+              <td><code>0.000</code></td>
+              <td><code>0.5488</code></td>
+              <td><code>0.6891</code> <small>(AUROC <code>0.8055</code>)</small></td>
+              <td><strong style="color:var(--accent-emerald);"><code>&rho;=0.7274</code></strong> <small>(AUROC <code>0.8077</code>, RMSE <code>0.6795</code>, P@10 <code>0.80</code>)</small></td>
+            </tr>
+            <tr class="highlight-row">
+              <td>5</td>
+              <td><strong><code>brd4_mf_fibrosis_potency</code></strong> <em>(NEW)</em></td>
+              <td>MFBench-v3.1 (<code>CHEMBL1163125</code> <code>MANIFEST-2</code>, 85 papers, max ECFP4 <code>0.7957</code>)</td>
+              <td><code>100</code></td>
+              <td><code>0.000</code></td>
+              <td><code>0.2798</code></td>
+              <td><code>0.3802</code> <small>(AUROC <code>0.6795</code>)</small></td>
+              <td><strong><code>&rho;=0.4665</code></strong> <small>(AUROC <code>0.7066</code>, RMSE <code>0.9126</code>, P@10 <code>0.80</code>)</small></td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td><code>geo_survival_holdout</code></td>
+              <td>MFBench-v3.1 (<code>GSE300470</code>)</td>
+              <td><code>108</code></td>
+              <td><code>0.5000</code></td>
+              <td><code>0.6529</code> <small>(DIPSS)</small></td>
+              <td><code>0.6702</code></td>
+              <td><strong><code>C=0.7508</code></strong> <small>(AUROC <code>0.8226</code>, vs <code>MPN24</code> <code>0.7644</code>)</small></td>
+            </tr>
+            <tr class="highlight-row">
+              <td>7</td>
+              <td><strong><code>mf_cross_cohort_progression</code></strong> <em>(NEW)</em></td>
+              <td>MFBench-v3.1 (<code>GSE277354</code> BM RNA-Seq <code>181</code> &rarr; <code>GSE54644</code> PB Microarray <code>104</code>, <code>1,238</code> genes)</td>
+              <td><code>104</code></td>
+              <td><code>0.5000</code></td>
+              <td><code>0.7506</code> <small>(L2 Log, AUPRC <code>0.4859</code>)</small></td>
+              <td><code>0.7216</code> <small>(AUPRC <code>0.4152</code>)</small></td>
+              <td><strong style="color:var(--accent-emerald);"><code>AUROC=0.8068</code></strong> <small>(AUPRC <code>0.5845</code>, Brier <code>0.1176</code>, MCC <code>+0.3767</code>)</small></td>
+            </tr>
+            <tr class="highlight-row">
+              <td>8</td>
+              <td><strong><code>rare_clinvar_temporal_holdout</code></strong> <em>(NEW)</em></td>
+              <td>RareTxBench-v3.0 (ClinVar <code>2025&ndash;2026</code> 2+&starf; + UniProt 21-mers, 50 Orphanet genes, 1:1 per-gene)</td>
+              <td><code>200</code></td>
+              <td><code>0.5000</code> <small>(Gene-Prior)</small></td>
+              <td><code>0.7150</code> <small>(Biophys L2, MCC <code>+0.3050</code>)</small></td>
+              <td><code>0.7224</code> <small>(MCC <code>+0.3300</code>)</small></td>
+              <td><strong style="color:var(--accent-emerald);"><code>AUROC=0.7724</code></strong> <small>(AUPRC <code>0.7882</code>, Brier <code>0.1946</code>, MCC <code>+0.4414</code>, BalAcc <code>0.7200</code>)</small></td>
+            </tr>
+            <tr class="highlight-row">
+              <td>9</td>
+              <td><strong><code>rare_orphan_kinase_sar</code></strong> <em>(NEW)</em></td>
+              <td>RareTxBench-v3.0 (<code>TYK2 / CHEMBL3553</code> SLE/AIMF JH1+JH2, 35 papers, max ECFP4 <code>0.7500</code>, 95% novel)</td>
+              <td><code>100</code></td>
+              <td><code>0.000</code></td>
+              <td><code>0.0557</code> <small>(ECFP4 <code>0.1556</code>)</small></td>
+              <td><code>0.0166</code> <small>(AUROC <code>0.5384</code>)</small></td>
+              <td><strong style="color:var(--accent-crimson);"><code>&rho;=0.0418</code></strong> <small>(AUROC <code>0.5380</code>, RMSE <code>1.2585</code> <strong>vs <code>0.7558</code> Murcko CV!</strong>)</small></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Key Discoveries From the 9-Track Expansion</h3>
+      <ul>
+        <li><strong>Cross-Cohort, Cross-Platform &amp; Cross-Compartment MF Progression (<code>GSE277354 &rarr; GSE54644</code>):</strong> Training strictly on Munich bone-marrow RNA-Seq (<code>n=181</code>, zero healthy controls) and transferring zero-shot to independent MSKCC/Dana-Farber peripheral-blood microarrays (<code>n=104</code>, <code>1,238</code> double-standardized HGNC genes) exposes platform overfitting in <code>flash_lite+Py</code> (<code>0.7216</code>, trailing regularized <code>L2 Logistic</code> <code>0.7506</code>), while <code>pro+Py</code> reaches <strong><code>AUROC = 0.8068</code></strong> (<code>AUPRC 0.5845</code>, <code>Brier 0.1176</code>, <code>MCC +0.3767</code>).</li>
+        <li><strong>50-Gene Anti-Shortcut <code>ClinVar 2025&ndash;2026</code> Pathogenicity Holdout:</strong> Exact <code>1:1</code> per-gene pathogenic:benign pairing plus zero <code>(gene_symbol, aa_position)</code> overlap neutralizes gene-prior shortcuts to <code>0.5000</code> AUROC. <code>pro+Py</code> reaches <strong><code>AUROC = 0.7724</code></strong> (<code>AUPRC 0.7882</code>, <code>Brier 0.1946</code>, <code>MCC +0.4414</code>, <code>BalAcc 0.7200</code>), outperforming Biophysical <code>L2</code> (<code>0.7150</code>) and <code>flash_lite+Py</code> (<code>0.7224</code>) while preserving wide headroom for protein language models and 3D structural agents.</li>
+        <li><strong>Historic <code>TYK2</code> <code>JH1 &rarr; JH2</code> Binding-Site Shift Cliff (<code>0.7558</code> CV &rarr; <code>0.0418</code> Blind):</strong> Following the post-2021 pivot from orthosteric <code>JH1</code> ATP-site inhibitors to allosteric <code>JH2</code> pseudokinase ligands (deucravacitinib axis across SLE/AIMF/interferonopathies; 35 papers, 95% novel Bemis-Murcko scaffolds), <code>pro+Py</code> suffers a <strong><code>-0.714</code> collapse</strong> from <code>0.7558</code> Murcko CV to <strong><code>&rho; = 0.0418</code></strong> blind—providing stark empirical proof that 2D ligand-only QSAR fails catastrophically across pocket transitions and motivating 3D pocket-conditioned discovery agents.</li>
+      </ul>
+    </section>
+
     <!-- 1-Click BibTeX Citation Box -->
     <section class="bibtex-card" id="bibtex-citation" aria-label="1-Click BibTeX Citation">
       <div class="bibtex-card__head">
@@ -759,10 +887,10 @@
   author      = {{Rare Disease Venture Atlas Consortium}},
   institution = {Rare Disease Venture Atlas},
   year        = {2026},
-  month       = nov,
+  month       = dec,
   number      = {RDVA-TR-2026-02},
   url         = {https://rare-disease-atlas.github.io/paper/},
-  note        = {Covers RareTxBench-v2.0 (152 test + 10 dev) and MyelofibrosisBench-v2.0/v3.0 Discovery Edition (88+5 v2.0 + 14 forensics + hidden-key ChEMBL/GSE300470); CC-BY-4.0 / MIT}
+  note        = {Covers RareTxBench-v3.0/v2.0 (2 hidden-key cross-orphan tracks + 152+10 v2.0) and MyelofibrosisBench-v3.1/v2.0 (7 hidden-key MF tracks + 14 forensics + 88+5 v2.0) = 9 Real-Experimental Hidden-Key Tracks; CC-BY-4.0 / MIT}
 }</pre>
     </section>
   </main>

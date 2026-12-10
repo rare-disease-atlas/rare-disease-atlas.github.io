@@ -1,19 +1,33 @@
 #!/usr/bin/env python3
 """
-Rare Disease Venture Atlas — Zero-Dependency Quick Evaluator & Mirror Pull CLI (v1.0)
+Rare Disease Venture Atlas — Zero-Dependency Quick Evaluator & Mirror Pull CLI (v3.1)
 
 Zero third-party packages (Python 3 standard library only) and ZERO GitHub dependency.
-Pulls MyelofibrosisBench-v3.0 (Discovery Edition), MyelofibrosisBench-v2.0, and
-RareTxBench-v2.0 directly from Hugging Face Hub and Sovereign Cloudflare Edge
+Supports ALL 9 Real-Experimental Hidden-Key Discovery Tracks:
+  - MyelofibrosisBench-v3.1 (7 tracks):
+      1. jak2_potency                 (ChEMBL JAK2, n=100)
+      2. jak2_vs_jak1_selectivity     (ChEMBL JAK2/JAK1, n=100)
+      3. acvr1_hepcidin_potency       (ChEMBL ACVR1/ALK2, n=80)
+      4. jak2_vs_jak3_selectivity     (ChEMBL JAK2/JAK3, n=100)
+      5. brd4_mf_fibrosis_potency     (ChEMBL BRD4 MANIFEST-2, n=100)
+      6. geo_survival_holdout         (GSE300470 MF RNA-Seq survival, n=108)
+      7. mf_cross_cohort_progression  (GSE277354->GSE54644 progression, n=104)
+  - RareTxBench-v3.0 Discovery Edition (2 cross-orphan tracks):
+      8. rare_clinvar_temporal_holdout (ClinVar 2025-2026 50-gene, n=200)
+      9. rare_orphan_kinase_sar        (ChEMBL TYK2 JH1+JH2 shift cliff, n=100)
+
+Plus MyelofibrosisBench-v2.0 (88+5) and RareTxBench-v2.0 (152+10) multi-suite benchmarks,
+pulled directly from Hugging Face Hub and Sovereign Cloudflare Edge
 (`atlas.rare-disease-atlas.workers.dev` & `api.rare-disease-atlas.workers.dev`),
-and grades predictions live via HTTP POST with zero PII.
+and graded live via HTTP POST with zero auth and zero PII.
 
 Usage:
   curl -sSL https://atlas.rare-disease-atlas.workers.dev/benchmarks/quick_eval.py | python3 - --list
   curl -sSL https://atlas.rare-disease-atlas.workers.dev/benchmarks/quick_eval.py | python3 - --verify-endpoints
-  curl -sSL https://atlas.rare-disease-atlas.workers.dev/benchmarks/quick_eval.py | python3 - --dry-run-discovery
-  python3 quick_eval.py --download myelofibrosis-v3 --out ./mf_discovery_v3
-  python3 quick_eval.py --grade-discovery preds.json --challenge jak2_potency --model-name my-agent
+  python3 quick_eval.py --download discovery-all --out ./rdva_discovery_9tracks
+  python3 quick_eval.py --dry-run-discovery --challenge jak2_vs_jak3_selectivity
+  python3 quick_eval.py --dry-run-discovery --challenge rare_clinvar_temporal_holdout
+  python3 quick_eval.py --grade-discovery preds.csv --challenge brd4_mf_fibrosis_potency --model-name my-agent
   python3 quick_eval.py --grade-benchmark preds.json --benchmark myelofibrosis-bench --model-name my-agent
   python3 quick_eval.py --leaderboard discovery
 """
@@ -24,6 +38,7 @@ import argparse
 import csv
 import io
 import json
+import math
 from pathlib import Path
 import sys
 import time
@@ -34,11 +49,130 @@ import urllib.request
 ATLAS_ORIGIN = "https://atlas.rare-disease-atlas.workers.dev"
 API_ORIGIN = "https://api.rare-disease-atlas.workers.dev"
 HF_BASE = "https://huggingface.co"
-USER_AGENT = "rare-disease-atlas-quick-eval/1.0"
+USER_AGENT = "rare-disease-atlas-quick-eval/3.1"
+
+MF_HF_V3 = f"{HF_BASE}/datasets/rare-disease-atlas/MyelofibrosisBench/resolve/main/artifacts/mf_discovery_v3"
+RTX_HF_V3 = f"{HF_BASE}/datasets/rare-disease-atlas/RareTxBench/resolve/main/discovery_v3"
+
+ALL_DISCOVERY_CHALLENGES: list[str] = [
+    "jak2_potency",
+    "jak2_vs_jak1_selectivity",
+    "acvr1_hepcidin_potency",
+    "jak2_vs_jak3_selectivity",
+    "brd4_mf_fibrosis_potency",
+    "geo_survival_holdout",
+    "mf_cross_cohort_progression",
+    "rare_clinvar_temporal_holdout",
+    "rare_orphan_kinase_sar",
+]
+
+DISCOVERY_CHALLENGES_CATALOG: dict[str, dict[str, Any]] = {
+    "jak2_potency": {
+        "suite": "MyelofibrosisBench-v3.1",
+        "kind": "chembl_sar",
+        "name": "ChEMBL JAK2 Biochemical Potency (CHEMBL2971)",
+        "expected_n": 100,
+        "primary_metric": "spearman_rho",
+        "id_field": "compound_id",
+        "target_col": "pchembl_jak2",
+        "train_url": f"{MF_HF_V3}/chembl_sar/jak2_train.csv",
+        "test_blind_url": f"{MF_HF_V3}/chembl_sar/jak2_test_blind.csv",
+    },
+    "jak2_vs_jak1_selectivity": {
+        "suite": "MyelofibrosisBench-v3.1",
+        "kind": "chembl_sar",
+        "name": "ChEMBL JAK2 vs JAK1 Selectivity (Delta pIC50)",
+        "expected_n": 100,
+        "primary_metric": "spearman_rho",
+        "id_field": "compound_id",
+        "target_col": "delta_pic50_jak2_minus_jak1",
+        "train_url": f"{MF_HF_V3}/chembl_sar/jak2_jak1_train.csv",
+        "test_blind_url": f"{MF_HF_V3}/chembl_sar/jak2_jak1_test_blind.csv",
+    },
+    "acvr1_hepcidin_potency": {
+        "suite": "MyelofibrosisBench-v3.1",
+        "kind": "chembl_sar",
+        "name": "ChEMBL ACVR1/ALK2 Hepcidin-Axis Potency (CHEMBL5903)",
+        "expected_n": 80,
+        "primary_metric": "spearman_rho",
+        "id_field": "compound_id",
+        "target_col": "pchembl_acvr1",
+        "train_url": f"{MF_HF_V3}/chembl_sar/acvr1_train.csv",
+        "test_blind_url": f"{MF_HF_V3}/chembl_sar/acvr1_test_blind.csv",
+    },
+    "jak2_vs_jak3_selectivity": {
+        "suite": "MyelofibrosisBench-v3.1",
+        "kind": "chembl_sar",
+        "name": "ChEMBL JAK2 vs JAK3 Selectivity (CHEMBL2971/2148, 24 papers)",
+        "expected_n": 100,
+        "primary_metric": "spearman_rho",
+        "id_field": "compound_id",
+        "target_col": "delta_pic50_jak2_minus_jak3",
+        "train_url": f"{MF_HF_V3}/chembl_sar/jak2_jak3_train.csv",
+        "test_blind_url": f"{MF_HF_V3}/chembl_sar/jak2_jak3_test_blind.csv",
+    },
+    "brd4_mf_fibrosis_potency": {
+        "suite": "MyelofibrosisBench-v3.1",
+        "kind": "chembl_sar",
+        "name": "ChEMBL BRD4 MF Fibrosis Potency (CHEMBL1163125 MANIFEST-2, 85 papers)",
+        "expected_n": 100,
+        "primary_metric": "spearman_rho",
+        "id_field": "compound_id",
+        "target_col": "pchembl_brd4",
+        "train_url": f"{MF_HF_V3}/chembl_sar/brd4_train.csv",
+        "test_blind_url": f"{MF_HF_V3}/chembl_sar/brd4_test_blind.csv",
+    },
+    "geo_survival_holdout": {
+        "suite": "MyelofibrosisBench-v3.1",
+        "kind": "survival",
+        "name": "GSE300470 Real-Patient MF PBMC RNA-Seq Overall Survival Holdout",
+        "expected_n": 108,
+        "primary_metric": "c_index",
+        "id_field": "patient_id",
+        "train_clinical_url": f"{MF_HF_V3}/geo_survival/train_clinical.csv",
+        "test_clinical_blind_url": f"{MF_HF_V3}/geo_survival/test_clinical_blind.csv",
+        "train_expr_url": f"{MF_HF_V3}/geo_survival/train_expr_log2cpm.tsv.gz",
+        "test_expr_url": f"{MF_HF_V3}/geo_survival/test_expr_log2cpm.tsv.gz",
+    },
+    "mf_cross_cohort_progression": {
+        "suite": "MyelofibrosisBench-v3.1",
+        "kind": "binary_progression",
+        "name": "Cross-Cohort MF Progression (GSE277354 BM RNA-Seq -> GSE54644 PB Microarray)",
+        "expected_n": 104,
+        "primary_metric": "auroc",
+        "id_field": "sample_id",
+        "pred_field": "prob_mf",
+        "train_expr_url": f"{MF_HF_V3}/geo_progression/train_expression.csv",
+        "train_labels_url": f"{MF_HF_V3}/geo_progression/train_labels.csv",
+        "test_expr_url": f"{MF_HF_V3}/geo_progression/test_expression_blind.csv",
+    },
+    "rare_clinvar_temporal_holdout": {
+        "suite": "RareTxBench-v3.0",
+        "kind": "binary_clinvar",
+        "name": "NCBI ClinVar 2025-2026 2+ Star 50-Gene Missense Pathogenicity (1:1 per-gene)",
+        "expected_n": 200,
+        "primary_metric": "auroc",
+        "id_field": "variant_id",
+        "pred_field": "prob_pathogenic",
+        "train_url": f"{RTX_HF_V3}/clinvar_temporal/rare_clinvar_train.csv",
+        "test_blind_url": f"{RTX_HF_V3}/clinvar_temporal/rare_clinvar_test_blind.csv",
+    },
+    "rare_orphan_kinase_sar": {
+        "suite": "RareTxBench-v3.0",
+        "kind": "chembl_sar",
+        "name": "ChEMBL TYK2 (CHEMBL3553) SLE/AIMF JH1->JH2 Binding-Site Shift Cliff (95% novel)",
+        "expected_n": 100,
+        "primary_metric": "spearman_rho",
+        "id_field": "compound_id",
+        "target_col": "pchembl_tyk2",
+        "train_url": f"{RTX_HF_V3}/orphan_sar/rare_orphan_sar_train.csv",
+        "test_blind_url": f"{RTX_HF_V3}/orphan_sar/rare_orphan_sar_test_blind.csv",
+    },
+}
 
 HF_MIRRORS: dict[str, str] = {
-    "MyelofibrosisBench (v3.0 Discovery + v2.0)": f"{HF_BASE}/datasets/rare-disease-atlas/MyelofibrosisBench",
-    "RareTxBench (v2.0, 7 configs)": f"{HF_BASE}/datasets/rare-disease-atlas/RareTxBench",
+    "MyelofibrosisBench (v3.1 7-Track + v2.0)": f"{HF_BASE}/datasets/rare-disease-atlas/MyelofibrosisBench",
+    "RareTxBench (v3.0 2-Track + v2.0 7 configs)": f"{HF_BASE}/datasets/rare-disease-atlas/RareTxBench",
     "Rare Disease Venture Atlas (Parquet)": f"{HF_BASE}/datasets/rare-disease-atlas/rare-disease-venture-atlas",
     "Orphan Disease MCP Package (uvx mirror)": f"{HF_BASE}/rare-disease-atlas/orphan-disease-opportunity-mcp",
     "Venture Scout SKILL.md Mirror": f"{HF_BASE}/rare-disease-atlas/orphan-disease-venture-scout-skill",
@@ -47,9 +181,10 @@ HF_MIRRORS: dict[str, str] = {
 
 VERIFY_ENDPOINTS: list[tuple[str, str]] = [
     ("Edge API Health", f"{API_ORIGIN}/health"),
-    ("Discovery v3.0 Grader Schema (GET)", f"{API_ORIGIN}/api/grade-discovery"),
-    ("Discovery v3.0 Leaderboard JSON", f"{API_ORIGIN}/api/discovery-leaderboard.json"),
-    ("Multi-Suite v2.0 Grader Schema (GET)", f"{API_ORIGIN}/api/grade-benchmark?benchmark=myelofibrosis-bench&split=dev"),
+    ("Discovery v3.1/v3.0 Grader Schema", f"{API_ORIGIN}/api/grade-discovery"),
+    ("Discovery Leaderboard JSON", f"{API_ORIGIN}/api/discovery-leaderboard.json"),
+    ("Embeddable SVG Score Badge", f"{API_ORIGIN}/api/badge.svg?benchmark=discovery"),
+    ("Multi-Suite v2.0 Grader Schema", f"{API_ORIGIN}/api/grade-benchmark?benchmark=myelofibrosis-bench&split=dev"),
     ("MFBench-v2.0 Leaderboard JSON", f"{API_ORIGIN}/api/leaderboard.json"),
     ("RareTxBench-v2.0 Leaderboard JSON", f"{API_ORIGIN}/api/rare-tx-leaderboard.json"),
     ("Sovereign Edge Hub", f"{ATLAS_ORIGIN}/"),
@@ -119,49 +254,65 @@ def http_post_json(url: str, payload: dict[str, Any], timeout: int = 30) -> tupl
             return exc.code, {"error": err_body}
 
 
-def cmd_list() -> int:
-    print("=" * 78)
-    print("RARE DISEASE VENTURE ATLAS — SOVEREIGN EDGE & HF BENCHMARK CATALOG")
-    print("Zero-Auth | $0 USD | Zero GitHub Dependency | Python 3 Stdlib Only")
-    print("=" * 78)
+def get_merged_discovery_catalog() -> dict[str, dict[str, Any]]:
+    merged: dict[str, dict[str, Any]] = {k: dict(v) for k, v in DISCOVERY_CHALLENGES_CATALOG.items()}
+    try:
+        disc = http_get_json(f"{API_ORIGIN}/api/grade-discovery", timeout=10)
+        for key, remote_ch in (disc.get("challenges") or {}).items():
+            if key in merged:
+                for field, val in remote_ch.items():
+                    if field not in ("kind", "suite") and val:
+                        merged[key][field] = val
+            else:
+                merged[key] = dict(remote_ch)
+    except Exception:
+        pass
+    return merged
 
-    print("\n[1] MyelofibrosisBench-v3.0 (Discovery Edition — Hidden-Key Cloudflare KV Grader)")
+
+def cmd_list() -> int:
+    print("=" * 84)
+    print("RARE DISEASE VENTURE ATLAS — 9-TRACK HIDDEN-KEY DISCOVERY & v2.0 BENCHMARK CATALOG")
+    print("Zero-Auth | $0 USD | Zero GitHub Dependency | Python 3 Stdlib Only")
+    print("=" * 84)
+
+    catalog = get_merged_discovery_catalog()
+    print("\n[1] 9 Real-Experimental Hidden-Key Discovery Tracks (POST /api/grade-discovery)")
     print(f"    Endpoint:    POST {API_ORIGIN}/api/grade-discovery")
     print(f"    Leaderboard: GET  {API_ORIGIN}/api/discovery-leaderboard.json")
-    try:
-        disc = http_get_json(f"{API_ORIGIN}/api/grade-discovery")
-        for key, ch in (disc.get("challenges") or {}).items():
-            print(
-                f"    - {key:25s} | n={str(ch.get('expected_n', '?')):>3s} "
-                f"| primary={ch.get('primary_metric', '?'):12s} | {ch.get('name', '')}"
-            )
-    except Exception as exc:
-        print(f"    (Live schema fetch skipped: {exc})")
+    print(f"    SVG Badge:   GET  {API_ORIGIN}/api/badge.svg?benchmark=discovery&model=<name>")
+    for idx, key in enumerate(ALL_DISCOVERY_CHALLENGES, start=1):
+        ch = catalog[key]
+        suite = ch.get("suite", "Discovery")
+        print(
+            f"    {idx}. {key:30s} | {suite:23s} | n={str(ch.get('expected_n', '?')):>3s} "
+            f"| {ch.get('primary_metric', '?'):12s} | {ch.get('name', '')}"
+        )
 
     print("\n[2] Multi-Suite v2.0 Benchmarks (MyelofibrosisBench-v2.0 + RareTxBench-v2.0)")
     print(f"    Endpoint:    POST {API_ORIGIN}/api/grade-benchmark")
     print(f"    Leaderboards: {API_ORIGIN}/api/leaderboard.json")
     print(f"                  {API_ORIGIN}/api/rare-tx-leaderboard.json")
     try:
-        bench = http_get_json(f"{API_ORIGIN}/api/grade-benchmark")
+        bench = http_get_json(f"{API_ORIGIN}/api/grade-benchmark", timeout=10)
         for key, info in (bench.get("supported_benchmarks") or {}).items():
             print(
                 f"    - {key:25s} | items={str(info.get('items', '?')):>3s} "
                 f"| {info.get('name', '')}"
             )
     except Exception as exc:
-        print(f"    (Live schema fetch skipped: {exc})")
+        print(f"    (Live v2.0 schema fetch skipped: {exc})")
 
     print("\n[3] Live Hugging Face Git Mirrors (Zero-Auth Clone & datasets.load_dataset)")
     for label, url in HF_MIRRORS.items():
-        print(f"    - {label:42s}: {url}")
+        print(f"    - {label:44s}: {url}")
 
     print("\n[4] 30-Second Agent Quickstart")
     print("    git clone https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench")
     print("    git clone https://huggingface.co/datasets/rare-disease-atlas/RareTxBench")
     print("    uvx --from git+https://huggingface.co/rare-disease-atlas/orphan-disease-opportunity-mcp orphan-disease-mcp")
     print(f"    Remote MCP (Streamable HTTP): {API_ORIGIN}/mcp")
-    print(f"    Technical Report (RDVA-TR-2026-02 v3.0): {ATLAS_ORIGIN}/paper/")
+    print(f"    Technical Report (RDVA-TR-2026-02 v3.1): {ATLAS_ORIGIN}/paper/")
     return 0
 
 
@@ -202,27 +353,54 @@ def cmd_verify_endpoints() -> int:
 
 def _download_file(url: str, dest: Path) -> int:
     dest.parent.mkdir(parents=True, exist_ok=True)
-    _, raw, _ = http_get_bytes(url, timeout=45)
+    _, raw, _ = http_get_bytes(url, timeout=60)
     dest.write_bytes(raw)
     return len(raw)
 
 
+def _download_discovery_keys(keys: list[str], subdir: str, out_dir: Path, catalog: dict[str, dict[str, Any]]) -> int:
+    count = 0
+    url_fields = (
+        "train_url",
+        "test_blind_url",
+        "train_clinical_url",
+        "test_clinical_blind_url",
+        "train_expr_url",
+        "train_labels_url",
+        "test_expr_url",
+    )
+    for ch_key in keys:
+        ch = catalog[ch_key]
+        for field in url_fields:
+            url = ch.get(field)
+            if not url:
+                continue
+            fname = url.rsplit("/", 1)[-1]
+            dest = out_dir / subdir / ch_key / fname
+            nbytes = _download_file(url, dest)
+            count += 1
+            print(f"  [SAVED] {dest} ({nbytes:,} bytes)")
+    return count
+
+
 def cmd_download(target: str, out_dir: Path) -> int:
-    targets = ["myelofibrosis-v3", "myelofibrosis-v2", "rare-tx-v2"] if target == "all" else [target]
+    if target == "all":
+        targets = ["myelofibrosis-v3", "rare-tx-v3", "myelofibrosis-v2", "rare-tx-v2"]
+    elif target == "discovery-all":
+        targets = ["myelofibrosis-v3", "rare-tx-v3"]
+    else:
+        targets = [target]
+
+    catalog = get_merged_discovery_catalog()
+    mf_v3_keys = [k for k in ALL_DISCOVERY_CHALLENGES if catalog[k].get("suite") == "MyelofibrosisBench-v3.1"]
+    rtx_v3_keys = [k for k in ALL_DISCOVERY_CHALLENGES if catalog[k].get("suite") == "RareTxBench-v3.0"]
+
     total_files = 0
     for tgt in targets:
         if tgt == "myelofibrosis-v3":
-            disc = http_get_json(f"{API_ORIGIN}/api/grade-discovery")
-            for ch_key, ch in (disc.get("challenges") or {}).items():
-                for field in ("train_url", "test_blind_url", "train_clinical_url", "test_clinical_blind_url", "train_expr_url", "test_expr_url"):
-                    url = ch.get(field)
-                    if not url:
-                        continue
-                    fname = url.rsplit("/", 1)[-1]
-                    dest = out_dir / "myelofibrosis_v3" / ch_key / fname
-                    nbytes = _download_file(url, dest)
-                    total_files += 1
-                    print(f"  [SAVED] {dest} ({nbytes:,} bytes)")
+            total_files += _download_discovery_keys(mf_v3_keys, "myelofibrosis_v31", out_dir, catalog)
+        elif tgt == "rare-tx-v3":
+            total_files += _download_discovery_keys(rtx_v3_keys, "rare_tx_v30", out_dir, catalog)
         elif tgt in STATIC_DOWNLOAD_MANIFEST:
             for fname, url in STATIC_DOWNLOAD_MANIFEST[tgt]:
                 dest = out_dir / tgt.replace("-", "_") / fname
@@ -252,17 +430,22 @@ def _fit_simple_ols(xs: list[float], ys: list[float]) -> tuple[float, float]:
     return intercept, slope
 
 
+def _sigmoid(x: float) -> float:
+    x = max(-20.0, min(20.0, x))
+    return 1.0 / (1.0 + math.exp(-x))
+
+
 def cmd_dry_run_discovery(challenge: str) -> int:
-    print(f"Running live hidden-key Discovery v3.0 dry-run for challenge='{challenge}' (publish_to_leaderboard=False)...")
-    disc = http_get_json(f"{API_ORIGIN}/api/grade-discovery")
-    challenges = disc.get("challenges") or {}
-    if challenge not in challenges:
-        print(f"Invalid challenge '{challenge}'. Valid choices: {', '.join(challenges.keys())}", file=sys.stderr)
+    print(f"Running live hidden-key Discovery dry-run for challenge='{challenge}' (publish_to_leaderboard=False)...")
+    catalog = get_merged_discovery_catalog()
+    if challenge not in catalog:
+        print(f"Invalid challenge '{challenge}'. Valid choices: {', '.join(ALL_DISCOVERY_CHALLENGES)}", file=sys.stderr)
         return 2
-    ch = challenges[challenge]
+    ch = catalog[challenge]
+    kind = ch.get("kind")
 
     predictions: list[dict[str, Any]] = []
-    if ch.get("kind") == "chembl_sar":
+    if kind == "chembl_sar":
         train_url = ch["train_url"]
         test_url = ch["test_blind_url"]
         target_col = ch["target_col"]
@@ -287,7 +470,8 @@ def cmd_dry_run_discovery(challenge: str) -> int:
             smi = row.get("canonical_smiles") or ""
             pred_val = round(intercept + slope * float(len(smi)), 4)
             predictions.append({"compound_id": row["compound_id"], "prediction": pred_val})
-    else:
+
+    elif kind == "survival":
         train_url = ch["train_clinical_url"]
         test_url = ch["test_clinical_blind_url"]
         print(f"  Fetching HF train clinical CSV: {train_url}")
@@ -296,7 +480,6 @@ def cmd_dry_run_discovery(challenge: str) -> int:
         _, test_raw, _ = http_get_bytes(test_url, timeout=30)
 
         dipss_map = {"Low": 0.0, "Intermediate-1": 1.0, "Intermediate-2": 2.0, "High": 3.0}
-        # Empirical 3-year event rate by DIPSS bucket from training clinical data
         bucket_stats: dict[str, list[int]] = {}
         for row in csv.DictReader(io.StringIO(train_raw.decode("utf-8"))):
             grp = (row.get("dipss_category") or "Unknown").strip()
@@ -331,6 +514,79 @@ def cmd_dry_run_discovery(challenge: str) -> int:
                 }
             )
 
+    elif kind == "binary_progression":
+        train_expr_url = ch["train_expr_url"]
+        train_labels_url = ch["train_labels_url"]
+        test_expr_url = ch["test_expr_url"]
+        print(f"  Fetching HF train labels CSV: {train_labels_url}")
+        _, lbl_raw, _ = http_get_bytes(train_labels_url, timeout=30)
+        print(f"  Fetching HF train expression CSV: {train_expr_url}")
+        _, tr_raw, _ = http_get_bytes(train_expr_url, timeout=45)
+        print(f"  Fetching HF blind test expression CSV: {test_expr_url}")
+        _, te_raw, _ = http_get_bytes(test_expr_url, timeout=45)
+
+        labels: dict[str, int] = {}
+        for row in csv.DictReader(io.StringIO(lbl_raw.decode("utf-8"))):
+            labels[row["sample_id"]] = int(float(row["mf_progression"]))
+
+        # Simple centroid-difference score across canonical MF/fibrosis genes (stdlib only)
+        tr_reader = csv.DictReader(io.StringIO(tr_raw.decode("utf-8")))
+        genes = [g for g in (tr_reader.fieldnames or []) if g != "sample_id"]
+        pos_sums = {g: 0.0 for g in genes}
+        neg_sums = {g: 0.0 for g in genes}
+        n_pos = 0
+        n_neg = 0
+        for row in tr_reader:
+            y = labels.get(row["sample_id"])
+            if y is None:
+                continue
+            if y == 1:
+                n_pos += 1
+                for g in genes:
+                    pos_sums[g] += float(row[g])
+            else:
+                n_neg += 1
+                for g in genes:
+                    neg_sums[g] += float(row[g])
+        weights = {
+            g: (pos_sums[g] / max(n_pos, 1)) - (neg_sums[g] / max(n_neg, 1))
+            for g in genes
+        }
+        prior_logit = math.log(max(n_pos, 1) / max(n_neg, 1))
+        for row in csv.DictReader(io.StringIO(te_raw.decode("utf-8"))):
+            dot = sum(weights[g] * float(row[g]) for g in genes) / max(len(genes) ** 0.5, 1.0)
+            prob = round(_sigmoid(prior_logit + 0.15 * dot), 4)
+            predictions.append({"sample_id": row["sample_id"], "prob_mf": prob, "prediction": prob})
+
+    elif kind == "binary_clinvar":
+        train_url = ch["train_url"]
+        test_url = ch["test_blind_url"]
+        print(f"  Fetching HF ClinVar train CSV: {train_url}")
+        _, train_raw, _ = http_get_bytes(train_url, timeout=30)
+        print(f"  Fetching HF ClinVar blind test CSV: {test_url}")
+        _, test_raw, _ = http_get_bytes(test_url, timeout=30)
+
+        # Stdlib biophysical linear score using BLOSUM62 & Grantham distance
+        pos_b, neg_b, pos_g, neg_g = [], [], [], []
+        for row in csv.DictReader(io.StringIO(train_raw.decode("utf-8"))):
+            y = int(float(row["is_pathogenic"]))
+            b = float(row.get("blosum62_score") or 0.0)
+            g = float(row.get("grantham_distance") or 60.0)
+            if y == 1:
+                pos_b.append(b)
+                pos_g.append(g)
+            else:
+                neg_b.append(b)
+                neg_g.append(g)
+        mid_b = 0.5 * ((sum(pos_b) / max(len(pos_b), 1)) + (sum(neg_b) / max(len(neg_b), 1)))
+        mid_g = 0.5 * ((sum(pos_g) / max(len(pos_g), 1)) + (sum(neg_g) / max(len(neg_g), 1)))
+        for row in csv.DictReader(io.StringIO(test_raw.decode("utf-8"))):
+            b = float(row.get("blosum62_score") or 0.0)
+            g = float(row.get("grantham_distance") or 60.0)
+            logit = -0.35 * (b - mid_b) + 0.012 * (g - mid_g)
+            prob = round(_sigmoid(logit), 4)
+            predictions.append({"variant_id": row["variant_id"], "prob_pathogenic": prob, "prediction": prob})
+
     payload = {
         "challenge": challenge,
         "model_name": "quick-eval-stdlib-dryrun",
@@ -348,10 +604,11 @@ def _load_predictions_file(path: Path) -> list[dict[str, Any]]:
     raw = path.read_text(encoding="utf-8").strip()
     if path.suffix.lower() == ".csv":
         out: list[dict[str, Any]] = []
+        id_fields = ("compound_id", "patient_id", "sample_id", "variant_id", "id", "choice", "answer", "reasoning")
         for row in csv.DictReader(io.StringIO(raw)):
             item: dict[str, Any] = {}
             for k, v in row.items():
-                if k in ("compound_id", "patient_id", "id", "choice", "answer", "reasoning"):
+                if k in id_fields:
                     item[k] = v
                 else:
                     try:
@@ -427,13 +684,13 @@ def cmd_leaderboard(board: str) -> int:
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="quick_eval.py",
-        description="Zero-dependency Python 3 stdlib CLI puller & live grader for Rare Disease Venture Atlas benchmarks (zero GitHub dependency).",
+        description="Zero-dependency Python 3 stdlib CLI puller & live grader for all 9 Rare Disease Venture Atlas hidden-key Discovery tracks + v2.0 suites.",
     )
-    p.add_argument("--list", action="store_true", help="List live Discovery v3.0 & v2.0 suites and HF mirror URLs")
+    p.add_argument("--list", action="store_true", help="List all 9 hidden-key Discovery tracks, v2.0 suites, SVG badges, and HF mirror URLs")
     p.add_argument("--verify-endpoints", action="store_true", help="Verify HTTP 200 on all Sovereign Edge & HF mirror endpoints")
     p.add_argument(
         "--download",
-        choices=["myelofibrosis-v3", "myelofibrosis-v2", "rare-tx-v2", "all"],
+        choices=["myelofibrosis-v3", "rare-tx-v3", "discovery-all", "myelofibrosis-v2", "rare-tx-v2", "all"],
         help="Download benchmark data directly from Hugging Face Hub & Sovereign Edge",
     )
     p.add_argument("--out", default="./rare_disease_atlas_data", help="Output directory for --download")
@@ -445,8 +702,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument(
         "--challenge",
         default="jak2_potency",
-        choices=["jak2_potency", "jak2_vs_jak1_selectivity", "acvr1_hepcidin_potency", "geo_survival_holdout"],
-        help="Discovery v3.0 challenge key (default: jak2_potency)",
+        choices=ALL_DISCOVERY_CHALLENGES,
+        help="Hidden-key Discovery challenge key across all 9 tracks (default: jak2_potency)",
     )
     p.add_argument("--grade-discovery", metavar="FILE", help="Submit JSON/JSONL/CSV predictions to POST /api/grade-discovery")
     p.add_argument("--grade-benchmark", metavar="FILE", help="Submit JSON/JSONL/CSV predictions to POST /api/grade-benchmark")

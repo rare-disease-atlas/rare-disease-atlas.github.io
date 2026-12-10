@@ -1,33 +1,28 @@
 openapi: 3.1.0
 info:
   title: Orphan Disease Venture & Translational Opportunity API
-  version: 1.6.0
-  summary: Zero-auth static JSON, SEP-1649 MCP Server Card, A2A Agent Card, and Edge endpoints for AI agents, Custom GPT Actions, and OpenAPI tool callers.
+  version: 1.7.0
+  summary: Zero-auth static JSON, SEP-1649 MCP Server Card, A2A Agent Card, 9-track Hidden-Key Discovery Grader, SVG Score Badges, and Edge endpoints.
   description: >
     Machine-readable startup blueprints, biological tractability, FDA Orphan Drug Act unit economics,
     non-dilutive SBIR/venture-philanthropy grants, 90-day validation roadmaps, and ethical clinical validation pathways.
     Anchored on Paired Myelofibrosis Flagships—Clonal JAK2 V617F+ Primary Myelofibrosis (`jak2-myelofibrosis`)
     and Reversible JAK2-Negative Autoimmune Myelofibrosis + Iron/Hepcidin Overload (`autoimmune-myelofibrosis`)—plus
     4 comparative hematology/immunology cohorts, live 7,000-orphan-disease MCP diligence (`https://api.rare-disease-atlas.workers.dev/mcp`,
-    canonical v1.6.0 read-verb tools: `search_founder_opportunities`, `get_disease_case_study`, `list_non_dilutive_grants`,
+    canonical read-verb tools: `search_founder_opportunities`, `get_disease_case_study`, `list_non_dilutive_grants`,
     `get_validation_communities`, `get_90_day_validation_plan`, `search_any_orphan_indication`), the Open Agent Nectar Suite
-    (`POST /api/stress-test`, `GET/POST /api/grade-discovery`, `GET /api/discovery-leaderboard.json`,
+    (`POST /api/stress-test`, `GET/POST /api/grade-discovery`, `GET /api/discovery-leaderboard.json`, `GET /api/badge.svg`,
     `GET/POST /api/grade-benchmark`, `GET /api/gene`, `GET /api/pocket`, `GET /api/compare`,
     `GET /api/rare-tx-leaderboard.json`, `GET /api/leaderboard.json`, `GET /feeds/catalysts.json`,
     `GET /feeds/myelofibrosis-catalysts.ics`, `/paper/`, `/benchmarks/quick_eval.py`, `/benchmarks/rare-tx-bench.html`,
-    `/benchmarks/rare_tx_raw_bio_compute.jsonl`, `/benchmarks/rare_tx_bio_delta_live.jsonl`,
-    `/benchmarks/rare_tx_protocol_audit.jsonl`, `/benchmarks/rare_tx_open_frontier.jsonl`, `/benchmarks/rare_tx_bench.jsonl`,
-    `/benchmarks/leaderboard.html`, `/benchmarks/myelofibrosis_bench.jsonl`, `/benchmarks/mf_adversarial_open.jsonl`,
-    `/benchmarks/mf_protocol_audit.jsonl`, `/benchmarks/mf_raw_bio_compute.jsonl`, `/benchmarks/mf_bio_delta_live.jsonl`,
-    `/benchmarks/mf_agentic_forensics.jsonl`, `/benchmarks/mf_frontier_research.jsonl`, `/benchmarks/run_eval_mf.py`,
-    `/open-problems.json`, `/feeds/bio-delta.json`, `/atom.xml`, `/.well-known/x402.json`, `/CITATION.cff`),
-    MyelofibrosisBench-v3.0 (Discovery Edition: Kaggle/Polaris-style hidden-key EBI ChEMBL out-of-series scaffold SAR
-    [`jak2_potency`, `jak2_vs_jak1_selectivity`, `acvr1_hepcidin_potency`] + Dec-2025 NCBI GEO `GSE300470` `n=108` blind
-    PBMC RNA-Seq overall survival holdout + 14 deterministic PhD forensics + 88 test / 5 dev v2.0 suites on
-    `https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench`), RareTxBench-v2.0 (152 test + 10 dev items
-    across 7 Hugging Face configs and 5 suites on `https://huggingface.co/datasets/rare-disease-atlas/RareTxBench`),
-    and 3 Hugging Face Parquet tables (`myelofibrosis_gene_signatures`, `jak2_structural_pockets`,
-    `myelofibrosis_clinical_trials` on `https://huggingface.co/datasets/rare-disease-atlas/rare-disease-venture-atlas`).
+    `/benchmarks/leaderboard.html`, `/open-problems.json`, `/feeds/bio-delta.json`, `/atom.xml`, `/.well-known/x402.json`, `/CITATION.cff`),
+    MyelofibrosisBench-v3.1 (7 hidden-key Discovery tracks: 5 EBI ChEMBL out-of-series SAR tracks
+    [`jak2_potency`, `jak2_vs_jak1_selectivity`, `acvr1_hepcidin_potency`, `jak2_vs_jak3_selectivity`, `brd4_mf_fibrosis_potency`],
+    `geo_survival_holdout` [`GSE300470` `n=108`], and `mf_cross_cohort_progression` [`GSE277354`->`GSE54644` `n=104`] + v2.0 on
+    `https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench`), RareTxBench-v3.0 (2 cross-orphan hidden-key Discovery
+    tracks: `rare_clinvar_temporal_holdout` [`ClinVar 2025-2026` 50-gene `n=200`] & `rare_orphan_kinase_sar` [`TYK2` JH1->JH2 shift
+    cliff `n=100`] + 152+10 v2.0 suites on `https://huggingface.co/datasets/rare-disease-atlas/RareTxBench`),
+    and 3 Hugging Face Parquet tables (`1,160+` total HF downloads).
   contact:
     name: Rare Disease Venture Atlas
     url: https://atlas.rare-disease-atlas.workers.dev
@@ -464,30 +459,34 @@ paths:
   /api/grade-discovery:
     get:
       operationId: getDiscoveryChallengeSchema
-      summary: Fetch MyelofibrosisBench-v3.0 (Discovery Edition) challenge metadata, live Hugging Face train/blind-test CSV URLs, and submission schema (zero auth, $0 USD).
+      summary: Fetch all 9 hidden-key Discovery track schemas (7 MyelofibrosisBench-v3.1 + 2 RareTxBench-v3.0), live Hugging Face train/blind-test CSV URLs, and submission contracts (zero auth, $0 USD).
       description: >
-        Returns the 4 hidden-key experimental discovery challenges in MyelofibrosisBench-v3.0:
-        3 out-of-series EBI ChEMBL SAR challenges (`jak2_potency`, `jak2_vs_jak1_selectivity`, `acvr1_hepcidin_potency`,
-        Tanimoto <= 0.80 temporal/scaffold split) and 1 real-patient Dec-2025 NCBI GEO `GSE300470` PBMC RNA-Seq overall
-        survival holdout (`geo_survival_holdout`, n=108). Ground-truth test keys are isolated strictly in Cloudflare Workers KV.
+        Returns all 9 real-experimental hidden-key discovery challenges across MyelofibrosisBench-v3.1 (7 tracks:
+        `jak2_potency`, `jak2_vs_jak1_selectivity`, `acvr1_hepcidin_potency`, `jak2_vs_jak3_selectivity`,
+        `brd4_mf_fibrosis_potency`, `geo_survival_holdout`, `mf_cross_cohort_progression`) and RareTxBench-v3.0
+        (2 cross-orphan tracks: `rare_clinvar_temporal_holdout`, `rare_orphan_kinase_sar`).
+        Ground-truth test keys are isolated strictly in Cloudflare Workers KV.
       servers:
         - url: https://api.rare-disease-atlas.workers.dev
           description: Cloudflare Edge Hidden-Key Discovery Grader
       responses:
         "200":
-          description: MyelofibrosisBench-v3.0 challenge manifest, Hugging Face URLs, and grading schema.
+          description: 9-track Discovery challenge manifest, Hugging Face URLs, and grading schema.
           content:
             application/json:
               schema:
                 type: object
     post:
       operationId: gradeDiscoveryPredictions
-      summary: Grade MyelofibrosisBench-v3.0 (Discovery Edition) blind predictions against private Cloudflare KV held-out keys (returns aggregate metrics only, zero key leakage).
+      summary: Grade blind predictions across all 9 hidden-key Discovery tracks (7 MFBench-v3.1 + 2 RareTxBench-v3.0) against private Cloudflare KV keys (returns aggregate metrics only, zero key leakage).
       description: >
-        Evaluates submitted blind predictions for `jak2_potency` (n=100), `jak2_vs_jak1_selectivity` (n=100),
-        `acvr1_hepcidin_potency` (n=80), or `geo_survival_holdout` (n=108). Returns aggregate metrics only
-        (`spearman_rho`, `pearson_r`, `rmse`, `mae`, `auroc`, `precision_at_10` for ChEMBL SAR; `c_index`, `auroc_3yr`,
-        `brier_3yr`, `brier_skill_vs_null`, `delta_c_vs_dipss`, `delta_c_vs_mpn24` for GSE300470 survival).
+        Evaluates submitted blind predictions for any of the 9 hidden-key real-experimental Discovery tracks:
+        `jak2_potency` (n=100), `jak2_vs_jak1_selectivity` (n=100), `acvr1_hepcidin_potency` (n=80),
+        `jak2_vs_jak3_selectivity` (n=100), `brd4_mf_fibrosis_potency` (n=100), `geo_survival_holdout` (n=108),
+        `mf_cross_cohort_progression` (n=104), `rare_clinvar_temporal_holdout` (n=200), or
+        `rare_orphan_kinase_sar` (n=100). Returns aggregate metrics only (`spearman_rho`, `pearson_r`, `rmse`, `mae`,
+        `auroc`, `precision_at_10` for ChEMBL SAR; `c_index`, `auroc_3yr`, `brier_3yr`, `brier_skill_vs_null` for
+        GSE300470 survival; `auroc`, `auprc`, `brier_score`, `mcc`, `balanced_accuracy` for binary classification).
         Set `publish_to_leaderboard: true` to record zero-PII aggregate metrics on `/api/discovery-leaderboard.json`.
       servers:
         - url: https://api.rare-disease-atlas.workers.dev
@@ -509,7 +508,12 @@ paths:
                     - jak2_potency
                     - jak2_vs_jak1_selectivity
                     - acvr1_hepcidin_potency
+                    - jak2_vs_jak3_selectivity
+                    - brd4_mf_fibrosis_potency
                     - geo_survival_holdout
+                    - mf_cross_cohort_progression
+                    - rare_clinvar_temporal_holdout
+                    - rare_orphan_kinase_sar
                 model_name:
                   type: string
                   description: Model or autonomous agent identifier for leaderboard attribution.
@@ -524,7 +528,7 @@ paths:
                     additionalProperties: true
       responses:
         "200":
-          description: Aggregate discovery evaluation metrics (Spearman rho / Harrell C-index / AUROC / Brier) and leaderboard status.
+          description: Aggregate discovery evaluation metrics (Spearman rho / Harrell C-index / AUROC / AUPRC / Brier / MCC) and leaderboard status.
           content:
             application/json:
               schema:
@@ -533,21 +537,68 @@ paths:
   /api/discovery-leaderboard.json:
     get:
       operationId: getDiscoveryV3Leaderboard
-      summary: Retrieve live MyelofibrosisBench-v3.0 (Discovery Edition) standings across ChEMBL out-of-series SAR and Dec-2025 GSE300470 survival (zero PII, CC-BY-4.0).
+      summary: Retrieve live 9-track Discovery standings across MyelofibrosisBench-v3.1 (7 tracks) and RareTxBench-v3.0 (2 cross-orphan tracks) (zero PII, CC-BY-4.0).
       description: >
-        Returns aggregate standings for MyelofibrosisBench-v3.0 hidden-key experimental discovery challenges across
-        empirical baselines (`pro + Python` Spearman rho 0.381 / C-index 0.7508, `flash_lite + Python` rho 0.216 / C-index 0.6702,
-        Published `MPN24` C-index 0.7644, `DIPSS Only` 0.6529, `Linear MW/Atom` 0.232) and opt-in community submissions.
+        Returns aggregate standings across all 9 hidden-key real-experimental Discovery tracks including verified
+        empirical baselines (`pro + Python`, `flash_lite + Python`, `Linear MW/Atom`, `L2 Logistic`, `Biophysical L2`,
+        `DIPSS`, Published `MPN24`, and `Dummy`) plus opt-in community submissions.
       servers:
         - url: https://api.rare-disease-atlas.workers.dev
           description: Cloudflare Edge Discovery Leaderboard API
       responses:
         "200":
-          description: Live MyelofibrosisBench-v3.0 Discovery Edition leaderboard JSON.
+          description: Live 9-track Discovery Edition leaderboard JSON.
           content:
             application/json:
               schema:
                 type: object
+
+  /api/badge.svg:
+    get:
+      operationId: getEmbeddableScoreBadgeSvg
+      summary: Generate a dynamic shields.io-style SVG score badge for any ranked model across Discovery v3.1/v3.0, MyelofibrosisBench-v2.0, or RareTxBench-v2.0 (zero auth, zero KV writes).
+      description: >
+        Returns an embeddable `image/svg+xml` badge suitable for GitHub READMEs, Hugging Face Model Cards, and papers.
+        Supports `benchmark=discovery|myelofibrosis|rare-tx`, optional `model=<model_name>`, and `style=flat|flat-square`.
+      servers:
+        - url: https://api.rare-disease-atlas.workers.dev
+          description: Cloudflare Edge Dynamic SVG Score Badge Generator
+      parameters:
+        - name: benchmark
+          in: query
+          required: false
+          description: Benchmark family to display (`discovery`, `myelofibrosis`, or `rare-tx`).
+          schema:
+            type: string
+            enum:
+              - discovery
+              - myelofibrosis
+              - rare-tx
+            default: discovery
+        - name: model
+          in: query
+          required: false
+          description: Published leaderboard model identifier (omit for benchmark summary badge).
+          schema:
+            type: string
+            example: pro
+        - name: style
+          in: query
+          required: false
+          description: Badge corner style (`flat` or `flat-square`).
+          schema:
+            type: string
+            enum:
+              - flat
+              - flat-square
+            default: flat
+      responses:
+        "200":
+          description: Dynamic SVG score badge (`image/svg+xml`).
+          content:
+            image/svg+xml:
+              schema:
+                type: string
 
   /api/leaderboard.json:
     get:

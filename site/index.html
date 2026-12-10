@@ -128,15 +128,15 @@
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Rare Disease Venture Atlas">
-  <meta property="og:title" content="Rare Disease Venture Atlas — JAK2+ &amp; Autoimmune Myelofibrosis + Interactive CTER Challenge">
-  <meta property="og:description" content="Can you beat a Frontier LLM on post-diagnosis rare-disease traps? Interactive 6-question CTER challenge, MyelofibrosisBench-v3.0 hidden-key Discovery grader, Technical Report, and open JAK2+/AIMF dossiers.">
+  <meta property="og:title" content="Rare Disease Venture Atlas — 9 Hidden-Key Discovery Tracks (MFBench-v3.1 + RareTxBench-v3.0)">
+  <meta property="og:description" content="9 real-experimental hidden-key Discovery tracks (7 MyelofibrosisBench-v3.1 + 2 RareTxBench-v3.0 incl. ClinVar 2025–2026 &amp; TYK2 JH1->JH2 cliff), 1,160+ HF downloads, interactive 6-trap CTER challenge, embeddable SVG badges, and open JAK2+/AIMF dossiers.">
   <meta property="og:url" content="https://rare-disease-atlas.github.io/">
   <meta property="og:image" content="https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench_v3_discovery.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Rare Disease Venture Atlas — Beat a Frontier LLM &amp; MyelofibrosisBench-v3.0 Discovery">
-  <meta name="twitter:description" content="Paired Clonal JAK2+ PMF &amp; Reversible AIMF translational dossier, 6-trap CTER challenge, and live hidden-key ChEMBL/GSE300470 grader.">
+  <meta name="twitter:title" content="Rare Disease Venture Atlas — 9 Hidden-Key Tracks (MFBench-v3.1 + RareTxBench-v3.0)">
+  <meta name="twitter:description" content="9 real-experimental hidden-key tracks (7 MFBench-v3.1 + 2 RareTxBench-v3.0), 1,160+ HF downloads, live browser grader, SVG badges, &amp; paired JAK2+/AIMF translational dossiers.">
   <meta name="twitter:image" content="https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench_v3_discovery.png">
 
   <!-- Schema.org Structured Data for RAG & Knowledge Graph Extraction -->
@@ -259,11 +259,11 @@
         "@type": "Dataset",
         "@id": "https://rare-disease-atlas.github.io/#venture-dataset",
         "identifier": [
-          "RDVA-ATLAS-3.0",
+          "RDVA-ATLAS-3.1",
           "https://huggingface.co/datasets/rare-disease-atlas/rare-disease-venture-atlas"
         ],
-        "name": "Rare Disease Venture & Translational Opportunity Atlas — RareTxBench-v2.0, MyelofibrosisBench-v3.0 Discovery Edition & v2.0, Parquet Tables & Startup Corpus",
-        "description": "Open CC-BY-4.0 dataset uniting 16 orphan startup blueprints (opportunities.json), RareTxBench-v2.0 (152 test + 10 dev items across 7 Hugging Face configs & 5 suites including raw_bio_compute, bio_delta_live, protocol_audit, open_frontier, and MCQ-100), MyelofibrosisBench-v3.0 Discovery Edition & v2.0 (hidden-key 2022–2025 ChEMBL out-of-series SAR and Dec-2025 GSE300470 n=108 MF RNA-Seq survival, 14 deterministic PhD forensics tasks in mf_agentic_forensics & mf_frontier_research, plus 88 test + 5 dev v2.0 items), open computational problems (open-problems.json), and 3 Hugging Face Parquet tables (myelofibrosis_gene_signatures, jak2_structural_pockets, myelofibrosis_clinical_trials) anchored on Clonal JAK2 V617F+ Primary Myelofibrosis and Reversible Autoimmune Myelofibrosis (AIMF).",
+        "name": "Rare Disease Venture & Translational Opportunity Atlas — 9 Hidden-Key Discovery Tracks (MyelofibrosisBench-v3.1 + RareTxBench-v3.0), v2.0 5-Suite Benchmarks & Startup Corpus",
+        "description": "Open CC-BY-4.0 dataset (1,160+ Hugging Face downloads) uniting 9 real-experimental hidden-key Discovery tracks graded via private Cloudflare KV (7 MyelofibrosisBench-v3.1 tracks: 5 ChEMBL SAR incl. JAK2/JAK3 & BRD4 MANIFEST-2 + GSE300470 survival + GSE277354->GSE54644 cross-cohort progression; plus 2 RareTxBench-v3.0 cross-orphan tracks: ClinVar 2025-2026 50-gene anti-shortcut AUROC=0.7724 & ChEMBL TYK2 JH1->JH2 shift cliff 0.7558 CV -> 0.0418 blind), paired with 16 orphan startup blueprints (opportunities.json), RareTxBench-v2.0 (152+10), MyelofibrosisBench-v2.0 (88+5), and 3 Hugging Face Parquet tables.",
         "url": "https://huggingface.co/datasets/rare-disease-atlas/rare-disease-venture-atlas",
         "sameAs": [
           "https://rare-disease-atlas.github.io/",
@@ -272,22 +272,22 @@
           "https://huggingface.co/datasets/rare-disease-atlas/RareTxBench",
           "https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench"
         ],
-        "version": "3.0.0",
+        "version": "3.1.0",
         "datePublished": "2026-11-15",
-        "dateModified": "2026-12-09",
-        "temporalCoverage": "2022-01-01/2026-12-09",
+        "dateModified": "2026-12-10",
+        "temporalCoverage": "2022-01-01/2026-12-10",
         "citation": "https://rare-disease-atlas.github.io/paper/",
         "includedInDataCatalog": {
           "@type": "DataCatalog",
           "name": "Hugging Face Hub — Rare Disease Venture Atlas",
           "url": "https://huggingface.co/rare-disease-atlas"
         },
-        "measurementTechnique": "Citation-grounded orphan disease venture synthesis, blind zero-shot LLM evaluation, tool-equipped Python bioinformatics execution, and private Cloudflare KV hidden-key grading against 2022–2025 ChEMBL out-of-series SAR (Tanimoto <= 0.80) and Dec-2025 GSE300470 PBMC RNA-Seq survival holdout.",
+        "measurementTechnique": "Citation-grounded orphan disease venture synthesis, blind zero-shot LLM evaluation, tool-equipped Python bioinformatics execution, and private Cloudflare KV hidden-key grading across 9 real-experimental tracks (7 MyelofibrosisBench-v3.1 + 2 RareTxBench-v3.0).",
         "variableMeasured": [
-          "Spearman rank correlation (rho) on out-of-series ChEMBL JAK2, JAK2/JAK1 selectivity, and ACVR1 SAR",
+          "Spearman rank correlation (rho) on out-of-series ChEMBL JAK2, JAK2/JAK1, ACVR1, JAK2/JAK3, BRD4 MANIFEST-2, and TYK2 JH1/JH2 SAR",
           "Harrell C-index and 3-year AUROC/Brier skill score on GSE300470 n=108 MF RNA-Seq survival",
-          "Catastrophic Translational Error Rate (CTER) and Protocol Audit Exact-Set Match (EM) / micro-F1",
-          "Cross-Disease Translational Transfer Delta across 20+ orphan indications"
+          "Cross-cohort AUROC/AUPRC/MCC on GSE277354->GSE54644 progression and 2025-2026 ClinVar 50-gene pathogenicity",
+          "Catastrophic Translational Error Rate (CTER) and Protocol Audit Exact-Set Match (EM) / micro-F1"
         ],
         "license": "https://creativecommons.org/licenses/by/4.0/",
         "isAccessibleForFree": true,
@@ -494,8 +494,8 @@
       </a>
       <nav class="funnel-nav" aria-label="Opportunity Funnel Navigation">
         <a href="./" aria-current="page">00 // Briefing Hub</a>
-        <a href="./benchmarks/rare-tx-bench.html#cter-quiz">CTER Challenge</a>
-        <a href="./benchmarks/leaderboard.html#v3-discovery">MFBench // v3.0</a>
+        <a href="./benchmarks/leaderboard.html#v3-discovery">MFBench // v3.1 (7)</a>
+        <a href="./benchmarks/rare-tx-bench.html#v3-discovery">RareTx // v3.0 (2)</a>
         <a href="./paper/">Paper // RDVA-TR</a>
         <a href="./ai-drug-repurposing-targets.html">AI &amp; CompBio</a>
         <a href="./autoimmune-myelofibrosis-iron-wedge.html">AIMF &amp; Iron</a>
@@ -527,39 +527,39 @@
 
       <!-- Above-the-Fold 3-Portal Human Conversion Strip -->
       <div class="hero-launchpad" aria-label="Featured Interactive Benchmarks and Technical Report">
-        <a class="launchpad-card launchpad-card--featured" href="./benchmarks/rare-tx-bench.html#cter-quiz">
-          <div>
-            <div class="launchpad-card__tag">Interactive Challenge // 6 Clinical Traps</div>
-            <div class="launchpad-card__title">Can You Beat a Frontier LLM? &mdash; CTER Mini-Quiz</div>
-            <p class="launchpad-card__desc">Test your instincts on <code>JAK2 JH2</code> vs <code>JH1</code>, FDA <code>Jakafi</code> renal dosing, <code>AIMF</code> vs <code>PMF</code>, <code>ACVR1</code>/hepcidin, <code>IMpactMF</code> OS, and v3.0 SAR against Lightweight (<code>27.1%</code>) &amp; Frontier (<code>60.0%</code>) baselines.</p>
-          </div>
-          <span class="launchpad-card__cta">Take the 6-Trap CTER Challenge &rarr;</span>
-        </a>
-
         <a class="launchpad-card launchpad-card--emerald" href="./benchmarks/leaderboard.html#discovery-grader">
           <div>
-            <div class="launchpad-card__tag">MyelofibrosisBench-v3.0 // Hidden-Key KV Grader</div>
-            <div class="launchpad-card__title">Discovery Edition: ChEMBL SAR &amp; GSE300470 Survival</div>
-            <p class="launchpad-card__desc">Even tool-equipped <code>pro+Py</code> drops to <code>&rho;=0.381</code> on unseen 2022–2025 scaffolds (<code>-0.391</code> cliff) &amp; <code>C=0.7508</code> on real MF RNA-Seq. Upload CSV predictions and grade live against private Cloudflare KV keys.</p>
+            <div class="launchpad-card__tag">9 Hidden-Key Tracks // MFBench-v3.1 (7) + RareTxBench-v3.0 (2)</div>
+            <div class="launchpad-card__title">Live 9-Track Discovery Grader &amp; Embeddable SVG Badges</div>
+            <p class="launchpad-card__desc"><strong>1,160+ HF downloads:</strong> 5 MF ChEMBL SAR tracks (incl. NEW <code>JAK2/JAK3</code> <code>0.7274</code> &amp; <code>BRD4 MANIFEST-2</code> <code>0.4665</code>), <code>GSE300470</code> survival (<code>C=0.7508</code>), and NEW <code>GSE277354&rarr;GSE54644</code> progression (<code>AUROC 0.8068</code>). Grade blind CSV/JSON live against private Cloudflare KV keys.</p>
           </div>
-          <span class="launchpad-card__cta">Open Live Discovery Grader &amp; Leaderboard &rarr;</span>
+          <span class="launchpad-card__cta">Open 7-Track MFBench-v3.1 Grader &amp; SVG Badge &rarr;</span>
+        </a>
+
+        <a class="launchpad-card launchpad-card--featured" href="./benchmarks/rare-tx-bench.html#v3-discovery">
+          <div>
+            <div class="launchpad-card__tag">RareTxBench-v3.0 // Cross-Orphan Discovery + 6-Trap CTER</div>
+            <div class="launchpad-card__title">ClinVar 2025&ndash;2026 &amp; Historic TYK2 JH1&rarr;JH2 Cliff</div>
+            <p class="launchpad-card__desc">NEW <code>ClinVar 2025&ndash;2026</code> 50-gene anti-shortcut (<code>pro+Py AUROC 0.7724</code>) + <code>TYK2</code> JH1&rarr;JH2 binding-site shift cliff (<strong><code>0.7558 CV &rarr; 0.0418 blind</code></strong>!), plus the interactive 6-Trap CTER Challenge.</p>
+          </div>
+          <span class="launchpad-card__cta">Open RareTxBench-v3.0 Grader &amp; CTER Quiz &rarr;</span>
         </a>
 
         <a class="launchpad-card" href="./paper/">
           <div>
-            <div class="launchpad-card__tag">Technical Report // RDVA-TR-2026-02</div>
-            <div class="launchpad-card__title">Beyond Static Medical MCQs (v2.0 + v3.0 Addendum)</div>
-            <p class="launchpad-card__desc">Full methodology, empirical capability cliffs, 12-config Hugging Face corpus specs, Google Scholar metadata, and 1-click BibTeX citation.</p>
+            <div class="launchpad-card__tag">Technical Report // RDVA-TR-2026-02 (v3.1)</div>
+            <div class="launchpad-card__title">Beyond Static Medical MCQs (9-Track Discovery Expansion)</div>
+            <p class="launchpad-card__desc">Full methodology, 9-track real-experimental capability cliffs (incl. <code>GSE277354&rarr;GSE54644</code>, <code>ClinVar 2025&ndash;2026</code>, and <code>TYK2</code> JH1&rarr;JH2), Google Scholar metadata, fresh PDF, and BibTeX.</p>
           </div>
           <span class="launchpad-card__cta">Read Hosted Technical Report (<code>/paper/</code>) &rarr;</span>
         </a>
       </div>
 
       <div class="hero-live-pills" aria-label="Primary Live Hugging Face and Sovereign Edge Portals">
-        <a class="hero-live-pill hero-live-pill--hf" href="https://huggingface.co/rare-disease-atlas" target="_blank" rel="noopener noreferrer">&#9829; Hugging Face Org Hub &nearr;</a>
-        <a class="hero-live-pill hero-live-pill--hf" href="https://huggingface.co/datasets/rare-disease-atlas/RareTxBench" target="_blank" rel="noopener noreferrer">HF: RareTxBench (7 Configs) &nearr;</a>
-        <a class="hero-live-pill hero-live-pill--hf" href="https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench" target="_blank" rel="noopener noreferrer">HF: MyelofibrosisBench (v3.0+v2.0) &nearr;</a>
-        <a class="hero-live-pill" href="https://api.rare-disease-atlas.workers.dev/api/grade-benchmark" target="_blank" rel="noopener noreferrer">Live HTTP Grader API &nearr;</a>
+        <a class="hero-live-pill hero-live-pill--hf" href="https://huggingface.co/rare-disease-atlas" target="_blank" rel="noopener noreferrer">&#9829; HF Org Hub (1,160+ Downloads) &nearr;</a>
+        <a class="hero-live-pill hero-live-pill--hf" href="https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench" target="_blank" rel="noopener noreferrer">HF: MyelofibrosisBench (v3.1 7-Track) &nearr;</a>
+        <a class="hero-live-pill hero-live-pill--hf" href="https://huggingface.co/datasets/rare-disease-atlas/RareTxBench" target="_blank" rel="noopener noreferrer">HF: RareTxBench (v3.0 2-Track + v2.0) &nearr;</a>
+        <a class="hero-live-pill" href="https://api.rare-disease-atlas.workers.dev/api/badge.svg?benchmark=discovery" target="_blank" rel="noopener noreferrer">Embeddable SVG Badges &nearr;</a>
         <a class="hero-live-pill" href="https://api.rare-disease-atlas.workers.dev/mcp" target="_blank" rel="noopener noreferrer">Zero-Auth Remote MCP &nearr;</a>
       </div>
     </header>

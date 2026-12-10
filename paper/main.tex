@@ -27,10 +27,10 @@
 \author{
   \textbf{Rare Disease Venture Atlas Consortium}\\
   \url{https://rare-disease-atlas.github.io/paper/}\\
-  \small Technical Report \texttt{RDVA-TR-2026-02} v2.0 + \textbf{v3.0 Discovery Edition Addendum} (\texttt{RareTxBench-v2.0} \& \texttt{MyelofibrosisBench-v2.0/v3.0})
+  \small Technical Report \texttt{RDVA-TR-2026-02} v3.1: \textbf{9-Track Real-Experimental Discovery Expansion} (\texttt{MyelofibrosisBench-v3.1} [7 Tracks] \& \texttt{RareTxBench-v3.0} [2 Tracks])
 }
 
-\date{November 22, 2026 (v3.0 Addendum: November 23, 2026 UTC)}
+\date{November 22, 2026 (v3.0 Addendum I: Nov 23, 2026; v3.1 Addendum II: Dec 10, 2026 UTC)}
 
 \begin{document}
 \sloppy
@@ -323,6 +323,44 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/refresh_mf_bio_delta.py --verify-only
 \end{lstlisting}
 
 All benchmark datasets, molecular JSONL/Parquet tables, and technical reports are licensed under \textbf{Creative Commons Attribution 4.0 International (\texttt{CC-BY-4.0})}; evaluation harnesses, runners, and MCP server code are licensed under \textbf{\texttt{MIT}}.
+
+\section*{Addendum II (Section 10): \texttt{MyelofibrosisBench-v3.1} \& \texttt{RareTxBench-v3.0} 9-Track Real-Experimental Discovery Expansion}
+\addcontentsline{toc}{section}{Addendum II (Section 10): MyelofibrosisBench-v3.1 \& RareTxBench-v3.0 9-Track Discovery Expansion}
+\label{sec:v31_expansion}
+
+To determine whether the tool-equipped Frontier generalization cliffs identified in \texttt{v3.0} generalize across broader myelofibrosis pharmacology, cross-platform clinical transcriptomics, germline rare-disease variant interpretation, and binding-site domain shifts, Addendum~II (December 10, 2026) expands our private Cloudflare KV hidden-key grading suite (\texttt{POST /api/grade-discovery}) from 4 to \textbf{9 real-experimental hidden-key Discovery tracks}: \textbf{7 \texttt{MyelofibrosisBench-v3.1} tracks} (5 out-of-series EBI ChEMBL SAR assays + 2 real-patient human GEO transcriptomic cohorts) paired with \textbf{2 brand-new cross-orphan \texttt{RareTxBench-v3.0} tracks}, supported by a zero-dependency 9-track CLI (\texttt{quick\_eval.py}), dynamic embeddable SVG score badges (\texttt{GET /api/badge.svg}), and \texttt{1,160+} Hugging Face Hub downloads.
+
+\begin{table}[t]
+\centering
+\caption{Addendum~II: Unified 9-track real-experimental hidden-key Discovery matrix across \texttt{MyelofibrosisBench-v3.1} (Tracks 1--7) and \texttt{RareTxBench-v3.0} (Tracks 8--9), graded via private Cloudflare KV (\texttt{POST /api/grade-discovery}).}
+\label{tab:v31_9tracks}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}cllclcccc@{}}
+\toprule
+\textbf{\#} & \textbf{Track Key} & \textbf{Suite \& Source} & \textbf{Blind $n$} & \textbf{Primary} & \textbf{Dummy} & \textbf{Linear / Clin.} & \textbf{\texttt{flash\_lite+Py}} & \textbf{\texttt{pro+Python}} \\
+\midrule
+1 & \texttt{jak2\_potency} & MFBench-v3.1 (\texttt{CHEMBL2971}) & 100 & $\rho$ & 0.000 & 0.178 & 0.393 & \textbf{0.5193} {\scriptsize(AUROC 0.7881)} \\
+2 & \texttt{jak2\_vs\_jak1\_selectivity} & MFBench-v3.1 (\texttt{2971/2835}) & 100 & $\rho$ & 0.000 & 0.187 & 0.261 & \textbf{0.4290} {\scriptsize(AUROC 0.7188)} \\
+3 & \texttt{acvr1\_hepcidin\_potency} & MFBench-v3.1 (\texttt{CHEMBL5903}) & 80 & $\rho$ & 0.000 & \textbf{0.332} & $-0.005$ & 0.1959 {\scriptsize(AUROC 0.5979)} \\
+4 & \textbf{\texttt{jak2\_vs\_jak3\_selectivity}} & MFBench-v3.1 (\texttt{2971/2148}, 24 papers) & 100 & $\rho$ & 0.000 & 0.5488 & 0.6891 & \textbf{0.7274} {\scriptsize(AUROC 0.8077, P@10 0.80)} \\
+5 & \textbf{\texttt{brd4\_mf\_fibrosis\_potency}} & MFBench-v3.1 (\texttt{CHEMBL1163125}, 85 papers) & 100 & $\rho$ & 0.000 & 0.2798 & 0.3802 & \textbf{0.4665} {\scriptsize(AUROC 0.7066, P@10 0.80)} \\
+6 & \texttt{geo\_survival\_holdout} & MFBench-v3.1 (\texttt{GSE300470}) & 108 & C-idx & 0.5000 & 0.6529 {\scriptsize(DIPSS)} & 0.6702 & \textbf{0.7508} {\scriptsize(vs MPN24 0.7644)} \\
+7 & \textbf{\texttt{mf\_cross\_cohort\_progression}} & MFBench-v3.1 (\texttt{GSE277354}$\rightarrow$\texttt{GSE54644}) & 104 & AUROC & 0.5000 & 0.7506 {\scriptsize(L2 Log)} & 0.7216 & \textbf{0.8068} {\scriptsize(AUPRC 0.5845, MCC +0.3767)} \\
+\midrule
+8 & \textbf{\texttt{rare\_clinvar\_temporal\_holdout}} & RareTxBench-v3.0 (ClinVar 2025--26, 50 genes) & 200 & AUROC & 0.5000 & 0.7150 {\scriptsize(Biophys L2)} & 0.7224 & \textbf{0.7724} {\scriptsize(AUPRC 0.7882, MCC +0.4414)} \\
+9 & \textbf{\texttt{rare\_orphan\_kinase\_sar}} & RareTxBench-v3.0 (\texttt{TYK2} \texttt{CHEMBL3553}, 95\% novel) & 100 & $\rho$ & 0.000 & 0.0557 {\scriptsize(ECFP4 0.1556)} & 0.0166 & \textbf{0.0418} {\scriptsize(\textbf{vs 0.7558 CV!})} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:v31_9tracks} summarizes empirical standings across all 9 hidden-key tracks, highlighting four core discoveries:
+\begin{enumerate}
+  \item \textbf{Expanded Myelofibrosis Pharmacology (\texttt{jak2\_vs\_jak3\_selectivity} \& \texttt{brd4\_mf\_fibrosis\_potency}):} Adding \texttt{JAK2/JAK3} isoform selectivity (\texttt{CHEMBL2971/2148}, $n=100$, 24 papers, max \texttt{ECFP4} $= 0.7671$) and \texttt{BRD4} fibrotic-axis potency (\texttt{CHEMBL1163125}, \texttt{MANIFEST-2} pelabresib target, $n=100$, 85 papers, max \texttt{ECFP4} $= 0.7957$) yields clean monotonic tier separation: \texttt{pro+Python} achieves $\rho = 0.7274$ (\texttt{AUROC} $= 0.8077$, \texttt{RMSE} $= 0.6795$, \texttt{P@10} $= 0.80$) on \texttt{JAK2/JAK3} and $\rho = 0.4665$ (\texttt{AUROC} $= 0.7066$, \texttt{RMSE} $= 0.9126$, \texttt{P@10} $= 0.80$) on \texttt{BRD4}, raising the 5-track MF SAR mean to $\rho = 0.468$ while preserving substantial out-of-series headroom.
+  \item \textbf{Cross-Cohort, Cross-Platform \& Cross-Compartment MF Progression (\texttt{mf\_cross\_cohort\_progression}):} Trained exclusively on uniform Munich bone-marrow bulk RNA-Seq (\texttt{GSE277354}, $n=181$, zero healthy controls) and evaluated zero-shot on independent MSKCC/Dana-Farber peripheral-blood microarrays (\texttt{GSE54644}, $n=104$) across \texttt{1,238} unsupervised double-$z$-scored HGNC genes, \texttt{flash\_lite+Py} drops to \texttt{AUROC} $= 0.7216$ (\texttt{AUPRC} $= 0.4152$), trailing regularized \texttt{L2} logistic regression (\texttt{0.7506}, \texttt{AUPRC} $= 0.4859$). Frontier \texttt{pro+Python} recovers strong external generalization (\textbf{\texttt{AUROC} $= 0.8068$}, \texttt{AUPRC} $= 0.5845$, \texttt{Brier} $= 0.1176$, \texttt{MCC} $= +0.3767$).
+  \item \textbf{50-Gene Anti-Shortcut ClinVar Temporal Holdout (\texttt{rare\_clinvar\_temporal\_holdout}):} Enforcing strict \texttt{2025--2026} 2+$\star$ NCBI ClinVar temporal holdout, UniProt 21-mer canonical sequence verification, zero \texttt{(gene\_symbol, aa\_position)} train--test overlap, and exact \texttt{1:1} pathogenic:benign balance within every gene collapses gene-prior shortcuts to \texttt{0.5000} AUROC. Biophysical \texttt{L2} reaches \texttt{0.7150} (\texttt{MCC} $+0.3050$), \texttt{flash\_lite+Py} reaches \texttt{0.7224} (\texttt{MCC} $+0.3300$), and \texttt{pro+Python} achieves \textbf{\texttt{AUROC} $= 0.7724$} (\texttt{AUPRC} $= 0.7882$, \texttt{Brier} $= 0.1946$, \texttt{MCC} $= +0.4414$, \texttt{BalAcc} $= 0.7200$).
+  \item \textbf{The Historic \texttt{TYK2} \texttt{JH1} $\rightarrow$ \texttt{JH2} Binding-Site Shift Cliff (\texttt{rare\_orphan\_kinase\_sar}):} Human \texttt{TYK2} (\texttt{CHEMBL3553}, central to SLE, Autoimmune Myelofibrosis, and rare interferonopathies) underwent a paradigm shift after 2021 from orthosteric \texttt{JH1} ATP-site ligands to allosteric \texttt{JH2} pseudokinase inhibitors. Across 35 post-2021 medicinal chemistry papers ($n=100$, max \texttt{ECFP4} $= 0.7500$, \textbf{95\% novel Bemis--Murcko scaffolds}), \texttt{pro+Python} collapses from \textbf{\texttt{0.7558} Murcko cross-validation} down to \textbf{$\rho = 0.0418$} (\texttt{AUROC} $= 0.5380$, \texttt{RMSE} $= 1.2585$; \texttt{flash\_lite+Py} $= 0.0166$; Linear \texttt{MW/Atom} $= 0.0557$; \texttt{ECFP4} Ridge $= 0.1556$)---a catastrophic \textbf{\texttt{-0.714} binding-site shift cliff} demonstrating that 2D ligand-only QSAR breaks completely under target pocket transitions and motivating 3D structural, pocket-conditioned AI discovery agents.
+\end{enumerate}
 
 \bibliographystyle{unsrtnat}
 \bibliography{references}
