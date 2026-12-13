@@ -886,6 +886,236 @@
       color: #79c0ff;
       font-weight: 700;
     }
+
+    /* Live Ecosystem Traction Pulse Bar & Star/HF/Colab Conversion Strip */
+    .pulse-strip {
+      background: linear-gradient(180deg, #161b22 0%, #121518 100%);
+      color: #e6edf3;
+      border: 1px solid #30363d;
+      border-left: 4px solid #3fb950;
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+      margin: 0 0 1.25rem;
+      box-shadow: 0 4px 16px rgba(17, 20, 23, 0.08);
+    }
+    .pulse-strip__top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.7rem;
+      margin-bottom: 0.65rem;
+    }
+    .pulse-strip__kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.48rem;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.055em;
+      color: #7ee787;
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #3fb950;
+      box-shadow: 0 0 0 3px rgba(63, 185, 80, 0.25);
+      flex-shrink: 0;
+    }
+    .pulse-strip__metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+    }
+    .pulse-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      padding: 0.22rem 0.56rem;
+      border-radius: 4px;
+      background: #1b2026;
+      border: 1px solid #30363d;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: #c9d1d9;
+      line-height: 1.3;
+    }
+    .pulse-chip strong { color: #ffffff; }
+    .pulse-chip--hot {
+      background: rgba(63, 185, 80, 0.14);
+      border-color: rgba(63, 185, 80, 0.42);
+      color: #7ee787;
+    }
+    .pulse-chip--hot strong { color: #aff5b4; }
+    .pulse-strip__ctas {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .pulse-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.34rem;
+      padding: 0.38rem 0.78rem;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, background-color 0.12s ease;
+    }
+    .pulse-cta:hover { transform: translateY(-1px); }
+    .pulse-cta--star {
+      background: #f0b429;
+      border-color: #d49617;
+      color: #111417;
+    }
+    .pulse-cta--star:hover { background: #ffc947; color: #111417; }
+    .pulse-cta--hf {
+      background: #fff8c5;
+      border-color: #d4a72c;
+      color: #5c3a00;
+    }
+    .pulse-cta--hf:hover { background: #ffd21e; color: #111417; }
+    .pulse-cta--colab {
+      background: #e37400;
+      border-color: #f9ab00;
+      color: #ffffff;
+    }
+    .pulse-cta--colab:hover { background: #f9ab00; color: #111417; }
+
+    /* Head-to-Head vs Frontier (pro+Python) Visual Comparison & Share Card inside Discovery Grader */
+    .disc-h2h-box {
+      margin-top: 0.95rem;
+      padding: 0.95rem 1.05rem;
+      background: #0d1117;
+      border: 1px solid #30363d;
+      border-left: 4px solid #a371f7;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+    }
+    .disc-h2h-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .disc-h2h-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #d2a8ff;
+    }
+    .disc-h2h-verdict {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.18rem 0.58rem;
+      border-radius: 999px;
+      border: 1px solid #30363d;
+      background: #1b2026;
+      color: #c9d1d9;
+    }
+    .disc-h2h-verdict--beat {
+      background: rgba(63, 185, 80, 0.18);
+      border-color: #3fb950;
+      color: #7ee787;
+    }
+    .disc-h2h-verdict--close {
+      background: rgba(210, 153, 34, 0.18);
+      border-color: #d29922;
+      color: #f2cc60;
+    }
+    .disc-h2h-verdict--trail {
+      background: rgba(248, 81, 73, 0.16);
+      border-color: #f85149;
+      color: #ff7b72;
+    }
+    .disc-h2h-bars {
+      display: grid;
+      gap: 0.5rem;
+    }
+    .disc-h2h-row {
+      display: grid;
+      grid-template-columns: minmax(175px, 235px) 1fr 96px;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.75rem;
+    }
+    @media (max-width: 680px) {
+      .disc-h2h-row {
+        grid-template-columns: 1fr;
+        gap: 0.2rem;
+      }
+    }
+    .disc-h2h-label { color: #c9d1d9; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .disc-h2h-label--you { color: #ffffff; font-weight: 700; }
+    .disc-h2h-track {
+      height: 10px;
+      background: #21262d;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .disc-h2h-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .disc-h2h-fill--you-win { background: #3fb950; }
+    .disc-h2h-fill--you-mid { background: #58a6ff; }
+    .disc-h2h-fill--you-low { background: #f85149; }
+    .disc-h2h-fill--frontier { background: #a371f7; }
+    .disc-h2h-fill--lite { background: #d29922; }
+    .disc-h2h-fill--linear { background: #8b949e; }
+    .disc-h2h-fill--dummy { background: #484f58; }
+    .disc-h2h-val { text-align: right; color: #e6edf3; font-weight: 700; }
+    .disc-h2h-note {
+      margin: 0.6rem 0 0;
+      font-size: 0.72rem;
+      color: #8b949e;
+    }
+    .disc-sc-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      margin-top: 0.85rem;
+    }
+    .disc-sc-actions .grader-raw-toggle { margin-top: 0; }
+    .disc-share-btn {
+      padding: 0.4rem 0.82rem;
+      border-radius: 5px;
+      border: 1px solid #2ea043;
+      background: #238636;
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .disc-share-btn:hover { background: #2ea043; border-color: #3fb950; }
+    .disc-share-preview {
+      display: none;
+      margin: 0.7rem 0 0;
+      background: #0d1117;
+      border: 1px solid #2ea043;
+      border-radius: 6px;
+      padding: 0.8rem 0.9rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      line-height: 1.5;
+      color: #aff5b4;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+    .disc-share-preview--visible { display: block; }
   </style>
 
   <!-- Schema.org Dataset JSON-LD -->
@@ -925,8 +1155,8 @@
     ],
     "version": "3.1.0",
     "datePublished": "2026-11-22",
-    "dateModified": "2026-12-10",
-    "temporalCoverage": "2022-01-01/2026-12-10",
+    "dateModified": "2026-12-12",
+    "temporalCoverage": "2022-01-01/2026-12-12",
     "citation": "https://rare-disease-atlas.github.io/paper/",
     "includedInDataCatalog": {
       "@type": "DataCatalog",
@@ -1111,6 +1341,30 @@
   </header>
 
   <main id="main-content" class="container">
+    <!-- Live Ecosystem Traction Pulse Bar & Star/HF/Colab Conversion Strip -->
+    <section class="pulse-strip" aria-label="Live Ecosystem Traction Pulse and Star Conversion">
+      <div class="pulse-strip__top">
+        <div class="pulse-strip__kicker">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Live Ecosystem Pulse (2026-12-12) // MyelofibrosisBench-v3.1 &amp; Rare Disease Atlas</span>
+        </div>
+        <div class="pulse-strip__ctas">
+          <a class="pulse-cta pulse-cta--star" href="https://github.com/rare-disease-atlas/myelofibrosis-bench" target="_blank" rel="noopener noreferrer">&#9733; Star on GitHub &nearr;</a>
+          <a class="pulse-cta pulse-cta--hf" href="https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench" target="_blank" rel="noopener noreferrer">&#9829; Follow on Hugging Face &nearr;</a>
+          <a class="pulse-cta pulse-cta--colab" href="https://colab.research.google.com/github/rare-disease-atlas/myelofibrosis-bench/blob/main/notebooks/MyelofibrosisBench_v3_Discovery_Starter.ipynb" target="_blank" rel="noopener noreferrer">&#9654; Open in Colab &nearr;</a>
+        </div>
+      </div>
+      <div class="pulse-strip__metrics" role="list" aria-label="Verified Adoption Telemetry">
+        <span class="pulse-chip pulse-chip--hot" role="listitem"><strong>1,321+</strong> HF Downloads</span>
+        <span class="pulse-chip pulse-chip--hot" role="listitem"><strong>217</strong> GitHub Clones</span>
+        <span class="pulse-chip" role="listitem"><strong>60</strong> SLSA <code>.mcpb</code></span>
+        <span class="pulse-chip" role="listitem">VerifyMCP <strong>79/100</strong></span>
+        <span class="pulse-chip" role="listitem">Glama <strong>A/A</strong></span>
+        <span class="pulse-chip" role="listitem"><strong>9+</strong> Hidden-Key Discovery Tracks</span>
+        <span class="pulse-chip" role="listitem"><strong>12</strong> Watched CT.gov MF Trials</span>
+      </div>
+    </section>
+
     <!-- Cross-Benchmark Companion Banner -->
     <aside class="origin-banner" aria-label="MyelofibrosisBench-v3.1 Discovery Edition and Paired Ecosystem" style="background: #121518; color: #e6edf3; border: 1px solid #30363d; border-left: 4px solid #ff7b72; margin-bottom: 1.5rem;">
       <p style="color: #e6edf3; margin: 0;">
@@ -1576,7 +1830,19 @@
               <div class="grader-metric-card__sub" id="disc-sc-m4-sub">Top-10 hit enrichment</div>
             </div>
           </div>
-          <button type="button" class="grader-raw-toggle" id="disc-raw-toggle" aria-expanded="false">Show Raw Edge API JSON</button>
+          <div class="disc-h2h-box" id="disc-h2h-box">
+            <div class="disc-h2h-head">
+              <span class="disc-h2h-title" id="disc-h2h-title">Head-to-Head vs Frontier (pro + Python)</span>
+              <span class="disc-h2h-verdict" id="disc-h2h-verdict">Awaiting graded score</span>
+            </div>
+            <div class="disc-h2h-bars" id="disc-h2h-bars"></div>
+            <p class="disc-h2h-note" id="disc-h2h-note"></p>
+          </div>
+          <div class="disc-sc-actions">
+            <button type="button" class="disc-share-btn" id="disc-share-btn">Share Verified Result (X / HN / Reddit / LinkedIn)</button>
+            <button type="button" class="grader-raw-toggle" id="disc-raw-toggle" aria-expanded="false">Show Raw Edge API JSON</button>
+          </div>
+          <pre class="disc-share-preview" id="disc-share-preview" aria-label="Shareable verified discovery result text"></pre>
           <pre class="grader-raw-pre" id="disc-raw-pre"></pre>
         </div>
 
@@ -2787,6 +3053,13 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
           idField: "compound_id",
           defaultVal: "6.8500",
           proBaseline: "0.5193",
+          metricLabel: "Spearman \u03c1",
+          dummyVal: 0.0,
+          dummyLabel: "Dummy Mean",
+          linearVal: 0.1780,
+          linearLabel: "Linear MW/Atom",
+          liteVal: 0.3930,
+          frontierVal: 0.5193,
           trainUrl: DISCOVERY_HF_BASE + "/chembl_sar/jak2_train.csv",
           testUrl: DISCOVERY_HF_BASE + "/chembl_sar/jak2_test_blind.csv",
           hint: "Expected: n=100 (JAK2_TEST_001..100) · cols: compound_id,prediction"
@@ -2798,6 +3071,13 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
           idField: "compound_id",
           defaultVal: "0.3500",
           proBaseline: "0.4290",
+          metricLabel: "Spearman \u03c1",
+          dummyVal: 0.0,
+          dummyLabel: "Dummy Mean",
+          linearVal: 0.1870,
+          linearLabel: "Linear MW/Atom",
+          liteVal: 0.2610,
+          frontierVal: 0.4290,
           trainUrl: DISCOVERY_HF_BASE + "/chembl_sar/jak2_jak1_train.csv",
           testUrl: DISCOVERY_HF_BASE + "/chembl_sar/jak2_jak1_test_blind.csv",
           hint: "Expected: n=100 (SEL_TEST_001..100) · cols: compound_id,prediction (Delta pIC50)"
@@ -2809,6 +3089,13 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
           idField: "compound_id",
           defaultVal: "7.0500",
           proBaseline: "0.1959",
+          metricLabel: "Spearman \u03c1",
+          dummyVal: 0.0,
+          dummyLabel: "Dummy Mean",
+          linearVal: 0.3320,
+          linearLabel: "Linear MW/Atom",
+          liteVal: -0.0050,
+          frontierVal: 0.1959,
           trainUrl: DISCOVERY_HF_BASE + "/chembl_sar/acvr1_train.csv",
           testUrl: DISCOVERY_HF_BASE + "/chembl_sar/acvr1_test_blind.csv",
           hint: "Expected: n=80 (ACVR1_TEST_001..080) · cols: compound_id,prediction"
@@ -2820,6 +3107,13 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
           idField: "compound_id",
           defaultVal: "0.6200",
           proBaseline: "0.7274",
+          metricLabel: "Spearman \u03c1",
+          dummyVal: 0.0,
+          dummyLabel: "Dummy Mean",
+          linearVal: 0.5488,
+          linearLabel: "Linear MW/Atom",
+          liteVal: 0.6891,
+          frontierVal: 0.7274,
           trainUrl: DISCOVERY_HF_BASE + "/chembl_sar/jak2_jak3_train.csv",
           testUrl: DISCOVERY_HF_BASE + "/chembl_sar/jak2_jak3_test_blind.csv",
           hint: "Expected: n=100 (J2J3_TEST_001..100) · cols: compound_id,prediction (Delta pIC50 JAK2-JAK3)"
@@ -2831,6 +3125,13 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
           idField: "compound_id",
           defaultVal: "6.4500",
           proBaseline: "0.4665",
+          metricLabel: "Spearman \u03c1",
+          dummyVal: 0.0,
+          dummyLabel: "Dummy Mean",
+          linearVal: 0.2798,
+          linearLabel: "Linear MW/Atom",
+          liteVal: 0.3802,
+          frontierVal: 0.4665,
           trainUrl: DISCOVERY_HF_BASE + "/chembl_sar/brd4_train.csv",
           testUrl: DISCOVERY_HF_BASE + "/chembl_sar/brd4_test_blind.csv",
           hint: "Expected: n=100 (BRD4_TEST_001..100) · cols: compound_id,prediction (pChEMBL BRD4)"
@@ -2843,6 +3144,14 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
           defaultRisk: "0.0000",
           defaultProb: "0.4500",
           proBaseline: "0.7508",
+          metricLabel: "Harrell's C-Index",
+          dummyVal: 0.5000,
+          dummyLabel: "Dummy / Chance",
+          linearVal: 0.6529,
+          linearLabel: "DIPSS (Clinical Only)",
+          liteVal: 0.6702,
+          frontierVal: 0.7508,
+          sotaNote: "Published Dec-2025 MPN24 clinical reference: C-index = 0.7644 (AUROC 0.8388).",
           trainUrl: DISCOVERY_HF_BASE + "/geo_survival/train_clinical.csv",
           testUrl: DISCOVERY_HF_BASE + "/geo_survival/test_clinical_blind.csv",
           extra1Url: DISCOVERY_HF_BASE + "/geo_survival/train_expr_log2cpm.tsv.gz",
@@ -2859,6 +3168,13 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
           predField: "prob_mf",
           defaultVal: "0.1800",
           proBaseline: "0.8068",
+          metricLabel: "Blind AUROC",
+          dummyVal: 0.5000,
+          dummyLabel: "Dummy Prior",
+          linearVal: 0.7506,
+          linearLabel: "L2 Logistic (Linear)",
+          liteVal: 0.7216,
+          frontierVal: 0.8068,
           trainUrl: DISCOVERY_HF_BASE + "/geo_progression/train_expression.csv",
           testUrl: DISCOVERY_HF_BASE + "/geo_progression/test_expression_blind.csv",
           extra1Url: DISCOVERY_HF_BASE + "/geo_progression/train_labels.csv",
@@ -2897,6 +3213,13 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
       var discScM4Sub = document.getElementById("disc-sc-m4-sub");
       var discRawToggle = document.getElementById("disc-raw-toggle");
       var discRawPre = document.getElementById("disc-raw-pre");
+      var discH2hTitle = document.getElementById("disc-h2h-title");
+      var discH2hVerdict = document.getElementById("disc-h2h-verdict");
+      var discH2hBars = document.getElementById("disc-h2h-bars");
+      var discH2hNote = document.getElementById("disc-h2h-note");
+      var discShareBtn = document.getElementById("disc-share-btn");
+      var discSharePreview = document.getElementById("disc-share-preview");
+      var latestDiscShareText = "";
 
       function pad3(num) {
         var s = String(num);
@@ -3064,11 +3387,99 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
         return rows;
       }
 
+      function renderDiscoveryH2HAndShare(meta, challengeKey, modelName, rawScore) {
+        var scoreNum = (rawScore != null && !isNaN(Number(rawScore))) ? Number(rawScore) : null;
+        var frontier = Number(meta.frontierVal != null ? meta.frontierVal : meta.proBaseline);
+        var delta = scoreNum != null ? (scoreNum - frontier) : null;
+        var metricName = meta.metricLabel || "Primary Score";
+
+        if (discH2hTitle) {
+          discH2hTitle.textContent = "Head-to-Head vs Frontier (pro + Python) · " + challengeKey + " (" + metricName + ")";
+        }
+
+        var deltaStr = "";
+        if (discH2hVerdict) {
+          if (delta == null) {
+            discH2hVerdict.textContent = "Score unavailable";
+            discH2hVerdict.className = "disc-h2h-verdict";
+          } else if (delta > 0.00005) {
+            deltaStr = "+" + delta.toFixed(4) + " above Frontier!";
+            discH2hVerdict.textContent = deltaStr;
+            discH2hVerdict.className = "disc-h2h-verdict disc-h2h-verdict--beat";
+          } else if (Math.abs(delta) <= 0.00005) {
+            deltaStr = "Matched Frontier (0.0000)";
+            discH2hVerdict.textContent = deltaStr;
+            discH2hVerdict.className = "disc-h2h-verdict disc-h2h-verdict--beat";
+          } else {
+            deltaStr = delta.toFixed(4) + " to beat Frontier";
+            discH2hVerdict.textContent = deltaStr;
+            discH2hVerdict.className = "disc-h2h-verdict " + (scoreNum >= meta.linearVal ? "disc-h2h-verdict--close" : "disc-h2h-verdict--trail");
+          }
+        }
+
+        if (discH2hBars) {
+          var barPct = function (v) {
+            if (v == null || isNaN(Number(v))) return 0;
+            return Math.max(2, Math.min(100, Math.max(0, Number(v)) * 100));
+          };
+          var youFill = "disc-h2h-fill--you-low";
+          if (scoreNum != null) {
+            if (scoreNum >= frontier) youFill = "disc-h2h-fill--you-win";
+            else if (scoreNum >= Math.min(meta.linearVal, meta.liteVal)) youFill = "disc-h2h-fill--you-mid";
+          }
+          var rows = [
+            { label: "Your Score (" + modelName + ")", val: scoreNum, cls: youFill, isYou: true },
+            { label: "Frontier (pro + Python)", val: frontier, cls: "disc-h2h-fill--frontier", isYou: false },
+            { label: "flash_lite + Python", val: meta.liteVal, cls: "disc-h2h-fill--lite", isYou: false },
+            { label: meta.linearLabel || "Linear / Clinical", val: meta.linearVal, cls: "disc-h2h-fill--linear", isYou: false },
+            { label: meta.dummyLabel || "Dummy Floor", val: meta.dummyVal, cls: "disc-h2h-fill--dummy", isYou: false }
+          ];
+          discH2hBars.innerHTML = rows.map(function (r) {
+            var valText = r.val != null && !isNaN(Number(r.val)) ? Number(r.val).toFixed(4) : "N/A";
+            return (
+              "<div class=\"disc-h2h-row\">" +
+                "<span class=\"disc-h2h-label" + (r.isYou ? " disc-h2h-label--you" : "") + "\">" + esc(r.label) + "</span>" +
+                "<div class=\"disc-h2h-track\" aria-hidden=\"true\"><div class=\"disc-h2h-fill " + r.cls + "\" style=\"width:" + barPct(r.val).toFixed(1) + "%;\"></div></div>" +
+                "<span class=\"disc-h2h-val\">" + esc(valText) + "</span>" +
+              "</div>"
+            );
+          }).join("");
+        }
+
+        if (discH2hNote) {
+          discH2hNote.textContent = meta.sotaNote || "Private Cloudflare KV blind evaluation · zero test labels exposed · scale 0.0000 to 1.0000.";
+        }
+
+        var badgeUrl = "https://api.rare-disease-atlas.workers.dev/api/badge.svg?benchmark=discovery&model=" + encodeURIComponent(modelName);
+        var scoreLine = scoreNum != null
+          ? (metricName + " = " + scoreNum.toFixed(4) + (deltaStr ? " (" + deltaStr + " vs pro+Python " + frontier.toFixed(4) + ")" : ""))
+          : (metricName + " = N/A");
+        latestDiscShareText =
+          "MyelofibrosisBench-v3.1 Discovery — Verified Private-KV Result\n" +
+          "Track: " + challengeKey + " (n=" + meta.n + ")\n" +
+          "Model: " + modelName + "\n" +
+          "Score: " + scoreLine + "\n" +
+          "Leaderboard: https://rare-disease-atlas.github.io/benchmarks/leaderboard.html#discovery-grader\n" +
+          "Live SVG Badge: " + badgeUrl;
+
+        if (discSharePreview) {
+          discSharePreview.textContent = latestDiscShareText;
+          discSharePreview.classList.add("disc-share-preview--visible");
+        }
+        if (mfBadgeBenchEl && mfBadgeModelEl) {
+          mfBadgeBenchEl.value = "discovery";
+          mfBadgeModelEl.value = modelName;
+          updateMfBadgeWidget();
+        }
+      }
+
       function renderDiscoveryScorecard(data, challengeKey) {
         var meta = DISCOVERY_META[challengeKey] || DISCOVERY_META.jak2_potency;
         var m = data.metrics || data;
+        var modelLabel = data.model_name || ((discModelEl ? discModelEl.value : "").trim() || "browser-discovery-test");
+        var primaryScore = null;
         if (discScTitle) {
-          discScTitle.textContent = (data.challenge_name || challengeKey) + " — " + (data.model_name || "model");
+          discScTitle.textContent = (data.challenge_name || challengeKey) + " — " + modelLabel;
         }
         if (discScBadge) {
           discScBadge.textContent = data.published_to_leaderboard ? "Graded & Published to KV" : "Graded Against Private KV (Dry-Run)";
@@ -3076,6 +3487,7 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
         }
 
         if (meta.kind === "survival") {
+          primaryScore = m.c_index;
           if (discScM1Label) discScM1Label.textContent = "Harrell's C-Index";
           if (discScM1) {
             discScM1.textContent = fmtNum(m.c_index, 4) || "N/A";
@@ -3105,6 +3517,7 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
           if (discScM4Sub) discScM4Sub.textContent = data.leaderboard_publish_note || "Private KV keys · zero PII";
         } else if (meta.kind === "binary_classification") {
           var aurocVal = m.auroc != null ? m.auroc : m.roc_auc;
+          primaryScore = aurocVal;
           var auprcVal = m.auprc != null ? m.auprc : m.pr_auc;
           var brierVal = m.brier_score != null ? m.brier_score : m.brier;
           if (discScM1Label) discScM1Label.textContent = "Cross-Cohort AUROC";
@@ -3135,6 +3548,7 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
           }
           if (discScM4Sub) discScM4Sub.textContent = data.published_to_leaderboard ? "Published live to KV leaderboard" : (data.leaderboard_publish_note || "Dry-run · private KV keys");
         } else {
+          primaryScore = m.spearman_rho;
           if (discScM1Label) discScM1Label.textContent = "Spearman \u03c1 (Out-of-Series)";
           if (discScM1) {
             discScM1.textContent = fmtNum(m.spearman_rho, 4) || "N/A";
@@ -3164,6 +3578,7 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
           if (discScM4Sub) discScM4Sub.textContent = data.published_to_leaderboard ? "Published live to KV leaderboard" : (data.leaderboard_publish_note || "Dry-run · private KV keys");
         }
 
+        renderDiscoveryH2HAndShare(meta, challengeKey, modelLabel, primaryScore);
         if (discRawPre) discRawPre.textContent = JSON.stringify(data, null, 2);
         if (discScorecardEl) discScorecardEl.classList.add("grader-scorecard--visible");
       }
@@ -3274,6 +3689,17 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
           var isVisible = discRawPre.classList.toggle("grader-raw-pre--visible");
           discRawToggle.setAttribute("aria-expanded", String(isVisible));
           discRawToggle.textContent = isVisible ? "Hide Raw Edge API JSON" : "Show Raw Edge API JSON";
+        });
+      }
+
+      if (discShareBtn) {
+        var discShareOrig = discShareBtn.textContent;
+        discShareBtn.addEventListener("click", function () {
+          if (!latestDiscShareText) return;
+          copyToClipboard(latestDiscShareText, function () {
+            discShareBtn.textContent = "Verified Result Copied!";
+            setTimeout(function () { discShareBtn.textContent = discShareOrig; }, 2200);
+          });
         });
       }
 

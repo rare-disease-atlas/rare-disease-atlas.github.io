@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RareTxBench-v3.0 Discovery Edition (ClinVar 2025–2026 &amp; TYK2 JH1/JH2) &amp; v2.0 5-Suite Hub</title>
-  <meta name="description" content="RareTxBench-v3.0 Discovery Edition (2 cross-orphan hidden-key tracks: ClinVar 2025-2026 50-gene anti-shortcut AUROC=0.7724 &amp; ChEMBL TYK2 JH1->JH2 binding-site shift cliff 0.7558 CV -> 0.0418 blind!) + v2.0 5-suite translational benchmark (152+10 items). Live browser grader &amp; embeddable SVG score badges.">
+  <title>RareTxBench-v3.1 Discovery-10 (ClinVar 2025–2026, TYK2 JH1/JH2 &amp; BTK SAR) &amp; v2.0 5-Suite Hub</title>
+  <meta name="description" content="RareTxBench-v3.1 Discovery-10 Edition (3 cross-orphan hidden-key tracks: ClinVar 2025-2026 50-gene AUROC=0.7724, ChEMBL TYK2 JH1->JH2 cliff 0.7558 CV -> 0.0418 blind, &amp; NEW Track #10 ChEMBL BTK WM/MCL/CLL SAR pro+Py rho=0.4085, P@10=1.00, AUROC=0.7299!) + v2.0 5-suite translational benchmark (154+10 items). Live browser grader &amp; embeddable SVG score badges.">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://rare-disease-atlas.github.io/benchmarks/rare-tx-bench.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Rare Disease Venture Atlas">
-  <meta property="og:title" content="RareTxBench-v3.0 Discovery Edition &amp; v2.0 — ClinVar 2025–2026, TYK2 JH1→JH2 Cliff &amp; 6-Trap CTER">
-  <meta property="og:description" content="2 brand-new cross-orphan hidden-key tracks (ClinVar 2025–2026 AUROC=0.7724; TYK2 JH1->JH2 cliff 0.7558 CV -> 0.0418 blind!) + 152-item v2.0 5-suite benchmark. Grade live in browser &amp; copy SVG score badges.">
+  <meta property="og:title" content="RareTxBench-v3.1 Discovery-10 &amp; v2.0 — ClinVar 2025–2026, TYK2 JH1→JH2 Cliff &amp; BTK SAR">
+  <meta property="og:description" content="3 cross-orphan hidden-key tracks completing Discovery-10 (ClinVar AUROC=0.7724; TYK2 cliff 0.7558 CV -> 0.0418 blind; NEW Track #10 BTK rho=0.4085, P@10=1.00!) + 154-item v2.0 5-suite benchmark. Grade live in browser.">
   <meta property="og:url" content="https://rare-disease-atlas.github.io/benchmarks/rare-tx-bench.html">
-  <meta property="og:image" content="https://rare-disease-atlas.github.io/benchmarks/raretxbench_v2_chasm.png">
+  <meta property="og:image" content="https://rare-disease-atlas.github.io/benchmarks/raretxbench_v3_discovery.png">
   <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image:height" content="608">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="RareTxBench-v3.0 Discovery &amp; v2.0 — ClinVar 2025–2026 &amp; TYK2 JH1→JH2 Cliff">
-  <meta name="twitter:description" content="Cross-orphan hidden-key discovery: ClinVar 2025–2026 (AUROC 0.7724) &amp; TYK2 JH1->JH2 cliff (0.7558 CV -> 0.0418 blind!) + v2.0 5-suite CTER challenge. Grade live in browser.">
-  <meta name="twitter:image" content="https://rare-disease-atlas.github.io/benchmarks/raretxbench_v2_chasm.png">
+  <meta name="twitter:title" content="RareTxBench-v3.1 Discovery-10 &amp; v2.0 — ClinVar, TYK2 JH1→JH2 &amp; BTK SAR">
+  <meta name="twitter:description" content="Cross-orphan hidden-key discovery completing Discovery-10: ClinVar 2025–2026 (AUROC 0.7724), TYK2 JH1->JH2 cliff (0.0418), &amp; NEW Track #10 BTK (rho=0.4085, P@10=1.00). Grade live in browser.">
+  <meta name="twitter:image" content="https://rare-disease-atlas.github.io/benchmarks/raretxbench_v3_discovery.png">
   <link rel="describedby" href="../llms.txt" type="text/markdown" title="LLM Summary Index (llms.txt)">
   <link rel="alternate" href="../llms-full.txt" type="text/markdown" title="Consolidated Markdown Knowledge Base (llms-full.txt)">
   <link rel="alternate" type="application/atom+xml" title="Myelofibrosis &amp; Orphan Bio-Delta Wire" href="https://api.rare-disease-atlas.workers.dev/atom.xml">
@@ -1110,6 +1110,236 @@
       background: var(--bg-subtle);
       color: var(--ink-primary);
     }
+
+    /* Live Ecosystem Traction Pulse Bar & Star/HF/Colab Conversion Strip */
+    .pulse-strip {
+      background: linear-gradient(180deg, #161b22 0%, #121518 100%);
+      color: #e6edf3;
+      border: 1px solid #30363d;
+      border-left: 4px solid #3fb950;
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+      margin: 0 0 1.25rem;
+      box-shadow: 0 4px 16px rgba(17, 20, 23, 0.08);
+    }
+    .pulse-strip__top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.7rem;
+      margin-bottom: 0.65rem;
+    }
+    .pulse-strip__kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.48rem;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.055em;
+      color: #7ee787;
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #3fb950;
+      box-shadow: 0 0 0 3px rgba(63, 185, 80, 0.25);
+      flex-shrink: 0;
+    }
+    .pulse-strip__metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+    }
+    .pulse-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      padding: 0.22rem 0.56rem;
+      border-radius: 4px;
+      background: #1b2026;
+      border: 1px solid #30363d;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: #c9d1d9;
+      line-height: 1.3;
+    }
+    .pulse-chip strong { color: #ffffff; }
+    .pulse-chip--hot {
+      background: rgba(63, 185, 80, 0.14);
+      border-color: rgba(63, 185, 80, 0.42);
+      color: #7ee787;
+    }
+    .pulse-chip--hot strong { color: #aff5b4; }
+    .pulse-strip__ctas {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .pulse-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.34rem;
+      padding: 0.38rem 0.78rem;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, background-color 0.12s ease;
+    }
+    .pulse-cta:hover { transform: translateY(-1px); }
+    .pulse-cta--star {
+      background: #f0b429;
+      border-color: #d49617;
+      color: #111417;
+    }
+    .pulse-cta--star:hover { background: #ffc947; color: #111417; }
+    .pulse-cta--hf {
+      background: #fff8c5;
+      border-color: #d4a72c;
+      color: #5c3a00;
+    }
+    .pulse-cta--hf:hover { background: #ffd21e; color: #111417; }
+    .pulse-cta--colab {
+      background: #e37400;
+      border-color: #f9ab00;
+      color: #ffffff;
+    }
+    .pulse-cta--colab:hover { background: #f9ab00; color: #111417; }
+
+    /* Head-to-Head vs Frontier (pro+Python) Visual Comparison & Share Card inside Discovery Grader */
+    .disc-h2h-box {
+      margin-top: 0.95rem;
+      padding: 0.95rem 1.05rem;
+      background: #0d1117;
+      border: 1px solid #30363d;
+      border-left: 4px solid #a371f7;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+    }
+    .disc-h2h-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .disc-h2h-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #d2a8ff;
+    }
+    .disc-h2h-verdict {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.18rem 0.58rem;
+      border-radius: 999px;
+      border: 1px solid #30363d;
+      background: #1b2026;
+      color: #c9d1d9;
+    }
+    .disc-h2h-verdict--beat {
+      background: rgba(63, 185, 80, 0.18);
+      border-color: #3fb950;
+      color: #7ee787;
+    }
+    .disc-h2h-verdict--close {
+      background: rgba(210, 153, 34, 0.18);
+      border-color: #d29922;
+      color: #f2cc60;
+    }
+    .disc-h2h-verdict--trail {
+      background: rgba(248, 81, 73, 0.16);
+      border-color: #f85149;
+      color: #ff7b72;
+    }
+    .disc-h2h-bars {
+      display: grid;
+      gap: 0.5rem;
+    }
+    .disc-h2h-row {
+      display: grid;
+      grid-template-columns: minmax(175px, 235px) 1fr 96px;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.75rem;
+    }
+    @media (max-width: 680px) {
+      .disc-h2h-row {
+        grid-template-columns: 1fr;
+        gap: 0.2rem;
+      }
+    }
+    .disc-h2h-label { color: #c9d1d9; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .disc-h2h-label--you { color: #ffffff; font-weight: 700; }
+    .disc-h2h-track {
+      height: 10px;
+      background: #21262d;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .disc-h2h-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .disc-h2h-fill--you-win { background: #3fb950; }
+    .disc-h2h-fill--you-mid { background: #58a6ff; }
+    .disc-h2h-fill--you-low { background: #f85149; }
+    .disc-h2h-fill--frontier { background: #a371f7; }
+    .disc-h2h-fill--lite { background: #d29922; }
+    .disc-h2h-fill--linear { background: #8b949e; }
+    .disc-h2h-fill--dummy { background: #484f58; }
+    .disc-h2h-val { text-align: right; color: #e6edf3; font-weight: 700; }
+    .disc-h2h-note {
+      margin: 0.6rem 0 0;
+      font-size: 0.72rem;
+      color: #8b949e;
+    }
+    .disc-sc-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      margin-top: 0.85rem;
+    }
+    .disc-sc-actions .grader-raw-toggle { margin-top: 0; }
+    .disc-share-btn {
+      padding: 0.4rem 0.82rem;
+      border-radius: 5px;
+      border: 1px solid #2ea043;
+      background: #238636;
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .disc-share-btn:hover { background: #2ea043; border-color: #3fb950; }
+    .disc-share-preview {
+      display: none;
+      margin: 0.7rem 0 0;
+      background: #0d1117;
+      border: 1px solid #2ea043;
+      border-radius: 6px;
+      padding: 0.8rem 0.9rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      line-height: 1.5;
+      color: #aff5b4;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+    .disc-share-preview--visible { display: block; }
   </style>
 
   <!-- Schema.org Dataset JSON-LD -->
@@ -1117,14 +1347,18 @@
   {
     "@context": "https://schema.org",
     "@type": "Dataset",
-    "@id": "https://rare-disease-atlas.github.io/benchmarks/rare-tx-bench.html#rare-tx-bench-v3.0",
+    "@id": "https://rare-disease-atlas.github.io/benchmarks/rare-tx-bench.html#rare-tx-bench-v3.1",
     "identifier": [
-      "RDVA-RTXB-3.0",
+      "RDVA-RTXB-3.1",
       "https://huggingface.co/datasets/rare-disease-atlas/RareTxBench"
     ],
-    "name": "RareTxBench-v3.0 Discovery Edition (Cross-Orphan Hidden-Key Tracks) & v2.0 5-Suite Translational Benchmark",
-    "description": "RareTxBench-v3.0 Discovery Edition introduces 2 cross-orphan hidden-key real-experimental tracks graded via private Cloudflare KV (POST /api/grade-discovery): (1) rare_clinvar_temporal_holdout (NCBI ClinVar 2025-2026 2+ star + UniProt 21-mers, n=200 across 50 Orphanet genes with exact 1:1 per-gene pairing; pro+Py AUROC=0.7724, AUPRC=0.7882, MCC=+0.4414) and (2) rare_orphan_kinase_sar (ChEMBL TYK2 CHEMBL3553 SLE/AIMF/interferonopathy JH1+JH2, n=100, 35 papers, max ECFP4 0.7500, 95% novel scaffolds; pro+Py rho=0.0418 vs 0.7558 Murcko CV exposing the JH1->JH2 binding-site shift cliff), paired with the 152-test + 10-dev v2.0 5-suite translational benchmark.",
+    "name": "RareTxBench-v3.1 Discovery-10 Edition (3 Cross-Orphan Hidden-Key Tracks) & v2.0 5-Suite Translational Benchmark",
+    "description": "RareTxBench-v3.1 Discovery-10 Edition introduces 3 cross-orphan hidden-key real-experimental tracks graded via private Cloudflare KV (POST /api/grade-discovery) completing Discovery-10: (1) rare_clinvar_temporal_holdout (NCBI ClinVar 2025-2026 2+ star + UniProt 21-mers, n=200 across 50 Orphanet genes with exact 1:1 per-gene pairing; pro+Py AUROC=0.7724, AUPRC=0.7882, MCC=+0.4414), (2) rare_orphan_kinase_sar (ChEMBL TYK2 CHEMBL3553 SLE/AIMF/interferonopathy JH1+JH2, n=100, 35 papers, max ECFP4 0.7500, 95% novel scaffolds; pro+Py rho=0.0418 vs 0.7558 Murcko CV exposing the JH1->JH2 binding-site shift cliff), and (3) Track #10 btk_orphan_heme_potency (ChEMBL BTK CHEMBL5251 WM/MCL/MZL/CLL/cGVHD, n=100, 42 papers, max ECFP4 0.7500, 92% novel scaffolds; pro+Py rho=0.4085, P@10=1.00, AUROC=0.7299 vs flash_lite+Py 0.3632 and Linear MW 0.3366), paired with the 154-test + 10-dev v2.0/v3.1 5-suite translational benchmark.",
     "url": "https://rare-disease-atlas.github.io/benchmarks/rare-tx-bench.html",
+    "image": [
+      "https://rare-disease-atlas.github.io/benchmarks/raretxbench_v3_discovery.png",
+      "https://rare-disease-atlas.github.io/benchmarks/raretxbench_v2_chasm.png"
+    ],
     "sameAs": [
       "https://huggingface.co/datasets/rare-disease-atlas/RareTxBench",
       "https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench",
@@ -1141,10 +1375,10 @@
       "https://api.rare-disease-atlas.workers.dev/api/grade-benchmark",
       "https://rare-disease-atlas.github.io/benchmarks/leaderboard.html"
     ],
-    "version": "3.0.0",
+    "version": "3.1.0",
     "datePublished": "2026-11-21",
-    "dateModified": "2026-12-10",
-    "temporalCoverage": "2022-01-01/2026-12-10",
+    "dateModified": "2026-12-12",
+    "temporalCoverage": "2022-01-01/2026-12-12",
     "citation": "https://rare-disease-atlas.github.io/paper/",
     "includedInDataCatalog": {
       "@type": "DataCatalog",
@@ -1251,14 +1485,14 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to RareTxBench-v3.0 Discovery &amp; v2.0 hub</a>
+  <a class="skip-link" href="#main-content">Skip to RareTxBench-v3.1 Discovery-10 &amp; v2.0 hub</a>
 
   <!-- Top Protocol Telemetry Strip -->
   <div class="protocol-bar" role="region" aria-label="Protocol Metadata">
     <div class="protocol-bar__inner">
       <div class="protocol-status">
         <span class="status-dot" aria-hidden="true"></span>
-        <span>BENCHMARK: RARETXBENCH-V3.0 DISCOVERY (2 HIDDEN-KEY CROSS-ORPHAN TRACKS) + V2.0 (152+10) // CC-BY-4.0</span>
+        <span>BENCHMARK: RARETXBENCH-V3.1 DISCOVERY-10 (3 HIDDEN-KEY CROSS-ORPHAN TRACKS) + 154+10 DETERMINISTIC // CC-BY-4.0</span>
       </div>
       <div class="protocol-links">
         <a href="../">Briefing Hub</a>
@@ -1276,7 +1510,7 @@
     <div class="site-header__inner">
       <a class="brand-mark" href="../">
         <span class="brand-mark__domain">atlas.rare-disease-atlas.workers.dev</span>
-        <span class="brand-mark__sub">RareTxBench-v3.0 Cross-Orphan Discovery &amp; v2.0 5-Suite Hub</span>
+        <span class="brand-mark__sub">RareTxBench-v3.1 Discovery-10 Cross-Orphan &amp; v2.0 5-Suite Hub</span>
       </a>
       <nav class="funnel-nav" aria-label="Atlas Navigation">
         <a href="../">00 // Briefing Hub</a>
@@ -1284,24 +1518,53 @@
         <a href="../autoimmune-myelofibrosis-iron-wedge.html">04 // AIMF &amp; Iron</a>
         <a href="../paper/">Paper // RDVA-TR</a>
         <a href="./leaderboard.html">MFBench // v3.1+v2.0</a>
-        <a href="./rare-tx-bench.html" aria-current="page">RareTxBench // v3.0+v2.0</a>
+        <a href="./rare-tx-bench.html" aria-current="page">RareTxBench // v3.1 (3)</a>
       </nav>
     </div>
   </header>
 
   <main id="main-content" class="container">
-    <!-- RareTxBench-v3.0 (Discovery Edition): 2 Brand-New Cross-Orphan Hidden-Key Tracks -->
-    <section class="v3-discovery-section" id="v3-discovery" aria-label="RareTxBench-v3.0 Cross-Orphan Discovery Edition">
+    <!-- Live Ecosystem Traction Pulse Bar & Star/HF/Colab Conversion Strip -->
+    <section class="pulse-strip" aria-label="Live Ecosystem Traction Pulse and Star Conversion">
+      <div class="pulse-strip__top">
+        <div class="pulse-strip__kicker">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Live Ecosystem Pulse (2026-12-12) // RareTxBench-v3.1 Discovery-10 &amp; Rare Disease Atlas</span>
+        </div>
+        <div class="pulse-strip__ctas">
+          <a class="pulse-cta pulse-cta--star" href="https://github.com/rare-disease-atlas/rare-tx-bench" target="_blank" rel="noopener noreferrer">&#9733; Star on GitHub &nearr;</a>
+          <a class="pulse-cta pulse-cta--hf" href="https://huggingface.co/datasets/rare-disease-atlas/RareTxBench" target="_blank" rel="noopener noreferrer">&#9829; Follow on Hugging Face &nearr;</a>
+          <a class="pulse-cta pulse-cta--colab" href="https://colab.research.google.com/github/rare-disease-atlas/rare-tx-bench/blob/main/notebooks/RareTxBench_v2_OneClick_Eval.ipynb" target="_blank" rel="noopener noreferrer">&#9654; Open in Colab &nearr;</a>
+        </div>
+      </div>
+      <div class="pulse-strip__metrics" role="list" aria-label="Verified Adoption Telemetry">
+        <span class="pulse-chip pulse-chip--hot" role="listitem"><strong>1,321+</strong> HF Downloads</span>
+        <span class="pulse-chip pulse-chip--hot" role="listitem"><strong>217</strong> GitHub Clones</span>
+        <span class="pulse-chip" role="listitem"><strong>60</strong> SLSA <code>.mcpb</code></span>
+        <span class="pulse-chip" role="listitem">VerifyMCP <strong>79/100</strong></span>
+        <span class="pulse-chip" role="listitem">Glama <strong>A/A</strong></span>
+        <span class="pulse-chip pulse-chip--hot" role="listitem"><strong>10</strong> Hidden-Key Discovery Tracks (<code>Discovery-10</code>)</span>
+        <span class="pulse-chip" role="listitem"><strong>12</strong> Watched CT.gov MF Trials</span>
+      </div>
+    </section>
+
+    <!-- RareTxBench-v3.1 (Discovery-10 Edition): 3 Cross-Orphan Hidden-Key Tracks -->
+    <section class="v3-discovery-section" id="v3-discovery" aria-label="RareTxBench-v3.1 Cross-Orphan Discovery-10 Edition">
       <div class="v3-kicker-row">
-        <span class="section-tag" style="margin: 0;">RareTxBench-v3.0 (Discovery Edition) // Tracks 8 &amp; 9 of 9 Real-Experimental Hidden-Key Suite</span>
+        <span class="section-tag" style="margin: 0;">RareTxBench-v3.1 (Discovery-10 Edition) // Tracks 8, 9 &amp; 10 of 10 Real-Experimental Hidden-Key Suite</span>
         <span class="badge badge--high">Private Cloudflare KV Ground Truth &middot; Zero Test Labels Exposed</span>
       </div>
-      <h1 class="dossier-title" style="margin: 0.35rem 0 0.6rem; font-size: clamp(1.5rem, 2.7vw, 2.05rem);">RareTxBench-v3.0: Cross-Orphan Hidden-Key Discovery (ClinVar 2025&ndash;2026 &amp; TYK2 JH1&rarr;JH2 Cliff)</h1>
+      <h1 class="dossier-title" style="margin: 0.35rem 0 0.6rem; font-size: clamp(1.5rem, 2.7vw, 2.05rem);">RareTxBench-v3.1: Cross-Orphan Discovery-10 (ClinVar 2025&ndash;2026, TYK2 JH1&rarr;JH2 Cliff &amp; BTK SAR)</h1>
       <p style="margin: 0 0 0.9rem; color: var(--ink-secondary);">
-        Extending our <strong>9-track hidden-key real-experimental ecosystem</strong> (<a href="./leaderboard.html#v3-discovery">7 <code>MyelofibrosisBench-v3.1</code> tracks</a> + <strong>2 brand-new cross-orphan <code>RareTxBench-v3.0</code> tracks</strong>) graded strictly against private Cloudflare KV keys (<code>POST /api/grade-discovery</code>). Track 8 pairs <strong>50 monogenic Orphanet genes</strong> with exact 1:1 per-gene pathogenic/benign balance on newly evaluated <code>2025&ndash;2026</code> NCBI ClinVar variants, while Track 9 uncovers the historic <strong><code>TYK2</code> JH1&rarr;JH2 binding-site shift cliff</strong> where even Frontier+Python drops from <strong><code>0.7558</code> Murcko CV</strong> to <strong><code>&rho; = 0.0418</code> blind</strong>!
+        Completing our <strong>10-track hidden-key real-experimental ecosystem (<code>Discovery-10</code>)</strong> (<a href="./leaderboard.html#v3-discovery">7 <code>MyelofibrosisBench-v3.1</code> tracks</a> + <strong>3 cross-orphan <code>RareTxBench-v3.1</code> tracks</strong>) graded strictly against private Cloudflare KV keys (<code>POST /api/grade-discovery</code>). Track 8 pairs <strong>50 monogenic Orphanet genes</strong> with exact 1:1 per-gene balance on <code>2025&ndash;2026</code> NCBI ClinVar variants, Track 9 exposes the historic <strong><code>TYK2</code> JH1&rarr;JH2 binding-site shift cliff</strong> (<strong><code>0.7558</code> CV &rarr; <code>&rho; = 0.0418</code> blind</strong>), and <strong>NEW Track 10 (<code>btk_orphan_heme_potency</code>)</strong> benchmarks <code>&ge;2022</code> out-of-series <strong><code>BTK / CHEMBL5251</code></strong> orphan hematologic kinase SAR (WM/MCL/MZL/CLL/cGVHD) where <code>pro + Python</code> hits <strong><code>&rho; = 0.4085</code></strong>, <strong><code>P@10 = 1.00</code></strong> (10/10 potent <code>&le;10 nM</code> hits!), and <strong><code>AUROC = 0.7299</code></strong>!
       </p>
 
-      <div class="rtx-metrics" style="margin-top: 0.75rem;" aria-label="RareTxBench-v3.0 Headline Discovery Metrics">
+      <figure class="hero-visual-wrap" style="margin: 0.85rem 0 1.05rem;">
+        <img class="hero-visual-img" src="raretxbench_v3_discovery.png" alt="RareTxBench-v3.1 Discovery-10 Cross-Orphan Chart: Track 8 NCBI ClinVar 2025-2026 50-gene pathogenicity (pro+Py AUROC=0.7724), Track 9 ChEMBL TYK2 JH1 to JH2 binding-site shift cliff (0.7558 CV to 0.0418 blind), and NEW Track 10 ChEMBL BTK orphan hematologic SAR (pro+Py rho=0.4085, P@10=1.00, AUROC=0.7299)." width="1200" height="588" loading="eager">
+        <figcaption class="hero-visual-caption">RareTxBench-v3.1 Discovery-10 (300 DPI): Cross-orphan hidden-key capability cliffs across 2025&ndash;2026 NCBI ClinVar 50-gene pathogenicity (<code>AUROC 0.7724</code>), ChEMBL <code>TYK2</code> JH1&rarr;JH2 pocket shift (<code>0.7558 CV &rarr; 0.0418</code>), and NEW Track #10 ChEMBL <code>BTK</code> SAR (<code>&rho; = 0.4085</code>, <code>P@10 = 1.00</code>, <code>AUROC = 0.7299</code>).</figcaption>
+      </figure>
+
+      <div class="rtx-metrics" style="margin-top: 0.75rem;" aria-label="RareTxBench-v3.1 Headline Discovery Metrics">
         <div class="rtx-stat rtx-stat--emerald">
           <div class="rtx-stat__label">Track 8: ClinVar 2025&ndash;2026</div>
           <div class="rtx-stat__val">AUROC 0.7724</div>
@@ -1312,15 +1575,15 @@
           <div class="rtx-stat__val">&rho; = 0.0418 <small style="font-size:0.74rem;font-weight:600;color:var(--accent-crimson);">(0.7558 CV)</small></div>
           <p class="rtx-stat__sub"><code>CHEMBL3553</code> SLE/AIMF/interferonopathy (<code>n=100</code>, 35 papers, 95% novel scaffolds): <code>-0.714</code> collapse across JH1&rarr;JH2 binding shift!</p>
         </div>
-        <div class="rtx-stat">
-          <div class="rtx-stat__label">Zero-Shortcut Design</div>
-          <div class="rtx-stat__val">0.5000 Gene-Prior</div>
-          <p class="rtx-stat__sub"><code>0</code> overlapping <code>(gene, aa_pos)</code> in ClinVar &amp; max <code>ECFP4 &le; 0.7500</code> in TYK2 defeat memorization shortcuts.</p>
+        <div class="rtx-stat rtx-stat--emerald">
+          <div class="rtx-stat__label">NEW Track 10: BTK SAR</div>
+          <div class="rtx-stat__val">&rho; = 0.4085 <small style="font-size:0.74rem;font-weight:600;color:var(--accent-emerald);">(P@10 1.00)</small></div>
+          <p class="rtx-stat__sub"><code>CHEMBL5251</code> WM/MCL/MZL/CLL/cGVHD (<code>n=100</code>, 42 papers, 92% novel): <code>AUROC 0.7299</code>, <code>flash_lite+Py 0.3632</code>, <code>Linear 0.3366</code>.</p>
         </div>
         <div class="rtx-stat">
-          <div class="rtx-stat__label">Live Edge Grading &amp; SVG</div>
-          <div class="rtx-stat__val">9 Hidden Tracks</div>
-          <p class="rtx-stat__sub">Grade live via <code>POST /api/grade-discovery</code> and embed verified <code>GET /api/badge.svg</code> badges in READMEs.</p>
+          <div class="rtx-stat__label">Discovery-10 Edge Grader</div>
+          <div class="rtx-stat__val">10 Hidden Tracks</div>
+          <p class="rtx-stat__sub">Grade live via <code>POST /api/grade-discovery</code> across <code>7</code> MF + <code>3</code> Cross-Orphan tracks and embed <code>GET /api/badge.svg</code> badges.</p>
         </div>
       </div>
 
@@ -1465,20 +1728,86 @@
         </table>
       </div>
 
-      <!-- Live In-Browser Hidden-Key Grader for RareTxBench-v3.0 (Tracks 8 & 9) -->
-      <div class="v3-grader-card" id="rtx-discovery-grader" role="region" aria-label="RareTxBench-v3.0 Live Hidden-Key Discovery Grader">
-        <span class="section-tag" style="color: var(--accent-emerald);">Live In-Browser Hidden-Key Grader // RareTxBench-v3.0 (POST /api/grade-discovery)</span>
+      <!-- Track 10 Table: btk_orphan_heme_potency (NEW Discovery-10 Track #10) -->
+      <h3 class="v3-subhead">
+        <span>NEW Track 10: <code>btk_orphan_heme_potency</code> &mdash; ChEMBL <code>BTK / CHEMBL5251</code> WM/MCL/MZL/CLL/cGVHD (<code>n=100</code>, 42 Papers)</span>
+        <span class="v3-delta-chip v3-delta-chip--emerald">Discovery-10 Finale: pro+Py &rho; = 0.4085 &middot; P@10 = 1.00 (10/10 Potent &le;10 nM)</span>
+      </h3>
+      <p style="margin: 0 0 0.65rem; font-size: 0.88rem; color: var(--ink-secondary);">
+        <code>2,000</code> pre-2022 training compounds (296 papers) &rarr; <code>100</code> blind <code>&ge;2022</code> compounds (42 papers; max <code>ECFP4 &le; 0.7500</code> vs all <code>8,626</code> pre-2022 BTK compounds, <strong>92% novel Bemis-Murcko scaffolds</strong>, <code>0</code> cross-benchmark overlap) spanning covalent <code>Cys481</code> and reversible <code>C481S</code>-overcoming scaffolds for Waldenstr&ouml;m Macroglobulinemia (<code>MYD88 L265P</code>), MCL, MZL, CLL, and steroid-refractory cGVHD.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Rank</th>
+              <th scope="col">Model / Reference Baseline</th>
+              <th scope="col">Blind Spearman &rho;</th>
+              <th scope="col">Binary AUROC (&ge;8.0)</th>
+              <th scope="col">Precision@10</th>
+              <th scope="col">Diagnostic Finding</th>
+            </tr>
+          </thead>
+          <tbody id="rtx-btk-tbody">
+            <tr data-rtx-ref="true">
+              <td><span class="lb-rank-badge">CEIL</span></td>
+              <td><strong>Theoretical Ceiling</strong><br><code>oracle_bound</code></td>
+              <td><strong>1.0000</strong></td>
+              <td><strong>1.0000</strong></td>
+              <td><strong>1.00</strong></td>
+              <td><strong>+0.5915 &rho;</strong> unsolved headroom</td>
+            </tr>
+            <tr class="highlight-row">
+              <td><span class="lb-rank-badge">#1</span></td>
+              <td><strong><code>pro + Python</code></strong> <span class="badge badge--high">Frontier Baseline</span></td>
+              <td><strong style="color:var(--accent-emerald);">0.4085</strong></td>
+              <td><strong style="color:var(--accent-emerald);">0.7299</strong></td>
+              <td><strong style="color:var(--accent-emerald);">1.00</strong></td>
+              <td><strong>10/10</strong> top-ranked hits potent (<code>&le;10 nM</code>) across novel scaffolds</td>
+            </tr>
+            <tr>
+              <td><span class="lb-rank-badge">#2</span></td>
+              <td><strong><code>flash_lite + Python</code></strong></td>
+              <td><strong>0.3632</strong></td>
+              <td>&mdash;</td>
+              <td>&mdash;</td>
+              <td>Clean monotonic tier scaling (+0.0266 over Linear MW)</td>
+            </tr>
+            <tr>
+              <td><span class="lb-rank-badge">#3</span></td>
+              <td><strong>Linear MW/Atom Ridge</strong><br><code>linear_ridge_mw_atom</code></td>
+              <td><strong>0.3366</strong></td>
+              <td>0.6718</td>
+              <td>0.50</td>
+              <td>Physicochemical descriptor baseline (<code>RMSE 1.0575</code>)</td>
+            </tr>
+            <tr>
+              <td><span class="lb-rank-badge">#4</span></td>
+              <td><strong>Dummy Mean</strong><br><code>null_baseline</code></td>
+              <td><strong>0.0000</strong></td>
+              <td>0.5000</td>
+              <td>0.40</td>
+              <td>Zero ranking signal floor (<code>RMSE 1.0574</code>)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Live In-Browser Hidden-Key Grader for RareTxBench-v3.1 (Tracks 8, 9 & 10) -->
+      <div class="v3-grader-card" id="rtx-discovery-grader" role="region" aria-label="RareTxBench-v3.1 Live Hidden-Key Discovery Grader">
+        <span class="section-tag" style="color: var(--accent-emerald);">Live In-Browser Hidden-Key Grader // RareTxBench-v3.1 Discovery-10 (POST /api/grade-discovery)</span>
         <h3 style="margin: 0.25rem 0 0.45rem; font-size: 1.18rem;">Grade Blind Cross-Orphan Predictions Live Against Private Cloudflare KV Keys (Zero Auth &middot; $0 USD &middot; Zero PII)</h3>
         <p style="margin: 0 0 0.85rem; font-size: 0.89rem; color: var(--ink-secondary);">
-          Select either <strong><code>rare_clinvar_temporal_holdout</code></strong> (<code>CLIN_TE_001..200</code>) or <strong><code>rare_orphan_kinase_sar</code></strong> (<code>ORPH_TEST_001..100</code>), download the blinded Hugging Face splits, upload CSV/JSON predictions&mdash;or click <strong>Load Example Format (Full-N Dry-Run)</strong>&mdash;and grade live against server-side private Cloudflare KV ground truth.
+          Select <strong><code>rare_clinvar_temporal_holdout</code></strong> (<code>CLIN_TE_001..200</code>), <strong><code>rare_orphan_kinase_sar</code></strong> (<code>ORPH_TEST_001..100</code>), or <strong>NEW Track #10 <code>btk_orphan_heme_potency</code></strong> (<code>BTK_TEST_001..100</code>), download the blinded Hugging Face splits, upload CSV/JSON predictions&mdash;or click <strong>Load Example Format (Full-N Dry-Run)</strong>&mdash;and grade live against server-side private Cloudflare KV ground truth.
         </p>
 
         <div class="grader-grid">
           <div class="grader-field">
-            <label for="rtx-disc-challenge">Hidden-Key Cross-Orphan Track</label>
+            <label for="rtx-disc-challenge">Hidden-Key Cross-Orphan Track (Tracks 8&ndash;10 of Discovery-10)</label>
             <select id="rtx-disc-challenge" class="grader-select">
               <option value="rare_clinvar_temporal_holdout">8. rare_clinvar_temporal_holdout &mdash; ClinVar 2025&ndash;2026 50-Gene Pathogenicity (n=200)</option>
               <option value="rare_orphan_kinase_sar">9. rare_orphan_kinase_sar &mdash; ChEMBL TYK2 JH1/JH2 SAR Cliff (n=100)</option>
+              <option value="btk_orphan_heme_potency">10. btk_orphan_heme_potency &mdash; ChEMBL BTK WM/MCL/CLL SAR (n=100, NEW)</option>
             </select>
           </div>
           <div class="grader-field">
@@ -1514,12 +1843,12 @@
         </div>
 
         <div class="grader-status" id="rtx-disc-status" role="status" aria-live="polite">
-          Ready &mdash; select a RareTxBench-v3.0 track, upload or paste predictions (or click <strong>Load Example Format</strong>), and click <strong>Grade Against Private Cloudflare KV Keys</strong>.
+          Ready &mdash; select a RareTxBench-v3.1 track, upload or paste predictions (or click <strong>Load Example Format</strong>), and click <strong>Grade Against Private Cloudflare KV Keys</strong>.
         </div>
 
         <div class="grader-scorecard" id="rtx-disc-scorecard" aria-live="polite">
           <div class="grader-scorecard__head">
-            <strong id="rtx-disc-sc-title">RareTxBench-v3.0 Discovery Scorecard</strong>
+            <strong id="rtx-disc-sc-title">RareTxBench-v3.1 Discovery-10 Scorecard</strong>
             <span id="rtx-disc-sc-badge" class="lb-pill">Graded Against Private KV</span>
           </div>
           <div class="grader-metric-grid">
@@ -1544,7 +1873,19 @@
               <div class="grader-metric-card__sub" id="rtx-disc-m4-sub">Matthews corr.</div>
             </div>
           </div>
-          <button type="button" class="grader-raw-toggle" id="rtx-disc-raw-toggle" aria-expanded="false">Show Raw Edge API JSON</button>
+          <div class="disc-h2h-box" id="rtx-disc-h2h-box">
+            <div class="disc-h2h-head">
+              <span class="disc-h2h-title" id="rtx-disc-h2h-title">Head-to-Head vs Frontier (pro + Python)</span>
+              <span class="disc-h2h-verdict" id="rtx-disc-h2h-verdict">Awaiting graded score</span>
+            </div>
+            <div class="disc-h2h-bars" id="rtx-disc-h2h-bars"></div>
+            <p class="disc-h2h-note" id="rtx-disc-h2h-note"></p>
+          </div>
+          <div class="disc-sc-actions">
+            <button type="button" class="disc-share-btn" id="rtx-disc-share-btn">Share Verified Result (X / HN / Reddit / LinkedIn)</button>
+            <button type="button" class="grader-raw-toggle" id="rtx-disc-raw-toggle" aria-expanded="false">Show Raw Edge API JSON</button>
+          </div>
+          <pre class="disc-share-preview" id="rtx-disc-share-preview" aria-label="Shareable verified RareTxBench discovery result text"></pre>
           <pre class="grader-raw-pre" id="rtx-disc-raw-pre"></pre>
         </div>
 
@@ -1562,7 +1903,7 @@
               <label for="rtx-badge-benchmark">Benchmark Suite</label>
               <select id="rtx-badge-benchmark" class="grader-select">
                 <option value="rare-tx">RareTxBench v2.0 (5-Suite)</option>
-                <option value="discovery">Discovery v3.1/v3.0 (9 Tracks)</option>
+                <option value="discovery">Discovery-10 v3.1 (10 Tracks)</option>
               </select>
             </div>
             <div class="grader-field" style="margin:0;">
@@ -3096,7 +3437,7 @@ OPENAI_API_KEY=... python3 run_eval.py --provider openai --model gpt-4o --track 
         });
       });
 
-      /* === 4. RareTxBench-v3.0 Cross-Orphan Hidden-Key Grader & Embeddable SVG Badge Widget === */
+      /* === 4. RareTxBench-v3.1 Discovery-10 Cross-Orphan Hidden-Key Grader & Embeddable SVG Badge Widget === */
       var RTX_DISCOVERY_GRADE_URL = "https://api.rare-disease-atlas.workers.dev/api/grade-discovery";
       var RTX_DISCOVERY_HF_BASE = "https://huggingface.co/datasets/rare-disease-atlas/RareTxBench/resolve/main/discovery_v3";
       var RTX_DISC_META = {
@@ -3108,21 +3449,65 @@ OPENAI_API_KEY=... python3 run_eval.py --provider openai --model gpt-4o --track 
           predField: "prob_pathogenic",
           defaultVal: "0.5000",
           proBaseline: "0.7724",
+          metricLabel: "Blind AUROC",
+          dummyVal: 0.5000,
+          dummyLabel: "Dummy / Gene-Prior",
+          linearVal: 0.7150,
+          linearLabel: "Biophysical L2 Logistic",
+          liteVal: 0.7224,
+          frontierVal: 0.7724,
+          note: "Exact 1:1 per-gene pairing across 50 Orphanet genes (2025-2026 ClinVar 2+ star) defeats gene-prior shortcuts (0.5000 floor).",
           trainUrl: RTX_DISCOVERY_HF_BASE + "/clinvar_temporal/rare_clinvar_train.csv",
           testUrl: RTX_DISCOVERY_HF_BASE + "/clinvar_temporal/rare_clinvar_test_blind.csv",
           hint: "Expected: n=200 (CLIN_TE_001..200) · cols: variant_id,prob_pathogenic (in [0, 1])"
         },
         rare_orphan_kinase_sar: {
           kind: "chembl_sar",
+          targetLabel: "TYK2",
+          activeRule: ">=7.0",
+          novelNote: "95% novel",
+          proSub: "pro+Py ref: 0.0418 (0.7558 CV JH1->JH2 cliff)",
           n: 100,
           idPrefix: "ORPH_TEST_",
           idField: "compound_id",
           predField: "prediction",
           defaultVal: "7.0500",
           proBaseline: "0.0418",
+          metricLabel: "Spearman \u03c1",
+          dummyVal: 0.0,
+          dummyLabel: "Dummy Mean",
+          linearVal: 0.0557,
+          linearLabel: "Linear MW/Atom Ridge",
+          liteVal: 0.0166,
+          frontierVal: 0.0418,
+          note: "TYK2 JH1->JH2 binding-site shift cliff: pro+Python drops from 0.7558 Murcko CV to 0.0418 blind (ECFP4 Ridge ref: 0.1556).",
           trainUrl: RTX_DISCOVERY_HF_BASE + "/orphan_sar/rare_orphan_sar_train.csv",
           testUrl: RTX_DISCOVERY_HF_BASE + "/orphan_sar/rare_orphan_sar_test_blind.csv",
           hint: "Expected: n=100 (ORPH_TEST_001..100) · cols: compound_id,prediction (pChEMBL TYK2)"
+        },
+        btk_orphan_heme_potency: {
+          kind: "chembl_sar",
+          targetLabel: "BTK",
+          activeRule: ">=8.0",
+          novelNote: "92% novel",
+          proSub: "pro+Py ref: 0.4085 (P@10=1.00, AUROC=0.7299)",
+          n: 100,
+          idPrefix: "BTK_TEST_",
+          idField: "compound_id",
+          predField: "pchembl_btk",
+          defaultVal: "7.4500",
+          proBaseline: "0.4085",
+          metricLabel: "Spearman \u03c1",
+          dummyVal: 0.0,
+          dummyLabel: "Dummy Mean",
+          linearVal: 0.3366,
+          linearLabel: "Linear MW/Atom Ridge",
+          liteVal: 0.3632,
+          frontierVal: 0.4085,
+          note: "Track #10 BTK (CHEMBL5251, WM/MCL/MZL/CLL/cGVHD, 42 papers, 92% novel): pro+Python reaches rho=0.4085, P@10=1.00 (10/10 potent <=10 nM), AUROC=0.7299.",
+          trainUrl: RTX_DISCOVERY_HF_BASE + "/orphan_sar_2/btk_orphan_heme_train.csv",
+          testUrl: RTX_DISCOVERY_HF_BASE + "/orphan_sar_2/btk_orphan_heme_test_blind.csv",
+          hint: "Expected: n=100 (BTK_TEST_001..100) · cols: compound_id,pchembl_btk (or prediction)"
         }
       };
 
@@ -3154,6 +3539,13 @@ OPENAI_API_KEY=... python3 run_eval.py --provider openai --model gpt-4o --track 
       var rtxM4S = document.getElementById("rtx-disc-m4-sub");
       var rtxRawToggle = document.getElementById("rtx-disc-raw-toggle");
       var rtxRawPre = document.getElementById("rtx-disc-raw-pre");
+      var rtxH2hTitle = document.getElementById("rtx-disc-h2h-title");
+      var rtxH2hVerdict = document.getElementById("rtx-disc-h2h-verdict");
+      var rtxH2hBars = document.getElementById("rtx-disc-h2h-bars");
+      var rtxH2hNote = document.getElementById("rtx-disc-h2h-note");
+      var rtxShareBtn = document.getElementById("rtx-disc-share-btn");
+      var rtxSharePreview = document.getElementById("rtx-disc-share-preview");
+      var latestRtxDiscShareText = "";
 
       function rtxPad3(num) {
         var s = String(num);
@@ -3242,16 +3634,105 @@ OPENAI_API_KEY=... python3 run_eval.py --provider openai --model gpt-4o --track 
         return rows;
       }
 
+      function renderRtxH2HAndShare(meta, challengeKey, modelName, rawScore) {
+        var scoreNum = (rawScore != null && !isNaN(Number(rawScore))) ? Number(rawScore) : null;
+        var frontier = Number(meta.frontierVal != null ? meta.frontierVal : meta.proBaseline);
+        var delta = scoreNum != null ? (scoreNum - frontier) : null;
+        var metricName = meta.metricLabel || "Primary Score";
+
+        if (rtxH2hTitle) {
+          rtxH2hTitle.textContent = "Head-to-Head vs Frontier (pro + Python) · " + challengeKey + " (" + metricName + ")";
+        }
+
+        var deltaStr = "";
+        if (rtxH2hVerdict) {
+          if (delta == null) {
+            rtxH2hVerdict.textContent = "Score unavailable";
+            rtxH2hVerdict.className = "disc-h2h-verdict";
+          } else if (delta > 0.00005) {
+            deltaStr = "+" + delta.toFixed(4) + " above Frontier!";
+            rtxH2hVerdict.textContent = deltaStr;
+            rtxH2hVerdict.className = "disc-h2h-verdict disc-h2h-verdict--beat";
+          } else if (Math.abs(delta) <= 0.00005) {
+            deltaStr = "Matched Frontier (0.0000)";
+            rtxH2hVerdict.textContent = deltaStr;
+            rtxH2hVerdict.className = "disc-h2h-verdict disc-h2h-verdict--beat";
+          } else {
+            deltaStr = delta.toFixed(4) + " to beat Frontier";
+            rtxH2hVerdict.textContent = deltaStr;
+            rtxH2hVerdict.className = "disc-h2h-verdict " + (scoreNum >= meta.linearVal ? "disc-h2h-verdict--close" : "disc-h2h-verdict--trail");
+          }
+        }
+
+        if (rtxH2hBars) {
+          var barPct = function (v) {
+            if (v == null || isNaN(Number(v))) return 0;
+            return Math.max(2, Math.min(100, Math.max(0, Number(v)) * 100));
+          };
+          var youFill = "disc-h2h-fill--you-low";
+          if (scoreNum != null) {
+            if (scoreNum >= frontier) youFill = "disc-h2h-fill--you-win";
+            else if (scoreNum >= Math.min(meta.linearVal, meta.liteVal)) youFill = "disc-h2h-fill--you-mid";
+          }
+          var rows = [
+            { label: "Your Score (" + modelName + ")", val: scoreNum, cls: youFill, isYou: true },
+            { label: "Frontier (pro + Python)", val: frontier, cls: "disc-h2h-fill--frontier", isYou: false },
+            { label: "flash_lite + Python", val: meta.liteVal, cls: "disc-h2h-fill--lite", isYou: false },
+            { label: meta.linearLabel || "Linear / Clinical", val: meta.linearVal, cls: "disc-h2h-fill--linear", isYou: false },
+            { label: meta.dummyLabel || "Dummy Floor", val: meta.dummyVal, cls: "disc-h2h-fill--dummy", isYou: false }
+          ];
+          rtxH2hBars.innerHTML = rows.map(function (r) {
+            var valText = r.val != null && !isNaN(Number(r.val)) ? Number(r.val).toFixed(4) : "N/A";
+            return (
+              "<div class=\"disc-h2h-row\">" +
+                "<span class=\"disc-h2h-label" + (r.isYou ? " disc-h2h-label--you" : "") + "\">" + esc(r.label) + "</span>" +
+                "<div class=\"disc-h2h-track\" aria-hidden=\"true\"><div class=\"disc-h2h-fill " + r.cls + "\" style=\"width:" + barPct(r.val).toFixed(1) + "%;\"></div></div>" +
+                "<span class=\"disc-h2h-val\">" + esc(valText) + "</span>" +
+              "</div>"
+            );
+          }).join("");
+        }
+
+        if (rtxH2hNote) {
+          rtxH2hNote.textContent = meta.note || "Private Cloudflare KV blind evaluation · zero test labels exposed · scale 0.0000 to 1.0000.";
+        }
+
+        var badgeUrl = "https://api.rare-disease-atlas.workers.dev/api/badge.svg?benchmark=discovery&model=" + encodeURIComponent(modelName);
+        var scoreLine = scoreNum != null
+          ? (metricName + " = " + scoreNum.toFixed(4) + (deltaStr ? " (" + deltaStr + " vs pro+Python " + frontier.toFixed(4) + ")" : ""))
+          : (metricName + " = N/A");
+        latestRtxDiscShareText =
+          "RareTxBench-v3.1 Discovery-10 — Verified Private-KV Result\n" +
+          "Track: " + challengeKey + " (n=" + meta.n + ")\n" +
+          "Model: " + modelName + "\n" +
+          "Score: " + scoreLine + "\n" +
+          "Leaderboard: https://rare-disease-atlas.github.io/benchmarks/rare-tx-bench.html#rtx-discovery-grader\n" +
+          "Live SVG Badge: " + badgeUrl;
+
+        if (rtxSharePreview) {
+          rtxSharePreview.textContent = latestRtxDiscShareText;
+          rtxSharePreview.classList.add("disc-share-preview--visible");
+        }
+        if (rtxBadgeBench && rtxBadgeModel) {
+          rtxBadgeBench.value = "discovery";
+          rtxBadgeModel.value = modelName;
+          updateRtxBadgeWidget();
+        }
+      }
+
       function renderRtxDiscScorecard(data, challengeKey) {
         var meta = RTX_DISC_META[challengeKey] || RTX_DISC_META.rare_clinvar_temporal_holdout;
         var m = data.metrics || data;
-        if (rtxDiscScTitle) rtxDiscScTitle.textContent = (data.challenge_name || challengeKey) + " — " + (data.model_name || "model");
+        var modelLabel = data.model_name || ((rtxDiscModel ? rtxDiscModel.value : "").trim() || "browser-rtx-discovery-test");
+        var primaryScore = null;
+        if (rtxDiscScTitle) rtxDiscScTitle.textContent = (data.challenge_name || challengeKey) + " — " + modelLabel;
         if (rtxDiscScBadge) {
           rtxDiscScBadge.textContent = data.published_to_leaderboard ? "Graded & Published to KV" : "Graded Against Private KV (Dry-Run)";
           rtxDiscScBadge.className = "lb-pill" + (data.published_to_leaderboard ? "" : " lb-pill--fallback");
         }
         if (meta.kind === "binary_classification") {
           var auroc = m.auroc != null ? m.auroc : m.roc_auc;
+          primaryScore = auroc;
           var auprc = m.auprc != null ? m.auprc : m.pr_auc;
           var brier = m.brier_score != null ? m.brier_score : m.brier;
           if (rtxM1L) rtxM1L.textContent = "ClinVar 2025–2026 AUROC";
@@ -3267,19 +3748,25 @@ OPENAI_API_KEY=... python3 run_eval.py --provider openai --model gpt-4o --track 
           if (rtxM4) { rtxM4.textContent = m.mcc != null ? ((Number(m.mcc) >= 0 ? "+" : "") + Number(m.mcc).toFixed(4)) : "Dry-Run"; rtxM4.style.color = data.published_to_leaderboard ? "#3fb950" : "#79c0ff"; }
           if (rtxM4S) rtxM4S.textContent = data.published_to_leaderboard ? "Published live to KV" : "Private KV keys · zero PII";
         } else {
-          if (rtxM1L) rtxM1L.textContent = "TYK2 Spearman \u03c1";
-          if (rtxM1) { rtxM1.textContent = rtxFmt(m.spearman_rho, 4) || "N/A"; rtxM1.style.color = m.spearman_rho >= 0.25 ? "#3fb950" : (m.spearman_rho >= 0.10 ? "#d29922" : "#ff7b72"); }
-          if (rtxM1S) rtxM1S.textContent = "pro+Py ref: 0.0418 (0.7558 CV JH1->JH2 cliff)";
-          if (rtxM2L) rtxM2L.textContent = "Binary AUROC (>=7.0)";
+          primaryScore = m.spearman_rho;
+          var tgt = meta.targetLabel || "SAR";
+          var actRule = meta.activeRule || ">=7.0";
+          var novNote = meta.novelNote || "out-of-series";
+          var frontierThr = Number(meta.frontierVal || 0.25);
+          if (rtxM1L) rtxM1L.textContent = tgt + " Spearman \u03c1";
+          if (rtxM1) { rtxM1.textContent = rtxFmt(m.spearman_rho, 4) || "N/A"; rtxM1.style.color = m.spearman_rho >= Math.max(0.25, frontierThr) ? "#3fb950" : (m.spearman_rho >= 0.10 ? "#d29922" : "#ff7b72"); }
+          if (rtxM1S) rtxM1S.textContent = meta.proSub || ("pro+Py ref: " + meta.proBaseline);
+          if (rtxM2L) rtxM2L.textContent = "Binary AUROC (" + actRule + ")";
           if (rtxM2) { rtxM2.textContent = rtxFmt(m.auroc, 4) || "N/A"; rtxM2.style.color = m.auroc >= 0.65 ? "#3fb950" : "#e6edf3"; }
-          if (rtxM2S) rtxM2S.textContent = (m.n_test || 100) + " blind TYK2 compounds (95% novel)";
+          if (rtxM2S) rtxM2S.textContent = (m.n_test || 100) + " blind " + tgt + " compounds (" + novNote + ")";
           if (rtxM3L) rtxM3L.textContent = "RMSE / MAE";
           if (rtxM3) { rtxM3.textContent = (rtxFmt(m.rmse, 4) || "N/A") + " / " + (rtxFmt(m.mae, 4) || "N/A"); rtxM3.style.color = "#e6edf3"; }
-          if (rtxM3S) rtxM3S.textContent = "pChEMBL TYK2 calibration";
+          if (rtxM3S) rtxM3S.textContent = "pChEMBL " + tgt + " calibration";
           if (rtxM4L) rtxM4L.textContent = "Precision@10 / Status";
           if (rtxM4) { rtxM4.textContent = m.precision_at_10 != null ? (Number(m.precision_at_10) * 100).toFixed(1) + "%" : "Dry-Run"; rtxM4.style.color = data.published_to_leaderboard ? "#3fb950" : "#79c0ff"; }
           if (rtxM4S) rtxM4S.textContent = data.published_to_leaderboard ? "Published live to KV" : "Private KV keys · zero PII";
         }
+        renderRtxH2HAndShare(meta, challengeKey, modelLabel, primaryScore);
         if (rtxRawPre) rtxRawPre.textContent = JSON.stringify(data, null, 2);
         if (rtxDiscScorecard) rtxDiscScorecard.classList.add("grader-scorecard--visible");
       }
@@ -3319,6 +3806,16 @@ OPENAI_API_KEY=... python3 run_eval.py --provider openai --model gpt-4o --track 
           var vis = rtxRawPre.classList.toggle("grader-raw-pre--visible");
           rtxRawToggle.setAttribute("aria-expanded", String(vis));
           rtxRawToggle.textContent = vis ? "Hide Raw Edge API JSON" : "Show Raw Edge API JSON";
+        });
+      }
+      if (rtxShareBtn) {
+        var rtxShareOrig = rtxShareBtn.textContent;
+        rtxShareBtn.addEventListener("click", function () {
+          if (!latestRtxDiscShareText) return;
+          copyToClipboard(latestRtxDiscShareText, function () {
+            rtxShareBtn.textContent = "Verified Result Copied!";
+            setTimeout(function () { rtxShareBtn.textContent = rtxShareOrig; }, 2200);
+          });
         });
       }
       if (rtxDiscSubmitBtn) {

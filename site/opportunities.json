@@ -17,7 +17,7 @@
   "feedback_webhook_url": "https://api.rare-disease-atlas.workers.dev/api/feedback",
   "documentation_url": "https://rare-disease-atlas.github.io/llms.txt",
   "license": "CC-BY-4.0",
-  "last_updated": "2026-11-17",
+  "last_updated": "2026-12-12",
   "flagship_disease_id": "jak2-myelofibrosis",
   "umbrella_note": "Open venture and translational opportunity dataset anchored on two Paired Flagship Myelofibrosis Deep-Dives—Clonal JAK2 V617F+ Primary Myelofibrosis (jak2-myelofibrosis) and Reversible JAK2-Negative Autoimmune Myelofibrosis & The Lupus-Iron-Hepcidin Axis (autoimmune-myelofibrosis, Nature's Positive Control for 74-80% marrow fibrosis reversal)—supported by 4 comparative hematology/immunology intake cohorts (VEXAS, Castleman, Systemic Mastocytosis, Telomere Disorders) and a live 7,000-disease MCP diligence funnel.",
   "opportunities": [
@@ -138,7 +138,7 @@
       "wet_lab_required": false,
       "wet_lab_execution_model": "Zero wet lab; FHIR/EHR patient-authorized data sync complementary to existing registries (MPN PROGRESSion Registry NCT07362225, HealthTree) + automated community oncology trial routing.",
       "problem_wedge": "Median OS after ruxolitinib discontinuation is 11-23 months, yet >70% of US MF patients are treated in generalist community clinics. Worse, patients refuse salvage trials that require a 14-28 day ruxolitinib washout ('washout terror' from cytokine rebound), while sponsors pay $30K-$60K/patient recruiting Best-Available-Therapy control arms.",
-      "solution_blueprint": "Build a FHIR-native longitudinal companion and automated trial-matching engine that tracks CBC/transfusion velocity, MIPSS70+ v2.0 NGS risk, and RR6 ruxolitinib-failure criteria—specifically filtering for add-on / overlap-bridging trials (e.g., POIESIS NCT06479135) while licensing FDA-auditable External Control Arms (ECAs) to Phase 2/3 sponsors.",
+      "solution_blueprint": "Build a FHIR-native longitudinal companion and automated trial-matching engine that tracks CBC/transfusion velocity, MIPSS70+ v2.0 NGS risk, and RR6 ruxolitinib-failure criteria—specifically filtering for add-on / overlap-bridging trials (e.g., POIESIS NCT06479135, which completed Phase 3 enrollment at N=748 actual and shifted to ACTIVE_NOT_RECRUITING on 2026-12-11) while licensing FDA-auditable External Control Arms (ECAs) to Phase 2/3 sponsors.",
       "unit_economics": {
         "initial_validation_budget_usd": "$35,000 - $120,000 (FHIR EHR connector + ClinicalTrials.gov v2 eligibility parser + compensated patient advisory co-design)",
         "orphan_market_benchmark": "Rare hematology trial recruitment commands $8,000-$25,000 per enrolled/screened patient, plus $500K-$2M+ per biopharma External Control Arm licensing contract.",
@@ -584,7 +584,7 @@
           "Validated JH2 Allosteric Pocket: High-resolution crystal structures of V617F JH2 (PDB: 4FVR, 6E2Q, 8BAK, 8EX2) vs WT JH2 (PDB: 4FVP) enable selective small molecules/PROTACs sparing WT JAK2, with first-in-class clinical entrants INCB160058 (NCT06313593) and Type II binder AJ1-11095 (NCT06343805) de-risking the biology.",
           "Intracellular Engineering Imperative: Unlike mutant CALR (which traffics to the cell surface and responds to mAb INCA033989, NCT06034002), JAK2 V617F is strictly intracellular—demanding JH2 small molecules, PROTAC degraders, or TCR-mimetics.",
           "Quantitative Blood Clonal Biomarker: Peripheral blood ddPCR/NGS directly measures JAK2 V617F Variant Allele Frequency (VAF), enabling rapid Phase 1b pharmacodynamic readouts of true stem-cell clearance.",
-          "2024-2026 Late-Stage Pipeline Reset: Discontinuations of navitoclax (TRANSFORM-1, NCT04472598) and imetelstat (IMpactMF, NCT04576156, Oct 2026 OS futility) plus SVR35/TSS50 discordance in MANIFEST-2 (pelabresib) and SENTRY (selinexor, which showed a June 2026 >50% OS hazard reduction signal alongside BOREAS/POIESIS navtemadlin and Fast-Track PIM1 inhibitor nuvisertib TP-3654) prove the urgent market need for non-myelosuppressive clonal & antifibrotic therapies and modernized digital endpoints."
+          "2024-2026 Late-Stage Pipeline Reset: Discontinuations of navitoclax (TRANSFORM-1, NCT04472598) and imetelstat (IMpactMF, NCT04576156, Oct 2026 OS futility) plus SVR35/TSS50 discordance in MANIFEST-2 (pelabresib) and SENTRY (selinexor, which showed a June 2026 >50% OS hazard reduction signal alongside BOREAS/POIESIS navtemadlin — with POIESIS NCT06479135 completing Phase 3 enrollment at N=748 actual and shifting to ACTIVE_NOT_RECRUITING on 2026-12-11, est. primary completion 2027-09-10 — and Fast-Track PIM1 inhibitor nuvisertib TP-3654) prove the urgent market need for non-myelosuppressive clonal & antifibrotic therapies and modernized digital endpoints."
         ],
         "fibrotic_microenvironment": "Clonal JAK2 V617F megakaryocytes secrete S100A8/A9 alarmins, TGF-beta1/3, CXCL4, PDGF, and IL-1b/IL-6 that reprogram LepR+/GLI1+ mesenchymal stromal cells into collagen-depositing myofibroblasts, destroying marrow hematopoiesis."
       },
@@ -593,7 +593,7 @@
           "Ruxolitinib (Jakafi, Nov 2011; Jakafi XR once-daily approved May 1, 2026; COMFORT-I/II NCT00952289/NCT00934544) - Type I JH1 JAK1/JAK2 inhibitor",
           "Fedratinib (Inrebic, Aug 2019; JAKARTA NCT01437787) - Type I JH1 JAK2/FLT3 inhibitor (carries Wernicke encephalopathy Boxed Warning)",
           "Pacritinib (Vonjo, Feb 2022 Accelerated Approval; PERSIST-2 NCT02055781) - Type I JH1 JAK2/IRAK1/ACVR1 inhibitor for severe thrombocytopenia (platelets <50x10^9/L)",
-          "Momelotinib (Ojjaara, Sept 2023; MOMENTUM NCT04173494) - Type I JH1 JAK1/JAK2/ACVR1 inhibitor improving anemia via hepcidin suppression"
+          "Momelotinib (Ojjaara, Sept 2023; MOMENTUM NCT04173494; emerging profile & combination landscape reviewed in Arora et al., Leuk Lymphoma Dec 2026, PMID:43165847) - Type I JH1 JAK1/JAK2/ACVR1 inhibitor improving anemia via hepcidin suppression and iron mobilization"
         ],
         "core_failure_mechanisms": [
           "Zero WT vs Mutant Selectivity: JH1 ATP sites are identical in WT and V617F JAK2; blocking WT JAK2 suppresses EPOR/TPOR signaling, causing dose-limiting iatrogenic anemia and thrombocytopenia.",

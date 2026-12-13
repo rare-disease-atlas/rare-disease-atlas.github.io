@@ -123,20 +123,313 @@
       background: #ffd21e;
       color: #111417;
     }
+    .hero-live-pill--gh {
+      background: #1f2328;
+      border-color: #1f2328;
+      color: #ffffff;
+    }
+    .hero-live-pill--gh:hover {
+      background: #0969da;
+      border-color: #0969da;
+      color: #ffffff;
+    }
+
+    /* Live Ecosystem Traction Pulse Bar & Star/HF/Colab Conversion Strip */
+    .pulse-strip {
+      background: linear-gradient(180deg, #161b22 0%, #121518 100%);
+      color: #e6edf3;
+      border: 1px solid #30363d;
+      border-left: 4px solid #3fb950;
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+      margin: 0 0 1.25rem;
+      box-shadow: 0 4px 16px rgba(17, 20, 23, 0.08);
+    }
+    .pulse-strip__top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.7rem;
+      margin-bottom: 0.65rem;
+    }
+    .pulse-strip__kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.48rem;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.055em;
+      color: #7ee787;
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #3fb950;
+      box-shadow: 0 0 0 3px rgba(63, 185, 80, 0.25);
+      flex-shrink: 0;
+    }
+    .pulse-strip__metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+      margin-bottom: 0.75rem;
+    }
+    .pulse-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      padding: 0.22rem 0.56rem;
+      border-radius: 4px;
+      background: #1b2026;
+      border: 1px solid #30363d;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: #c9d1d9;
+      line-height: 1.3;
+    }
+    .pulse-chip strong { color: #ffffff; }
+    .pulse-chip--hot {
+      background: rgba(63, 185, 80, 0.14);
+      border-color: rgba(63, 185, 80, 0.42);
+      color: #7ee787;
+    }
+    .pulse-chip--hot strong { color: #aff5b4; }
+    .pulse-strip__ctas {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .pulse-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.34rem;
+      padding: 0.38rem 0.78rem;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
+    }
+    .pulse-cta:hover { transform: translateY(-1px); }
+    .pulse-cta--star {
+      background: #f0b429;
+      border-color: #d49617;
+      color: #111417;
+    }
+    .pulse-cta--star:hover { background: #ffc947; color: #111417; }
+    .pulse-cta--gh {
+      background: #21262d;
+      border-color: #484f58;
+      color: #f0f6fc;
+    }
+    .pulse-cta--gh:hover { background: #30363d; border-color: #79c0ff; color: #ffffff; }
+    .pulse-cta--hf {
+      background: #fff8c5;
+      border-color: #d4a72c;
+      color: #5c3a00;
+    }
+    .pulse-cta--hf:hover { background: #ffd21e; color: #111417; }
+    .pulse-cta--colab {
+      background: #e37400;
+      border-color: #f9ab00;
+      color: #ffffff;
+    }
+    .pulse-cta--colab:hover { background: #f9ab00; color: #111417; }
+
+    /* Live 12-Trial ClinicalTrials.gov v2 Bio-Delta Radar Card */
+    .biodelta-radar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-top: 4px solid var(--accent-crimson);
+      border-radius: 8px;
+      padding: 1.25rem 1.35rem;
+      margin: 1.5rem 0 2rem;
+      box-shadow: 0 4px 16px rgba(17, 20, 23, 0.05);
+    }
+    .biodelta-radar__head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+    .biodelta-radar__head h2 {
+      margin: 0.2rem 0 0;
+      font-size: clamp(1.18rem, 2vw, 1.42rem);
+      line-height: 1.28;
+    }
+    .biodelta-radar__feeds {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+    .biodelta-radar__feeds a {
+      padding: 0.25rem 0.55rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .biodelta-radar__feeds a:hover {
+      border-color: var(--accent-crimson);
+      color: var(--accent-crimson);
+    }
+    .biodelta-alerts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .biodelta-alert {
+      border-radius: 6px;
+      padding: 0.8rem 0.95rem;
+      font-size: 0.85rem;
+      line-height: 1.48;
+    }
+    .biodelta-alert--breaking {
+      background: #121518;
+      color: #e6edf3;
+      border: 1px solid #ff7b72;
+      border-left: 4px solid #ff7b72;
+    }
+    .biodelta-alert--breaking a { color: #79c0ff; font-weight: 700; }
+    .biodelta-alert--breaking code { background: #1b2026; color: #ff7b72; border-color: #30363d; }
+    .biodelta-alert--pubmed {
+      background: #f2fbf5;
+      color: var(--ink-primary);
+      border: 1px solid #a7d7b8;
+      border-left: 4px solid var(--accent-emerald);
+    }
+    .biodelta-alert--pubmed a { color: var(--accent-emerald); font-weight: 700; }
+    .biodelta-alert__tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.12rem 0.45rem;
+      border-radius: 3px;
+      margin-bottom: 0.35rem;
+    }
+    .biodelta-alert--breaking .biodelta-alert__tag {
+      background: rgba(255, 123, 114, 0.2);
+      color: #ff7b72;
+    }
+    .biodelta-alert--pubmed .biodelta-alert__tag {
+      background: var(--accent-emerald-soft);
+      color: var(--accent-emerald);
+    }
+    .biodelta-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.85rem;
+    }
+    .biodelta-filter-btn {
+      padding: 0.32rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .biodelta-filter-btn[aria-pressed="true"] {
+      background: #111417;
+      border-color: #111417;
+      color: #ffffff;
+    }
+    .biodelta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 0.6rem;
+    }
+    .biodelta-trial {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.35rem;
+      padding: 0.68rem 0.78rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-paper);
+      text-decoration: none;
+      color: var(--ink-primary);
+      transition: border-color 0.14s ease, transform 0.12s ease;
+    }
+    .biodelta-trial:hover {
+      border-color: var(--accent-crimson);
+      transform: translateY(-1px);
+      color: var(--ink-primary);
+    }
+    .biodelta-trial--breaking {
+      border-color: var(--accent-crimson);
+      background: #fff5f5;
+      box-shadow: inset 3px 0 0 var(--accent-crimson);
+    }
+    .biodelta-trial--hidden { display: none; }
+    .biodelta-trial__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+    }
+    .biodelta-trial__name {
+      font-weight: 700;
+      font-size: 0.86rem;
+      line-height: 1.25;
+      color: var(--ink-primary);
+    }
+    .biodelta-trial__mech {
+      font-size: 0.77rem;
+      color: var(--ink-secondary);
+      line-height: 1.35;
+    }
+    .trial-pill {
+      display: inline-block;
+      padding: 0.1rem 0.42rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .trial-pill--shift { background: var(--accent-crimson); color: #ffffff; }
+    .trial-pill--recruiting { background: var(--accent-emerald-soft); color: var(--accent-emerald); }
+    .trial-pill--active { background: var(--accent-amber-soft); color: var(--accent-amber); }
+    .trial-pill--completed { background: #e5e2d8; color: #3d444d; }
   </style>
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Rare Disease Venture Atlas">
-  <meta property="og:title" content="Rare Disease Venture Atlas — 9 Hidden-Key Discovery Tracks (MFBench-v3.1 + RareTxBench-v3.0)">
-  <meta property="og:description" content="9 real-experimental hidden-key Discovery tracks (7 MyelofibrosisBench-v3.1 + 2 RareTxBench-v3.0 incl. ClinVar 2025–2026 &amp; TYK2 JH1->JH2 cliff), 1,160+ HF downloads, interactive 6-trap CTER challenge, embeddable SVG badges, and open JAK2+/AIMF dossiers.">
+  <meta property="og:title" content="Rare Disease Venture Atlas — 10 Hidden-Key Discovery Tracks (Discovery-10: MFBench-v3.1 + RareTxBench-v3.1)">
+  <meta property="og:description" content="10 real-experimental hidden-key Discovery tracks (Discovery-10: 7 MyelofibrosisBench-v3.1 + 3 RareTxBench-v3.1 incl. ClinVar 2025–2026, TYK2 JH1->JH2 cliff, &amp; NEW Track #10 BTK SAR rho=0.4085 / P@10=1.00), 1,321+ HF downloads, live 12-trial CT.gov Bio-Delta radar, interactive 6-trap CTER challenge, embeddable SVG badges, and open JAK2+/AIMF dossiers.">
   <meta property="og:url" content="https://rare-disease-atlas.github.io/">
   <meta property="og:image" content="https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench_v3_discovery.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Rare Disease Venture Atlas — 9 Hidden-Key Tracks (MFBench-v3.1 + RareTxBench-v3.0)">
-  <meta name="twitter:description" content="9 real-experimental hidden-key tracks (7 MFBench-v3.1 + 2 RareTxBench-v3.0), 1,160+ HF downloads, live browser grader, SVG badges, &amp; paired JAK2+/AIMF translational dossiers.">
+  <meta name="twitter:title" content="Rare Disease Venture Atlas — Discovery-10 (MFBench-v3.1 + RareTxBench-v3.1)">
+  <meta name="twitter:description" content="10 real-experimental hidden-key tracks (Discovery-10: 7 MFBench-v3.1 + 3 RareTxBench-v3.1 incl. BTK SAR rho=0.4085, P@10=1.00), 1,321+ HF downloads, live 12-trial Bio-Delta radar, browser grader, SVG badges, &amp; paired JAK2+/AIMF dossiers.">
   <meta name="twitter:image" content="https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench_v3_discovery.png">
 
   <!-- Schema.org Structured Data for RAG & Knowledge Graph Extraction -->
@@ -150,7 +443,7 @@
         "url": "https://rare-disease-atlas.github.io/",
         "name": "JAK2 V617F+ Myelofibrosis & Reversible Autoimmune Myelofibrosis — Open Opportunity Dossier for AI Research Agents & Builders",
         "datePublished": "2026-11-15",
-        "dateModified": "2026-12-09",
+        "dateModified": "2026-12-12",
         "inLanguage": "en-US",
         "license": "https://creativecommons.org/licenses/by/4.0/",
         "citation": "https://rare-disease-atlas.github.io/paper/",
@@ -262,8 +555,8 @@
           "RDVA-ATLAS-3.1",
           "https://huggingface.co/datasets/rare-disease-atlas/rare-disease-venture-atlas"
         ],
-        "name": "Rare Disease Venture & Translational Opportunity Atlas — 9 Hidden-Key Discovery Tracks (MyelofibrosisBench-v3.1 + RareTxBench-v3.0), v2.0 5-Suite Benchmarks & Startup Corpus",
-        "description": "Open CC-BY-4.0 dataset (1,160+ Hugging Face downloads) uniting 9 real-experimental hidden-key Discovery tracks graded via private Cloudflare KV (7 MyelofibrosisBench-v3.1 tracks: 5 ChEMBL SAR incl. JAK2/JAK3 & BRD4 MANIFEST-2 + GSE300470 survival + GSE277354->GSE54644 cross-cohort progression; plus 2 RareTxBench-v3.0 cross-orphan tracks: ClinVar 2025-2026 50-gene anti-shortcut AUROC=0.7724 & ChEMBL TYK2 JH1->JH2 shift cliff 0.7558 CV -> 0.0418 blind), paired with 16 orphan startup blueprints (opportunities.json), RareTxBench-v2.0 (152+10), MyelofibrosisBench-v2.0 (88+5), and 3 Hugging Face Parquet tables.",
+        "name": "Rare Disease Venture & Translational Opportunity Atlas — 10 Hidden-Key Discovery Tracks (Discovery-10: MyelofibrosisBench-v3.1 + RareTxBench-v3.1), v2.0 5-Suite Benchmarks & Startup Corpus",
+        "description": "Open CC-BY-4.0 dataset (1,321+ Hugging Face downloads) uniting 10 real-experimental hidden-key Discovery tracks (Discovery-10) graded via private Cloudflare KV (7 MyelofibrosisBench-v3.1 tracks: 5 ChEMBL SAR incl. JAK2/JAK3 & BRD4 MANIFEST-2 + GSE300470 survival + GSE277354->GSE54644 cross-cohort progression; plus 3 RareTxBench-v3.1 cross-orphan tracks: ClinVar 2025-2026 50-gene anti-shortcut AUROC=0.7724, ChEMBL TYK2 JH1->JH2 shift cliff 0.7558 CV -> 0.0418 blind, & NEW Track #10 ChEMBL BTK orphan hematologic SAR rho=0.4085 / P@10=1.00 / AUROC=0.7299), paired with 16 orphan startup blueprints (opportunities.json), RareTxBench-v2.0/v3.1 (154+10), MyelofibrosisBench-v2.0 (88+5), and 3 Hugging Face Parquet tables.",
         "url": "https://huggingface.co/datasets/rare-disease-atlas/rare-disease-venture-atlas",
         "sameAs": [
           "https://rare-disease-atlas.github.io/",
@@ -274,17 +567,17 @@
         ],
         "version": "3.1.0",
         "datePublished": "2026-11-15",
-        "dateModified": "2026-12-10",
-        "temporalCoverage": "2022-01-01/2026-12-10",
+        "dateModified": "2026-12-12",
+        "temporalCoverage": "2022-01-01/2026-12-12",
         "citation": "https://rare-disease-atlas.github.io/paper/",
         "includedInDataCatalog": {
           "@type": "DataCatalog",
           "name": "Hugging Face Hub — Rare Disease Venture Atlas",
           "url": "https://huggingface.co/rare-disease-atlas"
         },
-        "measurementTechnique": "Citation-grounded orphan disease venture synthesis, blind zero-shot LLM evaluation, tool-equipped Python bioinformatics execution, and private Cloudflare KV hidden-key grading across 9 real-experimental tracks (7 MyelofibrosisBench-v3.1 + 2 RareTxBench-v3.0).",
+        "measurementTechnique": "Citation-grounded orphan disease venture synthesis, blind zero-shot LLM evaluation, tool-equipped Python bioinformatics execution, and private Cloudflare KV hidden-key grading across 10 real-experimental tracks (Discovery-10: 7 MyelofibrosisBench-v3.1 + 3 RareTxBench-v3.1).",
         "variableMeasured": [
-          "Spearman rank correlation (rho) on out-of-series ChEMBL JAK2, JAK2/JAK1, ACVR1, JAK2/JAK3, BRD4 MANIFEST-2, and TYK2 JH1/JH2 SAR",
+          "Spearman rank correlation (rho) on out-of-series ChEMBL JAK2, JAK2/JAK1, ACVR1, JAK2/JAK3, BRD4 MANIFEST-2, TYK2 JH1/JH2, and BTK orphan hematology SAR",
           "Harrell C-index and 3-year AUROC/Brier skill score on GSE300470 n=108 MF RNA-Seq survival",
           "Cross-cohort AUROC/AUPRC/MCC on GSE277354->GSE54644 progression and 2025-2026 ClinVar 50-gene pathogenicity",
           "Catastrophic Translational Error Rate (CTER) and Protocol Audit Exact-Set Match (EM) / micro-F1"
@@ -495,7 +788,7 @@
       <nav class="funnel-nav" aria-label="Opportunity Funnel Navigation">
         <a href="./" aria-current="page">00 // Briefing Hub</a>
         <a href="./benchmarks/leaderboard.html#v3-discovery">MFBench // v3.1 (7)</a>
-        <a href="./benchmarks/rare-tx-bench.html#v3-discovery">RareTx // v3.0 (2)</a>
+        <a href="./benchmarks/rare-tx-bench.html#v3-discovery">RareTx // v3.1 (3)</a>
         <a href="./paper/">Paper // RDVA-TR</a>
         <a href="./ai-drug-repurposing-targets.html">AI &amp; CompBio</a>
         <a href="./autoimmune-myelofibrosis-iron-wedge.html">AIMF &amp; Iron</a>
@@ -505,6 +798,31 @@
   </header>
 
   <main id="main-content" class="container">
+    <!-- Live Ecosystem Traction Pulse Bar & Star/HF/Colab Conversion Strip -->
+    <section class="pulse-strip" aria-label="Live Ecosystem Traction Pulse and Star Conversion">
+      <div class="pulse-strip__top">
+        <div class="pulse-strip__kicker">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Live Ecosystem Pulse (2026-12-12) // Open Rare-Disease AI &amp; Myelofibrosis Infrastructure</span>
+        </div>
+        <div class="pulse-strip__ctas">
+          <a class="pulse-cta pulse-cta--star" href="https://github.com/rare-disease-atlas/rare-disease-atlas.github.io" target="_blank" rel="noopener noreferrer">&#9733; Star Atlas on GitHub &nearr;</a>
+          <a class="pulse-cta pulse-cta--gh" href="https://github.com/rare-disease-atlas/myelofibrosis-bench" target="_blank" rel="noopener noreferrer">&#9733; Star MFBench &nearr;</a>
+          <a class="pulse-cta pulse-cta--hf" href="https://huggingface.co/rare-disease-atlas" target="_blank" rel="noopener noreferrer">&#9829; Follow on Hugging Face &nearr;</a>
+          <a class="pulse-cta pulse-cta--colab" href="https://colab.research.google.com/github/rare-disease-atlas/myelofibrosis-bench/blob/main/notebooks/MyelofibrosisBench_v3_Discovery_Starter.ipynb" target="_blank" rel="noopener noreferrer">&#9654; Open in Colab &nearr;</a>
+        </div>
+      </div>
+      <div class="pulse-strip__metrics" role="list" aria-label="Verified Adoption Telemetry">
+        <span class="pulse-chip pulse-chip--hot" role="listitem"><strong>1,321+</strong> HF Downloads</span>
+        <span class="pulse-chip pulse-chip--hot" role="listitem"><strong>217</strong> GitHub Clones</span>
+        <span class="pulse-chip" role="listitem"><strong>60</strong> SLSA <code>.mcpb</code></span>
+        <span class="pulse-chip" role="listitem">VerifyMCP <strong>79/100</strong></span>
+        <span class="pulse-chip" role="listitem">Glama <strong>A/A</strong></span>
+        <span class="pulse-chip pulse-chip--hot" role="listitem"><strong>10</strong> Hidden-Key Discovery Tracks (<code>Discovery-10</code>)</span>
+        <span class="pulse-chip" role="listitem"><strong>12</strong> Watched CT.gov MF Trials</span>
+      </div>
+    </section>
+
     <!-- Transparent Human Origin Banner -->
     <aside class="origin-banner" aria-label="Origin Context">
       <p>
@@ -529,36 +847,38 @@
       <div class="hero-launchpad" aria-label="Featured Interactive Benchmarks and Technical Report">
         <a class="launchpad-card launchpad-card--emerald" href="./benchmarks/leaderboard.html#discovery-grader">
           <div>
-            <div class="launchpad-card__tag">9 Hidden-Key Tracks // MFBench-v3.1 (7) + RareTxBench-v3.0 (2)</div>
-            <div class="launchpad-card__title">Live 9-Track Discovery Grader &amp; Embeddable SVG Badges</div>
-            <p class="launchpad-card__desc"><strong>1,160+ HF downloads:</strong> 5 MF ChEMBL SAR tracks (incl. NEW <code>JAK2/JAK3</code> <code>0.7274</code> &amp; <code>BRD4 MANIFEST-2</code> <code>0.4665</code>), <code>GSE300470</code> survival (<code>C=0.7508</code>), and NEW <code>GSE277354&rarr;GSE54644</code> progression (<code>AUROC 0.8068</code>). Grade blind CSV/JSON live against private Cloudflare KV keys.</p>
+            <div class="launchpad-card__tag">Discovery-10 // MFBench-v3.1 (7) + RareTxBench-v3.1 (3)</div>
+            <div class="launchpad-card__title">Live 10-Track Discovery Grader &amp; Embeddable SVG Badges</div>
+            <p class="launchpad-card__desc"><strong>1,321+ HF downloads:</strong> 5 MF ChEMBL SAR tracks (incl. <code>JAK2/JAK3</code> <code>0.7274</code> &amp; <code>BRD4 MANIFEST-2</code> <code>0.4665</code>), <code>GSE300470</code> survival (<code>C=0.7508</code>), and <code>GSE277354&rarr;GSE54644</code> progression (<code>AUROC 0.8068</code>). Grade blind CSV/JSON live against private Cloudflare KV keys.</p>
           </div>
           <span class="launchpad-card__cta">Open 7-Track MFBench-v3.1 Grader &amp; SVG Badge &rarr;</span>
         </a>
 
         <a class="launchpad-card launchpad-card--featured" href="./benchmarks/rare-tx-bench.html#v3-discovery">
           <div>
-            <div class="launchpad-card__tag">RareTxBench-v3.0 // Cross-Orphan Discovery + 6-Trap CTER</div>
-            <div class="launchpad-card__title">ClinVar 2025&ndash;2026 &amp; Historic TYK2 JH1&rarr;JH2 Cliff</div>
-            <p class="launchpad-card__desc">NEW <code>ClinVar 2025&ndash;2026</code> 50-gene anti-shortcut (<code>pro+Py AUROC 0.7724</code>) + <code>TYK2</code> JH1&rarr;JH2 binding-site shift cliff (<strong><code>0.7558 CV &rarr; 0.0418 blind</code></strong>!), plus the interactive 6-Trap CTER Challenge.</p>
+            <div class="launchpad-card__tag">RareTxBench-v3.1 // 3 Cross-Orphan Tracks + 6-Trap CTER</div>
+            <div class="launchpad-card__title">ClinVar 2025&ndash;2026, TYK2 Cliff &amp; NEW Track #10 BTK SAR</div>
+            <p class="launchpad-card__desc"><code>ClinVar 2025&ndash;2026</code> 50-gene (<code>AUROC 0.7724</code>), <code>TYK2</code> JH1&rarr;JH2 shift cliff (<strong><code>0.7558 CV &rarr; 0.0418</code></strong>), &amp; NEW Track #10 <strong><code>BTK</code></strong> WM/MCL/CLL SAR (<strong><code>&rho; = 0.4085</code>, <code>P@10 = 1.00</code></strong>!), plus the 6-Trap CTER Quiz.</p>
           </div>
-          <span class="launchpad-card__cta">Open RareTxBench-v3.0 Grader &amp; CTER Quiz &rarr;</span>
+          <span class="launchpad-card__cta">Open RareTxBench-v3.1 Grader &amp; CTER Quiz &rarr;</span>
         </a>
 
         <a class="launchpad-card" href="./paper/">
           <div>
             <div class="launchpad-card__tag">Technical Report // RDVA-TR-2026-02 (v3.1)</div>
-            <div class="launchpad-card__title">Beyond Static Medical MCQs (9-Track Discovery Expansion)</div>
-            <p class="launchpad-card__desc">Full methodology, 9-track real-experimental capability cliffs (incl. <code>GSE277354&rarr;GSE54644</code>, <code>ClinVar 2025&ndash;2026</code>, and <code>TYK2</code> JH1&rarr;JH2), Google Scholar metadata, fresh PDF, and BibTeX.</p>
+            <div class="launchpad-card__title">Beyond Static Medical MCQs (Discovery-10 Expansion)</div>
+            <p class="launchpad-card__desc">Full methodology, 10-track real-experimental capability cliffs (incl. <code>GSE277354&rarr;GSE54644</code>, <code>ClinVar 2025&ndash;2026</code>, <code>TYK2</code> JH1&rarr;JH2, &amp; <code>BTK</code>), Google Scholar metadata, fresh PDF, and BibTeX.</p>
           </div>
           <span class="launchpad-card__cta">Read Hosted Technical Report (<code>/paper/</code>) &rarr;</span>
         </a>
       </div>
 
       <div class="hero-live-pills" aria-label="Primary Live Hugging Face and Sovereign Edge Portals">
-        <a class="hero-live-pill hero-live-pill--hf" href="https://huggingface.co/rare-disease-atlas" target="_blank" rel="noopener noreferrer">&#9829; HF Org Hub (1,160+ Downloads) &nearr;</a>
+        <a class="hero-live-pill hero-live-pill--gh" href="https://github.com/rare-disease-atlas/rare-disease-atlas.github.io" target="_blank" rel="noopener noreferrer">&#9733; Star on GitHub &nearr;</a>
+        <a class="hero-live-pill hero-live-pill--hf" href="https://huggingface.co/rare-disease-atlas" target="_blank" rel="noopener noreferrer">&#9829; HF Org Hub (1,321+ Downloads) &nearr;</a>
         <a class="hero-live-pill hero-live-pill--hf" href="https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench" target="_blank" rel="noopener noreferrer">HF: MyelofibrosisBench (v3.1 7-Track) &nearr;</a>
-        <a class="hero-live-pill hero-live-pill--hf" href="https://huggingface.co/datasets/rare-disease-atlas/RareTxBench" target="_blank" rel="noopener noreferrer">HF: RareTxBench (v3.0 2-Track + v2.0) &nearr;</a>
+        <a class="hero-live-pill hero-live-pill--hf" href="https://huggingface.co/datasets/rare-disease-atlas/RareTxBench" target="_blank" rel="noopener noreferrer">HF: RareTxBench (v3.1 3-Track + v2.0) &nearr;</a>
+        <a class="hero-live-pill" href="#bio-delta-radar">Live 12-Trial Bio-Delta Radar &darr;</a>
         <a class="hero-live-pill" href="https://api.rare-disease-atlas.workers.dev/api/badge.svg?benchmark=discovery" target="_blank" rel="noopener noreferrer">Embeddable SVG Badges &nearr;</a>
         <a class="hero-live-pill" href="https://api.rare-disease-atlas.workers.dev/mcp" target="_blank" rel="noopener noreferrer">Zero-Auth Remote MCP &nearr;</a>
       </div>
@@ -635,6 +955,154 @@
             <div class="metric-card__value">scRNA + VAF</div>
             <p class="metric-card__desc">Open human CD34+ marrow scRNA-seq (<code>GSE144568</code>) &amp; single-cell genotyping TARGET-seq (<code>GSE122198</code>) ready for immediate ML ingestion.</p>
           </article>
+        </div>
+      </section>
+
+      <!-- Live 12-Trial ClinicalTrials.gov v2 Bio-Delta Radar Card -->
+      <section class="biodelta-radar" id="bio-delta-radar" aria-label="Live Myelofibrosis Bio-Delta Radar covering 12 Flagship ClinicalTrials.gov v2 Studies">
+        <div class="biodelta-radar__head">
+          <div>
+            <span class="section-tag" style="margin: 0;">Live ClinicalTrials.gov v2 &amp; PubMed Monitor // Verified 2026-12-12</span>
+            <h2>Live Myelofibrosis Bio-Delta Radar (<code>12</code> Flagship Trials)</h2>
+          </div>
+          <div class="biodelta-radar__feeds">
+            <a href="https://api.rare-disease-atlas.workers.dev/feeds/bio-delta.json" target="_blank" rel="noopener noreferrer">JSON Wire &nearr;</a>
+            <a href="https://api.rare-disease-atlas.workers.dev/atom.xml" target="_blank" rel="noopener noreferrer">Atom 1.0 Feed &nearr;</a>
+            <a href="https://api.rare-disease-atlas.workers.dev/feeds/myelofibrosis-catalysts.ics" target="_blank" rel="noopener noreferrer">Catalyst .ics &nearr;</a>
+          </div>
+        </div>
+
+        <div class="biodelta-alerts">
+          <div class="biodelta-alert biodelta-alert--breaking" role="status">
+            <span class="biodelta-alert__tag">Breaking Shift &middot; 2026-12-11</span>
+            <div>
+              <strong><a href="https://clinicaltrials.gov/study/NCT06479135" target="_blank" rel="noopener noreferrer"><code>NCT06479135</code> (POIESIS &mdash; Navtemadlin <code>MDM2</code> Add-On Phase 3)</a></strong> shifted <code>RECRUITING &rarr; ACTIVE_NOT_RECRUITING</code> &mdash; enrollment completed! Watch for pivotal zero-washout add-on readout in <code>TP53</code>-wild-type suboptimal ruxolitinib responders.
+            </div>
+          </div>
+          <div class="biodelta-alert biodelta-alert--pubmed">
+            <span class="biodelta-alert__tag">New PubMed &middot; 2026-12-10</span>
+            <div>
+              <strong><a href="https://pubmed.ncbi.nlm.nih.gov/43165847/" target="_blank" rel="noopener noreferrer"><code>PMID:43165847</code></a></strong> (<em>Leuk Lymphoma</em>) &mdash; <em>&ldquo;Emerging drug profile: momelotinib&rdquo;</em>; reinforces <code>ACVR1</code>/hepcidin-mediated anemia control alongside post-ruxolitinib clonal salvage unmet needs.
+            </div>
+          </div>
+        </div>
+
+        <div class="biodelta-filters" role="group" aria-label="Filter 12 Flagship Trials by ClinicalTrials.gov Status">
+          <button type="button" class="biodelta-filter-btn" data-filter="all" aria-pressed="true">All Trials (12)</button>
+          <button type="button" class="biodelta-filter-btn" data-filter="breaking" aria-pressed="false">Breaking Shift (1)</button>
+          <button type="button" class="biodelta-filter-btn" data-filter="recruiting" aria-pressed="false">Recruiting (3)</button>
+          <button type="button" class="biodelta-filter-btn" data-filter="active" aria-pressed="false">Active &middot; Not Recruiting (7)</button>
+          <button type="button" class="biodelta-filter-btn" data-filter="completed" aria-pressed="false">Completed (2)</button>
+        </div>
+
+        <div class="biodelta-grid" id="biodelta-trial-grid">
+          <a class="biodelta-trial biodelta-trial--breaking" data-status="active" data-breaking="true" href="https://clinicaltrials.gov/study/NCT06479135" target="_blank" rel="noopener noreferrer">
+            <div class="biodelta-trial__top">
+              <code>NCT06479135</code>
+              <span class="trial-pill trial-pill--shift">SHIFT &rarr; ACTIVE_NOT_REC</span>
+            </div>
+            <div class="biodelta-trial__name">POIESIS &middot; Navtemadlin (MDM2)</div>
+            <div class="biodelta-trial__mech">Phase 3 add-on to ruxolitinib (<code>TP53</code>-WT) &middot; Updated <code>2026-12-11</code></div>
+          </a>
+
+          <a class="biodelta-trial" data-status="active" href="https://clinicaltrials.gov/study/NCT06313593" target="_blank" rel="noopener noreferrer">
+            <div class="biodelta-trial__top">
+              <code>NCT06313593</code>
+              <span class="trial-pill trial-pill--active">ACTIVE_NOT_REC</span>
+            </div>
+            <div class="biodelta-trial__name">INCB160058 &middot; JH2 V617F-Selective</div>
+            <div class="biodelta-trial__mech">Phase 1 mutant-selective allosteric JH2 inhibitor &middot; <code>2026-08-12</code></div>
+          </a>
+
+          <a class="biodelta-trial" data-status="recruiting" href="https://clinicaltrials.gov/study/NCT06343805" target="_blank" rel="noopener noreferrer">
+            <div class="biodelta-trial__top">
+              <code>NCT06343805</code>
+              <span class="trial-pill trial-pill--recruiting">RECRUITING</span>
+            </div>
+            <div class="biodelta-trial__name">AJ1-11095 &middot; Type II JAK2</div>
+            <div class="biodelta-trial__mech">Phase 1/2 DFG-out persistence breaker post-Type I JAKi &middot; <code>2026-11-12</code></div>
+          </a>
+
+          <a class="biodelta-trial" data-status="active" href="https://clinicaltrials.gov/study/NCT05936359" target="_blank" rel="noopener noreferrer">
+            <div class="biodelta-trial__top">
+              <code>NCT05936359</code>
+              <span class="trial-pill trial-pill--active">ACTIVE_NOT_REC</span>
+            </div>
+            <div class="biodelta-trial__name">INCA033989 &middot; Mutant-CALR mAb</div>
+            <div class="biodelta-trial__mech">Phase 1 first-in-class mutant-<code>CALR</code> monoclonal antibody &middot; <code>2026-08-10</code></div>
+          </a>
+
+          <a class="biodelta-trial" data-status="active" href="https://clinicaltrials.gov/study/NCT04603495" target="_blank" rel="noopener noreferrer">
+            <div class="biodelta-trial__top">
+              <code>NCT04603495</code>
+              <span class="trial-pill trial-pill--active">ACTIVE &middot; RESULTS</span>
+            </div>
+            <div class="biodelta-trial__name">MANIFEST-2 &middot; Pelabresib (BET)</div>
+            <div class="biodelta-trial__mech">Phase 3 <code>BRD4</code>/BET + ruxolitinib frontline combo &middot; <code>2026-07-17</code></div>
+          </a>
+
+          <a class="biodelta-trial" data-status="active" href="https://clinicaltrials.gov/study/NCT04576156" target="_blank" rel="noopener noreferrer">
+            <div class="biodelta-trial__top">
+              <code>NCT04576156</code>
+              <span class="trial-pill trial-pill--active">ACTIVE_NOT_REC</span>
+            </div>
+            <div class="biodelta-trial__name">IMpactMF &middot; Imetelstat (hTERT)</div>
+            <div class="biodelta-trial__mech">Phase 3 R/R MF OS benchmark (Oct 2026 IDMC futility halt) &middot; <code>2026-07-08</code></div>
+          </a>
+
+          <a class="biodelta-trial" data-status="active" href="https://clinicaltrials.gov/study/NCT04562389" target="_blank" rel="noopener noreferrer">
+            <div class="biodelta-trial__top">
+              <code>NCT04562389</code>
+              <span class="trial-pill trial-pill--active">ACTIVE &middot; RESULTS</span>
+            </div>
+            <div class="biodelta-trial__name">SENTRY &middot; Selinexor (XPO1)</div>
+            <div class="biodelta-trial__mech">Phase 3 XPO1 nuclear-export + ruxolitinib combo &middot; <code>2026-10-19</code></div>
+          </a>
+
+          <a class="biodelta-trial" data-status="recruiting" href="https://clinicaltrials.gov/study/NCT05037760" target="_blank" rel="noopener noreferrer">
+            <div class="biodelta-trial__top">
+              <code>NCT05037760</code>
+              <span class="trial-pill trial-pill--recruiting">RECRUITING</span>
+            </div>
+            <div class="biodelta-trial__name">RESTORE &middot; Elritercept (KER-050)</div>
+            <div class="biodelta-trial__mech">Phase 2 modified ActRIIA activin ligand trap for MF anemia &middot; <code>2026-02-05</code></div>
+          </a>
+
+          <a class="biodelta-trial" data-status="active" href="https://clinicaltrials.gov/study/NCT04717414" target="_blank" rel="noopener noreferrer">
+            <div class="biodelta-trial__top">
+              <code>NCT04717414</code>
+              <span class="trial-pill trial-pill--active">ACTIVE &middot; RESULTS</span>
+            </div>
+            <div class="biodelta-trial__name">INDEPENDENCE &middot; Luspatercept</div>
+            <div class="biodelta-trial__mech">Phase 3 transfusion-dependent MF anemia on JAKi &middot; <code>2026-07-16</code></div>
+          </a>
+
+          <a class="biodelta-trial" data-status="completed" href="https://clinicaltrials.gov/study/NCT04173494" target="_blank" rel="noopener noreferrer">
+            <div class="biodelta-trial__top">
+              <code>NCT04173494</code>
+              <span class="trial-pill trial-pill--completed">COMPLETED &middot; RESULTS</span>
+            </div>
+            <div class="biodelta-trial__name">MOMENTUM &middot; Momelotinib</div>
+            <div class="biodelta-trial__mech">Phase 3 <code>ACVR1</code>/<code>JAK1/2</code> FDA-approved anemia standard &middot; <code>2023-11-01</code></div>
+          </a>
+
+          <a class="biodelta-trial" data-status="completed" href="https://clinicaltrials.gov/study/NCT04181788" target="_blank" rel="noopener noreferrer">
+            <div class="biodelta-trial__top">
+              <code>NCT04181788</code>
+              <span class="trial-pill trial-pill--completed">COMPLETED &middot; RESULTS</span>
+            </div>
+            <div class="biodelta-trial__name">Nuvisertib (TP-3654) &middot; PIM1</div>
+            <div class="biodelta-trial__mech">Phase 1/2 non-myelosuppressive selective <code>PIM1</code> kinase &middot; <code>2026-06-15</code></div>
+          </a>
+
+          <a class="biodelta-trial" data-status="recruiting" href="https://clinicaltrials.gov/study/NCT07362225" target="_blank" rel="noopener noreferrer">
+            <div class="biodelta-trial__top">
+              <code>NCT07362225</code>
+              <span class="trial-pill trial-pill--recruiting">RECRUITING</span>
+            </div>
+            <div class="biodelta-trial__name">MPN PROGRESSion Registry</div>
+            <div class="biodelta-trial__mech">MPNRF 5,000-patient linked EHR + PRO + claims RWE &middot; <code>2026-01-23</code></div>
+          </a>
         </div>
       </section>
 
@@ -1261,6 +1729,25 @@ curl -s https://rare-disease-atlas.github.io/opportunities.json | jq '.opportuni
             setTimeout(function () { copyBtn.textContent = 'Copy Audit Prompt'; }, 2800);
           });
         }
+      });
+
+      // Interactive 12-Trial Bio-Delta Radar Filter
+      var deltaFilterBtns = document.querySelectorAll('.biodelta-filter-btn');
+      var deltaTrialCards = document.querySelectorAll('#biodelta-trial-grid .biodelta-trial');
+      deltaFilterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var mode = btn.getAttribute('data-filter') || 'all';
+          deltaFilterBtns.forEach(function (b) {
+            b.setAttribute('aria-pressed', String(b === btn));
+          });
+          deltaTrialCards.forEach(function (card) {
+            var st = card.getAttribute('data-status');
+            var isBreaking = card.getAttribute('data-breaking') === 'true';
+            var show = mode === 'all' || (mode === 'breaking' ? isBreaking : st === mode);
+            if (show) card.classList.remove('biodelta-trial--hidden');
+            else card.classList.add('biodelta-trial--hidden');
+          });
+        });
       });
     })();
   </script>

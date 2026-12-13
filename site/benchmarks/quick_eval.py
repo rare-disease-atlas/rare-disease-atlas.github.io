@@ -1,22 +1,23 @@
 #!/usr/bin/env python3
 """
-Rare Disease Venture Atlas — Zero-Dependency Quick Evaluator & Mirror Pull CLI (v3.1)
+Rare Disease Venture Atlas — Zero-Dependency Quick Evaluator & Mirror Pull CLI (v3.1 Discovery-10)
 
 Zero third-party packages (Python 3 standard library only) and ZERO GitHub dependency.
-Supports ALL 9 Real-Experimental Hidden-Key Discovery Tracks:
+Supports ALL 10 Real-Experimental Hidden-Key Discovery Tracks (`Discovery-10`):
   - MyelofibrosisBench-v3.1 (7 tracks):
-      1. jak2_potency                 (ChEMBL JAK2, n=100)
-      2. jak2_vs_jak1_selectivity     (ChEMBL JAK2/JAK1, n=100)
-      3. acvr1_hepcidin_potency       (ChEMBL ACVR1/ALK2, n=80)
-      4. jak2_vs_jak3_selectivity     (ChEMBL JAK2/JAK3, n=100)
-      5. brd4_mf_fibrosis_potency     (ChEMBL BRD4 MANIFEST-2, n=100)
-      6. geo_survival_holdout         (GSE300470 MF RNA-Seq survival, n=108)
-      7. mf_cross_cohort_progression  (GSE277354->GSE54644 progression, n=104)
-  - RareTxBench-v3.0 Discovery Edition (2 cross-orphan tracks):
+      1. jak2_potency                  (ChEMBL JAK2, n=100)
+      2. jak2_vs_jak1_selectivity      (ChEMBL JAK2/JAK1, n=100)
+      3. acvr1_hepcidin_potency        (ChEMBL ACVR1/ALK2, n=80)
+      4. jak2_vs_jak3_selectivity      (ChEMBL JAK2/JAK3, n=100)
+      5. brd4_mf_fibrosis_potency      (ChEMBL BRD4 MANIFEST-2, n=100)
+      6. geo_survival_holdout          (GSE300470 MF RNA-Seq survival, n=108)
+      7. mf_cross_cohort_progression   (GSE277354->GSE54644 progression, n=104)
+  - RareTxBench-v3.1 Discovery-10 Edition (3 cross-orphan tracks):
       8. rare_clinvar_temporal_holdout (ClinVar 2025-2026 50-gene, n=200)
       9. rare_orphan_kinase_sar        (ChEMBL TYK2 JH1+JH2 shift cliff, n=100)
+     10. btk_orphan_heme_potency       (ChEMBL BTK WM/MCL/MZL/CLL/cGVHD, n=100)
 
-Plus MyelofibrosisBench-v2.0 (88+5) and RareTxBench-v2.0 (152+10) multi-suite benchmarks,
+Plus MyelofibrosisBench-v2.0 (88+5) and RareTxBench-v2.0/v3.1 (154+10) multi-suite benchmarks,
 pulled directly from Hugging Face Hub and Sovereign Cloudflare Edge
 (`atlas.rare-disease-atlas.workers.dev` & `api.rare-disease-atlas.workers.dev`),
 and graded live via HTTP POST with zero auth and zero PII.
@@ -24,10 +25,10 @@ and graded live via HTTP POST with zero auth and zero PII.
 Usage:
   curl -sSL https://atlas.rare-disease-atlas.workers.dev/benchmarks/quick_eval.py | python3 - --list
   curl -sSL https://atlas.rare-disease-atlas.workers.dev/benchmarks/quick_eval.py | python3 - --verify-endpoints
-  python3 quick_eval.py --download discovery-all --out ./rdva_discovery_9tracks
-  python3 quick_eval.py --dry-run-discovery --challenge jak2_vs_jak3_selectivity
+  python3 quick_eval.py --download discovery-all --out ./rdva_discovery_10tracks
+  python3 quick_eval.py --dry-run-discovery --challenge btk_orphan_heme_potency
   python3 quick_eval.py --dry-run-discovery --challenge rare_clinvar_temporal_holdout
-  python3 quick_eval.py --grade-discovery preds.csv --challenge brd4_mf_fibrosis_potency --model-name my-agent
+  python3 quick_eval.py --grade-discovery preds.csv --challenge btk_orphan_heme_potency --model-name my-agent
   python3 quick_eval.py --grade-benchmark preds.json --benchmark myelofibrosis-bench --model-name my-agent
   python3 quick_eval.py --leaderboard discovery
 """
@@ -64,6 +65,7 @@ ALL_DISCOVERY_CHALLENGES: list[str] = [
     "mf_cross_cohort_progression",
     "rare_clinvar_temporal_holdout",
     "rare_orphan_kinase_sar",
+    "btk_orphan_heme_potency",
 ]
 
 DISCOVERY_CHALLENGES_CATALOG: dict[str, dict[str, Any]] = {
@@ -147,7 +149,7 @@ DISCOVERY_CHALLENGES_CATALOG: dict[str, dict[str, Any]] = {
         "test_expr_url": f"{MF_HF_V3}/geo_progression/test_expression_blind.csv",
     },
     "rare_clinvar_temporal_holdout": {
-        "suite": "RareTxBench-v3.0",
+        "suite": "RareTxBench-v3.1",
         "kind": "binary_clinvar",
         "name": "NCBI ClinVar 2025-2026 2+ Star 50-Gene Missense Pathogenicity (1:1 per-gene)",
         "expected_n": 200,
@@ -158,7 +160,7 @@ DISCOVERY_CHALLENGES_CATALOG: dict[str, dict[str, Any]] = {
         "test_blind_url": f"{RTX_HF_V3}/clinvar_temporal/rare_clinvar_test_blind.csv",
     },
     "rare_orphan_kinase_sar": {
-        "suite": "RareTxBench-v3.0",
+        "suite": "RareTxBench-v3.1",
         "kind": "chembl_sar",
         "name": "ChEMBL TYK2 (CHEMBL3553) SLE/AIMF JH1->JH2 Binding-Site Shift Cliff (95% novel)",
         "expected_n": 100,
@@ -168,11 +170,22 @@ DISCOVERY_CHALLENGES_CATALOG: dict[str, dict[str, Any]] = {
         "train_url": f"{RTX_HF_V3}/orphan_sar/rare_orphan_sar_train.csv",
         "test_blind_url": f"{RTX_HF_V3}/orphan_sar/rare_orphan_sar_test_blind.csv",
     },
+    "btk_orphan_heme_potency": {
+        "suite": "RareTxBench-v3.1",
+        "kind": "chembl_sar",
+        "name": "ChEMBL BTK (CHEMBL5251) WM/MCL/MZL/CLL/cGVHD Out-of-Series SAR (92% novel, 42 papers)",
+        "expected_n": 100,
+        "primary_metric": "spearman_rho",
+        "id_field": "compound_id",
+        "target_col": "pchembl_btk",
+        "train_url": f"{RTX_HF_V3}/orphan_sar_2/btk_orphan_heme_train.csv",
+        "test_blind_url": f"{RTX_HF_V3}/orphan_sar_2/btk_orphan_heme_test_blind.csv",
+    },
 }
 
 HF_MIRRORS: dict[str, str] = {
     "MyelofibrosisBench (v3.1 7-Track + v2.0)": f"{HF_BASE}/datasets/rare-disease-atlas/MyelofibrosisBench",
-    "RareTxBench (v3.0 2-Track + v2.0 7 configs)": f"{HF_BASE}/datasets/rare-disease-atlas/RareTxBench",
+    "RareTxBench (v3.1 3-Track + v2.0 7 configs)": f"{HF_BASE}/datasets/rare-disease-atlas/RareTxBench",
     "Rare Disease Venture Atlas (Parquet)": f"{HF_BASE}/datasets/rare-disease-atlas/rare-disease-venture-atlas",
     "Orphan Disease MCP Package (uvx mirror)": f"{HF_BASE}/rare-disease-atlas/orphan-disease-opportunity-mcp",
     "Venture Scout SKILL.md Mirror": f"{HF_BASE}/rare-disease-atlas/orphan-disease-venture-scout-skill",
@@ -272,12 +285,12 @@ def get_merged_discovery_catalog() -> dict[str, dict[str, Any]]:
 
 def cmd_list() -> int:
     print("=" * 84)
-    print("RARE DISEASE VENTURE ATLAS — 9-TRACK HIDDEN-KEY DISCOVERY & v2.0 BENCHMARK CATALOG")
+    print("RARE DISEASE VENTURE ATLAS — DISCOVERY-10 (10-TRACK HIDDEN-KEY) & v2.0 CATALOG")
     print("Zero-Auth | $0 USD | Zero GitHub Dependency | Python 3 Stdlib Only")
     print("=" * 84)
 
     catalog = get_merged_discovery_catalog()
-    print("\n[1] 9 Real-Experimental Hidden-Key Discovery Tracks (POST /api/grade-discovery)")
+    print("\n[1] 10 Real-Experimental Hidden-Key Discovery Tracks — Discovery-10 (POST /api/grade-discovery)")
     print(f"    Endpoint:    POST {API_ORIGIN}/api/grade-discovery")
     print(f"    Leaderboard: GET  {API_ORIGIN}/api/discovery-leaderboard.json")
     print(f"    SVG Badge:   GET  {API_ORIGIN}/api/badge.svg?benchmark=discovery&model=<name>")
@@ -393,14 +406,14 @@ def cmd_download(target: str, out_dir: Path) -> int:
 
     catalog = get_merged_discovery_catalog()
     mf_v3_keys = [k for k in ALL_DISCOVERY_CHALLENGES if catalog[k].get("suite") == "MyelofibrosisBench-v3.1"]
-    rtx_v3_keys = [k for k in ALL_DISCOVERY_CHALLENGES if catalog[k].get("suite") == "RareTxBench-v3.0"]
+    rtx_v3_keys = [k for k in ALL_DISCOVERY_CHALLENGES if catalog[k].get("suite") == "RareTxBench-v3.1"]
 
     total_files = 0
     for tgt in targets:
         if tgt == "myelofibrosis-v3":
             total_files += _download_discovery_keys(mf_v3_keys, "myelofibrosis_v31", out_dir, catalog)
         elif tgt == "rare-tx-v3":
-            total_files += _download_discovery_keys(rtx_v3_keys, "rare_tx_v30", out_dir, catalog)
+            total_files += _download_discovery_keys(rtx_v3_keys, "rare_tx_v31", out_dir, catalog)
         elif tgt in STATIC_DOWNLOAD_MANIFEST:
             for fname, url in STATIC_DOWNLOAD_MANIFEST[tgt]:
                 dest = out_dir / tgt.replace("-", "_") / fname
@@ -684,9 +697,9 @@ def cmd_leaderboard(board: str) -> int:
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="quick_eval.py",
-        description="Zero-dependency Python 3 stdlib CLI puller & live grader for all 9 Rare Disease Venture Atlas hidden-key Discovery tracks + v2.0 suites.",
+        description="Zero-dependency Python 3 stdlib CLI puller & live grader for all 10 Rare Disease Venture Atlas hidden-key Discovery-10 tracks + v2.0 suites.",
     )
-    p.add_argument("--list", action="store_true", help="List all 9 hidden-key Discovery tracks, v2.0 suites, SVG badges, and HF mirror URLs")
+    p.add_argument("--list", action="store_true", help="List all 10 hidden-key Discovery-10 tracks, v2.0 suites, SVG badges, and HF mirror URLs")
     p.add_argument("--verify-endpoints", action="store_true", help="Verify HTTP 200 on all Sovereign Edge & HF mirror endpoints")
     p.add_argument(
         "--download",
@@ -703,7 +716,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--challenge",
         default="jak2_potency",
         choices=ALL_DISCOVERY_CHALLENGES,
-        help="Hidden-key Discovery challenge key across all 9 tracks (default: jak2_potency)",
+        help="Hidden-key Discovery-10 challenge key across all 10 tracks (default: jak2_potency)",
     )
     p.add_argument("--grade-discovery", metavar="FILE", help="Submit JSON/JSONL/CSV predictions to POST /api/grade-discovery")
     p.add_argument("--grade-benchmark", metavar="FILE", help="Submit JSON/JSONL/CSV predictions to POST /api/grade-benchmark")
