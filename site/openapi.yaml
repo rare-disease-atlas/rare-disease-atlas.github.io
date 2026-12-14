@@ -1,8 +1,8 @@
 openapi: 3.1.0
 info:
   title: Orphan Disease Venture & Translational Opportunity API
-  version: 1.8.0
-  summary: Zero-auth static JSON, SEP-1649 MCP Server Card, A2A Agent Card, 10-track Hidden-Key Discovery-10 Grader, SVG Score Badges, and Edge endpoints.
+  version: 1.9.0
+  summary: Zero-auth static JSON, SEP-1649 MCP Server Card, A2A Agent Card, 12-track Hidden-Key Discovery-12 Grader, SVG Score Badges, and Edge endpoints.
   description: >
     Machine-readable startup blueprints, biological tractability, FDA Orphan Drug Act unit economics,
     non-dilutive SBIR/venture-philanthropy grants, 90-day validation roadmaps, and ethical clinical validation pathways.
@@ -16,14 +16,15 @@ info:
     `GET /api/rare-tx-leaderboard.json`, `GET /api/leaderboard.json`, `GET /feeds/catalysts.json`,
     `GET /feeds/myelofibrosis-catalysts.ics`, `/paper/`, `/benchmarks/quick_eval.py`, `/benchmarks/rare-tx-bench.html`,
     `/benchmarks/leaderboard.html`, `/open-problems.json`, `/feeds/bio-delta.json`, `/atom.xml`, `/.well-known/x402.json`, `/CITATION.cff`),
-    MyelofibrosisBench-v3.1 (7 hidden-key Discovery tracks: 5 EBI ChEMBL out-of-series SAR tracks
-    [`jak2_potency`, `jak2_vs_jak1_selectivity`, `acvr1_hepcidin_potency`, `jak2_vs_jak3_selectivity`, `brd4_mf_fibrosis_potency`],
+    MyelofibrosisBench-v3.2 (8 hidden-key Discovery tracks: 6 EBI ChEMBL out-of-series SAR/safety tracks
+    [`jak2_potency`, `jak2_vs_jak1_selectivity`, `acvr1_hepcidin_potency`, `jak2_vs_jak3_selectivity`, `brd4_mf_fibrosis_potency`, `herg_cardiotox_liability` (`CHEMBL240` `KCNH2/hERG` `n=100`)],
     `geo_survival_holdout` [`GSE300470` `n=108`], and `mf_cross_cohort_progression` [`GSE277354`->`GSE54644` `n=104`] + v2.0 on
-    `https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench`), RareTxBench-v3.1 Discovery-10 (3 cross-orphan hidden-key Discovery
+    `https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench`), RareTxBench-v3.2 Discovery-12 (4 cross-orphan hidden-key Discovery
     tracks: `rare_clinvar_temporal_holdout` [`ClinVar 2025-2026` 50-gene `n=200`], `rare_orphan_kinase_sar` [`TYK2` JH1->JH2 shift
-    cliff `n=100`], and `btk_orphan_heme_potency` [`BTK / CHEMBL5251` WM/MCL/MZL/CLL/cGVHD `n=100`] + 154+10 v2.0/v3.1 suites on
+    cliff `n=100`], `btk_orphan_heme_potency` [`BTK / CHEMBL5251` WM/MCL/MZL/CLL/cGVHD `n=100`], and `rare_dms_functional_holdout`
+    [live MaveDB `PTEN` `ORPHA:306498` continuous DMS `n=200`] + 154+10 v2.0/v3.2 suites on
     `https://huggingface.co/datasets/rare-disease-atlas/RareTxBench`),
-    and 3 Hugging Face Parquet tables (`1,321+` total HF downloads).
+    and 3 Hugging Face Parquet tables (`1,431+` total HF downloads).
   contact:
     name: Rare Disease Venture Atlas
     url: https://atlas.rare-disease-atlas.workers.dev
@@ -460,33 +461,33 @@ paths:
   /api/grade-discovery:
     get:
       operationId: getDiscoveryChallengeSchema
-      summary: Fetch all 10 hidden-key Discovery-10 track schemas (7 MyelofibrosisBench-v3.1 + 3 RareTxBench-v3.1), live Hugging Face train/blind-test CSV URLs, and submission contracts (zero auth, $0 USD).
+      summary: Fetch all 12 hidden-key Discovery-12 track schemas (8 MyelofibrosisBench-v3.2 + 4 RareTxBench-v3.2), live Hugging Face train/blind-test CSV URLs, and submission contracts (zero auth, $0 USD).
       description: >
-        Returns all 10 real-experimental hidden-key discovery challenges (`Discovery-10`) across MyelofibrosisBench-v3.1 (7 tracks:
+        Returns all 12 real-experimental hidden-key discovery challenges (`Discovery-12`) across MyelofibrosisBench-v3.2 (8 tracks:
         `jak2_potency`, `jak2_vs_jak1_selectivity`, `acvr1_hepcidin_potency`, `jak2_vs_jak3_selectivity`,
-        `brd4_mf_fibrosis_potency`, `geo_survival_holdout`, `mf_cross_cohort_progression`) and RareTxBench-v3.1
-        (3 cross-orphan tracks: `rare_clinvar_temporal_holdout`, `rare_orphan_kinase_sar`, `btk_orphan_heme_potency`).
+        `brd4_mf_fibrosis_potency`, `geo_survival_holdout`, `mf_cross_cohort_progression`, `herg_cardiotox_liability`) and RareTxBench-v3.2
+        (4 cross-orphan tracks: `rare_clinvar_temporal_holdout`, `rare_orphan_kinase_sar`, `btk_orphan_heme_potency`, `rare_dms_functional_holdout`).
         Ground-truth test keys are isolated strictly in Cloudflare Workers KV.
       servers:
         - url: https://api.rare-disease-atlas.workers.dev
           description: Cloudflare Edge Hidden-Key Discovery Grader
       responses:
         "200":
-          description: 10-track Discovery-10 challenge manifest, Hugging Face URLs, and grading schema.
+          description: 12-track Discovery-12 challenge manifest, Hugging Face URLs, and grading schema.
           content:
             application/json:
               schema:
                 type: object
     post:
       operationId: gradeDiscoveryPredictions
-      summary: Grade blind predictions across all 10 hidden-key Discovery-10 tracks (7 MFBench-v3.1 + 3 RareTxBench-v3.1) against private Cloudflare KV keys (returns aggregate metrics only, zero key leakage).
+      summary: Grade blind predictions across all 12 hidden-key Discovery-12 tracks (8 MFBench-v3.2 + 4 RareTxBench-v3.2) against private Cloudflare KV keys (returns aggregate metrics only, zero key leakage).
       description: >
-        Evaluates submitted blind predictions for any of the 10 hidden-key real-experimental Discovery-10 tracks:
+        Evaluates submitted blind predictions for any of the 12 hidden-key real-experimental Discovery-12 tracks:
         `jak2_potency` (n=100), `jak2_vs_jak1_selectivity` (n=100), `acvr1_hepcidin_potency` (n=80),
         `jak2_vs_jak3_selectivity` (n=100), `brd4_mf_fibrosis_potency` (n=100), `geo_survival_holdout` (n=108),
-        `mf_cross_cohort_progression` (n=104), `rare_clinvar_temporal_holdout` (n=200),
-        `rare_orphan_kinase_sar` (n=100), or `btk_orphan_heme_potency` (n=100). Returns aggregate metrics only
-        (`spearman_rho`, `pearson_r`, `rmse`, `mae`, `auroc`, `precision_at_10` for ChEMBL SAR; `c_index`, `auroc_3yr`,
+        `mf_cross_cohort_progression` (n=104), `herg_cardiotox_liability` (n=100), `rare_clinvar_temporal_holdout` (n=200),
+        `rare_orphan_kinase_sar` (n=100), `btk_orphan_heme_potency` (n=100), or `rare_dms_functional_holdout` (n=200). Returns aggregate metrics only
+        (`spearman_rho`, `pearson_r`, `rmse`, `mae`, `auroc`, `precision_at_10` for ChEMBL SAR/hERG & MaveDB DMS; `c_index`, `auroc_3yr`,
         `brier_3yr`, `brier_skill_vs_null` for GSE300470 survival; `auroc`, `auprc`, `brier_score`, `mcc`,
         `balanced_accuracy` for binary classification). Set `publish_to_leaderboard: true` to record zero-PII aggregate
         metrics on `/api/discovery-leaderboard.json`.
@@ -514,9 +515,11 @@ paths:
                     - brd4_mf_fibrosis_potency
                     - geo_survival_holdout
                     - mf_cross_cohort_progression
+                    - herg_cardiotox_liability
                     - rare_clinvar_temporal_holdout
                     - rare_orphan_kinase_sar
                     - btk_orphan_heme_potency
+                    - rare_dms_functional_holdout
                 model_name:
                   type: string
                   description: Model or autonomous agent identifier for leaderboard attribution.
@@ -540,17 +543,17 @@ paths:
   /api/discovery-leaderboard.json:
     get:
       operationId: getDiscoveryV3Leaderboard
-      summary: Retrieve live 10-track Discovery-10 standings across MyelofibrosisBench-v3.1 (7 tracks) and RareTxBench-v3.1 (3 cross-orphan tracks) (zero PII, CC-BY-4.0).
+      summary: Retrieve live 12-track Discovery-12 standings across MyelofibrosisBench-v3.2 (8 tracks) and RareTxBench-v3.2 (4 cross-orphan tracks) (zero PII, CC-BY-4.0).
       description: >
-        Returns aggregate standings across all 10 hidden-key real-experimental Discovery-10 tracks including verified
-        empirical baselines (`pro + Python`, `flash_lite + Python`, `Linear MW/Atom`, `L2 Logistic`, `Biophysical L2`,
+        Returns aggregate standings across all 12 hidden-key real-experimental Discovery-12 tracks including verified
+        empirical baselines (`pro + Python`, `flash_lite + Python`, `Linear MW/Atom`, `Linear Ridge`, `L2 Logistic`, `Biophysical L2`,
         `DIPSS`, Published `MPN24`, and `Dummy`) plus opt-in community submissions.
       servers:
         - url: https://api.rare-disease-atlas.workers.dev
           description: Cloudflare Edge Discovery Leaderboard API
       responses:
         "200":
-          description: Live 10-track Discovery-10 Edition leaderboard JSON.
+          description: Live 12-track Discovery-12 Edition leaderboard JSON.
           content:
             application/json:
               schema:
@@ -559,7 +562,7 @@ paths:
   /api/badge.svg:
     get:
       operationId: getEmbeddableScoreBadgeSvg
-      summary: Generate a dynamic shields.io-style SVG score badge for any ranked model across Discovery v3.1/v3.0, MyelofibrosisBench-v2.0, or RareTxBench-v2.0 (zero auth, zero KV writes).
+      summary: Generate a dynamic shields.io-style SVG score badge for any ranked model across Discovery-12 v3.2, MyelofibrosisBench-v2.0, or RareTxBench-v2.0 (zero auth, zero KV writes).
       description: >
         Returns an embeddable `image/svg+xml` badge suitable for GitHub READMEs, Hugging Face Model Cards, and papers.
         Supports `benchmark=discovery|myelofibrosis|rare-tx`, optional `model=<model_name>`, and `style=flat|flat-square`.
@@ -856,7 +859,7 @@ paths:
   /paper/:
     get:
       operationId: getTechnicalReportHtml
-      summary: Read hosted Technical Report RDVA-TR-2026-02 (v2.0 + v3.0 Discovery Edition Addendum) on Sovereign Edge.
+      summary: Read hosted Technical Report RDVA-TR-2026-02 (v2.0 + v3.0/v3.1/v3.2 Discovery-12 Addendum III) on Sovereign Edge.
       responses:
         "200":
           description: Publication-grade HTML technical report and methodology paper.

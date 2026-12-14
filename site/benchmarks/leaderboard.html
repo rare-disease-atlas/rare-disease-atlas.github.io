@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MyelofibrosisBench-v3.1 Discovery Edition (7 Hidden-Key Tracks) &amp; v2.0 5-Suite Hub — Frontier Leaderboard</title>
-  <meta name="description" content="MyelofibrosisBench-v3.1 Discovery Edition (7 hidden-key real-experimental tracks: 5 ChEMBL SAR incl. JAK2/JAK3 &amp; BRD4 MANIFEST-2 + GSE300470 survival + GSE277354-&gt;GSE54644 cross-cohort progression) paired with RareTxBench-v3.0 (2 cross-orphan tracks = 9 hidden-key tracks total). Live browser grader &amp; embeddable SVG score badges.">
+  <title>MyelofibrosisBench-v3.2 Discovery-12 (8 Hidden-Key Tracks + 12-Spoke Radar) &amp; v2.0 5-Suite Hub — Frontier Leaderboard</title>
+  <meta name="description" content="MyelofibrosisBench-v3.2 Discovery-12 (8 hidden-key real-experimental tracks: 6 ChEMBL SAR/safety incl. JAK2/JAK3, BRD4 MANIFEST-2, &amp; clinical hERG/KCNH2 cardiotox rho=0.3048 + GSE300470 survival + GSE277354-&gt;GSE54644 progression) paired with RareTxBench-v3.2 (4 cross-orphan tracks = 12 hidden-key tracks total). Interactive 12-spoke Capability Radar &amp; live browser grader.">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://rare-disease-atlas.github.io/benchmarks/leaderboard.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Rare Disease Venture Atlas">
-  <meta property="og:title" content="MyelofibrosisBench-v3.1 Discovery Edition (7 Hidden-Key Tracks) — Live Grader &amp; Leaderboard">
-  <meta property="og:description" content="7 hidden-key MyelofibrosisBench-v3.1 tracks (5 ChEMBL SAR + GSE300470 survival C=0.7508 + GSE277354-&gt;GSE54644 progression AUROC=0.8068) + 2 RareTxBench-v3.0 cross-orphan tracks. Grade blind CSV/JSON live in your browser &amp; copy SVG score badges.">
+  <meta property="og:title" content="MyelofibrosisBench-v3.2 Discovery-12 (8 Hidden-Key Tracks + 12-Spoke Radar) — Live Grader &amp; Leaderboard">
+  <meta property="og:description" content="8 hidden-key MyelofibrosisBench-v3.2 tracks (6 ChEMBL SAR/safety incl. clinical hERG/KCNH2 cardiotox rho=0.3048 + GSE300470 survival C=0.7508 + GSE277354-&gt;GSE54644 progression AUROC=0.8068) + 4 RareTxBench-v3.2 cross-orphan tracks = Discovery-12. Grade blind CSV/JSON live in your browser.">
   <meta property="og:url" content="https://rare-disease-atlas.github.io/benchmarks/leaderboard.html">
   <meta property="og:image" content="https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench_v3_discovery.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="MyelofibrosisBench-v3.1 Discovery Edition — 7 Hidden-Key Tracks &amp; Live Grader">
-  <meta name="twitter:description" content="Breaking tool-equipped Frontier saturation across 7 MFBench-v3.1 hidden-key tracks (5 ChEMBL SAR + GSE300470 survival + GSE277354-&gt;GSE54644 progression) + 2 RareTxBench-v3.0 cross-orphan tracks.">
+  <meta name="twitter:title" content="MyelofibrosisBench-v3.2 Discovery-12 — 8 Hidden-Key Tracks &amp; 12-Spoke Capability Radar">
+  <meta name="twitter:description" content="Breaking tool-equipped Frontier saturation across 8 MFBench-v3.2 hidden-key tracks (incl. clinical hERG/KCNH2 cardiotoxicity rho=0.3048) + 4 RareTxBench-v3.2 cross-orphan tracks = Discovery-12.">
   <meta name="twitter:image" content="https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench_v3_discovery.png">
   <link rel="describedby" href="../llms.txt" type="text/markdown" title="LLM Summary Index (llms.txt)">
   <link rel="alternate" href="../llms-full.txt" type="text/markdown" title="Consolidated Markdown Knowledge Base (llms-full.txt)">
@@ -1116,6 +1116,475 @@
       overflow-x: auto;
     }
     .disc-share-preview--visible { display: block; }
+
+    /* Interactive Discovery Capability Radar & Chasm Explorer (#discovery-radar-explorer) */
+    .radar-explorer {
+      background: linear-gradient(180deg, #10161e 0%, #0b0f14 100%);
+      color: #e6edf3;
+      border: 1px solid #30363d;
+      border-top: 4px solid #38bdf8;
+      border-radius: 10px;
+      padding: 1.35rem 1.45rem 1.45rem;
+      margin: 1.45rem 0 0.4rem;
+      box-shadow: 0 10px 28px rgba(17, 20, 23, 0.14);
+    }
+    .radar-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.85rem;
+      margin-bottom: 0.9rem;
+    }
+    .radar-kicker {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.055em;
+      color: #38bdf8;
+      margin-bottom: 0.25rem;
+    }
+    .radar-track-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #7dd3fc;
+      font-size: 0.69rem;
+      letter-spacing: 0.03em;
+    }
+    .radar-track-pill--live {
+      background: rgba(63, 185, 80, 0.16);
+      border-color: rgba(63, 185, 80, 0.48);
+      color: #7ee787;
+    }
+    .radar-title {
+      margin: 0 0 0.3rem;
+      font-size: clamp(1.16rem, 2.1vw, 1.42rem);
+      color: #ffffff;
+      line-height: 1.25;
+    }
+    .radar-subtitle {
+      margin: 0;
+      font-size: 0.86rem;
+      color: #9fb0c3;
+      max-width: 72ch;
+    }
+    .radar-subtitle code {
+      background: #1b222c;
+      color: #79c0ff;
+      border: 1px solid #30363d;
+      padding: 0.05rem 0.32rem;
+      border-radius: 4px;
+      font-size: 0.84em;
+    }
+    .radar-head-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .radar-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      padding: 0.48rem 0.86rem;
+      border-radius: 6px;
+      border: 1px solid #38bdf8;
+      background: rgba(56, 189, 248, 0.14);
+      color: #e0f2fe;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
+    }
+    .radar-action-btn:hover {
+      background: #0284c7;
+      border-color: #7dd3fc;
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+    .radar-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.48rem;
+      padding: 0.65rem 0.8rem;
+      background: #0d1218;
+      border: 1px solid #26303c;
+      border-radius: 8px;
+      margin-bottom: 0.65rem;
+    }
+    .radar-toggles__label {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #8b949e;
+      margin-right: 0.2rem;
+    }
+    .radar-toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.32rem 0.64rem;
+      border-radius: 999px;
+      border: 1px solid #30363d;
+      background: #161b22;
+      color: #c9d1d9;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.14s ease, background-color 0.14s ease, opacity 0.14s ease;
+    }
+    .radar-toggle-pill input[type="checkbox"] {
+      margin: 0;
+      accent-color: #38bdf8;
+      cursor: pointer;
+    }
+    .radar-toggle-pill--off {
+      opacity: 0.52;
+      background: #0d1117;
+    }
+    .radar-toggle-pill:hover {
+      border-color: #79c0ff;
+    }
+    .radar-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+    .radar-swatch--dashed {
+      border-radius: 2px;
+      height: 3px;
+      width: 14px;
+    }
+    .radar-pill-sub {
+      font-size: 0.66rem;
+      color: #8b949e;
+      font-weight: 500;
+    }
+    .radar-domain-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.42rem;
+      margin-bottom: 0.9rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: #9fb0c3;
+    }
+    .radar-domain-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.34rem;
+      padding: 0.18rem 0.5rem;
+      border-radius: 4px;
+      background: #151b23;
+      border: 1px solid #26303c;
+      color: #c9d1d9;
+    }
+    .radar-domain-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .radar-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(305px, 1fr);
+      gap: 1.05rem;
+      align-items: stretch;
+    }
+    @media (max-width: 920px) {
+      .radar-body {
+        grid-template-columns: 1fr;
+      }
+    }
+    .radar-canvas-card {
+      background: #0b1016;
+      border: 1px solid #26303c;
+      border-radius: 8px;
+      padding: 0.65rem 0.7rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .radar-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+    .radar-spoke-hit {
+      cursor: pointer;
+      outline: none;
+    }
+    .radar-spoke-hit:focus-visible .radar-spoke-focus-ring {
+      stroke: #79c0ff;
+      stroke-width: 1.5;
+      stroke-dasharray: 4 3;
+    }
+    .radar-canvas-hint {
+      margin: 0.35rem 0 0;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: #8b949e;
+    }
+    .radar-inspector {
+      background: #0d1218;
+      border: 1px solid #26303c;
+      border-radius: 8px;
+      padding: 1rem 1.08rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .radar-quick-jumps {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+      padding-bottom: 0.68rem;
+      border-bottom: 1px solid #212832;
+    }
+    .radar-quick-jumps__lbl {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #8b949e;
+      margin-right: 0.18rem;
+    }
+    .radar-jump-btn {
+      padding: 0.2rem 0.48rem;
+      border-radius: 4px;
+      border: 1px solid #30363d;
+      background: #161b22;
+      color: #c9d1d9;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .radar-jump-btn:hover,
+    .radar-jump-btn--active {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.16);
+      color: #ffffff;
+    }
+    .radar-jump-btn--cliff {
+      border-color: rgba(248, 81, 73, 0.55);
+      color: #ff9a92;
+    }
+    .radar-jump-btn--cliff:hover,
+    .radar-jump-btn--cliff.radar-jump-btn--active {
+      border-color: #ff7b72;
+      background: rgba(248, 81, 73, 0.22);
+      color: #ffffff;
+    }
+    .radar-insp-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+    }
+    .radar-insp-tag {
+      padding: 0.14rem 0.46rem;
+      border-radius: 4px;
+      border: 1px solid #30363d;
+      background: #161b22;
+      color: #c9d1d9;
+      font-weight: 700;
+    }
+    .radar-insp-pin {
+      margin-left: auto;
+      font-size: 0.68rem;
+      color: #8b949e;
+    }
+    .radar-insp-title {
+      margin: 0.35rem 0 0.2rem;
+      font-size: 1.02rem;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+    .radar-insp-meta {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: #8b949e;
+    }
+    .radar-insp-meta code {
+      background: #161b22;
+      color: #79c0ff;
+      border: 1px solid #26303c;
+      padding: 0.04rem 0.3rem;
+      border-radius: 4px;
+    }
+    .radar-headroom-box {
+      padding: 0.82rem 0.9rem;
+      border-radius: 7px;
+      background: #141a22;
+      border: 1px solid #30363d;
+      border-left: 4px solid #ff7b72;
+    }
+    .radar-headroom-box--mid { border-left-color: #d29922; }
+    .radar-headroom-box--strong { border-left-color: #3fb950; }
+    .radar-headroom-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+    }
+    .radar-headroom-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #9fb0c3;
+      font-weight: 700;
+    }
+    .radar-headroom-val {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #ff7b72;
+    }
+    .radar-headroom-box--mid .radar-headroom-val { color: #f2cc60; }
+    .radar-headroom-box--strong .radar-headroom-val { color: #7ee787; }
+    .radar-headroom-bar {
+      display: flex;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #21262d;
+      margin: 0.5rem 0 0.45rem;
+    }
+    .radar-headroom-achieved {
+      background: #38bdf8;
+      height: 100%;
+    }
+    .radar-headroom-gap {
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(248, 81, 73, 0.42),
+        rgba(248, 81, 73, 0.42) 5px,
+        rgba(248, 81, 73, 0.18) 5px,
+        rgba(248, 81, 73, 0.18) 10px
+      );
+      height: 100%;
+    }
+    .radar-headroom-note {
+      margin: 0;
+      font-size: 0.79rem;
+      line-height: 1.48;
+      color: #c9d1d9;
+    }
+    .radar-insp-bars {
+      display: grid;
+      gap: 0.52rem;
+    }
+    .radar-bar-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.25rem 0.55rem;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+    .radar-bar-head {
+      display: flex;
+      align-items: center;
+      gap: 0.38rem;
+      color: #c9d1d9;
+      min-width: 0;
+    }
+    .radar-bar-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .radar-bar-badge {
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 0.06rem 0.34rem;
+      border-radius: 4px;
+      background: rgba(248, 81, 73, 0.2);
+      color: #ff9a92;
+      flex-shrink: 0;
+    }
+    .radar-bar-badge--win {
+      background: rgba(63, 185, 80, 0.2);
+      color: #7ee787;
+    }
+    .radar-bar-score {
+      font-weight: 700;
+      color: #ffffff;
+      text-align: right;
+      white-space: nowrap;
+    }
+    .radar-bar-delta {
+      font-size: 0.68rem;
+      color: #8b949e;
+      font-weight: 500;
+      margin-left: 0.28rem;
+    }
+    .radar-bar-track {
+      grid-column: 1 / -1;
+      height: 7px;
+      background: #1d232b;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .radar-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.22s ease;
+    }
+    .radar-macro-strip {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.45rem;
+      padding-top: 0.72rem;
+      border-top: 1px solid #212832;
+      font-family: var(--font-mono);
+    }
+    .radar-macro-cell {
+      background: #141a22;
+      border: 1px solid #26303c;
+      border-radius: 6px;
+      padding: 0.45rem 0.55rem;
+    }
+    .radar-macro-cell__k {
+      font-size: 0.63rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #8b949e;
+    }
+    .radar-macro-cell__v {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 0.1rem;
+    }
   </style>
 
   <!-- Schema.org Dataset JSON-LD -->
@@ -1123,13 +1592,13 @@
   {
     "@context": "https://schema.org",
     "@type": "Dataset",
-    "@id": "https://rare-disease-atlas.github.io/benchmarks/leaderboard.html#myelofibrosis-bench-v3.1",
+    "@id": "https://rare-disease-atlas.github.io/benchmarks/leaderboard.html#myelofibrosis-bench-v3.2",
     "identifier": [
-      "RDVA-MFB-3.1",
+      "RDVA-MFB-3.2",
       "https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench"
     ],
-    "name": "MyelofibrosisBench-v3.1 Discovery Edition (7 Hidden-Key Tracks) & v2.0 — Frontier Leaderboard",
-    "description": "MyelofibrosisBench-v3.1 Discovery Edition (7 real-experimental hidden-key tracks: 5 ChEMBL out-of-series SAR tracks incl. JAK2, JAK2/JAK1, ACVR1, JAK2/JAK3 rho=0.7274, and BRD4 MANIFEST-2 rho=0.4665; Dec-2025 GSE300470 n=108 MF RNA-Seq survival C-index=0.7508; and GSE277354->GSE54644 cross-cohort progression AUROC=0.8068) paired with RareTxBench-v3.0 (2 cross-orphan tracks = 9 hidden-key tracks total) and v2.0 5-suite translational benchmarks.",
+    "name": "MyelofibrosisBench-v3.2 Discovery-12 Edition (8 Hidden-Key Tracks) & v2.0 — Frontier Leaderboard",
+    "description": "MyelofibrosisBench-v3.2 Discovery-12 Edition (8 real-experimental hidden-key tracks: 6 ChEMBL out-of-series SAR & clinical safety tracks incl. JAK2, JAK2/JAK1, ACVR1, JAK2/JAK3 rho=0.7274, BRD4 MANIFEST-2 rho=0.4665, and human hERG/KCNH2 cardiotoxicity liability CHEMBL240 rho=0.3048; Dec-2025 GSE300470 n=108 MF RNA-Seq survival C-index=0.7508; and GSE277354->GSE54644 cross-cohort progression AUROC=0.8068) paired with RareTxBench-v3.2 (4 cross-orphan tracks incl. ClinVar 2025-2026, TYK2 JH1->JH2 cliff, BTK SAR, & live MaveDB PTEN DMS = 12 hidden-key Discovery-12 tracks total) and v2.0 5-suite translational benchmarks.",
     "url": "https://rare-disease-atlas.github.io/benchmarks/leaderboard.html",
     "image": [
       "https://rare-disease-atlas.github.io/benchmarks/myelofibrosis_bench_v3_discovery.png",
@@ -1153,22 +1622,22 @@
       "https://api.rare-disease-atlas.workers.dev/api/grade-benchmark",
       "https://huggingface.co/datasets/rare-disease-atlas/rare-disease-venture-atlas"
     ],
-    "version": "3.1.0",
+    "version": "3.2.0",
     "datePublished": "2026-11-22",
-    "dateModified": "2026-12-12",
-    "temporalCoverage": "2022-01-01/2026-12-12",
+    "dateModified": "2026-12-14",
+    "temporalCoverage": "2022-01-01/2026-12-14",
     "citation": "https://rare-disease-atlas.github.io/paper/",
     "includedInDataCatalog": {
       "@type": "DataCatalog",
       "name": "Hugging Face Hub — Rare Disease Venture Atlas",
       "url": "https://huggingface.co/rare-disease-atlas"
     },
-    "measurementTechnique": "Blind zero-shot LLM evaluation, tool-equipped Python bioinformatics execution, and private Cloudflare KV hidden-key grading across 9 real-experimental tracks (7 MyelofibrosisBench-v3.1 + 2 RareTxBench-v3.0).",
+    "measurementTechnique": "Blind zero-shot LLM evaluation, tool-equipped Python bioinformatics execution, and private Cloudflare KV hidden-key grading across 12 real-experimental Discovery-12 tracks (8 MyelofibrosisBench-v3.2 + 4 RareTxBench-v3.2).",
     "variableMeasured": [
-      "Spearman rank correlation (rho) on out-of-series ChEMBL JAK2, JAK2/JAK1, ACVR1, JAK2/JAK3, BRD4 MANIFEST-2, and TYK2 JH1/JH2 SAR",
+      "Spearman rank correlation (rho) on out-of-series ChEMBL JAK2, JAK2/JAK1, ACVR1, JAK2/JAK3, BRD4 MANIFEST-2, hERG/KCNH2 cardiotoxicity, TYK2 JH1/JH2, BTK orphan hematology SAR, and live MaveDB PTEN DMS",
       "Harrell C-index and 3-year AUROC/Brier skill score on GSE300470 n=108 MF RNA-Seq survival",
       "Cross-cohort AUROC, AUPRC, Brier score, and MCC on GSE277354 Munich BM RNA-Seq -> GSE54644 MSKCC/DFCI PB Microarray progression",
-      "Temporal 2025-2026 ClinVar 50-gene pathogenicity AUROC and MCC (RareTxBench-v3.0)",
+      "Temporal 2025-2026 ClinVar 50-gene pathogenicity AUROC and MCC (RareTxBench-v3.2)",
       "Catastrophic Translational Error Rate (CTER)",
       "Protocol Audit Exact-Set Match (EM) and micro-F1"
     ],
@@ -1302,19 +1771,19 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to MyelofibrosisBench-v3.1 Discovery Edition &amp; v2.0 hub</a>
+  <a class="skip-link" href="#main-content">Skip to MyelofibrosisBench-v3.2 Discovery-12 &amp; v2.0 hub</a>
 
   <!-- Top Protocol Telemetry Strip -->
   <div class="protocol-bar" role="region" aria-label="Protocol Metadata">
     <div class="protocol-bar__inner">
       <div class="protocol-status">
         <span class="status-dot" aria-hidden="true"></span>
-        <span>BENCHMARK: MYELOFIBROSISBENCH-V3.1 (7 HIDDEN-KEY TRACKS) + RARETXBENCH-V3.0 (2 TRACKS = 9 TOTAL) // CC-BY-4.0 // ZERO_PII</span>
+        <span>BENCHMARK: MYELOFIBROSISBENCH-V3.2 (8 HIDDEN-KEY TRACKS) + RARETXBENCH-V3.2 (4 TRACKS = DISCOVERY-12) // CC-BY-4.0 // ZERO_PII</span>
       </div>
       <div class="protocol-links">
         <a href="../">Briefing Hub</a>
         <a href="../paper/">Tech Report</a>
-        <a href="./rare-tx-bench.html#v3-discovery">RareTxBench-v3.0</a>
+        <a href="./rare-tx-bench.html#v3-discovery">RareTxBench-v3.2</a>
         <a href="https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench" target="_blank" rel="noopener noreferrer">HF Dataset &nearr;</a>
         <a href="https://api.rare-disease-atlas.workers.dev/api/discovery-leaderboard.json">/api/discovery-leaderboard.json</a>
         <a href="https://api.rare-disease-atlas.workers.dev/api/badge.svg?benchmark=discovery">/api/badge.svg</a>
@@ -1327,15 +1796,15 @@
     <div class="site-header__inner">
       <a class="brand-mark" href="../">
         <span class="brand-mark__domain">atlas.rare-disease-atlas.workers.dev</span>
-        <span class="brand-mark__sub">MyelofibrosisBench-v3.1 Discovery Edition (7 Tracks) &amp; v2.0 5-Suite Hub</span>
+        <span class="brand-mark__sub">MyelofibrosisBench-v3.2 Discovery-12 (8 Tracks) &amp; v2.0 5-Suite Hub</span>
       </a>
       <nav class="funnel-nav" aria-label="Atlas Navigation">
         <a href="../">00 // Briefing Hub</a>
         <a href="../ai-drug-repurposing-targets.html">03 // AI &amp; CompBio</a>
         <a href="../autoimmune-myelofibrosis-iron-wedge.html">04 // AIMF &amp; Iron</a>
         <a href="../paper/">Paper // RDVA-TR</a>
-        <a href="./leaderboard.html" aria-current="page">MFBench // v3.1+v2.0</a>
-        <a href="./rare-tx-bench.html">RareTxBench // v3.0+v2.0</a>
+        <a href="./leaderboard.html" aria-current="page">MFBench // v3.2 (8)</a>
+        <a href="./rare-tx-bench.html">RareTxBench // v3.2 (4)</a>
       </nav>
     </div>
   </header>
@@ -1346,7 +1815,7 @@
       <div class="pulse-strip__top">
         <div class="pulse-strip__kicker">
           <span class="pulse-dot" aria-hidden="true"></span>
-          <span>Live Ecosystem Pulse (2026-12-12) // MyelofibrosisBench-v3.1 &amp; Rare Disease Atlas</span>
+          <span>Live Ecosystem Pulse (2026-12-14) // MyelofibrosisBench-v3.2 Discovery-12 &amp; Rare Disease Atlas</span>
         </div>
         <div class="pulse-strip__ctas">
           <a class="pulse-cta pulse-cta--star" href="https://github.com/rare-disease-atlas/myelofibrosis-bench" target="_blank" rel="noopener noreferrer">&#9733; Star on GitHub &nearr;</a>
@@ -1355,48 +1824,49 @@
         </div>
       </div>
       <div class="pulse-strip__metrics" role="list" aria-label="Verified Adoption Telemetry">
-        <span class="pulse-chip pulse-chip--hot" role="listitem"><strong>1,321+</strong> HF Downloads</span>
+        <span class="pulse-chip pulse-chip--hot" role="listitem"><strong>1,431+</strong> HF Downloads</span>
         <span class="pulse-chip pulse-chip--hot" role="listitem"><strong>217</strong> GitHub Clones</span>
         <span class="pulse-chip" role="listitem"><strong>60</strong> SLSA <code>.mcpb</code></span>
-        <span class="pulse-chip" role="listitem">VerifyMCP <strong>79/100</strong></span>
+        <span class="pulse-chip" role="listitem">VerifyMCP <strong>80/100</strong></span>
         <span class="pulse-chip" role="listitem">Glama <strong>A/A</strong></span>
-        <span class="pulse-chip" role="listitem"><strong>9+</strong> Hidden-Key Discovery Tracks</span>
+        <span class="pulse-chip pulse-chip--hot" role="listitem"><strong>12</strong> Hidden-Key Discovery Tracks (<code>Discovery-12</code>)</span>
         <span class="pulse-chip" role="listitem"><strong>12</strong> Watched CT.gov MF Trials</span>
       </div>
     </section>
 
     <!-- Cross-Benchmark Companion Banner -->
-    <aside class="origin-banner" aria-label="MyelofibrosisBench-v3.1 Discovery Edition and Paired Ecosystem" style="background: #121518; color: #e6edf3; border: 1px solid #30363d; border-left: 4px solid #ff7b72; margin-bottom: 1.5rem;">
+    <aside class="origin-banner" aria-label="MyelofibrosisBench-v3.2 Discovery-12 and Paired Ecosystem" style="background: #121518; color: #e6edf3; border: 1px solid #30363d; border-left: 4px solid #ff7b72; margin-bottom: 1.5rem;">
       <p style="color: #e6edf3; margin: 0;">
-        <strong style="color: #ff7b72;">MYELOFIBROSISBENCH-V3.1 (7 TRACKS) + RARETXBENCH-V3.0 (2 TRACKS) = 9 REAL-EXPERIMENTAL HIDDEN-KEY TRACKS:</strong>
-        Deterministic PhD forensics saturate at <strong><code>100.0%</code></strong> for tool-equipped Frontier agents—so <strong><code>v3.1 Discovery Edition</code></strong> expands hidden-key Cloudflare KV grading (<code>POST /api/grade-discovery</code>) to <strong>7 MF tracks</strong>: 5 out-of-series ChEMBL SAR tasks (<code>JAK2</code> <code>&rho;=0.5193</code>, <code>JAK2/JAK1</code> <code>0.4290</code>, <code>ACVR1</code> <code>0.1959</code>, NEW <code>JAK2/JAK3</code> <code>0.7274</code>, NEW <code>BRD4 MANIFEST-2</code> <code>0.4665</code>), <code>GSE300470</code> MF survival (<code>C=0.7508</code> vs <code>MPN24</code> <code>0.7644</code>), and NEW <strong><code>GSE277354&rarr;GSE54644</code> cross-cohort progression</strong> (<code>AUROC=0.8068</code>)—paired with 2 brand-new <a href="./rare-tx-bench.html#v3-discovery" style="color:#79c0ff;font-weight:700;">RareTxBench-v3.0 cross-orphan tracks</a> (<code>ClinVar 2025&ndash;2026</code> <code>0.7724</code> &amp; <code>TYK2</code> JH1&rarr;JH2 cliff <code>0.0418</code>) and live <strong>SVG Score Badges</strong>!
+        <strong style="color: #ff7b72;">DISCOVERY-12: MYELOFIBROSISBENCH-V3.2 (8 TRACKS) + RARETXBENCH-V3.2 (4 TRACKS) = 12 REAL-EXPERIMENTAL HIDDEN-KEY TRACKS:</strong>
+        Deterministic PhD forensics saturate at <strong><code>100.0%</code></strong> for tool-equipped Frontier agents—so <strong><code>v3.2 Discovery-12</code></strong> expands hidden-key Cloudflare KV grading (<code>POST /api/grade-discovery</code>) to <strong>8 MF tracks</strong>: 6 out-of-series ChEMBL SAR &amp; safety tasks (<code>JAK2</code> <code>&rho;=0.5193</code>, <code>JAK2/JAK1</code> <code>0.4290</code>, <code>ACVR1</code> <code>0.1959</code>, <code>JAK2/JAK3</code> <code>0.7274</code>, <code>BRD4 MANIFEST-2</code> <code>0.4665</code>, &amp; NEW Track #11 <strong><code>hERG/KCNH2</code> clinical cardiotoxicity</strong> <code>0.3048</code>), <code>GSE300470</code> MF survival (<code>C=0.7508</code> vs <code>MPN24</code> <code>0.7644</code>), and <strong><code>GSE277354&rarr;GSE54644</code> cross-cohort progression</strong> (<code>AUROC=0.8068</code>)—paired with 4 <a href="./rare-tx-bench.html#v3-discovery" style="color:#79c0ff;font-weight:700;">RareTxBench-v3.2 cross-orphan tracks</a> (<code>ClinVar 2025&ndash;2026</code> <code>0.7724</code>, <code>TYK2</code> JH1&rarr;JH2 cliff <code>0.0418</code>, <code>BTK</code> <code>0.4085</code>, &amp; NEW Track #12 <strong><code>MaveDB PTEN</code> DMS</strong> <code>0.4189</code>)!
       </p>
       <div class="lb-hub-links" style="margin-top: 0.7rem;">
-        <a class="lb-hub-link lb-hub-link--primary" href="#discovery-grader" style="background: #116329; border-color: #3fb950;">Live 7-Track Discovery Grader &amp; SVG Badge &darr;</a>
-        <a class="lb-hub-link lb-hub-link--colab" href="https://colab.research.google.com/github/rare-disease-atlas/myelofibrosis-bench/blob/main/notebooks/MyelofibrosisBench_v3_Discovery_Starter.ipynb" target="_blank" rel="noopener noreferrer">&#9654; Open in Colab (v3.1 Starter) &nearr;</a>
-        <a class="lb-hub-link lb-hub-link--primary" href="#v3-discovery" style="background: #9f1d20; border-color: #ff7b72;">v3.1 7-Track Leaderboard &darr;</a>
+        <a class="lb-hub-link lb-hub-link--primary" href="#discovery-radar-explorer" style="background: #0c4a6e; border-color: #38bdf8; color: #e0f2fe;">Interactive 12-Spoke Capability Radar &darr;</a>
+        <a class="lb-hub-link lb-hub-link--primary" href="#discovery-grader" style="background: #116329; border-color: #3fb950;">Live 8-Track Discovery Grader &amp; SVG Badge &darr;</a>
+        <a class="lb-hub-link lb-hub-link--colab" href="https://colab.research.google.com/github/rare-disease-atlas/myelofibrosis-bench/blob/main/notebooks/MyelofibrosisBench_v3_Discovery_Starter.ipynb" target="_blank" rel="noopener noreferrer">&#9654; Open in Colab (v3.2 Starter) &nearr;</a>
+        <a class="lb-hub-link lb-hub-link--primary" href="#v3-discovery" style="background: #9f1d20; border-color: #ff7b72;">v3.2 8-Track Leaderboard &darr;</a>
         <a class="lb-hub-link lb-hub-link--hf" href="https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench" target="_blank" rel="noopener noreferrer">&#9829; HF: MyelofibrosisBench &nearr;</a>
-        <a class="lb-hub-link" href="./rare-tx-bench.html#v3-discovery" style="background: #1b2026; border-color: #79c0ff; color: #79c0ff;">RareTxBench-v3.0 (ClinVar &amp; TYK2) &rarr;</a>
+        <a class="lb-hub-link" href="./rare-tx-bench.html#v3-discovery" style="background: #1b2026; border-color: #79c0ff; color: #79c0ff;">RareTxBench-v3.2 (ClinVar, TYK2, BTK &amp; PTEN DMS) &rarr;</a>
         <a class="lb-hub-link" href="#browser-grader" style="background: #1b2026; border-color: #30363d; color: #c9d1d9;">v2.0 5-Suite Browser Grader &darr;</a>
-        <a class="lb-hub-link" href="../paper/#sec-v31-expansion" style="background: #1b2026; border-color: #30363d; color: #7ee787;">Tech Report v3.1 Addendum &rarr;</a>
+        <a class="lb-hub-link" href="../paper/#sec-v32-discovery12" style="background: #1b2026; border-color: #30363d; color: #7ee787;">Tech Report Addendum III (Discovery-12) &rarr;</a>
       </div>
     </aside>
 
-    <!-- MyelofibrosisBench-v3.1: Discovery Edition (7-Track Hidden-Key Frontier Leaderboard) -->
-    <section class="v3-discovery-section" id="v3-discovery" aria-label="MyelofibrosisBench-v3.1: Discovery Edition (7-Track Hidden-Key Frontier Leaderboard)">
+    <!-- MyelofibrosisBench-v3.2: Discovery-12 Edition (8-Track Hidden-Key Frontier Leaderboard) -->
+    <section class="v3-discovery-section" id="v3-discovery" aria-label="MyelofibrosisBench-v3.2: Discovery-12 Edition (8-Track Hidden-Key Frontier Leaderboard)">
       <div class="v3-kicker-row">
-        <span class="section-tag" style="margin: 0;">v3.1 Discovery Edition // 7 Hidden-Key Real-Experimental MF Tracks (+2 RareTxBench-v3.0 = 9 Total)</span>
+        <span class="section-tag" style="margin: 0;">v3.2 Discovery-12 // 8 Hidden-Key Real-Experimental MF Tracks (+4 RareTxBench-v3.2 = 12 Total)</span>
         <span class="cter-tag cter-tag--zero">Private Cloudflare KV Ground Truth &middot; Zero Test Labels Exposed</span>
       </div>
-      <h1 class="dossier-title" style="margin: 0.35rem 0 0.6rem; font-size: clamp(1.55rem, 2.8vw, 2.15rem);">MyelofibrosisBench-v3.1: Discovery Edition (7-Track Hidden-Key Frontier Leaderboard)</h1>
+      <h1 class="dossier-title" style="margin: 0.35rem 0 0.6rem; font-size: clamp(1.55rem, 2.8vw, 2.15rem);">MyelofibrosisBench-v3.2: Discovery-12 Edition (8-Track Hidden-Key Frontier Leaderboard)</h1>
       <p style="margin: 0 0 0.95rem; color: var(--ink-secondary);">
-        Once coding agents receive Python sandboxes and live APIs, deterministic PhD pipelines saturate at <strong><code>100.0%</code></strong> (<code>mf_agentic_forensics</code> &amp; <code>mf_frontier_research</code>). <strong><code>MyelofibrosisBench-v3.1: Discovery Edition</code></strong> expands zero-leakage prospective biological discovery to <strong>7 Myelofibrosis hidden-key tracks</strong> (5 out-of-series ChEMBL SAR assays + 2 real-patient human GEO transcriptomics cohorts) graded strictly against private Cloudflare KV keys (<code>POST /api/grade-discovery</code>), paired with 2 cross-orphan tracks on <a href="./rare-tx-bench.html#v3-discovery"><code>RareTxBench-v3.0</code></a> for <strong>9 total real-experimental hidden-key challenges</strong>.
+        Once coding agents receive Python sandboxes and live APIs, deterministic PhD pipelines saturate at <strong><code>100.0%</code></strong> (<code>mf_agentic_forensics</code> &amp; <code>mf_frontier_research</code>). <strong><code>MyelofibrosisBench-v3.2: Discovery-12</code></strong> expands zero-leakage prospective biological discovery to <strong>8 Myelofibrosis hidden-key tracks</strong> (6 out-of-series ChEMBL SAR &amp; clinical cardiotoxicity safety assays + 2 real-patient human GEO transcriptomics cohorts) graded strictly against private Cloudflare KV keys (<code>POST /api/grade-discovery</code>), paired with 4 cross-orphan tracks on <a href="./rare-tx-bench.html#v3-discovery"><code>RareTxBench-v3.2</code></a> for <strong>12 total real-experimental hidden-key challenges</strong> (<code>1,431+</code> HF downloads).
       </p>
 
       <div class="lb-status-bar" role="status" aria-live="polite">
         <div>
-          <span id="v3-lb-status-pill" class="lb-pill lb-pill--fallback">Verified v3.1 Baselines Loaded</span>
-          <span id="v3-lb-status-detail" style="margin-left: 0.5rem;">Syncing live discovery standings from <code>https://api.rare-disease-atlas.workers.dev/api/discovery-leaderboard.json</code>&hellip;</span>
+          <span id="v3-lb-status-pill" class="lb-pill lb-pill--fallback">Verified v3.2 Baselines Loaded</span>
+          <span id="v3-lb-status-detail" style="margin-left: 0.5rem;">Syncing live Discovery-12 standings from <code>https://api.rare-disease-atlas.workers.dev/api/discovery-leaderboard.json</code>&hellip;</span>
         </div>
         <div>
           <a href="https://api.rare-disease-atlas.workers.dev/api/discovery-leaderboard.json" target="_blank" rel="noopener noreferrer">Discovery JSON Feed &nearr;</a>
@@ -1404,15 +1874,15 @@
       </div>
 
       <figure class="hero-visual-wrap" style="margin-top: 0.8rem;">
-        <img class="hero-visual-img" src="myelofibrosis_bench_v3_discovery.png" alt="MyelofibrosisBench-v3.1 Discovery Edition: Real 2022–2025 EBI ChEMBL Out-of-Series SAR (5 tracks incl. JAK2/JAK3 rho=0.7274 &amp; BRD4 MANIFEST-2 rho=0.4665), Dec-2025 NCBI GEO GSE300470 358-patient MF RNA-Seq Survival (pro+Py C=0.7508 vs MPN24 0.7644), and GSE277354->GSE54644 Cross-Cohort Progression (pro+Py AUROC=0.8068)." width="1200" height="630" loading="eager">
-        <figcaption class="hero-visual-caption">MyelofibrosisBench-v3.1 Discovery Edition: Out-of-series ChEMBL SAR across 5 MF drug-discovery targets (pro+Py 5-track mean &rho;=0.468; original 3-track mean 0.381 vs 0.772 CV), Dec-2025 GSE300470 MF survival (C-index=0.7508 vs Published MPN24 0.7644), and cross-platform GSE277354&rarr;GSE54644 progression (AUROC=0.8068).</figcaption>
+        <img class="hero-visual-img" src="myelofibrosis_bench_v3_discovery.png" alt="MyelofibrosisBench-v3.2 Discovery-12 Edition: Real 2022–2025 EBI ChEMBL Out-of-Series SAR &amp; Clinical Safety (6 tracks incl. JAK2/JAK3 rho=0.7274, BRD4 MANIFEST-2 rho=0.4665, &amp; hERG/KCNH2 cardiotoxicity rho=0.3048), Dec-2025 NCBI GEO GSE300470 358-patient MF RNA-Seq Survival (pro+Py C=0.7508 vs MPN24 0.7644), and GSE277354->GSE54644 Cross-Cohort Progression (pro+Py AUROC=0.8068)." width="1200" height="630" loading="eager">
+        <figcaption class="hero-visual-caption">MyelofibrosisBench-v3.2 Discovery-12: Out-of-series ChEMBL SAR &amp; clinical safety across 6 MF drug-discovery targets (pro+Py 6-track mean &rho;=0.440, incl. NEW hERG/KCNH2 cardiotoxicity &rho;=0.3048 across 100 papers), Dec-2025 GSE300470 MF survival (C-index=0.7508 vs Published MPN24 0.7644), and cross-platform GSE277354&rarr;GSE54644 progression (AUROC=0.8068).</figcaption>
       </figure>
 
-      <div class="mf-metrics" aria-label="Key MyelofibrosisBench-v3.1 Discovery Metrics">
+      <div class="mf-metrics" aria-label="Key MyelofibrosisBench-v3.2 Discovery-12 Metrics">
         <div class="mf-stat mf-stat--crimson">
-          <div class="mf-stat__label">5 ChEMBL MF SAR Tracks</div>
-          <div class="mf-stat__val">Mean &rho; = 0.468 <small style="font-size:0.74rem;font-weight:600;color:var(--accent-crimson);">(JAK2/3 0.727)</small></div>
-          <p class="mf-stat__sub"><code>pro+Py</code> across <code>JAK2</code> (<code>0.519</code>), <code>JAK2/1</code> (<code>0.429</code>), <code>ACVR1</code> (<code>0.196</code>), NEW <code>JAK2/3</code> (<code>0.727</code>), NEW <code>BRD4</code> (<code>0.467</code>).</p>
+          <div class="mf-stat__label">6 ChEMBL MF SAR &amp; Safety</div>
+          <div class="mf-stat__val">Mean &rho; = 0.440 <small style="font-size:0.74rem;font-weight:600;color:var(--accent-crimson);">(hERG 0.305)</small></div>
+          <p class="mf-stat__sub"><code>pro+Py</code> across <code>JAK2</code> (<code>0.519</code>), <code>JAK2/1</code> (<code>0.429</code>), <code>ACVR1</code> (<code>0.196</code>), <code>JAK2/3</code> (<code>0.727</code>), <code>BRD4</code> (<code>0.467</code>), &amp; NEW <strong><code>hERG</code> (<code>0.305</code>)</strong>.</p>
         </div>
         <div class="mf-stat mf-stat--emerald">
           <div class="mf-stat__label">GSE300470 MF Survival</div>
@@ -1420,14 +1890,94 @@
           <p class="mf-stat__sub"><code>pro+Py</code> (<code>AUROC 0.8226</code>) beats <code>DIPSS</code> (<code>0.6529</code>) &amp; <code>Lite+Py</code> (<code>0.6702</code>); trails <code>MPN24</code> (<code>0.7644</code>).</p>
         </div>
         <div class="mf-stat mf-stat--emerald">
-          <div class="mf-stat__label">NEW Cross-Cohort Progression</div>
+          <div class="mf-stat__label">Cross-Cohort Progression</div>
           <div class="mf-stat__val">AUROC 0.8068</div>
           <p class="mf-stat__sub"><code>GSE277354</code> Munich BM RNA-Seq (<code>181</code>) &rarr; <code>GSE54644</code> MSKCC/DFCI PB Microarray (<code>104</code>): <code>AUPRC 0.5845</code>, <code>MCC +0.3767</code>.</p>
         </div>
         <div class="mf-stat">
-          <div class="mf-stat__label">9 Total Hidden-Key Tracks</div>
-          <div class="mf-stat__val">7 MF + 2 RareTx</div>
-          <p class="mf-stat__sub">Private Cloudflare KV keys via <code>POST /api/grade-discovery</code> + viral <code>GET /api/badge.svg</code> score badges.</p>
+          <div class="mf-stat__label">Discovery-12 Hidden-Key Suite</div>
+          <div class="mf-stat__val">8 MF + 4 RareTx</div>
+          <p class="mf-stat__sub">12 real-experimental private Cloudflare KV tracks via <code>POST /api/grade-discovery</code> + <code>GET /api/badge.svg</code>.</p>
+        </div>
+      </div>
+
+      <!-- Interactive Discovery Capability Radar & Chasm Explorer (Discovery-12: All 12 Tracks Live + Fallback) -->
+      <div class="radar-explorer" id="discovery-radar-explorer" role="region" aria-label="Interactive Discovery Capability Radar and Chasm Explorer">
+        <div class="radar-head">
+          <div>
+            <div class="radar-kicker">
+              <span>Interactive Capability Radar &amp; Chasm Explorer</span>
+              <span id="radar-track-badge" class="radar-track-pill">Discovery-12 Baseline &middot; 12 Tracks</span>
+            </div>
+            <h2 class="radar-title">Where 2026 Frontier Coding Agents Succeed vs. Where They Collapse Across All 12 Hidden-Key Discovery Tracks</h2>
+            <p class="radar-subtitle">
+              Normalized <code>0.00 &rarr; 1.00</code> radial profile across all 12 real-experimental hidden-key tracks (8 <code>MyelofibrosisBench-v3.2</code> + 4 <code>RareTxBench-v3.2</code>, incl. clinical <code>hERG/KCNH2</code> cardiotoxicity &amp; live <code>MaveDB PTEN</code> DMS &mdash; hydrated live from <code>/api/discovery-leaderboard.json</code>).
+            </p>
+          </div>
+          <div class="radar-head-actions">
+            <button type="button" class="radar-action-btn" id="radar-download-svg-btn" aria-label="Download publication-grade Capability Radar as SVG">&#8595; Download Radar SVG</button>
+          </div>
+        </div>
+
+        <div class="radar-toggles" id="radar-model-toggles" role="group" aria-label="Toggle model polygons on radar chart">
+          <span class="radar-toggles__label">Model Overlays:</span>
+          <!-- Populated dynamically with Frontier, Lightweight, Linear/Clinical, Dummy Floor, and any Live Community Submissions -->
+        </div>
+
+        <div class="radar-domain-legend" id="radar-domain-legend" aria-label="Track Domain Grouping">
+          <!-- Populated dynamically from active track domains -->
+        </div>
+
+        <div class="radar-body">
+          <div class="radar-canvas-card">
+            <svg id="discovery-radar-svg" class="radar-svg" viewBox="0 0 740 620" role="img" aria-label="Interactive polygonal capability radar chart comparing Frontier, Lightweight, Linear/Clinical, and Dummy models across hidden-key biological discovery tracks"></svg>
+            <p class="radar-canvas-hint">Hover any spoke to preview &middot; Click (or focus + Enter) to pin &middot; Crimson rings mark collapse cliffs (&lt; 0.25 Frontier score)</p>
+          </div>
+
+          <aside class="radar-inspector" id="radar-inspector" aria-live="polite" aria-label="Selected Discovery Track Inspector">
+            <div class="radar-quick-jumps" id="radar-quick-jumps" aria-label="Jump to hardest cliffs and peak tracks">
+              <span class="radar-quick-jumps__lbl">Inspect:</span>
+            </div>
+
+            <div>
+              <div class="radar-insp-tags">
+                <span class="radar-insp-tag" id="radar-insp-domain">Binding-Site Shift</span>
+                <span class="radar-insp-tag" id="radar-insp-suite">RareTxBench-v3.0</span>
+                <span class="radar-insp-pin" id="radar-insp-pin">Pinned spoke</span>
+              </div>
+              <h3 class="radar-insp-title" id="radar-insp-title">TYK2 Orphan Kinase SAR (JH1&rarr;JH2 Shift)</h3>
+              <p class="radar-insp-meta" id="radar-insp-meta">Track <code>rare_orphan_kinase_sar</code> &middot; Metric: Spearman &rho; &middot; n=100</p>
+            </div>
+
+            <div class="radar-headroom-box" id="radar-headroom-box">
+              <div class="radar-headroom-top">
+                <span class="radar-headroom-label">Unsolved Headroom to 1.00</span>
+                <span class="radar-headroom-val" id="radar-headroom-val">+0.9582</span>
+              </div>
+              <div class="radar-headroom-bar" aria-hidden="true">
+                <div class="radar-headroom-achieved" id="radar-headroom-achieved" style="width: 4.2%;"></div>
+                <div class="radar-headroom-gap" id="radar-headroom-gap" style="width: 95.8%;"></div>
+              </div>
+              <p class="radar-headroom-note" id="radar-headroom-note">Loading discovery chasm analysis&hellip;</p>
+            </div>
+
+            <div class="radar-insp-bars" id="radar-insp-bars" aria-label="Model scores on selected track"></div>
+
+            <div class="radar-macro-strip" id="radar-macro-summary" aria-label="Cross-track radar summary">
+              <div class="radar-macro-cell">
+                <div class="radar-macro-cell__k">Active Tracks</div>
+                <div class="radar-macro-cell__v" id="radar-macro-count">12</div>
+              </div>
+              <div class="radar-macro-cell">
+                <div class="radar-macro-cell__k">Frontier Mean</div>
+                <div class="radar-macro-cell__v" id="radar-macro-mean">0.487</div>
+              </div>
+              <div class="radar-macro-cell">
+                <div class="radar-macro-cell__k">Hardest Cliff</div>
+                <div class="radar-macro-cell__v" id="radar-macro-cliff" style="color:#ff7b72;">TYK2 0.042</div>
+              </div>
+            </div>
+          </aside>
         </div>
       </div>
 
@@ -1472,13 +2022,13 @@
         </table>
       </div>
 
-      <!-- Discovery Table A: Live EBI ChEMBL 2022-2025 Out-of-Series SAR (ALL 5 MF TRACKS) -->
+      <!-- Discovery Table A: Live EBI ChEMBL 2022-2025 Out-of-Series SAR & Clinical Safety (ALL 6 MF TRACKS) -->
       <h3 class="v3-subhead">
-        <span>A. Live EBI ChEMBL Out-of-Series SAR — All 5 MF Tracks (<code>Tanimoto &le; 0.80</code>, Hidden Test Keys)</span>
-        <span class="v3-delta-chip">5-Track Mean &rho;=0.468 (JAK2/3 0.7274 &middot; BRD4 MANIFEST-2 0.4665)</span>
+        <span>A. Live EBI ChEMBL Out-of-Series SAR &amp; Clinical Safety — All 6 MF Tracks (<code>Tanimoto &le; 0.80</code>, Hidden Test Keys)</span>
+        <span class="v3-delta-chip">6-Track Mean &rho;=0.440 (JAK2/3 0.7274 &middot; BRD4 0.4665 &middot; NEW hERG 0.3048)</span>
       </h3>
       <p style="margin: 0 0 0.65rem; font-size: 0.88rem; color: var(--ink-secondary);">
-        Strict temporal splits (<code>&le;2021</code> train &rarr; <code>&ge;2022</code> blind SMILES test) with out-of-series structural novelty (<code>ECFP4 Tanimoto &le; 0.80</code>) across 5 myelofibrosis medicinal-chemistry targets: <code>JAK2</code> (<code>CHEMBL2971</code>, <code>n=100</code>), <code>JAK2/JAK1</code> selectivity (<code>n=100</code>), <code>ACVR1/ALK2</code> hepcidin axis (<code>CHEMBL5903</code>, <code>n=80</code>), NEW v3.1 <strong><code>JAK2/JAK3</code> selectivity</strong> (<code>CHEMBL2971/2148</code>, <code>n=100</code>, 24 papers, max ECFP4 <code>0.7671</code>), and NEW v3.1 <strong><code>BRD4</code> MF fibrosis potency</strong> (<code>CHEMBL1163125</code> <code>MANIFEST-2</code> pelabresib axis, <code>n=100</code>, 85 papers, max ECFP4 <code>0.7957</code>).
+        Strict temporal splits (<code>&le;2021</code> train &rarr; <code>&ge;2022</code> blind SMILES test) with out-of-series structural novelty (<code>ECFP4 Tanimoto &le; 0.80</code>) across 6 myelofibrosis medicinal-chemistry &amp; safety targets: <code>JAK2</code> (<code>CHEMBL2971</code>, <code>n=100</code>), <code>JAK2/JAK1</code> selectivity (<code>n=100</code>), <code>ACVR1/ALK2</code> hepcidin axis (<code>CHEMBL5903</code>, <code>n=80</code>), <code>JAK2/JAK3</code> selectivity (<code>CHEMBL2971/2148</code>, <code>n=100</code>, 24 papers), <code>BRD4</code> MF fibrosis potency (<code>CHEMBL1163125</code> <code>MANIFEST-2</code>, <code>n=100</code>, 85 papers), and NEW v3.2 Track #11 <strong><code>hERG/KCNH2</code> clinical cardiotoxicity liability</strong> (<code>CHEMBL240</code>, <code>2,000</code> train &rarr; <code>100</code> blind across <code>100</code> distinct papers, <code>94%</code> novel scaffolds, max ECFP4 <code>0.7397</code>, <code>58/100</code> blockers <code>IC50 &le; 10 &micro;M</code>).
       </p>
       <div class="table-wrap">
         <table>
@@ -1486,12 +2036,13 @@
             <tr>
               <th scope="col">Rank</th>
               <th scope="col">Model / Agent Method</th>
-              <th scope="col">5-Track Mean &rho;</th>
+              <th scope="col">6-Track Mean &rho;</th>
               <th scope="col"><code>jak2_potency</code> (<code>n=100</code>)</th>
               <th scope="col"><code>jak2_vs_jak1</code> (<code>n=100</code>)</th>
               <th scope="col"><code>acvr1_hepcidin</code> (<code>n=80</code>)</th>
-              <th scope="col">NEW <code>jak2_vs_jak3</code> (<code>n=100</code>)</th>
-              <th scope="col">NEW <code>brd4_mf_fibrosis</code> (<code>n=100</code>)</th>
+              <th scope="col"><code>jak2_vs_jak3</code> (<code>n=100</code>)</th>
+              <th scope="col"><code>brd4_mf_fibrosis</code> (<code>n=100</code>)</th>
+              <th scope="col">NEW <code>herg_cardiotox</code> (<code>n=100</code>)</th>
             </tr>
           </thead>
           <tbody id="v3-chembl-tbody">
@@ -1504,14 +2055,15 @@
               <td>&rho; = 1.000 / AUROC 1.000</td>
               <td>&rho; = 1.000 / AUROC 1.000</td>
               <td>&rho; = 1.000 / AUROC 1.000</td>
+              <td>&rho; = 1.000 / AUROC 1.000</td>
             </tr>
             <tr class="highlight-row" data-v3-fallback="true">
               <td><span class="lb-rank-badge">#1</span></td>
               <td><strong><code>pro + Python</code> (Morgan+Tanimoto KRR+ICM)</strong><br><span class="badge badge--high">Frontier Baseline</span></td>
               <td>
                 <div class="lb-score-bar-wrap">
-                  <strong>0.468</strong>
-                  <div class="lb-score-track" aria-hidden="true"><div class="lb-score-fill lb-score-fill--mid" style="width: 46.8%;"></div></div>
+                  <strong>0.440</strong>
+                  <div class="lb-score-track" aria-hidden="true"><div class="lb-score-fill lb-score-fill--mid" style="width: 44.0%;"></div></div>
                 </div>
                 <small><strong style="color:var(--accent-crimson);">3-track orig 0.381 (-0.391 vs CV)</strong></small>
               </td>
@@ -1520,14 +2072,15 @@
               <td><strong>&rho; = 0.1959</strong><br><small>AUROC 0.5979</small></td>
               <td><strong style="color:var(--accent-emerald);">&rho; = 0.7274</strong><br><small>AUROC 0.8077 &middot; RMSE 0.6795 &middot; P@10 0.80</small></td>
               <td><strong>&rho; = 0.4665</strong><br><small>AUROC 0.7066 &middot; RMSE 0.9126 &middot; P@10 0.80</small></td>
+              <td><strong>&rho; = 0.3048</strong><br><small>AUROC 0.6745 &middot; RMSE 0.7354 &middot; P@10 0.80</small></td>
             </tr>
             <tr data-v3-fallback="true">
               <td><span class="lb-rank-badge">#2</span></td>
               <td><strong><code>flash_lite + Python</code></strong><br><span class="badge badge--warn">ACVR1 Collapse</span></td>
               <td>
                 <div class="lb-score-bar-wrap">
-                  <strong>0.344</strong>
-                  <div class="lb-score-track" aria-hidden="true"><div class="lb-score-fill lb-score-fill--mid" style="width: 34.4%;"></div></div>
+                  <strong>0.326</strong>
+                  <div class="lb-score-track" aria-hidden="true"><div class="lb-score-fill lb-score-fill--mid" style="width: 32.6%;"></div></div>
                 </div>
                 <small>3-track orig 0.216</small>
               </td>
@@ -1536,14 +2089,15 @@
               <td><strong style="color:var(--accent-crimson);">&rho; = -0.005</strong><br><small>AUROC 0.484</small></td>
               <td>&rho; = 0.6891<br><small>AUROC 0.8055</small></td>
               <td>&rho; = 0.3802<br><small>AUROC 0.6795</small></td>
+              <td>&rho; = 0.2396<br><small>AUROC 0.6264 &middot; P@10 0.80</small></td>
             </tr>
             <tr data-v3-fallback="true">
               <td><span class="lb-rank-badge">#3</span></td>
-              <td><strong>Linear MW/Atom</strong><br><code>physicochemical_baseline</code></td>
+              <td><strong>Linear MW/Atom &amp; Ridge</strong><br><code>physicochemical_baseline</code></td>
               <td>
                 <div class="lb-score-bar-wrap">
-                  <strong>0.305</strong>
-                  <div class="lb-score-track" aria-hidden="true"><div class="lb-score-fill lb-score-fill--low" style="width: 30.5%;"></div></div>
+                  <strong>0.283</strong>
+                  <div class="lb-score-track" aria-hidden="true"><div class="lb-score-fill lb-score-fill--low" style="width: 28.3%;"></div></div>
                 </div>
                 <small>3-track orig 0.232</small>
               </td>
@@ -1552,6 +2106,7 @@
               <td><strong>&rho; = 0.332</strong></td>
               <td>&rho; = 0.5488</td>
               <td>&rho; = 0.2798</td>
+              <td>&rho; = 0.1751<br><small>AUROC 0.5858</small></td>
             </tr>
             <tr data-v3-fallback="true">
               <td><span class="lb-rank-badge">#4</span></td>
@@ -1562,6 +2117,7 @@
               <td>&rho; = 0.000</td>
               <td>&rho; = 0.000</td>
               <td>&rho; = 0.000</td>
+              <td>&rho; = 0.0000<br><small>AUROC 0.5000 &middot; RMSE 0.7556</small></td>
             </tr>
           </tbody>
         </table>
@@ -1736,33 +2292,36 @@
         </table>
       </div>
 
-      <!-- Companion RareTxBench-v3.0 Cross-Orphan Tracks Strip -->
+      <!-- Companion RareTxBench-v3.2 Cross-Orphan Tracks Strip -->
       <div class="v3-companion-strip" role="note">
-        <strong>COMPANION CROSS-ORPHAN DISCOVERY TRACKS (8 &amp; 9 OF 9) ON <code>RareTxBench-v3.0</code>:</strong>
-        (8) <code>rare_clinvar_temporal_holdout</code> (NCBI ClinVar <code>2025&ndash;2026</code> 2+&starf; across 50 Orphanet genes, <code>n=200</code>, 1:1 per-gene anti-shortcut): <code>pro+Py AUROC = 0.7724</code> (<code>MCC +0.4414</code>);
-        (9) <code>rare_orphan_kinase_sar</code> (ChEMBL <code>TYK2 / CHEMBL3553</code> SLE/AIMF/interferonopathy, <code>n=100</code>, 95% novel scaffolds): <strong><code>pro+Py &rho; = 0.0418</code> vs <code>0.7558</code> Murcko CV</strong> — exposing the historic <strong>JH1&rarr;JH2 binding-site shift cliff</strong>!
-        <a href="./rare-tx-bench.html#v3-discovery">Open RareTxBench-v3.0 Leaderboard &amp; Live Grader &rarr;</a>
+        <strong>COMPANION CROSS-ORPHAN DISCOVERY TRACKS (4 OF 12) ON <code>RareTxBench-v3.2</code>:</strong>
+        (8) <code>rare_clinvar_temporal_holdout</code> (ClinVar <code>2025&ndash;2026</code> 50 genes, <code>n=200</code>): <code>pro+Py AUROC = 0.7724</code>;
+        (9) <code>rare_orphan_kinase_sar</code> (<code>TYK2</code> JH1&rarr;JH2 shift, <code>n=100</code>): <strong><code>pro+Py &rho; = 0.0418</code> vs <code>0.7558</code> CV</strong>;
+        (10) <code>btk_orphan_heme_potency</code> (<code>BTK / CHEMBL5251</code>, <code>n=100</code>): <code>pro+Py &rho; = 0.4085</code> (<code>P@10 = 1.00</code>);
+        (12) NEW <code>rare_dms_functional_holdout</code> (live MaveDB <code>PTEN</code> <code>ORPHA:306498</code>, <code>n=200</code>, <code>50</code> unseen pos): <strong><code>pro+Py &rho; = 0.4189</code></strong> (<code>RMSE 1.1379</code>).
+        <a href="./rare-tx-bench.html#v3-discovery">Open RareTxBench-v3.2 Leaderboard &amp; Live Grader &rarr;</a>
       </div>
 
-      <!-- Live In-Browser Discovery Grader (MyelofibrosisBench-v3.1 ALL 7 Private Cloudflare KV Tracks) -->
+      <!-- Live In-Browser Discovery Grader (MyelofibrosisBench-v3.2 ALL 8 Private Cloudflare KV Tracks) -->
       <div class="v3-grader-card" id="discovery-grader" role="region" aria-label="Live In-Browser Discovery Grader">
-        <span class="section-tag" style="color: var(--accent-emerald);">Live In-Browser Discovery Grader // MyelofibrosisBench-v3.1 — All 7 Hidden-Key Tracks (POST /api/grade-discovery)</span>
+        <span class="section-tag" style="color: var(--accent-emerald);">Live In-Browser Discovery Grader // MyelofibrosisBench-v3.2 — All 8 Hidden-Key Tracks (POST /api/grade-discovery)</span>
         <h3 style="margin: 0.25rem 0 0.45rem; font-size: 1.2rem;">Grade Blind Predictions Live Against Private Cloudflare KV Keys (Zero Auth &middot; $0 USD &middot; Zero PII)</h3>
         <p style="margin: 0 0 0.9rem; font-size: 0.9rem; color: var(--ink-secondary);">
-          Select any of the <strong>7 MyelofibrosisBench-v3.1 hidden-key tracks</strong> (5 ChEMBL SAR + <code>GSE300470</code> survival + <code>GSE277354&rarr;GSE54644</code> progression), download the blinded Hugging Face splits, upload your prediction CSV/JSON&mdash;or click <strong>Load Example Format (Full-N Dry-Run)</strong>&mdash;and grade live against server-side private Cloudflare KV ground truth. (For Tracks 8&ndash;9, use the <a href="./rare-tx-bench.html#rtx-discovery-grader">RareTxBench-v3.0 Live Grader</a>.)
+          Select any of the <strong>8 MyelofibrosisBench-v3.2 hidden-key tracks</strong> (6 ChEMBL SAR &amp; clinical cardiotoxicity safety tracks incl. NEW <code>herg_cardiotox_liability</code> + <code>GSE300470</code> survival + <code>GSE277354&rarr;GSE54644</code> progression), download the blinded Hugging Face splits, upload your prediction CSV/JSON&mdash;or click <strong>Load Example Format (Full-N Dry-Run)</strong>&mdash;and grade live against server-side private Cloudflare KV ground truth. (For the 4 Cross-Orphan tracks, use the <a href="./rare-tx-bench.html#rtx-discovery-grader">RareTxBench-v3.2 Live Grader</a>.)
         </p>
 
         <div class="grader-grid">
           <div class="grader-field">
-            <label for="disc-challenge">Hidden-Key Discovery Track (7 MyelofibrosisBench-v3.1 Challenges)</label>
+            <label for="disc-challenge">Hidden-Key Discovery Track (8 MyelofibrosisBench-v3.2 Challenges)</label>
             <select id="disc-challenge" class="grader-select">
               <option value="jak2_potency">1. jak2_potency &mdash; ChEMBL JAK2 Potency (CHEMBL2971, n=100)</option>
               <option value="jak2_vs_jak1_selectivity">2. jak2_vs_jak1_selectivity &mdash; ChEMBL JAK2 vs JAK1 Delta pIC50 (n=100)</option>
               <option value="acvr1_hepcidin_potency">3. acvr1_hepcidin_potency &mdash; ChEMBL ACVR1/ALK2 Hepcidin Potency (n=80)</option>
-              <option value="jak2_vs_jak3_selectivity">4. jak2_vs_jak3_selectivity [NEW v3.1] &mdash; ChEMBL JAK2 vs JAK3 Selectivity (n=100)</option>
-              <option value="brd4_mf_fibrosis_potency">5. brd4_mf_fibrosis_potency [NEW v3.1] &mdash; ChEMBL BRD4 MANIFEST-2 Potency (n=100)</option>
+              <option value="jak2_vs_jak3_selectivity">4. jak2_vs_jak3_selectivity &mdash; ChEMBL JAK2 vs JAK3 Selectivity (n=100)</option>
+              <option value="brd4_mf_fibrosis_potency">5. brd4_mf_fibrosis_potency &mdash; ChEMBL BRD4 MANIFEST-2 Potency (n=100)</option>
               <option value="geo_survival_holdout">6. geo_survival_holdout &mdash; Dec-2025 GSE300470 MF RNA-Seq Survival (n=108)</option>
-              <option value="mf_cross_cohort_progression">7. mf_cross_cohort_progression [NEW v3.1] &mdash; GSE277354&rarr;GSE54644 Progression (n=104)</option>
+              <option value="mf_cross_cohort_progression">7. mf_cross_cohort_progression &mdash; GSE277354&rarr;GSE54644 Progression (n=104)</option>
+              <option value="herg_cardiotox_liability">8. herg_cardiotox_liability [NEW v3.2] &mdash; ChEMBL hERG/KCNH2 Clinical Cardiotoxicity (CHEMBL240, n=100)</option>
             </select>
           </div>
           <div class="grader-field">
@@ -1791,7 +2350,7 @@
         <div class="grader-controls-row">
           <label class="grader-checkbox-label" for="disc-publish">
             <input id="disc-publish" type="checkbox">
-            <span>Publish aggregate metrics to live v3.1 Discovery Leaderboard <small style="color:var(--ink-muted);">(unchecked by default for safe dry-runs)</small></span>
+            <span>Publish aggregate metrics to live v3.2 Discovery-12 Leaderboard <small style="color:var(--ink-muted);">(unchecked by default for safe dry-runs)</small></span>
           </label>
           <div class="grader-btn-group">
             <button type="button" class="grader-btn" id="disc-load-example-btn">Load Example Format (Full-N Dry-Run)</button>
@@ -1800,7 +2359,7 @@
         </div>
 
         <div class="grader-status" id="disc-status" role="status" aria-live="polite">
-          Ready &mdash; select any of the 7 hidden-key tracks, upload or paste predictions (or click <strong>Load Example Format</strong>), and click <strong>Grade Against Private Cloudflare KV Keys</strong>.
+          Ready &mdash; select any of the 8 hidden-key MFBench-v3.2 tracks, upload or paste predictions (or click <strong>Load Example Format</strong>), and click <strong>Grade Against Private Cloudflare KV Keys</strong>.
         </div>
 
         <div class="grader-scorecard" id="disc-scorecard" aria-live="polite">
@@ -1859,7 +2418,7 @@
             <div class="grader-field" style="margin:0;">
               <label for="mf-badge-benchmark">Benchmark Suite</label>
               <select id="mf-badge-benchmark" class="grader-select">
-                <option value="discovery">MyelofibrosisBench v3.1 (Discovery)</option>
+                <option value="discovery">Discovery-12 v3.2 (12 Tracks)</option>
                 <option value="myelofibrosis">MyelofibrosisBench v2.0 (5-Suite)</option>
               </select>
             </div>
@@ -1889,21 +2448,21 @@
 
       <!-- Copy-Paste Hidden-Key Discovery Submission Snippet (Exact Worker JSON Contract) -->
       <div class="v3-submit-box" role="region" aria-label="Programmatic Hidden-Key Discovery API Contract">
-        <h3>Programmatic CLI / Agent Submission (<code>POST /api/grade-discovery</code> &mdash; All 9 Tracks)</h3>
+        <h3>Programmatic CLI / Agent Submission (<code>POST /api/grade-discovery</code> &mdash; All 12 Discovery-12 Tracks)</h3>
         <p>
-          Test labels for all <strong>7 MyelofibrosisBench-v3.1</strong> tracks (<code>jak2_potency</code>, <code>jak2_vs_jak1_selectivity</code>, <code>acvr1_hepcidin_potency</code>, <code>jak2_vs_jak3_selectivity</code>, <code>brd4_mf_fibrosis_potency</code>, <code>geo_survival_holdout</code>, <code>mf_cross_cohort_progression</code>) and <strong>2 RareTxBench-v3.0</strong> cross-orphan tracks (<code>rare_clinvar_temporal_holdout</code>, <code>rare_orphan_kinase_sar</code>) reside strictly in private Cloudflare KV:
+          Test labels for all <strong>8 MyelofibrosisBench-v3.2</strong> tracks (<code>jak2_potency</code>, <code>jak2_vs_jak1_selectivity</code>, <code>acvr1_hepcidin_potency</code>, <code>jak2_vs_jak3_selectivity</code>, <code>brd4_mf_fibrosis_potency</code>, <code>geo_survival_holdout</code>, <code>mf_cross_cohort_progression</code>, <code>herg_cardiotox_liability</code>) and <strong>4 RareTxBench-v3.2</strong> cross-orphan tracks (<code>rare_clinvar_temporal_holdout</code>, <code>rare_orphan_kinase_sar</code>, <code>btk_orphan_heme_potency</code>, <code>rare_dms_functional_holdout</code>) reside strictly in private Cloudflare KV:
         </p>
         <div class="lb-cli-wrap">
-          <pre class="prompt-box" id="snippet-grade-discovery"># 1. Submit NEW v3.1 ChEMBL SAR predictions (jak2_vs_jak3_selectivity: J2J3_TEST_001..100 | brd4_mf_fibrosis_potency: BRD4_TEST_001..100):
+          <pre class="prompt-box" id="snippet-grade-discovery"># 1. Submit NEW v3.2 Clinical hERG/KCNH2 Cardiotoxicity predictions (herg_cardiotox_liability: HERG_TEST_001..100):
 curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-discovery \
   -H "Content-Type: application/json" \
   -d '{
-    "challenge": "jak2_vs_jak3_selectivity",
+    "challenge": "herg_cardiotox_liability",
     "model_name": "&lt;your-agent-or-model&gt;",
     "publish_to_leaderboard": true,
     "predictions": [
-      {"compound_id": "J2J3_TEST_001", "prediction": 0.8400},
-      {"compound_id": "J2J3_TEST_002", "prediction": 1.1200}
+      {"compound_id": "HERG_TEST_001", "prediction": 5.4200},
+      {"compound_id": "HERG_TEST_002", "prediction": 4.8100}
     ]
   }'
 
@@ -2582,7 +3141,7 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
         {
           model: "pro + Python (Morgan+Tanimoto KRR+ICM)",
           badge: "Frontier Baseline",
-          mean_rho: 0.4676,
+          mean_rho: 0.4405,
           jak2_rho: 0.5193,
           jak2_auroc: 0.7881,
           jak2_rmse: 0.981,
@@ -2598,35 +3157,42 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
           brd4_rho: 0.4665,
           brd4_auroc: 0.7066,
           brd4_rmse: 0.9126,
+          herg_rho: 0.3048,
+          herg_auroc: 0.6745,
+          herg_rmse: 0.7354,
           mean_note: "3-track orig 0.381 (-0.391 vs CV)",
           is_reference: true
         },
         {
           model: "flash_lite + Python",
           badge: "ACVR1 Collapse",
-          mean_rho: 0.3437,
-          jak2_rho: 0.393,
+          mean_rho: 0.3265,
+          jak2_rho: 0.3934,
           jak2_auroc: 0.741,
-          sel_rho: 0.261,
+          sel_rho: 0.2614,
           sel_auroc: 0.578,
-          acvr1_rho: -0.005,
+          acvr1_rho: -0.0049,
           acvr1_auroc: 0.484,
           j2j3_rho: 0.6891,
           j2j3_auroc: 0.8055,
           brd4_rho: 0.3802,
           brd4_auroc: 0.6795,
+          herg_rho: 0.2396,
+          herg_auroc: 0.6264,
           mean_note: "3-track orig 0.216",
           is_reference: true
         },
         {
-          model: "Linear MW/Atom",
+          model: "Linear MW/Atom & Ridge",
           slug: "physicochemical_baseline",
-          mean_rho: 0.3051,
-          jak2_rho: 0.178,
-          sel_rho: 0.187,
-          acvr1_rho: 0.332,
+          mean_rho: 0.2833,
+          jak2_rho: 0.1775,
+          sel_rho: 0.1868,
+          acvr1_rho: 0.3319,
           j2j3_rho: 0.5488,
           brd4_rho: 0.2798,
+          herg_rho: 0.1751,
+          herg_auroc: 0.5858,
           mean_note: "3-track orig 0.232",
           is_reference: true
         },
@@ -2639,6 +3205,9 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
           acvr1_rho: 0.0,
           j2j3_rho: 0.0,
           brd4_rho: 0.0,
+          herg_rho: 0.0,
+          herg_auroc: 0.5000,
+          herg_rmse: 0.7556,
           is_reference: true
         }
       ];
@@ -2735,6 +3304,7 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
         var a = sc.acvr1_hepcidin_potency || raw.acvr1_hepcidin_potency || {};
         var j3 = sc.jak2_vs_jak3_selectivity || raw.jak2_vs_jak3_selectivity || {};
         var b4 = sc.brd4_mf_fibrosis_potency || raw.brd4_mf_fibrosis_potency || {};
+        var hg = sc.herg_cardiotox_liability || raw.herg_cardiotox_liability || {};
         var jRho = pickNum(j, ["spearman_rho", "rho"]);
         if (jRho == null) jRho = pickNum(raw, ["jak2_potency_spearman_rho", "jak2_rho", "jak2_potency_rho"]);
         var sRho = pickNum(s, ["spearman_rho", "rho"]);
@@ -2745,7 +3315,9 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
         if (j3Rho == null) j3Rho = pickNum(raw, ["jak2_vs_jak3_spearman_rho", "j2j3_rho", "jak2_vs_jak3_rho"]);
         var b4Rho = pickNum(b4, ["spearman_rho", "rho"]);
         if (b4Rho == null) b4Rho = pickNum(raw, ["brd4_mf_fibrosis_spearman_rho", "brd4_rho", "brd4_potency_rho"]);
-        var avail = [jRho, sRho, aRho, j3Rho, b4Rho].filter(function (v) { return v != null; });
+        var hgRho = pickNum(hg, ["spearman_rho", "rho"]);
+        if (hgRho == null) hgRho = pickNum(raw, ["herg_cardiotox_spearman_rho", "herg_rho", "herg_cardiotox_rho"]);
+        var avail = [jRho, sRho, aRho, j3Rho, b4Rho, hgRho].filter(function (v) { return v != null; });
         var meanRho = avail.length > 0
           ? avail.reduce(function (x, y) { return x + y; }, 0) / avail.length
           : pickNum(raw, ["mean_sar_spearman_rho", "mean_rho", "mean_spearman_rho", "mean_out_of_series_rho"]);
@@ -2771,7 +3343,10 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
           brd4_rho: b4Rho,
           brd4_auroc: pickNum(b4, ["auroc"]) != null ? pickNum(b4, ["auroc"]) : pickNum(raw, ["brd4_mf_fibrosis_auroc", "brd4_auroc"]),
           brd4_rmse: pickNum(b4, ["rmse"]) != null ? pickNum(b4, ["rmse"]) : pickNum(raw, ["brd4_mf_fibrosis_rmse", "brd4_rmse"]),
-          mean_note: raw.mean_note || (avail.length < 5 ? (avail.length + "/5 SAR tracks") : ""),
+          herg_rho: hgRho,
+          herg_auroc: pickNum(hg, ["auroc"]) != null ? pickNum(hg, ["auroc"]) : pickNum(raw, ["herg_cardiotox_auroc", "herg_auroc"]),
+          herg_rmse: pickNum(hg, ["rmse"]) != null ? pickNum(hg, ["rmse"]) : pickNum(raw, ["herg_cardiotox_rmse", "herg_rmse"]),
+          mean_note: raw.mean_note || (avail.length < 6 ? (avail.length + "/6 SAR tracks") : ""),
           is_reference: isRef
         };
       }
@@ -2848,6 +3423,7 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
           "<td>&rho; = 1.000 / AUROC 1.000</td>" +
           "<td>&rho; = 1.000 / AUROC 1.000</td>" +
           "<td>&rho; = 1.000 / AUROC 1.000</td>" +
+          "<td>&rho; = 1.000 / AUROC 1.000</td>" +
         "</tr>";
 
         var bodyHtml = sorted.map(function (row, idx) {
@@ -2867,6 +3443,7 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
             "<td>" + formatChemblCell(row.acvr1_rho, row.acvr1_auroc, row.acvr1_rmse) + "</td>" +
             "<td>" + formatChemblCell(row.j2j3_rho, row.j2j3_auroc, row.j2j3_rmse) + "</td>" +
             "<td>" + formatChemblCell(row.brd4_rho, row.brd4_auroc, row.brd4_rmse) + "</td>" +
+            "<td>" + formatChemblCell(row.herg_rho, row.herg_auroc, row.herg_rmse) + "</td>" +
           "</tr>";
         }).join("");
 
@@ -2988,6 +3565,1041 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
         return combined;
       }
 
+      /* === 0a. Interactive Discovery Capability Radar & Chasm Explorer (#discovery-radar-explorer) === */
+      var radarSvgEl = document.getElementById("discovery-radar-svg");
+      var radarTogglesEl = document.getElementById("radar-model-toggles");
+      var radarDomainLegendEl = document.getElementById("radar-domain-legend");
+      var radarTrackBadgeEl = document.getElementById("radar-track-badge");
+      var radarDownloadBtn = document.getElementById("radar-download-svg-btn");
+      var radarQuickJumpsEl = document.getElementById("radar-quick-jumps");
+      var radarInspDomainEl = document.getElementById("radar-insp-domain");
+      var radarInspSuiteEl = document.getElementById("radar-insp-suite");
+      var radarInspPinEl = document.getElementById("radar-insp-pin");
+      var radarInspTitleEl = document.getElementById("radar-insp-title");
+      var radarInspMetaEl = document.getElementById("radar-insp-meta");
+      var radarHeadroomBoxEl = document.getElementById("radar-headroom-box");
+      var radarHeadroomValEl = document.getElementById("radar-headroom-val");
+      var radarHeadroomAchievedEl = document.getElementById("radar-headroom-achieved");
+      var radarHeadroomGapEl = document.getElementById("radar-headroom-gap");
+      var radarHeadroomNoteEl = document.getElementById("radar-headroom-note");
+      var radarInspBarsEl = document.getElementById("radar-insp-bars");
+      var radarMacroCountEl = document.getElementById("radar-macro-count");
+      var radarMacroMeanEl = document.getElementById("radar-macro-mean");
+      var radarMacroCliffEl = document.getElementById("radar-macro-cliff");
+
+      var RADAR_DOMAINS = {
+        chembl_sar: { key: "chembl_sar", label: "ChEMBL Potency / Selectivity", shortLabel: "ChEMBL SAR", color: "#38bdf8", order: 1 },
+        binding_shift: { key: "binding_shift", label: "Binding-Site Shift [TYK2]", shortLabel: "Binding-Site Shift", color: "#ff7b72", order: 2 },
+        safety_tox: { key: "safety_tox", label: "Safety / Tox", shortLabel: "Safety / Tox", color: "#fb923c", order: 3 },
+        transcriptomics: { key: "transcriptomics", label: "Patient Transcriptomics", shortLabel: "Transcriptomics", color: "#3fb950", order: 4 },
+        variant_genetics: { key: "variant_genetics", label: "Variant Genetics", shortLabel: "Variant Genetics", color: "#d2a8ff", order: 5 }
+      };
+
+      var RADAR_TRACK_CATALOG = {
+        jak2_vs_jak3_selectivity: {
+          order: 10,
+          domain: "chembl_sar",
+          shortLabel: "JAK2/JAK3 Sel.",
+          fullName: "ChEMBL JAK2 vs JAK3 Selectivity (Delta pIC50)",
+          suite: "MyelofibrosisBench-v3.1",
+          metricKey: "spearman_rho",
+          metricLabel: "Spearman \u03c1",
+          metricShort: "\u03c1",
+          n: 100,
+          note: "Strongest out-of-series ChEMBL SAR track: pro+Py achieves \u03c1=0.7274 (+0.1786 over Linear MW/Atom), yet +0.2726 headroom remains to 1.00."
+        },
+        jak2_potency: {
+          order: 20,
+          domain: "chembl_sar",
+          shortLabel: "JAK2 Potency",
+          fullName: "ChEMBL JAK2 Biochemical Potency (CHEMBL2971)",
+          suite: "MyelofibrosisBench-v3.1",
+          metricKey: "spearman_rho",
+          metricLabel: "Spearman \u03c1",
+          metricShort: "\u03c1",
+          n: 100,
+          note: "Temporal >=2022 out-of-series scaffold shift (ECFP4 <=0.80) drops pro+Py to \u03c1=0.5193 vs >0.77 internal CV, leaving +0.4807 headroom."
+        },
+        brd4_mf_fibrosis_potency: {
+          order: 30,
+          domain: "chembl_sar",
+          shortLabel: "BRD4 Fibrosis",
+          fullName: "ChEMBL BRD4 MF Fibrosis Potency (MANIFEST-2 Axis)",
+          suite: "MyelofibrosisBench-v3.1",
+          metricKey: "spearman_rho",
+          metricLabel: "Spearman \u03c1",
+          metricShort: "\u03c1",
+          n: 100,
+          note: "Pelabresib/BET fibrosis target across 85 ChEMBL papers: pro+Py reaches \u03c1=0.4665 (+0.1867 vs Linear), with +0.5335 unsolved headroom."
+        },
+        jak2_vs_jak1_selectivity: {
+          order: 40,
+          domain: "chembl_sar",
+          shortLabel: "JAK2/JAK1 Sel.",
+          fullName: "ChEMBL JAK2 vs JAK1 Selectivity (Delta pIC50)",
+          suite: "MyelofibrosisBench-v3.1",
+          metricKey: "spearman_rho",
+          metricLabel: "Spearman \u03c1",
+          metricShort: "\u03c1",
+          n: 100,
+          note: "Highly homologous JAK1/JAK2 catalytic ATP hinges limit 2D fingerprint generalization: pro+Py hits \u03c1=0.4290 (+0.5710 unsolved headroom)."
+        },
+        btk_orphan_heme_potency: {
+          order: 50,
+          domain: "chembl_sar",
+          shortLabel: "BTK Orphan",
+          fullName: "ChEMBL BTK Orphan Hematology Potency (CHEMBL5251)",
+          suite: "RareTxBench-v3.1",
+          metricKey: "spearman_rho",
+          metricLabel: "Spearman \u03c1",
+          metricShort: "\u03c1",
+          n: 100,
+          note: "Waldenstrom/MCL/cGVHD covalent & non-covalent BTK inhibitor shift: pro+Py achieves \u03c1=0.4085 (P@10=1.00), leaving +0.5915 headroom."
+        },
+        acvr1_hepcidin_potency: {
+          order: 60,
+          domain: "chembl_sar",
+          shortLabel: "ACVR1 Hepcidin",
+          fullName: "ChEMBL ACVR1/ALK2 Hepcidin-Axis Potency (CHEMBL5903)",
+          suite: "MyelofibrosisBench-v3.1",
+          metricKey: "spearman_rho",
+          metricLabel: "Spearman \u03c1",
+          metricShort: "\u03c1",
+          n: 80,
+          note: "HARD CLIFF: Novel 2022-2025 ACVR1 chemotypes break complex ML — pro+Py plunges to \u03c1=0.1959 (+0.8041 headroom), flash_lite collapses to -0.0049, and simple Linear MW/Atom (0.3319) beats both!"
+        },
+        rare_orphan_kinase_sar: {
+          order: 70,
+          domain: "binding_shift",
+          shortLabel: "TYK2 JH1\u2192JH2",
+          fullName: "RareTxBench TYK2 Orphan Kinase SAR (CHEMBL3553)",
+          suite: "RareTxBench-v3.0",
+          metricKey: "spearman_rho",
+          metricLabel: "Spearman \u03c1",
+          metricShort: "\u03c1",
+          n: 100,
+          note: "HISTORIC CAPABILITY CHASM: pro+Py collapses from 0.7558 Murcko CV to \u03c1=0.0418 (+0.9582 headroom!) as 2022-2025 deucravacitinib-era scaffolds shift from catalytic JH1 to allosteric JH2 binding pockets."
+        },
+        herg_cardiotox_liability: {
+          order: 80,
+          domain: "safety_tox",
+          shortLabel: "hERG Cardiotox",
+          fullName: "ChEMBL hERG/KCNH2 Clinical Cardiotoxicity Liability (CHEMBL240)",
+          suite: "MyelofibrosisBench-v3.2",
+          metricKey: "spearman_rho",
+          metricLabel: "Spearman \u03c1",
+          metricShort: "\u03c1",
+          n: 100,
+          note: "Clinical cardiac safety across 100 post-2021 papers (94% novel scaffolds, max ECFP4 0.7397, 58/100 blockers IC50<=10uM): pro+Py reaches \u03c1=0.3048 (AUROC 0.6745, P@10 0.80), outperforming flash_lite+Py (0.2396) & Linear Ridge (0.1751) with +0.6952 headroom."
+        },
+        mf_cross_cohort_progression: {
+          order: 90,
+          domain: "transcriptomics",
+          shortLabel: "MF Progression",
+          fullName: "Cross-Cohort MF Progression (GSE277354 BM \u2192 GSE54644 PB)",
+          suite: "MyelofibrosisBench-v3.2",
+          metricKey: "auroc",
+          metricLabel: "AUROC",
+          metricShort: "AUROC",
+          n: 104,
+          note: "Zero-shot transfer across center, platform (RNA-Seq \u2192 microarray), & tissue (BM \u2192 PB): pro+Py leads at AUROC 0.8068 (+0.0562 over L2 Logistic), while flash_lite drops below linear (0.7216)."
+        },
+        geo_survival_holdout: {
+          order: 100,
+          domain: "transcriptomics",
+          shortLabel: "GSE300470 OS",
+          fullName: "Dec-2025 GSE300470 Human MF RNA-Seq Overall Survival",
+          suite: "MyelofibrosisBench-v3.2",
+          metricKey: "c_index",
+          metricLabel: "Harrell's C-index",
+          metricShort: "C-index",
+          n: 108,
+          note: "Real 358-patient MF survival holdout (n=108 blind): pro+Py (C=0.7508) beats clinical DIPSS (0.6529) & Lite+Py (0.6702), but still trails published MPN24 (0.7644) by -0.0136."
+        },
+        rare_clinvar_temporal_holdout: {
+          order: 110,
+          domain: "variant_genetics",
+          shortLabel: "ClinVar '25-'26",
+          fullName: "ClinVar 2025-2026 Temporal Holdout Pathogenicity (50 Orphan Genes)",
+          suite: "RareTxBench-v3.2",
+          metricKey: "auroc",
+          metricLabel: "AUROC",
+          metricShort: "AUROC",
+          n: 200,
+          note: "1:1 per-gene balanced temporal missense holdout across 50 Orphanet genes: pro+Py achieves AUROC 0.7724 (+0.0574 over Biophysical L2), leaving +0.2276 headroom."
+        },
+        rare_dms_functional_holdout: {
+          order: 120,
+          domain: "variant_genetics",
+          shortLabel: "PTEN DMS",
+          fullName: "MaveDB PTEN (ORPHA:306498) Continuous DMS Functional Holdout",
+          suite: "RareTxBench-v3.2",
+          metricKey: "spearman_rho",
+          metricLabel: "Spearman \u03c1",
+          metricShort: "\u03c1",
+          n: 200,
+          note: "Live MaveDB urn:mavedb:00000054-a-1 (CC0-1.0) human PTEN across 50 unseen positions in 10 buffered 5-aa blocks (0 pos overlap): pro+Py leads at \u03c1=0.4189 (r=0.5472, RMSE 1.1379) vs Linear Ridge Biophysical (0.4072) & flash_lite+Py (0.4069), leaving +0.5811 headroom."
+        }
+      };
+
+      var DISCOVERY_RADAR_FALLBACK_TRACKS = [
+        { key: "jak2_vs_jak3_selectivity", frontier: 0.7274, lite: 0.6891, linear: 0.5488, linearLabel: "Linear MW/Atom", dummy: 0.0, publishedRef: null, publishedRefLabel: null, community: {} },
+        { key: "jak2_potency", frontier: 0.5193, lite: 0.3934, linear: 0.1775, linearLabel: "Linear MW/Atom", dummy: 0.0, publishedRef: null, publishedRefLabel: null, community: {} },
+        { key: "brd4_mf_fibrosis_potency", frontier: 0.4665, lite: 0.3802, linear: 0.2798, linearLabel: "Linear MW/Atom", dummy: 0.0, publishedRef: null, publishedRefLabel: null, community: {} },
+        { key: "jak2_vs_jak1_selectivity", frontier: 0.4290, lite: 0.2614, linear: 0.1868, linearLabel: "Linear MW/Atom", dummy: 0.0, publishedRef: null, publishedRefLabel: null, community: {} },
+        { key: "btk_orphan_heme_potency", frontier: 0.4085, lite: 0.3632, linear: 0.3366, linearLabel: "Linear MW/Atom", dummy: 0.0, publishedRef: null, publishedRefLabel: null, community: {} },
+        { key: "acvr1_hepcidin_potency", frontier: 0.1959, lite: -0.0049, linear: 0.3319, linearLabel: "Linear MW/Atom", dummy: 0.0, publishedRef: null, publishedRefLabel: null, community: {} },
+        { key: "rare_orphan_kinase_sar", frontier: 0.0418, lite: 0.0166, linear: 0.0557, linearLabel: "Linear MW/Atom", dummy: 0.0, publishedRef: null, publishedRefLabel: null, community: {} },
+        { key: "herg_cardiotox_liability", frontier: 0.3048, lite: 0.2396, linear: 0.1751, linearLabel: "Linear Ridge", dummy: 0.0, publishedRef: null, publishedRefLabel: null, community: {} },
+        { key: "mf_cross_cohort_progression", frontier: 0.8068, lite: 0.7216, linear: 0.7506, linearLabel: "L2 Logistic", dummy: 0.5000, publishedRef: null, publishedRefLabel: null, community: {} },
+        { key: "geo_survival_holdout", frontier: 0.7508, lite: 0.6702, linear: 0.6529, linearLabel: "DIPSS Only", dummy: 0.5000, publishedRef: 0.7644, publishedRefLabel: "Published MPN24 Reference", community: {} },
+        { key: "rare_clinvar_temporal_holdout", frontier: 0.7724, lite: 0.7224, linear: 0.7150, linearLabel: "Biophysical L2", dummy: 0.5000, publishedRef: null, publishedRefLabel: null, community: {} },
+        { key: "rare_dms_functional_holdout", frontier: 0.4189, lite: 0.4069, linear: 0.4072, linearLabel: "Linear Ridge Biophysical", dummy: 0.0, publishedRef: null, publishedRefLabel: null, community: {} }
+      ];
+
+      var COMMUNITY_PALETTE = ["#3fb950", "#f472b6", "#22d3ee", "#c084fc", "#facc15", "#fb7185"];
+
+      var radarState = {
+        tracks: [],
+        series: [],
+        visibility: {
+          frontier: true,
+          lite: true,
+          linear: true,
+          dummy: true
+        },
+        pinnedKey: "rare_orphan_kinase_sar",
+        hoveredKey: null,
+        isLive: false,
+        updatedAt: null
+      };
+
+      function inferRadarDomain(key, challengeMeta) {
+        if (RADAR_TRACK_CATALOG[key]) return RADAR_TRACK_CATALOG[key].domain;
+        var text = (key + " " + ((challengeMeta && challengeMeta.name) || "") + " " + ((challengeMeta && challengeMeta.kind) || "")).toLowerCase();
+        if (/herg|cardiotox|tox|safety|adme|dili/.test(text)) return "safety_tox";
+        if (/tyk2|alloster|binding_shift|orphan_kinase/.test(text)) return "binding_shift";
+        if (/survival|progression|geo_|transcript|rna|cohort|microarray/.test(text)) return "transcriptomics";
+        if (/clinvar|dms|variant|missense|genetic|pathogen/.test(text)) return "variant_genetics";
+        return "chembl_sar";
+      }
+
+      function inferRadarMetricInfo(key, challengeMeta) {
+        var pm = (challengeMeta && challengeMeta.primary_metric) || (RADAR_TRACK_CATALOG[key] && RADAR_TRACK_CATALOG[key].metricKey) || "spearman_rho";
+        if (pm === "c_index" || pm === "harrell_c_index") {
+          return { metricKey: "c_index", metricLabel: "Harrell's C-index", metricShort: "C-index", chanceFloor: 0.5 };
+        }
+        if (pm === "auroc" || pm === "roc_auc") {
+          return { metricKey: "auroc", metricLabel: "AUROC", metricShort: "AUROC", chanceFloor: 0.5 };
+        }
+        if (pm === "auprc" || pm === "pr_auc") {
+          return { metricKey: "auprc", metricLabel: "AUPRC", metricShort: "AUPRC", chanceFloor: 0.0 };
+        }
+        return { metricKey: "spearman_rho", metricLabel: "Spearman \u03c1", metricShort: "\u03c1", chanceFloor: 0.0 };
+      }
+
+      function makeShortTrackLabel(key) {
+        if (RADAR_TRACK_CATALOG[key]) return RADAR_TRACK_CATALOG[key].shortLabel;
+        var parts = String(key || "").replace(/^rare_/, "").split("_").filter(Boolean);
+        return parts.slice(0, 2).map(function (w) {
+          return w.length <= 4 ? w.toUpperCase() : (w.charAt(0).toUpperCase() + w.slice(1));
+        }).join(" ");
+      }
+
+      function extractRowPrimaryScore(row, metricKey) {
+        if (!row || typeof row !== "object") return null;
+        var keys = [metricKey, "spearman_rho", "c_index", "auroc", "roc_auc", "auprc", "primary_score", "score"];
+        for (var i = 0; i < keys.length; i++) {
+          var v = row[keys[i]];
+          if (v != null && v !== "" && !isNaN(Number(v))) return Number(v);
+        }
+        return null;
+      }
+
+      function buildEnrichedTrack(rawTrack, challengeMeta) {
+        var key = rawTrack.key;
+        var cat = RADAR_TRACK_CATALOG[key] || null;
+        var domainKey = inferRadarDomain(key, challengeMeta);
+        var domainObj = RADAR_DOMAINS[domainKey] || RADAR_DOMAINS.chembl_sar;
+        var mInfo = inferRadarMetricInfo(key, challengeMeta);
+        return {
+          key: key,
+          order: cat ? cat.order : (domainObj.order * 100 + 50),
+          domainKey: domainObj.key,
+          domainLabel: domainObj.label,
+          domainColor: domainObj.color,
+          domainOrder: domainObj.order,
+          shortLabel: cat ? cat.shortLabel : makeShortTrackLabel(key),
+          fullName: (challengeMeta && challengeMeta.name) || (cat ? cat.fullName : key),
+          suite: (challengeMeta && challengeMeta.suite) || (cat ? cat.suite : "Discovery Suite"),
+          n: (challengeMeta && challengeMeta.expected_n) || (cat ? cat.n : null),
+          metricKey: mInfo.metricKey,
+          metricLabel: mInfo.metricLabel,
+          metricShort: mInfo.metricShort,
+          chanceFloor: mInfo.chanceFloor,
+          frontier: rawTrack.frontier,
+          lite: rawTrack.lite,
+          linear: rawTrack.linear,
+          linearLabel: rawTrack.linearLabel || "Linear / Clinical Baseline",
+          dummy: rawTrack.dummy != null ? rawTrack.dummy : mInfo.chanceFloor,
+          publishedRef: rawTrack.publishedRef != null ? rawTrack.publishedRef : null,
+          publishedRefLabel: rawTrack.publishedRefLabel || null,
+          community: rawTrack.community || {},
+          note: cat ? cat.note : ("Hidden-key " + domainObj.label + " track graded via private Cloudflare KV (" + mInfo.metricLabel + ").")
+        };
+      }
+
+      function sortRadarTracks(tracks) {
+        return tracks.slice().sort(function (a, b) {
+          if (a.domainOrder !== b.domainOrder) return a.domainOrder - b.domainOrder;
+          if (a.order !== b.order) return a.order - b.order;
+          return String(a.key).localeCompare(String(b.key));
+        });
+      }
+
+      function buildRadarSeries(tracks) {
+        var baseSeries = [
+          {
+            id: "frontier",
+            label: "Frontier (pro + Python)",
+            shortLabel: "Frontier (pro+Py)",
+            color: "#38bdf8",
+            fill: "rgba(56, 189, 248, 0.20)",
+            strokeWidth: 2.6,
+            dash: "",
+            isCommunity: false,
+            getScore: function (t) { return t.frontier; }
+          },
+          {
+            id: "lite",
+            label: "Lightweight (flash_lite + Python)",
+            shortLabel: "Lightweight (Lite+Py)",
+            color: "#f59e0b",
+            fill: "rgba(245, 158, 11, 0.12)",
+            strokeWidth: 2.0,
+            dash: "",
+            isCommunity: false,
+            getScore: function (t) { return t.lite; }
+          },
+          {
+            id: "linear",
+            label: "Linear / Clinical Baseline",
+            shortLabel: "Linear / Clinical",
+            color: "#94a3b8",
+            fill: "rgba(148, 163, 184, 0.08)",
+            strokeWidth: 1.85,
+            dash: "6 4",
+            isCommunity: false,
+            getScore: function (t) { return t.linear; }
+          },
+          {
+            id: "dummy",
+            label: "Dummy Floor",
+            shortLabel: "Dummy Floor",
+            color: "#64748b",
+            fill: "rgba(100, 116, 139, 0.06)",
+            strokeWidth: 1.4,
+            dash: "2 4",
+            isCommunity: false,
+            getScore: function (t) { return t.dummy; }
+          }
+        ];
+
+        var commMap = {};
+        var commNames = [];
+        tracks.forEach(function (t) {
+          var comm = t.community || {};
+          Object.keys(comm).forEach(function (name) {
+            if (!commMap[name]) {
+              commMap[name] = 0;
+              commNames.push(name);
+            }
+            if (comm[name] != null) commMap[name] += 1;
+          });
+        });
+
+        commNames.forEach(function (name, idx) {
+          var sid = "comm_" + name.toLowerCase().replace(/[^a-z0-9]+/g, "_");
+          var color = COMMUNITY_PALETTE[idx % COMMUNITY_PALETTE.length];
+          if (radarState.visibility[sid] === undefined) {
+            radarState.visibility[sid] = true;
+          }
+          baseSeries.push({
+            id: sid,
+            label: name,
+            shortLabel: name,
+            color: color,
+            fill: "rgba(63, 185, 80, 0.14)",
+            strokeWidth: 2.2,
+            dash: "4 3",
+            isCommunity: true,
+            trackCount: commMap[name],
+            getScore: function (t) {
+              return (t.community && t.community[name] != null) ? t.community[name] : null;
+            }
+          });
+        });
+
+        return baseSeries;
+      }
+
+      function radarPolar(cx, cy, r, angleRad) {
+        return {
+          x: cx + r * Math.cos(angleRad),
+          y: cy + r * Math.sin(angleRad)
+        };
+      }
+
+      function radarClampUnit(val) {
+        if (val == null || isNaN(Number(val))) return 0;
+        return Math.max(0, Math.min(1, Number(val)));
+      }
+
+      function radarArcPath(cx, cy, r, startAngle, endAngle) {
+        var p1 = radarPolar(cx, cy, r, startAngle);
+        var p2 = radarPolar(cx, cy, r, endAngle);
+        var largeArc = (endAngle - startAngle) > Math.PI ? 1 : 0;
+        return "M " + p1.x.toFixed(2) + " " + p1.y.toFixed(2) +
+          " A " + r.toFixed(2) + " " + r.toFixed(2) + " 0 " + largeArc + " 1 " +
+          p2.x.toFixed(2) + " " + p2.y.toFixed(2);
+      }
+
+      function radarWedgePath(cx, cy, r, startAngle, endAngle) {
+        var p1 = radarPolar(cx, cy, r, startAngle);
+        var p2 = radarPolar(cx, cy, r, endAngle);
+        var largeArc = (endAngle - startAngle) > Math.PI ? 1 : 0;
+        return "M " + cx.toFixed(2) + " " + cy.toFixed(2) +
+          " L " + p1.x.toFixed(2) + " " + p1.y.toFixed(2) +
+          " A " + r.toFixed(2) + " " + r.toFixed(2) + " 0 " + largeArc + " 1 " +
+          p2.x.toFixed(2) + " " + p2.y.toFixed(2) + " Z";
+      }
+
+      function buildRadarSvgInnerMarkup(opts) {
+        var tracks = radarState.tracks;
+        var n = tracks.length;
+        if (n < 3) return "";
+        var cx = opts.cx;
+        var cy = opts.cy;
+        var R = opts.R;
+        var rArc = opts.rArc;
+        var rLabel = opts.rLabel;
+        var interactive = Boolean(opts.interactive);
+        var activeKey = opts.activeKey || null;
+        var step = (2 * Math.PI) / n;
+        var halfStep = step / 2;
+        var parts = [];
+
+        /* 1. Radial polygonal grid rings at 0.25, 0.50, 0.75, 1.00 */
+        var rings = [0.25, 0.50, 0.75, 1.00];
+        rings.forEach(function (lvl, idx) {
+          var rr = R * lvl;
+          var pts = [];
+          for (var i = 0; i < n; i++) {
+            var ang = -Math.PI / 2 + i * step;
+            var pt = radarPolar(cx, cy, rr, ang);
+            pts.push(pt.x.toFixed(2) + "," + pt.y.toFixed(2));
+          }
+          var ringFill = idx === rings.length - 1 ? "rgba(22, 29, 39, 0.58)" : "none";
+          var ringStroke = idx === rings.length - 1 ? "#3b4758" : (lvl === 0.50 ? "#2d3846" : "#222b36");
+          var ringDash = lvl === 0.50 ? " stroke-dasharray=\"3 3\"" : "";
+          parts.push("<polygon points=\"" + pts.join(" ") + "\" fill=\"" + ringFill + "\" stroke=\"" + ringStroke + "\" stroke-width=\"" + (idx === rings.length - 1 ? "1.3" : "1") + "\"" + ringDash + " />");
+        });
+
+        /* 2. Active spoke highlight wedge (interactive mode) */
+        if (interactive && activeKey) {
+          for (var ai = 0; ai < n; ai++) {
+            if (tracks[ai].key === activeKey) {
+              var aAng = -Math.PI / 2 + ai * step;
+              var isCliffActive = tracks[ai].frontier != null && tracks[ai].frontier < 0.25;
+              var wedgeFill = isCliffActive ? "rgba(248, 81, 73, 0.13)" : "rgba(56, 189, 248, 0.11)";
+              parts.push("<path d=\"" + radarWedgePath(cx, cy, rArc - 2, aAng - halfStep * 0.88, aAng + halfStep * 0.88) + "\" fill=\"" + wedgeFill + "\" />");
+              break;
+            }
+          }
+        }
+
+        /* 3. Domain-sector outer arcs (contiguous groups by domain) */
+        var groupStart = 0;
+        while (groupStart < n) {
+          var dKey = tracks[groupStart].domainKey;
+          var dColor = tracks[groupStart].domainColor;
+          var groupEnd = groupStart;
+          while (groupEnd + 1 < n && tracks[groupEnd + 1].domainKey === dKey) {
+            groupEnd += 1;
+          }
+          var arcStart = -Math.PI / 2 + groupStart * step - halfStep * 0.72;
+          var arcEnd = -Math.PI / 2 + groupEnd * step + halfStep * 0.72;
+          parts.push("<path d=\"" + radarArcPath(cx, cy, rArc, arcStart, arcEnd) + "\" fill=\"none\" stroke=\"" + dColor + "\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"0.88\" />");
+          groupStart = groupEnd + 1;
+        }
+
+        /* 4. Spoke lines */
+        for (var si = 0; si < n; si++) {
+          var sTrack = tracks[si];
+          var sAng = -Math.PI / 2 + si * step;
+          var sEnd = radarPolar(cx, cy, R, sAng);
+          var isAct = interactive && sTrack.key === activeKey;
+          var isCliff = sTrack.frontier != null && sTrack.frontier < 0.25;
+          var sStroke = isAct ? (isCliff ? "#ff7b72" : "#7dd3fc") : (isCliff ? "rgba(255, 123, 114, 0.42)" : "#263140");
+          var sWidth = isAct ? "2.0" : "1.1";
+          parts.push("<line x1=\"" + cx.toFixed(2) + "\" y1=\"" + cy.toFixed(2) + "\" x2=\"" + sEnd.x.toFixed(2) + "\" y2=\"" + sEnd.y.toFixed(2) + "\" stroke=\"" + sStroke + "\" stroke-width=\"" + sWidth + "\" />");
+        }
+
+        /* 5. Ring scale tick labels (0.25, 0.50, 0.75, 1.00) along slight offset from 12 o'clock */
+        rings.forEach(function (lvl) {
+          var ly = cy - R * lvl;
+          parts.push("<rect x=\"" + (cx + 4).toFixed(1) + "\" y=\"" + (ly - 8).toFixed(1) + "\" width=\"30\" height=\"13\" rx=\"3\" fill=\"#0b1016\" opacity=\"0.82\" />");
+          parts.push("<text x=\"" + (cx + 7).toFixed(1) + "\" y=\"" + (ly + 2).toFixed(1) + "\" fill=\"#8b949e\" font-family=\"ui-monospace, SFMono-Regular, Menlo, Consolas, monospace\" font-size=\"9.5\" font-weight=\"600\">" + lvl.toFixed(2) + "</text>");
+        });
+
+        /* 6. Model Polygons (render Dummy -> Linear -> Lite -> Frontier -> Community so Frontier & Community sit crisp on top) */
+        var drawOrder = radarState.series.slice().reverse();
+        drawOrder.forEach(function (ser) {
+          if (!radarState.visibility[ser.id]) return;
+          var validPts = [];
+          var allPts = [];
+          var missingAny = false;
+          for (var pi = 0; pi < n; pi++) {
+            var val = ser.getScore(tracks[pi]);
+            var ang = -Math.PI / 2 + pi * step;
+            if (val != null && !isNaN(Number(val))) {
+              var pt = radarPolar(cx, cy, R * radarClampUnit(val), ang);
+              validPts.push({ idx: pi, track: tracks[pi], val: Number(val), x: pt.x, y: pt.y });
+              allPts.push(pt.x.toFixed(2) + "," + pt.y.toFixed(2));
+            } else {
+              missingAny = true;
+            }
+          }
+          if (validPts.length === 0) return;
+
+          var dashAttr = ser.dash ? (" stroke-dasharray=\"" + ser.dash + "\"") : "";
+          if (!missingAny && allPts.length === n) {
+            parts.push(
+              "<polygon points=\"" + allPts.join(" ") + "\" fill=\"" + ser.fill + "\" stroke=\"" + ser.color + "\" stroke-width=\"" + ser.strokeWidth + "\" stroke-linejoin=\"round\"" + dashAttr + " />"
+            );
+          } else if (validPts.length >= 2) {
+            var partialStr = validPts.map(function (vp) { return vp.x.toFixed(2) + "," + vp.y.toFixed(2); }).join(" ");
+            parts.push(
+              "<polyline points=\"" + partialStr + "\" fill=\"none\" stroke=\"" + ser.color + "\" stroke-width=\"" + ser.strokeWidth + "\" stroke-linejoin=\"round\" stroke-dasharray=\"5 4\" />"
+            );
+          }
+
+          /* Vertex markers */
+          validPts.forEach(function (vp) {
+            var isActPt = interactive && vp.track.key === activeKey;
+            var isCliffPt = ser.id === "frontier" && vp.val < 0.25;
+            if (isCliffPt) {
+              parts.push("<circle cx=\"" + vp.x.toFixed(2) + "\" cy=\"" + vp.y.toFixed(2) + "\" r=\"" + (isActPt ? "10.5" : "8.5") + "\" fill=\"rgba(248, 81, 73, 0.22)\" stroke=\"#ff7b72\" stroke-width=\"1.6\" />");
+            }
+            if (ser.isCommunity) {
+              var dR = isActPt ? 6.2 : 4.8;
+              var dPts = [
+                vp.x.toFixed(2) + "," + (vp.y - dR).toFixed(2),
+                (vp.x + dR).toFixed(2) + "," + vp.y.toFixed(2),
+                vp.x.toFixed(2) + "," + (vp.y + dR).toFixed(2),
+                (vp.x - dR).toFixed(2) + "," + vp.y.toFixed(2)
+              ].join(" ");
+              parts.push("<polygon points=\"" + dPts + "\" fill=\"" + ser.color + "\" stroke=\"#0b1016\" stroke-width=\"1.4\" />");
+            } else {
+              var dotR = isActPt ? (ser.id === "frontier" ? 5.8 : 4.6) : (ser.id === "frontier" ? 4.2 : 3.0);
+              var dotStroke = isActPt ? "#ffffff" : "#0b1016";
+              var dotFill = isCliffPt ? "#ff7b72" : ser.color;
+              parts.push("<circle cx=\"" + vp.x.toFixed(2) + "\" cy=\"" + vp.y.toFixed(2) + "\" r=\"" + dotR + "\" fill=\"" + dotFill + "\" stroke=\"" + dotStroke + "\" stroke-width=\"" + (isActPt ? "1.8" : "1.2") + "\" />");
+            }
+          });
+        });
+
+        /* 7. Axis Labels (Track Short Name + Frontier Metric Value) */
+        for (var li = 0; li < n; li++) {
+          var lTrack = tracks[li];
+          var lAng = -Math.PI / 2 + li * step;
+          var cosA = Math.cos(lAng);
+          var sinA = Math.sin(lAng);
+          var lp = radarPolar(cx, cy, rLabel, lAng);
+          var anchor = Math.abs(cosA) < 0.16 ? "middle" : (cosA > 0 ? "start" : "end");
+          var yAdj = sinA < -0.82 ? -8 : (sinA > 0.82 ? 10 : 0);
+          var tx = lp.x;
+          var ty = lp.y + yAdj;
+          var isActLbl = interactive && lTrack.key === activeKey;
+          var isCliffLbl = lTrack.frontier != null && lTrack.frontier < 0.25;
+          var titleFill = isActLbl ? "#ffffff" : (isCliffLbl ? "#ff9a92" : "#d0d7de");
+          var subFill = isCliffLbl ? "#ff7b72" : lTrack.domainColor;
+          var fStr = lTrack.frontier != null ? lTrack.frontier.toFixed(3) : "N/A";
+          var subText = lTrack.metricShort + " " + fStr + (isCliffLbl ? " \u26a0" : "");
+
+          parts.push(
+            "<text x=\"" + tx.toFixed(1) + "\" y=\"" + (ty - 2).toFixed(1) + "\" text-anchor=\"" + anchor + "\" fill=\"" + titleFill + "\" font-family=\"-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif\" font-size=\"" + (isActLbl ? "12" : "11.2") + "\" font-weight=\"" + (isActLbl || isCliffLbl ? "700" : "600") + "\">" + esc(lTrack.shortLabel) + "</text>" +
+            "<text x=\"" + tx.toFixed(1) + "\" y=\"" + (ty + 12).toFixed(1) + "\" text-anchor=\"" + anchor + "\" fill=\"" + subFill + "\" font-family=\"ui-monospace, SFMono-Regular, Menlo, Consolas, monospace\" font-size=\"10\" font-weight=\"700\">" + esc(subText) + "</text>"
+          );
+        }
+
+        /* 8. Interactive Spoke Hit Wedges (hover + click + keyboard accessibility) */
+        if (interactive) {
+          for (var hi = 0; hi < n; hi++) {
+            var hTrack = tracks[hi];
+            var hAng = -Math.PI / 2 + hi * step;
+            var fValStr = hTrack.frontier != null ? hTrack.frontier.toFixed(4) : "N/A";
+            var ariaLbl = "Inspect " + hTrack.shortLabel + " (" + hTrack.domainLabel + "): Frontier " + hTrack.metricLabel + " " + fValStr;
+            parts.push(
+              "<g class=\"radar-spoke-hit\" data-radar-track=\"" + esc(hTrack.key) + "\" role=\"button\" tabindex=\"0\" aria-label=\"" + esc(ariaLbl) + "\">" +
+                "<path class=\"radar-spoke-focus-ring\" d=\"" + radarWedgePath(cx, cy, rLabel + 42, hAng - halfStep, hAng + halfStep) + "\" fill=\"transparent\" stroke=\"transparent\" />" +
+              "</g>"
+            );
+          }
+        }
+
+        return parts.join("");
+      }
+
+      function renderRadarToggles() {
+        if (!radarTogglesEl) return;
+        var html = "<span class=\"radar-toggles__label\">Model Overlays:</span>";
+        radarState.series.forEach(function (ser) {
+          var checked = Boolean(radarState.visibility[ser.id]);
+          var swatchCls = ser.dash ? "radar-swatch radar-swatch--dashed" : "radar-swatch";
+          var subHtml = ser.isCommunity
+            ? (" <span class=\"radar-pill-sub\">(Live &middot; " + ser.trackCount + "/" + radarState.tracks.length + ")</span>")
+            : "";
+          html +=
+            "<label class=\"radar-toggle-pill" + (checked ? "" : " radar-toggle-pill--off") + "\" style=\"border-color:" + (checked ? ser.color : "#30363d") + ";\">" +
+              "<input type=\"checkbox\" data-radar-series=\"" + esc(ser.id) + "\"" + (checked ? " checked" : "") + ">" +
+              "<span class=\"" + swatchCls + "\" style=\"background:" + ser.color + ";\" aria-hidden=\"true\"></span>" +
+              "<span>" + esc(ser.label) + "</span>" +
+              subHtml +
+            "</label>";
+        });
+        radarTogglesEl.innerHTML = html;
+
+        radarTogglesEl.querySelectorAll("input[data-radar-series]").forEach(function (cb) {
+          cb.addEventListener("change", function () {
+            var sid = cb.getAttribute("data-radar-series");
+            radarState.visibility[sid] = cb.checked;
+            renderRadarToggles();
+            renderRadarSvg();
+          });
+        });
+      }
+
+      function renderRadarDomainLegend() {
+        if (!radarDomainLegendEl) return;
+        var seen = {};
+        var chips = [];
+        radarState.tracks.forEach(function (t) {
+          if (seen[t.domainKey]) return;
+          seen[t.domainKey] = true;
+          var cnt = radarState.tracks.filter(function (x) { return x.domainKey === t.domainKey; }).length;
+          chips.push(
+            "<span class=\"radar-domain-chip\">" +
+              "<span class=\"radar-domain-dot\" style=\"background:" + t.domainColor + ";\" aria-hidden=\"true\"></span>" +
+              "<span>" + esc(t.domainLabel) + " (" + cnt + ")</span>" +
+            "</span>"
+          );
+        });
+        if (!seen.safety_tox) {
+          chips.push(
+            "<span class=\"radar-domain-chip\" style=\"border-style:dashed;color:#8b949e;\">" +
+              "<span class=\"radar-domain-dot\" style=\"background:#fb923c;opacity:0.65;\" aria-hidden=\"true\"></span>" +
+              "<span>Safety / Tox &amp; DMS (Auto-Expands in Wave 3)</span>" +
+            "</span>"
+          );
+        }
+        radarDomainLegendEl.innerHTML = chips.join("");
+      }
+
+      function renderRadarQuickJumps() {
+        if (!radarQuickJumpsEl) return;
+        var scored = radarState.tracks.filter(function (t) { return t.frontier != null; });
+        var byAsc = scored.slice().sort(function (a, b) { return a.frontier - b.frontier; });
+        var picked = [];
+        var seen = {};
+        function addPick(t) {
+          if (t && !seen[t.key]) {
+            seen[t.key] = true;
+            picked.push(t);
+          }
+        }
+        if (byAsc.length > 0) addPick(byAsc[0]);
+        if (byAsc.length > 1) addPick(byAsc[1]);
+        if (byAsc.length > 2) addPick(byAsc[byAsc.length - 1]);
+        if (byAsc.length > 3) addPick(byAsc[byAsc.length - 2]);
+
+        var activeKey = radarState.hoveredKey || radarState.pinnedKey;
+        var html = "<span class=\"radar-quick-jumps__lbl\">Quick Jump:</span>";
+        picked.forEach(function (t) {
+          var isCliff = t.frontier < 0.25;
+          var isAct = t.key === activeKey;
+          html +=
+            "<button type=\"button\" class=\"radar-jump-btn" +
+              (isCliff ? " radar-jump-btn--cliff" : "") +
+              (isAct ? " radar-jump-btn--active" : "") +
+            "\" data-radar-jump=\"" + esc(t.key) + "\">" +
+              esc(t.shortLabel) + " " + t.frontier.toFixed(3) +
+            "</button>";
+        });
+        radarQuickJumpsEl.innerHTML = html;
+
+        radarQuickJumpsEl.querySelectorAll("button[data-radar-jump]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            radarState.pinnedKey = btn.getAttribute("data-radar-jump");
+            radarState.hoveredKey = null;
+            renderRadarSvg();
+            renderRadarInspector();
+            renderRadarQuickJumps();
+          });
+        });
+      }
+
+      function renderRadarInspector() {
+        var activeKey = radarState.hoveredKey || radarState.pinnedKey;
+        var track = null;
+        for (var i = 0; i < radarState.tracks.length; i++) {
+          if (radarState.tracks[i].key === activeKey) {
+            track = radarState.tracks[i];
+            break;
+          }
+        }
+        if (!track && radarState.tracks.length > 0) {
+          track = radarState.tracks[0];
+          radarState.pinnedKey = track.key;
+        }
+        if (!track) return;
+
+        if (radarInspDomainEl) {
+          radarInspDomainEl.textContent = track.domainLabel;
+          radarInspDomainEl.style.borderColor = track.domainColor;
+          radarInspDomainEl.style.color = track.domainColor;
+        }
+        if (radarInspSuiteEl) {
+          radarInspSuiteEl.textContent = track.suite;
+        }
+        if (radarInspPinEl) {
+          radarInspPinEl.textContent = radarState.hoveredKey ? "Hover preview · Click to pin" : "Pinned spoke";
+        }
+        if (radarInspTitleEl) {
+          radarInspTitleEl.textContent = track.fullName;
+        }
+        if (radarInspMetaEl) {
+          radarInspMetaEl.innerHTML =
+            "Track <code>" + esc(track.key) + "</code> &middot; Metric: <strong>" + esc(track.metricLabel) + "</strong>" +
+            (track.n != null ? (" &middot; blind n=" + esc(track.n)) : "");
+        }
+
+        /* Unsolved Headroom to 1.00 */
+        var fVal = track.frontier != null ? Number(track.frontier) : 0;
+        var headroom = Math.max(0, 1 - fVal);
+        var achPct = Math.max(0, Math.min(100, fVal * 100));
+        var gapPct = Math.max(0, 100 - achPct);
+        if (radarHeadroomBoxEl) {
+          radarHeadroomBoxEl.className = "radar-headroom-box" +
+            (fVal < 0.25 ? "" : (fVal < 0.65 ? " radar-headroom-box--mid" : " radar-headroom-box--strong"));
+        }
+        if (radarHeadroomValEl) {
+          var tag = fVal < 0.25 ? " CLIFF" : "";
+          radarHeadroomValEl.textContent = "+" + headroom.toFixed(4) + " to 1.00" + tag;
+        }
+        if (radarHeadroomAchievedEl) radarHeadroomAchievedEl.style.width = achPct.toFixed(1) + "%";
+        if (radarHeadroomGapEl) radarHeadroomGapEl.style.width = gapPct.toFixed(1) + "%";
+        if (radarHeadroomNoteEl) radarHeadroomNoteEl.textContent = track.note;
+
+        /* Model Score Comparison Bars */
+        if (radarInspBarsEl) {
+          var barItems = [
+            { name: "Frontier (pro + Python)", val: track.frontier, color: "#38bdf8", isFrontier: true },
+            { name: "Lightweight (flash_lite + Python)", val: track.lite, color: "#f59e0b", isFrontier: false },
+            { name: track.linearLabel || "Linear / Clinical Baseline", val: track.linear, color: "#94a3b8", isFrontier: false },
+            { name: "Dummy Floor (" + (track.chanceFloor === 0.5 ? "Chance 0.50" : "Null 0.00") + ")", val: track.dummy, color: "#64748b", isFrontier: false }
+          ];
+          if (track.publishedRef != null) {
+            barItems.unshift({
+              name: track.publishedRefLabel || "Published Reference",
+              val: track.publishedRef,
+              color: "#3fb950",
+              isRef: true
+            });
+          }
+          radarState.series.forEach(function (ser) {
+            if (!ser.isCommunity) return;
+            var cv = ser.getScore(track);
+            if (cv != null) {
+              barItems.unshift({
+                name: ser.label + " (Live Community)",
+                val: cv,
+                color: ser.color,
+                isCommunity: true
+              });
+            }
+          });
+
+          radarInspBarsEl.innerHTML = barItems.map(function (item) {
+            var hasVal = item.val != null && !isNaN(Number(item.val));
+            var vNum = hasVal ? Number(item.val) : null;
+            var widthPct = hasVal ? Math.max(1.5, Math.min(100, radarClampUnit(vNum) * 100)) : 0;
+            var deltaHtml = "";
+            var badgeHtml = "";
+            if (hasVal && !item.isFrontier && track.frontier != null) {
+              var diff = vNum - track.frontier;
+              var sign = diff >= 0 ? "+" : "";
+              deltaHtml = "<span class=\"radar-bar-delta\">(" + sign + diff.toFixed(4) + " vs pro)</span>";
+              if (diff > 0.0005 && !item.isRef) {
+                badgeHtml = "<span class=\"radar-bar-badge" + (item.isCommunity ? " radar-bar-badge--win" : "") + "\">Beats Frontier!</span>";
+              }
+            } else if (item.isFrontier && hasVal && vNum < 0.25) {
+              badgeHtml = "<span class=\"radar-bar-badge\">Collapse Cliff</span>";
+            } else if (item.isRef) {
+              badgeHtml = "<span class=\"radar-bar-badge radar-bar-badge--win\">Literature SOTA</span>";
+            }
+            return (
+              "<div class=\"radar-bar-row\">" +
+                "<div class=\"radar-bar-head\">" +
+                  "<span class=\"radar-swatch\" style=\"background:" + item.color + ";\" aria-hidden=\"true\"></span>" +
+                  "<span class=\"radar-bar-name\">" + esc(item.name) + "</span>" +
+                  badgeHtml +
+                "</div>" +
+                "<div class=\"radar-bar-score\">" + (hasVal ? vNum.toFixed(4) : "N/A") + deltaHtml + "</div>" +
+                "<div class=\"radar-bar-track\" aria-hidden=\"true\"><div class=\"radar-bar-fill\" style=\"width:" + widthPct.toFixed(1) + "%;background:" + item.color + ";\"></div></div>" +
+              "</div>"
+            );
+          }).join("");
+        }
+
+        /* Cross-track macro summary */
+        var scoredTracks = radarState.tracks.filter(function (t) { return t.frontier != null; });
+        if (radarMacroCountEl) radarMacroCountEl.textContent = String(radarState.tracks.length);
+        if (radarMacroMeanEl && scoredTracks.length > 0) {
+          var meanF = scoredTracks.reduce(function (acc, t) { return acc + t.frontier; }, 0) / scoredTracks.length;
+          radarMacroMeanEl.textContent = meanF.toFixed(3);
+        }
+        if (radarMacroCliffEl && scoredTracks.length > 0) {
+          var hardest = scoredTracks.slice().sort(function (a, b) { return a.frontier - b.frontier; })[0];
+          radarMacroCliffEl.textContent = hardest.shortLabel.split(" ")[0] + " " + hardest.frontier.toFixed(3);
+        }
+      }
+
+      function renderRadarSvg() {
+        if (!radarSvgEl) return;
+        var activeKey = radarState.hoveredKey || radarState.pinnedKey;
+        radarSvgEl.innerHTML = buildRadarSvgInnerMarkup({
+          cx: 370,
+          cy: 310,
+          R: 184,
+          rArc: 198,
+          rLabel: 215,
+          interactive: true,
+          activeKey: activeKey
+        });
+
+        radarSvgEl.querySelectorAll(".radar-spoke-hit").forEach(function (hit) {
+          var tKey = hit.getAttribute("data-radar-track");
+          hit.addEventListener("mouseenter", function () {
+            if (radarState.hoveredKey !== tKey) {
+              radarState.hoveredKey = tKey;
+              renderRadarSvg();
+              renderRadarInspector();
+              renderRadarQuickJumps();
+            }
+          });
+          hit.addEventListener("click", function () {
+            radarState.pinnedKey = tKey;
+            radarState.hoveredKey = null;
+            renderRadarSvg();
+            renderRadarInspector();
+            renderRadarQuickJumps();
+          });
+          hit.addEventListener("keydown", function (ev) {
+            if (ev.key === "Enter" || ev.key === " ") {
+              ev.preventDefault();
+              radarState.pinnedKey = tKey;
+              radarState.hoveredKey = null;
+              renderRadarSvg();
+              renderRadarInspector();
+              renderRadarQuickJumps();
+            }
+          });
+        });
+      }
+
+      if (radarSvgEl) {
+        radarSvgEl.addEventListener("mouseleave", function () {
+          if (radarState.hoveredKey !== null) {
+            radarState.hoveredKey = null;
+            renderRadarSvg();
+            renderRadarInspector();
+            renderRadarQuickJumps();
+          }
+        });
+      }
+
+      function buildDownloadableRadarSvg() {
+        var n = radarState.tracks.length;
+        var scored = radarState.tracks.filter(function (t) { return t.frontier != null; });
+        var meanF = scored.length > 0 ? (scored.reduce(function (a, b) { return a + b.frontier; }, 0) / scored.length) : 0;
+        var sortedAsc = scored.slice().sort(function (a, b) { return a.frontier - b.frontier; });
+        var cliffText = sortedAsc.slice(0, 2).map(function (t) {
+          return t.shortLabel + " (" + t.frontier.toFixed(3) + ")";
+        }).join(" \u00b7 ");
+
+        var radarCore = buildRadarSvgInnerMarkup({
+          cx: 480,
+          cy: 368,
+          R: 198,
+          rArc: 212,
+          rLabel: 230,
+          interactive: false,
+          activeKey: null
+        });
+
+        var legendItems = radarState.series.filter(function (s) { return radarState.visibility[s.id]; });
+        var legendParts = [];
+        var lx = 40;
+        var ly = 682;
+        legendItems.forEach(function (ser) {
+          var dashAttr = ser.dash ? (" stroke-dasharray=\"" + ser.dash + "\"") : "";
+          legendParts.push(
+            "<line x1=\"" + lx + "\" y1=\"" + (ly - 4) + "\" x2=\"" + (lx + 18) + "\" y2=\"" + (ly - 4) + "\" stroke=\"" + ser.color + "\" stroke-width=\"3\"" + dashAttr + " />" +
+            "<text x=\"" + (lx + 24) + "\" y=\"" + ly + "\" fill=\"#e6edf3\" font-family=\"ui-monospace, SFMono-Regular, Menlo, Consolas, monospace\" font-size=\"11\" font-weight=\"600\">" + esc(ser.shortLabel) + "</text>"
+          );
+          lx += Math.max(150, ser.shortLabel.length * 7.2 + 44);
+          if (lx > 780) {
+            lx = 40;
+            ly += 20;
+          }
+        });
+
+        var dateTag = radarState.updatedAt ? String(radarState.updatedAt).slice(0, 10) : "2026-12-13";
+        return (
+          "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
+          "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"960\" height=\"760\" viewBox=\"0 0 960 760\">\n" +
+            "<rect width=\"960\" height=\"760\" rx=\"12\" fill=\"#0b1016\" />\n" +
+            "<rect width=\"960\" height=\"5\" fill=\"#38bdf8\" />\n" +
+            "<text x=\"40\" y=\"38\" fill=\"#38bdf8\" font-family=\"ui-monospace, SFMono-Regular, Menlo, Consolas, monospace\" font-size=\"11.5\" font-weight=\"700\" letter-spacing=\"1\">RARE DISEASE VENTURE ATLAS // DISCOVERY CAPABILITY RADAR (" + n + " HIDDEN-KEY TRACKS)</text>\n" +
+            "<text x=\"40\" y=\"64\" fill=\"#ffffff\" font-family=\"-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif\" font-size=\"20\" font-weight=\"700\">Frontier Coding Models vs. Baselines Across Real-Experimental Discovery</text>\n" +
+            "<text x=\"40\" y=\"85\" fill=\"#9fb0c3\" font-family=\"ui-monospace, SFMono-Regular, Menlo, Consolas, monospace\" font-size=\"11.5\">Normalized 0.00 \u2192 1.00 primary metric (Spearman \u03c1 / Harrell C-index / AUROC) \u00b7 Frontier Mean: " + meanF.toFixed(3) + " \u00b7 Hardest Cliffs: " + esc(cliffText) + "</text>\n" +
+            "<g>" + radarCore + "</g>\n" +
+            "<line x1=\"40\" y1=\"656\" x2=\"920\" y2=\"656\" stroke=\"#26303c\" stroke-width=\"1\" />\n" +
+            "<g>" + legendParts.join("") + "</g>\n" +
+            "<text x=\"40\" y=\"738\" fill=\"#8b949e\" font-family=\"ui-monospace, SFMono-Regular, Menlo, Consolas, monospace\" font-size=\"10.5\">Source: https://rare-disease-atlas.github.io/benchmarks/leaderboard.html \u00b7 Live Feed: /api/discovery-leaderboard.json (" + esc(dateTag) + ") \u00b7 CC-BY-4.0</text>\n" +
+          "</svg>"
+        );
+      }
+
+      if (radarDownloadBtn) {
+        var dlOrigLabel = radarDownloadBtn.textContent;
+        radarDownloadBtn.addEventListener("click", function () {
+          var svgStr = buildDownloadableRadarSvg();
+          var blob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "rare-disease-discovery-radar-" + radarState.tracks.length + "-tracks.svg";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          radarDownloadBtn.textContent = "\u2713 Downloaded SVG!";
+          setTimeout(function () { radarDownloadBtn.textContent = dlOrigLabel; }, 1800);
+        });
+      }
+
+      function renderAllRadar() {
+        radarState.series = buildRadarSeries(radarState.tracks);
+        renderRadarToggles();
+        renderRadarDomainLegend();
+        renderRadarSvg();
+        renderRadarInspector();
+        renderRadarQuickJumps();
+        if (radarTrackBadgeEl) {
+          var n = radarState.tracks.length;
+          radarTrackBadgeEl.textContent = (radarState.isLive ? "Live KV Feed" : "Discovery-12 Baseline") + " \u00b7 " + n + " Tracks";
+          radarTrackBadgeEl.className = "radar-track-pill" + (radarState.isLive ? " radar-track-pill--live" : "");
+        }
+      }
+
+      function initDiscoveryRadarFallback() {
+        radarState.tracks = sortRadarTracks(DISCOVERY_RADAR_FALLBACK_TRACKS.map(function (t) {
+          return buildEnrichedTrack(t, null);
+        }));
+        radarState.isLive = false;
+        renderAllRadar();
+      }
+
+      function hydrateDiscoveryRadar(data) {
+        if (!data || typeof data !== "object") return;
+        var challengesMap = (data.challenges && typeof data.challenges === "object") ? data.challenges : {};
+        var byChallenge = (data.by_challenge && typeof data.by_challenge === "object") ? data.by_challenge : {};
+        var keySet = {};
+        var keys = [];
+        Object.keys(challengesMap).concat(Object.keys(byChallenge)).forEach(function (k) {
+          if (!keySet[k]) {
+            keySet[k] = true;
+            keys.push(k);
+          }
+        });
+        if (keys.length === 0) return;
+
+        var fallbackByKey = {};
+        DISCOVERY_RADAR_FALLBACK_TRACKS.forEach(function (fb) { fallbackByKey[fb.key] = fb; });
+
+        var parsedTracks = [];
+        keys.forEach(function (k) {
+          var cMeta = challengesMap[k] || {};
+          var rows = Array.isArray(byChallenge[k]) ? byChallenge[k] : [];
+          var mInfo = inferRadarMetricInfo(k, cMeta);
+          var fb = fallbackByKey[k] || null;
+          var rec = {
+            key: k,
+            frontier: fb ? fb.frontier : null,
+            lite: fb ? fb.lite : null,
+            linear: fb ? fb.linear : null,
+            linearLabel: fb ? fb.linearLabel : "Linear / Clinical Baseline",
+            dummy: fb ? fb.dummy : mInfo.chanceFloor,
+            publishedRef: fb ? fb.publishedRef : null,
+            publishedRefLabel: fb ? fb.publishedRefLabel : null,
+            community: {}
+          };
+
+          rows.forEach(function (row) {
+            if (!row || typeof row !== "object") return;
+            var mName = String(row.model || row.model_name || row.display_name || "").trim();
+            var tier = String(row.tier || row.type || "").toLowerCase();
+            var val = extractRowPrimaryScore(row, mInfo.metricKey);
+            if (!mName || val == null) return;
+
+            if (/^pro\s*\+\s*python/i.test(mName)) {
+              rec.frontier = val;
+            } else if (/^flash_lite\s*\+\s*python/i.test(mName)) {
+              rec.lite = val;
+            } else if (/dummy|null_baseline|constant/i.test(mName)) {
+              rec.dummy = val;
+            } else if (tier === "published_reference" || /mpn24|published/i.test(mName)) {
+              rec.publishedRef = val;
+              rec.publishedRefLabel = mName;
+            } else if (
+              tier === "heuristic_baseline" ||
+              tier === "clinical_baseline" ||
+              /linear|dipss|l2\s*logistic|biophysical\s*l2/i.test(mName)
+            ) {
+              rec.linear = val;
+              rec.linearLabel = mName;
+            } else {
+              rec.community[mName] = val;
+            }
+          });
+
+          if (rec.frontier != null || rec.lite != null || rec.linear != null || Object.keys(rec.community).length > 0) {
+            parsedTracks.push(buildEnrichedTrack(rec, cMeta));
+          }
+        });
+
+        if (parsedTracks.length >= 3) {
+          radarState.tracks = sortRadarTracks(parsedTracks);
+          radarState.isLive = true;
+          radarState.updatedAt = data.updated_at || null;
+          renderAllRadar();
+        }
+      }
+
+      initDiscoveryRadarFallback();
+
       function refreshDiscoveryLeaderboard() {
         if (!v3ChemblTbody || !v3GeoTbody) return Promise.resolve();
         return fetch(DISCOVERY_API_URL, { headers: { "Accept": "application/json" } })
@@ -2996,6 +4608,7 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
             return resp.json();
           })
           .then(function (data) {
+            hydrateDiscoveryRadar(data);
             var unifiedEntries = Array.isArray(data && data.entries) ? data.entries : [];
             var tracks = (data && data.tracks) || {};
             var rawChembl = unifiedEntries.length > 0
@@ -3022,27 +4635,27 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
             }
 
             if (v3Pill) {
-              v3Pill.textContent = "Live v3.1 Discovery Feed Connected";
+              v3Pill.textContent = "Live v3.2 Discovery-12 Feed Connected";
               v3Pill.className = "lb-pill";
             }
             if (v3Detail) {
-              v3Detail.innerHTML = "Synced live 7-track MFBench-v3.1 standings from <code>/api/discovery-leaderboard.json</code> (" + liveChembl.length + " SAR + " + liveGeo.length + " Survival + " + liveProg.length + " Progression records).";
+              v3Detail.innerHTML = "Synced live 8-track MFBench-v3.2 standings from <code>/api/discovery-leaderboard.json</code> (" + liveChembl.length + " SAR/Safety + " + liveGeo.length + " Survival + " + liveProg.length + " Progression records).";
             }
           })
           .catch(function () {
             if (v3Pill) {
-              v3Pill.textContent = "Verified v3.1 Baselines";
+              v3Pill.textContent = "Verified v3.2 Baselines";
               v3Pill.className = "lb-pill lb-pill--fallback";
             }
             if (v3Detail) {
-              v3Detail.textContent = "Displaying verified MyelofibrosisBench-v3.1 empirical baselines across all 7 MF tracks (live /api/discovery-leaderboard.json syncs automatically when reachable).";
+              v3Detail.textContent = "Displaying verified MyelofibrosisBench-v3.2 empirical baselines across all 8 MF tracks (live /api/discovery-leaderboard.json syncs automatically when reachable).";
             }
           });
       }
 
       refreshDiscoveryLeaderboard();
 
-      /* === 0b. Live In-Browser Hidden-Key Discovery Grader (ALL 7 MFBench-v3.1 Tracks -> POST /api/grade-discovery) === */
+      /* === 0b. Live In-Browser Hidden-Key Discovery Grader (ALL 8 MFBench-v3.2 Tracks -> POST /api/grade-discovery) === */
       var DISCOVERY_GRADE_URL = "https://api.rare-disease-atlas.workers.dev/api/grade-discovery";
       var DISCOVERY_HF_BASE = "https://huggingface.co/datasets/rare-disease-atlas/MyelofibrosisBench/resolve/main/artifacts/mf_discovery_v3";
       var DISCOVERY_META = {
@@ -3180,6 +4793,25 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
           extra1Url: DISCOVERY_HF_BASE + "/geo_progression/train_labels.csv",
           extra1Label: "Train Labels CSV \u2197",
           hint: "Expected: n=104 (MFPROG_TE_001..104) · cols: sample_id,prob_mf (in [0, 1])"
+        },
+        herg_cardiotox_liability: {
+          kind: "chembl_sar",
+          n: 100,
+          idPrefix: "HERG_TEST_",
+          idField: "compound_id",
+          defaultVal: "5.1500",
+          proBaseline: "0.3048",
+          metricLabel: "Spearman \u03c1",
+          dummyVal: 0.0,
+          dummyLabel: "Dummy Mean",
+          linearVal: 0.1751,
+          linearLabel: "Linear Ridge",
+          liteVal: 0.2396,
+          frontierVal: 0.3048,
+          sotaNote: "Track #11 CHEMBL240 human KCNH2/hERG (100 post-2021 papers, 94% novel scaffolds, 58/100 blockers IC50<=10uM): pro+Py reaches rho=0.3048 (AUROC 0.6745, RMSE 0.7354, P@10 0.80).",
+          trainUrl: DISCOVERY_HF_BASE + "/herg_safety/herg_train.csv",
+          testUrl: DISCOVERY_HF_BASE + "/herg_safety/herg_test_blind.csv",
+          hint: "Expected: n=100 (HERG_TEST_001..100) · cols: compound_id,prediction (pChEMBL hERG)"
         }
       };
 
@@ -3455,7 +5087,7 @@ curl -s -X POST https://api.rare-disease-atlas.workers.dev/api/grade-benchmark \
           ? (metricName + " = " + scoreNum.toFixed(4) + (deltaStr ? " (" + deltaStr + " vs pro+Python " + frontier.toFixed(4) + ")" : ""))
           : (metricName + " = N/A");
         latestDiscShareText =
-          "MyelofibrosisBench-v3.1 Discovery — Verified Private-KV Result\n" +
+          "MyelofibrosisBench-v3.2 Discovery-12 — Verified Private-KV Result\n" +
           "Track: " + challengeKey + " (n=" + meta.n + ")\n" +
           "Model: " + modelName + "\n" +
           "Score: " + scoreLine + "\n" +

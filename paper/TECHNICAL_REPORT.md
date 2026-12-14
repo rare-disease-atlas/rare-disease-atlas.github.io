@@ -1,8 +1,8 @@
 # Beyond Static Medical MCQs: Post-Diagnosis Translational Reasoning, Structural Bio-Compute, Clinical Protocol Auditing, and Live Bio-Delta Forensics in Myelofibrosis and Cross-Orphan Rare Diseases
 
 **Author:** Rare Disease Venture Atlas Consortium  
-**Date:** November 22, 2026 (v3.0 Addendum: November 23, 2026 UTC)  
-**Version:** Technical Report `RDVA-TR-2026-02` v2.0 + **`v3.0 Discovery Edition Addendum`** (`RareTxBench-v2.0` & `MyelofibrosisBench-v2.0` → `v3.0`)  
+**Date:** November 22, 2026 (v3.0 Addendum I: Nov 23, 2026; v3.1 Addendum II: Dec 10, 2026; v3.2 Addendum III `Discovery-12`: Dec 14, 2026 UTC)  
+**Version:** Technical Report `RDVA-TR-2026-02` v3.2 — **`Discovery-12` Completion** (`MyelofibrosisBench-v3.2` [8 Tracks] & `RareTxBench-v3.2` [4 Tracks] = **12 Real-Experimental Hidden-Key Tracks**)  
 **Licenses:** Datasets & Benchmarks `CC-BY-4.0` · Evaluation Harnesses & MCP Protocols `MIT`  
 **Canonical Repositories & Portals:**  
 - Technical Report & Portal: [https://rare-disease-atlas.github.io/paper/](https://rare-disease-atlas.github.io/paper/)  
@@ -253,6 +253,37 @@ To test whether the tool-equipped Frontier generalization cliffs uncovered in `v
 
 ---
 
+## 11. Addendum III: `Discovery-12` Completion (`BTK`, Clinical `hERG` Cardiotoxicity Safety, and Live `MaveDB PTEN` Continuous DMS)
+
+To span the complete translational discovery stack—from target potency and isoform selectivity to **clinical cardiac safety liability**, **cross-platform patient transcriptomics**, **50-gene germline clinical pathogenicity**, and **continuous protein-level Deep Mutational Scanning (DMS)**—Addendum III (December 14, 2026) completes **`Discovery-12`**: **12 real-experimental hidden-key tracks** (**8 `MyelofibrosisBench-v3.2`** + **4 `RareTxBench-v3.2`**) graded exclusively via private Cloudflare Workers KV (`POST /api/grade-discovery`), backed by a 12-track zero-dependency CLI (`quick_eval.py`), an interactive 12-spoke Capability Radar (`#discovery-radar-explorer`), `VerifyMCP 80/100`, and **`1,431+` Hugging Face Hub downloads**.
+
+All **12/12 tracks remain strictly unsaturated** (Frontier `pro + Python` macro mean **`0.487`** across normalized primary metrics; range **`0.0418` to `0.8068`**, with `+0.1932` to `+0.9582` unsolved headroom to `1.0000`) and exhibit informative tier separation or structural collapse cliffs.
+
+### 11.1 Complete 12-Track Empirical Frontier Matrix (`Discovery-12`)
+
+| # | Track Key (`POST /api/grade-discovery`) | Suite & Primary Source | Blind `n` | Primary Metric | Dummy / Floor | Linear / Clinical | `flash_lite + Py` | **`pro + Python`** | Key Scientific & Frontier Finding |
+| :-: | :--- | :--- | :-: | :--- | :-: | :-: | :-: | :-: | :--- |
+| 1 | `jak2_potency` | MFBench-v3.2 (`CHEMBL2971`) | `100` | Spearman $\rho$ | `0.0000` | `0.1775` | `0.3934` | **`0.5193`** (`AUROC 0.7881`) | Strong potency ranking; `-0.25+` scaffold cliff vs CV |
+| 2 | `jak2_vs_jak1_selectivity` | MFBench-v3.2 (`CHEMBL2971/2835`) | `100` | Spearman $\rho$ | `0.0000` | `0.1868` | `0.2614` | **`0.4290`** (`AUROC 0.7188`) | Homologous ATP hinge limits 2D selectivity transfer |
+| 3 | `acvr1_hepcidin_potency` | MFBench-v3.2 (`CHEMBL5903`) | `80` | Spearman $\rho$ | `0.0000` | **`0.3319`** | `-0.0049` | `0.1959` (`AUROC 0.5979`) | Sparse hepcidin-axis SAR collapses `flash_lite+Py` |
+| 4 | `jak2_vs_jak3_selectivity` | MFBench-v3.2 (`2971/2148`, 24 papers) | `100` | Spearman $\rho$ | `0.0000` | `0.5488` | `0.6891` | **`0.7274`** (`AUROC 0.8077`, `P@10 0.80`) | Peak ChEMBL pharmacophore transfer (max ECFP4 `0.7671`) |
+| 5 | `brd4_mf_fibrosis_potency` | MFBench-v3.2 (`CHEMBL1163125` `MANIFEST-2`, 85 papers) | `100` | Spearman $\rho$ | `0.0000` | `0.2798` | `0.3802` | **`0.4665`** (`AUROC 0.7066`, `P@10 0.80`) | BET/fibrosis scaffold diversity across 85 papers |
+| 6 | `geo_survival_holdout` | MFBench-v3.2 (`GSE300470` PBMC RNA-Seq) | `108` | Harrell's C | `0.5000` | `0.6529` (`DIPSS`) | `0.6702` | **`0.7508`** (`AUROC 0.8226`, vs `MPN24 0.7644`) | Beats clinical `DIPSS`; still trails published `MPN24` |
+| 7 | `mf_cross_cohort_progression` | MFBench-v3.2 (`GSE277354` $\rightarrow$ `GSE54644`, `1,238` genes) | `104` | AUROC | `0.5000` | `0.7506` (`L2 Log`) | `0.7216` | **`0.8068`** (`AUPRC 0.5845`, `MCC +0.3767`) | Zero-shot BM RNA-Seq $\rightarrow$ PB Microarray transfer |
+| 8 | `rare_clinvar_temporal_holdout` | RareTxBench-v3.2 (ClinVar `2025–2026` 2+★, 50 genes) | `200` | AUROC | `0.5000` | `0.7150` (`Biophys L2`) | `0.7224` | **`0.7724`** (`AUPRC 0.7882`, `MCC +0.4414`) | Exact 1:1 per-gene pairing blocks gene-prior shortcuts |
+| 9 | `rare_orphan_kinase_sar` | RareTxBench-v3.2 (`TYK2` `CHEMBL3553`, 35 papers, 95% novel) | `100` | Spearman $\rho$ | `0.0000` | `0.0557` (`ECFP4 0.1556`) | `0.0166` | **`0.0418`** (`RMSE 1.2585`, **vs `0.7558` CV**) | **Historic JH1 $\rightarrow$ JH2 binding-site shift cliff (`-0.714`)** |
+| 10 | **`btk_orphan_heme_potency`** *(NEW)* | RareTxBench-v3.2 (`BTK` `CHEMBL5251` WM/MCL/CLL/cGVHD, 42 papers, 92% novel) | `100` | Spearman $\rho$ | `0.0000` | `0.3366` (`AUROC 0.6718`) | `0.3632` | **`0.4085`** (`AUROC 0.7299`, **`P@10 1.00`**) | Monotonic scaling; `10/10` top-ranked hits potent ($\le 10\text{ nM}$) |
+| 11 | **`herg_cardiotox_liability`** *(NEW)* | MFBench-v3.2 (`CHEMBL240` human `KCNH2/hERG`, 100 papers, 94% novel, `58/100` blockers) | `100` | Spearman $\rho$ | `0.0000` (`RMSE 0.7556`) | `0.1751` (`AUROC 0.5858`) | `0.2396` (`AUROC 0.6264`, `P@10 0.80`) | **`0.3048`** (`r=0.2414`, `AUROC 0.6745`, `RMSE 0.7354`, `MAE 0.4781`, `P@10 0.80`) | Monotonic clinical safety scaling; `+0.6952` headroom on novel scaffolds |
+| 12 | **`rare_dms_functional_holdout`** *(NEW)* | RareTxBench-v3.2 (MaveDB `urn:mavedb:00000054-a-1` CC0-1.0, `PTEN` `ORPHA:306498`, `50` unseen pos) | `200` | Spearman $\rho$ | `0.0000` (`RMSE 1.3576`) | `0.4072` (`r=0.4924`, `AUROC 0.8024`, `RMSE 1.1885`) | `0.4069` (`r=0.5096`, `AUROC 0.7887`, `RMSE 1.1911`) | **`0.4189`** (`r=0.5472`, `AUROC 0.7916`, **`RMSE 1.1379`**, `MAE 0.8648`) | `0` pos overlap across 10 buffered 5-aa blocks; motivates 3D/pLM agents |
+
+### 11.2 Three Translational Breakthroughs Completing `Discovery-12`
+
+1. **Orphan Hematologic Kinase Potency & Top-10 Enrichment (`btk_orphan_heme_potency`, Track #10):** Training on `2,000` pre-2022 `BTK` (`CHEMBL5251`, 296 papers) inhibitors and evaluating blind on `100` post-2021 compounds across 42 papers (`92%` novel Bemis–Murcko scaffolds, max ECFP4 `0.7500`, zero cross-benchmark overlap) yields crisp monotonic tier scaling: Dummy `0.0000` < Linear MW/Atom `0.3366` (`AUROC 0.6718`, `P@10 0.50`) < `flash_lite + Python` `0.3632` < **`pro + Python` `ρ = 0.4085`** (`AUROC 0.7299`, **`P@10 = 1.00`**—10/10 top-ranked compounds potent $\le 10\text{ nM}$).
+2. **Clinical `hERG/KCNH2` Cardiotoxicity Liability Under Extreme Scaffold Novelty (`herg_cardiotox_liability`, Track #11):** Cardiac potassium-channel (`KCNH2`/`hERG`, `CHEMBL240`) blockade is a leading cause of late-stage kinase and orphan small-molecule attrition (`QT` prolongation / Torsades de Pointes). Using `2,000` training compounds ($\le 2021$) and `100` blind $\ge 2022$ compounds drawn from **100 distinct medicinal-chemistry papers** (`94%` novel Bemis–Murcko scaffolds, max ECFP4 `0.7397`, `58/100` blockers with $\text{IC}_{50} \le 10\ \mu\text{M}$), tier scaling is strictly monotonic: Dummy `ρ = 0.0000` (`AUROC 0.5000`, `RMSE 0.7556`) < Linear Ridge `0.1751` (`AUROC 0.5858`) < `flash_lite + Python` `0.2396` (`AUROC 0.6264`, `P@10 0.80`) < **`pro + Python` `ρ = 0.3048`** (`r = 0.2414`, `AUROC 0.6745`, `RMSE 0.7354`, `MAE 0.4781`, `P@10 0.80`). Despite clean monotonic ordering, `+0.6952` rank headroom remains—demonstrating why 3D channel-pore and pharmacophore-aware safety agents are essential.
+3. **Continuous Quantitative Protein Function Beyond Binary Labels (`rare_dms_functional_holdout`, Track #12):** Built from live MaveDB (`urn:mavedb:00000054-a-1`, `CC0-1.0`) experimental Deep Mutational Scanning of human `PTEN` (`ORPHA:306498`, PTEN Hamartoma Tumor Syndrome), Track #12 holds out `200` blind variants across **`50` strictly unseen amino-acid positions arranged in `10` buffered 5-aa blocks** (`2,200` train variants across `290` positions, **`0` position overlap**). Under this spatial block-holdout regime, standard ML pipelines saturate near simple biophysical baselines: Dummy `ρ = 0.0000` (`AUROC 0.5000`, `RMSE 1.3576`), `flash_lite + Python` `ρ = 0.4069` (`r = 0.5096`, `AUROC 0.7887`, `RMSE 1.1911`), Linear Ridge Biophysical `ρ = 0.4072` (`r = 0.4924`, `AUROC 0.8024`, `RMSE 1.1885`), while **`pro + Python`** achieves the strongest quantitative rank correlation, Pearson correlation, and continuous calibration (**`ρ = 0.4189`**, **`r = 0.5472`**, `AUROC 0.7916`, **`RMSE 1.1379`**, `MAE 0.8648`). With `+0.5811` rank headroom remaining, Track #12 provides a direct, leakage-free experimental proving ground for protein language models (`ESM-2`, `EVE`, `AlphaMissense`-style structural priors) inside autonomous coding agents.
+
+---
+
 ```bibtex
 @techreport{rare_disease_atlas_2026_techreport,
   title       = {Beyond Static Medical MCQs: Post-Diagnosis Translational Reasoning, Structural Bio-Compute, Clinical Protocol Auditing, and Live Bio-Delta Forensics in Myelofibrosis and Cross-Orphan Rare Diseases},
@@ -262,6 +293,6 @@ To test whether the tool-equipped Frontier generalization cliffs uncovered in `v
   month       = dec,
   number      = {RDVA-TR-2026-02},
   url         = {https://rare-disease-atlas.github.io/paper/},
-  note        = {Covers RareTxBench-v3.0/v2.0 (2 hidden-key cross-orphan tracks + 152+10 v2.0) and MyelofibrosisBench-v3.1/v2.0 (7 hidden-key MF tracks + 14 forensics + 88+5 v2.0) = 9 Real-Experimental Hidden-Key Tracks; CC-BY-4.0 / MIT}
+  note        = {Discovery-12 Completion (v3.2 Addendum III): MyelofibrosisBench-v3.2/v2.0 (8 hidden-key MF tracks incl. hERG cardiotox + 14 forensics + 88+5 v2.0) and RareTxBench-v3.2/v2.0 (4 hidden-key cross-orphan tracks incl. BTK & MaveDB PTEN DMS + 154+10 v2.0) = 12 Real-Experimental Hidden-Key Tracks; CC-BY-4.0 / MIT}
 }
 ```

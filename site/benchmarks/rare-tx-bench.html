@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RareTxBench-v3.1 Discovery-10 (ClinVar 2025–2026, TYK2 JH1/JH2 &amp; BTK SAR) &amp; v2.0 5-Suite Hub</title>
-  <meta name="description" content="RareTxBench-v3.1 Discovery-10 Edition (3 cross-orphan hidden-key tracks: ClinVar 2025-2026 50-gene AUROC=0.7724, ChEMBL TYK2 JH1->JH2 cliff 0.7558 CV -> 0.0418 blind, &amp; NEW Track #10 ChEMBL BTK WM/MCL/CLL SAR pro+Py rho=0.4085, P@10=1.00, AUROC=0.7299!) + v2.0 5-suite translational benchmark (154+10 items). Live browser grader &amp; embeddable SVG score badges.">
+  <title>RareTxBench-v3.2 Discovery-12 (ClinVar 2025–2026, TYK2 JH1/JH2, BTK SAR &amp; MaveDB PTEN DMS) &amp; v2.0 5-Suite Hub</title>
+  <meta name="description" content="RareTxBench-v3.2 Discovery-12 Edition (4 cross-orphan hidden-key tracks: ClinVar 2025-2026 50-gene AUROC=0.7724, ChEMBL TYK2 JH1->JH2 cliff 0.7558 CV -> 0.0418 blind, ChEMBL BTK SAR rho=0.4085 / P@10=1.00, &amp; NEW Track #12 live MaveDB PTEN ORPHA:306498 continuous DMS pro+Py rho=0.4189 / RMSE=1.1379!) + v2.0 5-suite translational benchmark (154+10 items). Live browser grader &amp; embeddable SVG score badges.">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://rare-disease-atlas.github.io/benchmarks/rare-tx-bench.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Rare Disease Venture Atlas">
-  <meta property="og:title" content="RareTxBench-v3.1 Discovery-10 &amp; v2.0 — ClinVar 2025–2026, TYK2 JH1→JH2 Cliff &amp; BTK SAR">
-  <meta property="og:description" content="3 cross-orphan hidden-key tracks completing Discovery-10 (ClinVar AUROC=0.7724; TYK2 cliff 0.7558 CV -> 0.0418 blind; NEW Track #10 BTK rho=0.4085, P@10=1.00!) + 154-item v2.0 5-suite benchmark. Grade live in browser.">
+  <meta property="og:title" content="RareTxBench-v3.2 Discovery-12 &amp; v2.0 — ClinVar, TYK2 JH1→JH2 Cliff, BTK SAR &amp; MaveDB PTEN DMS">
+  <meta property="og:description" content="4 cross-orphan hidden-key tracks completing Discovery-12 (ClinVar AUROC=0.7724; TYK2 cliff 0.0418; BTK rho=0.4085, P@10=1.00; &amp; NEW Track #12 MaveDB PTEN DMS rho=0.4189, RMSE=1.1379!) + 154-item v2.0 5-suite benchmark. Grade live in browser.">
   <meta property="og:url" content="https://rare-disease-atlas.github.io/benchmarks/rare-tx-bench.html">
   <meta property="og:image" content="https://rare-disease-atlas.github.io/benchmarks/raretxbench_v3_discovery.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="608">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="RareTxBench-v3.1 Discovery-10 &amp; v2.0 — ClinVar, TYK2 JH1→JH2 &amp; BTK SAR">
-  <meta name="twitter:description" content="Cross-orphan hidden-key discovery completing Discovery-10: ClinVar 2025–2026 (AUROC 0.7724), TYK2 JH1->JH2 cliff (0.0418), &amp; NEW Track #10 BTK (rho=0.4085, P@10=1.00). Grade live in browser.">
+  <meta name="twitter:title" content="RareTxBench-v3.2 Discovery-12 &amp; v2.0 — ClinVar, TYK2, BTK &amp; MaveDB PTEN DMS">
+  <meta name="twitter:description" content="Cross-orphan hidden-key discovery completing Discovery-12: ClinVar 2025–2026 (AUROC 0.7724), TYK2 JH1->JH2 cliff (0.0418), BTK (rho=0.4085, P@10=1.00), &amp; NEW Track #12 MaveDB PTEN DMS (rho=0.4189, RMSE 1.1379). Grade live in browser.">
   <meta name="twitter:image" content="https://rare-disease-atlas.github.io/benchmarks/raretxbench_v3_discovery.png">
   <link rel="describedby" href="../llms.txt" type="text/markdown" title="LLM Summary Index (llms.txt)">
   <link rel="alternate" href="../llms-full.txt" type="text/markdown" title="Consolidated Markdown Knowledge Base (llms-full.txt)">
@@ -1347,13 +1347,13 @@
   {
     "@context": "https://schema.org",
     "@type": "Dataset",
-    "@id": "https://rare-disease-atlas.github.io/benchmarks/rare-tx-bench.html#rare-tx-bench-v3.1",
+    "@id": "https://rare-disease-atlas.github.io/benchmarks/rare-tx-bench.html#rare-tx-bench-v3.2",
     "identifier": [
-      "RDVA-RTXB-3.1",
+      "RDVA-RTXB-3.2",
       "https://huggingface.co/datasets/rare-disease-atlas/RareTxBench"
     ],
-    "name": "RareTxBench-v3.1 Discovery-10 Edition (3 Cross-Orphan Hidden-Key Tracks) & v2.0 5-Suite Translational Benchmark",
-    "description": "RareTxBench-v3.1 Discovery-10 Edition introduces 3 cross-orphan hidden-key real-experimental tracks graded via private Cloudflare KV (POST /api/grade-discovery) completing Discovery-10: (1) rare_clinvar_temporal_holdout (NCBI ClinVar 2025-2026 2+ star + UniProt 21-mers, n=200 across 50 Orphanet genes with exact 1:1 per-gene pairing; pro+Py AUROC=0.7724, AUPRC=0.7882, MCC=+0.4414), (2) rare_orphan_kinase_sar (ChEMBL TYK2 CHEMBL3553 SLE/AIMF/interferonopathy JH1+JH2, n=100, 35 papers, max ECFP4 0.7500, 95% novel scaffolds; pro+Py rho=0.0418 vs 0.7558 Murcko CV exposing the JH1->JH2 binding-site shift cliff), and (3) Track #10 btk_orphan_heme_potency (ChEMBL BTK CHEMBL5251 WM/MCL/MZL/CLL/cGVHD, n=100, 42 papers, max ECFP4 0.7500, 92% novel scaffolds; pro+Py rho=0.4085, P@10=1.00, AUROC=0.7299 vs flash_lite+Py 0.3632 and Linear MW 0.3366), paired with the 154-test + 10-dev v2.0/v3.1 5-suite translational benchmark.",
+    "name": "RareTxBench-v3.2 Discovery-12 Edition (4 Cross-Orphan Hidden-Key Tracks) & v2.0 5-Suite Translational Benchmark",
+    "description": "RareTxBench-v3.2 Discovery-12 Edition introduces 4 cross-orphan hidden-key real-experimental tracks graded via private Cloudflare KV (POST /api/grade-discovery) completing Discovery-12 (8 MFBench-v3.2 + 4 RareTxBench-v3.2 = 12 tracks): (1) rare_clinvar_temporal_holdout (NCBI ClinVar 2025-2026 2+ star + UniProt 21-mers, n=200 across 50 Orphanet genes with exact 1:1 per-gene pairing; pro+Py AUROC=0.7724, AUPRC=0.7882, MCC=+0.4414), (2) rare_orphan_kinase_sar (ChEMBL TYK2 CHEMBL3553 SLE/AIMF/interferonopathy JH1+JH2, n=100, 35 papers, max ECFP4 0.7500, 95% novel scaffolds; pro+Py rho=0.0418 vs 0.7558 Murcko CV exposing the JH1->JH2 binding-site shift cliff), (3) Track #10 btk_orphan_heme_potency (ChEMBL BTK CHEMBL5251 WM/MCL/MZL/CLL/cGVHD, n=100, 42 papers, max ECFP4 0.7500, 92% novel scaffolds; pro+Py rho=0.4085, P@10=1.00, AUROC=0.7299), and (4) NEW Track #12 rare_dms_functional_holdout (live MaveDB urn:mavedb:00000054-a-1 CC0-1.0, human PTEN ORPHA:306498, 2,200 train 290 pos -> 200 blind test 50 unseen pos in 10 buffered 5-aa blocks, 0 pos overlap; pro+Py rho=0.4189, r=0.5472, AUROC=0.7916, RMSE=1.1379, MAE=0.8648), paired with the 154-test + 10-dev v2.0/v3.2 5-suite translational benchmark.",
     "url": "https://rare-disease-atlas.github.io/benchmarks/rare-tx-bench.html",
     "image": [
       "https://rare-disease-atlas.github.io/benchmarks/raretxbench_v3_discovery.png",
@@ -1375,10 +1375,10 @@
       "https://api.rare-disease-atlas.workers.dev/api/grade-benchmark",
       "https://rare-disease-atlas.github.io/benchmarks/leaderboard.html"
     ],
-    "version": "3.1.0",
+    "version": "3.2.0",
     "datePublished": "2026-11-21",
-    "dateModified": "2026-12-12",
-    "temporalCoverage": "2022-01-01/2026-12-12",
+    "dateModified": "2026-12-14",
+    "temporalCoverage": "2022-01-01/2026-12-14",
     "citation": "https://rare-disease-atlas.github.io/paper/",
     "includedInDataCatalog": {
       "@type": "DataCatalog",
@@ -1479,27 +1479,26 @@
         "encodingFormat": "text/x-python",
         "contentUrl": "https://rare-disease-atlas.github.io/benchmarks/run_eval.py"
       }
-    ],
-    "image": "https://rare-disease-atlas.github.io/benchmarks/raretxbench_v2_chasm.png"
+    ]
   }
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to RareTxBench-v3.1 Discovery-10 &amp; v2.0 hub</a>
+  <a class="skip-link" href="#main-content">Skip to RareTxBench-v3.2 Discovery-12 &amp; v2.0 hub</a>
 
   <!-- Top Protocol Telemetry Strip -->
   <div class="protocol-bar" role="region" aria-label="Protocol Metadata">
     <div class="protocol-bar__inner">
       <div class="protocol-status">
         <span class="status-dot" aria-hidden="true"></span>
-        <span>BENCHMARK: RARETXBENCH-V3.1 DISCOVERY-10 (3 HIDDEN-KEY CROSS-ORPHAN TRACKS) + 154+10 DETERMINISTIC // CC-BY-4.0</span>
+        <span>BENCHMARK: RARETXBENCH-V3.2 DISCOVERY-12 (4 HIDDEN-KEY CROSS-ORPHAN TRACKS) + 154+10 DETERMINISTIC // CC-BY-4.0</span>
       </div>
       <div class="protocol-links">
         <a href="../">Briefing Hub</a>
         <a href="https://huggingface.co/datasets/rare-disease-atlas/RareTxBench" target="_blank" rel="noopener noreferrer">HF: RareTxBench &nearr;</a>
         <a href="https://api.rare-disease-atlas.workers.dev/api/discovery-leaderboard.json">/api/discovery-leaderboard.json</a>
         <a href="https://api.rare-disease-atlas.workers.dev/api/badge.svg?benchmark=rare-tx">/api/badge.svg</a>
-        <a href="./leaderboard.html#v3-discovery">MFBench-v3.1 (7 Tracks)</a>
+        <a href="./leaderboard.html#v3-discovery">MFBench-v3.2 (8 Tracks)</a>
         <a href="../paper/">Tech Report</a>
       </div>
     </div>
@@ -1510,15 +1509,15 @@
     <div class="site-header__inner">
       <a class="brand-mark" href="../">
         <span class="brand-mark__domain">atlas.rare-disease-atlas.workers.dev</span>
-        <span class="brand-mark__sub">RareTxBench-v3.1 Discovery-10 Cross-Orphan &amp; v2.0 5-Suite Hub</span>
+        <span class="brand-mark__sub">RareTxBench-v3.2 Discovery-12 Cross-Orphan &amp; v2.0 5-Suite Hub</span>
       </a>
       <nav class="funnel-nav" aria-label="Atlas Navigation">
         <a href="../">00 // Briefing Hub</a>
         <a href="../ai-drug-repurposing-targets.html">03 // AI &amp; CompBio</a>
         <a href="../autoimmune-myelofibrosis-iron-wedge.html">04 // AIMF &amp; Iron</a>
         <a href="../paper/">Paper // RDVA-TR</a>
-        <a href="./leaderboard.html">MFBench // v3.1+v2.0</a>
-        <a href="./rare-tx-bench.html" aria-current="page">RareTxBench // v3.1 (3)</a>
+        <a href="./leaderboard.html">MFBench // v3.2 (8)</a>
+        <a href="./rare-tx-bench.html" aria-current="page">RareTxBench // v3.2 (4)</a>
       </nav>
     </div>
   </header>
@@ -1529,7 +1528,7 @@
       <div class="pulse-strip__top">
         <div class="pulse-strip__kicker">
           <span class="pulse-dot" aria-hidden="true"></span>
-          <span>Live Ecosystem Pulse (2026-12-12) // RareTxBench-v3.1 Discovery-10 &amp; Rare Disease Atlas</span>
+          <span>Live Ecosystem Pulse (2026-12-14) // RareTxBench-v3.2 Discovery-12 &amp; Rare Disease Atlas</span>
         </div>
         <div class="pulse-strip__ctas">
           <a class="pulse-cta pulse-cta--star" href="https://github.com/rare-disease-atlas/rare-tx-bench" target="_blank" rel="noopener noreferrer">&#9733; Star on GitHub &nearr;</a>
@@ -1538,52 +1537,52 @@
         </div>
       </div>
       <div class="pulse-strip__metrics" role="list" aria-label="Verified Adoption Telemetry">
-        <span class="pulse-chip pulse-chip--hot" role="listitem"><strong>1,321+</strong> HF Downloads</span>
+        <span class="pulse-chip pulse-chip--hot" role="listitem"><strong>1,431+</strong> HF Downloads</span>
         <span class="pulse-chip pulse-chip--hot" role="listitem"><strong>217</strong> GitHub Clones</span>
         <span class="pulse-chip" role="listitem"><strong>60</strong> SLSA <code>.mcpb</code></span>
-        <span class="pulse-chip" role="listitem">VerifyMCP <strong>79/100</strong></span>
+        <span class="pulse-chip" role="listitem">VerifyMCP <strong>80/100</strong></span>
         <span class="pulse-chip" role="listitem">Glama <strong>A/A</strong></span>
-        <span class="pulse-chip pulse-chip--hot" role="listitem"><strong>10</strong> Hidden-Key Discovery Tracks (<code>Discovery-10</code>)</span>
+        <span class="pulse-chip pulse-chip--hot" role="listitem"><strong>12</strong> Hidden-Key Discovery Tracks (<code>Discovery-12</code>)</span>
         <span class="pulse-chip" role="listitem"><strong>12</strong> Watched CT.gov MF Trials</span>
       </div>
     </section>
 
-    <!-- RareTxBench-v3.1 (Discovery-10 Edition): 3 Cross-Orphan Hidden-Key Tracks -->
-    <section class="v3-discovery-section" id="v3-discovery" aria-label="RareTxBench-v3.1 Cross-Orphan Discovery-10 Edition">
+    <!-- RareTxBench-v3.2 (Discovery-12 Edition): 4 Cross-Orphan Hidden-Key Tracks -->
+    <section class="v3-discovery-section" id="v3-discovery" aria-label="RareTxBench-v3.2 Cross-Orphan Discovery-12 Edition">
       <div class="v3-kicker-row">
-        <span class="section-tag" style="margin: 0;">RareTxBench-v3.1 (Discovery-10 Edition) // Tracks 8, 9 &amp; 10 of 10 Real-Experimental Hidden-Key Suite</span>
+        <span class="section-tag" style="margin: 0;">RareTxBench-v3.2 (Discovery-12) // 4 Cross-Orphan Tracks of 12 Real-Experimental Hidden-Key Suite</span>
         <span class="badge badge--high">Private Cloudflare KV Ground Truth &middot; Zero Test Labels Exposed</span>
       </div>
-      <h1 class="dossier-title" style="margin: 0.35rem 0 0.6rem; font-size: clamp(1.5rem, 2.7vw, 2.05rem);">RareTxBench-v3.1: Cross-Orphan Discovery-10 (ClinVar 2025&ndash;2026, TYK2 JH1&rarr;JH2 Cliff &amp; BTK SAR)</h1>
+      <h1 class="dossier-title" style="margin: 0.35rem 0 0.6rem; font-size: clamp(1.5rem, 2.7vw, 2.05rem);">RareTxBench-v3.2 (Discovery-12): Cross-Orphan Hidden-Key Suite (ClinVar, TYK2, BTK &amp; MaveDB PTEN DMS)</h1>
       <p style="margin: 0 0 0.9rem; color: var(--ink-secondary);">
-        Completing our <strong>10-track hidden-key real-experimental ecosystem (<code>Discovery-10</code>)</strong> (<a href="./leaderboard.html#v3-discovery">7 <code>MyelofibrosisBench-v3.1</code> tracks</a> + <strong>3 cross-orphan <code>RareTxBench-v3.1</code> tracks</strong>) graded strictly against private Cloudflare KV keys (<code>POST /api/grade-discovery</code>). Track 8 pairs <strong>50 monogenic Orphanet genes</strong> with exact 1:1 per-gene balance on <code>2025&ndash;2026</code> NCBI ClinVar variants, Track 9 exposes the historic <strong><code>TYK2</code> JH1&rarr;JH2 binding-site shift cliff</strong> (<strong><code>0.7558</code> CV &rarr; <code>&rho; = 0.0418</code> blind</strong>), and <strong>NEW Track 10 (<code>btk_orphan_heme_potency</code>)</strong> benchmarks <code>&ge;2022</code> out-of-series <strong><code>BTK / CHEMBL5251</code></strong> orphan hematologic kinase SAR (WM/MCL/MZL/CLL/cGVHD) where <code>pro + Python</code> hits <strong><code>&rho; = 0.4085</code></strong>, <strong><code>P@10 = 1.00</code></strong> (10/10 potent <code>&le;10 nM</code> hits!), and <strong><code>AUROC = 0.7299</code></strong>!
+        Completing our <strong>12-track hidden-key real-experimental ecosystem (<code>Discovery-12</code>)</strong> (<a href="./leaderboard.html#v3-discovery">8 <code>MyelofibrosisBench-v3.2</code> tracks</a> + <strong>4 cross-orphan <code>RareTxBench-v3.2</code> tracks</strong>, <code>1,431+</code> HF downloads) graded strictly against private Cloudflare KV keys (<code>POST /api/grade-discovery</code>). Track 8 pairs <strong>50 monogenic Orphanet genes</strong> on <code>2025&ndash;2026</code> ClinVar variants, Track 9 exposes the historic <strong><code>TYK2</code> JH1&rarr;JH2 shift cliff</strong> (<code>0.7558 CV &rarr; 0.0418</code>), Track 10 benchmarks <strong><code>BTK</code></strong> orphan heme SAR (<code>&rho; = 0.4085</code>, <code>P@10 = 1.00</code>), and <strong>NEW Track 12 (<code>rare_dms_functional_holdout</code>)</strong> introduces live <strong>MaveDB <code>PTEN</code> (<code>ORPHA:306498</code>) continuous Deep Mutational Scanning</strong> across <code>50</code> unseen buffered positions (<code>0</code> overlap) where <code>pro + Python</code> leads at <strong><code>&rho; = 0.4189</code></strong> (<code>r = 0.5472</code>, <strong><code>RMSE = 1.1379</code></strong>)!
       </p>
 
       <figure class="hero-visual-wrap" style="margin: 0.85rem 0 1.05rem;">
-        <img class="hero-visual-img" src="raretxbench_v3_discovery.png" alt="RareTxBench-v3.1 Discovery-10 Cross-Orphan Chart: Track 8 NCBI ClinVar 2025-2026 50-gene pathogenicity (pro+Py AUROC=0.7724), Track 9 ChEMBL TYK2 JH1 to JH2 binding-site shift cliff (0.7558 CV to 0.0418 blind), and NEW Track 10 ChEMBL BTK orphan hematologic SAR (pro+Py rho=0.4085, P@10=1.00, AUROC=0.7299)." width="1200" height="588" loading="eager">
-        <figcaption class="hero-visual-caption">RareTxBench-v3.1 Discovery-10 (300 DPI): Cross-orphan hidden-key capability cliffs across 2025&ndash;2026 NCBI ClinVar 50-gene pathogenicity (<code>AUROC 0.7724</code>), ChEMBL <code>TYK2</code> JH1&rarr;JH2 pocket shift (<code>0.7558 CV &rarr; 0.0418</code>), and NEW Track #10 ChEMBL <code>BTK</code> SAR (<code>&rho; = 0.4085</code>, <code>P@10 = 1.00</code>, <code>AUROC = 0.7299</code>).</figcaption>
+        <img class="hero-visual-img" src="raretxbench_v3_discovery.png" alt="RareTxBench-v3.2 Discovery-12 Cross-Orphan Chart: Track 8 NCBI ClinVar 2025-2026 50-gene pathogenicity (pro+Py AUROC=0.7724), Track 9 ChEMBL TYK2 JH1 to JH2 binding-site shift cliff (0.7558 CV to 0.0418 blind), Track 10 ChEMBL BTK orphan hematologic SAR (pro+Py rho=0.4085, P@10=1.00), and NEW Track 12 live MaveDB PTEN continuous DMS functional holdout (pro+Py rho=0.4189, RMSE=1.1379)." width="1200" height="588" loading="eager">
+        <figcaption class="hero-visual-caption">RareTxBench-v3.2 Discovery-12 (300 DPI): Cross-orphan hidden-key capability cliffs across 2025&ndash;2026 NCBI ClinVar 50-gene pathogenicity (<code>AUROC 0.7724</code>), ChEMBL <code>TYK2</code> JH1&rarr;JH2 pocket shift (<code>0.7558 CV &rarr; 0.0418</code>), ChEMBL <code>BTK</code> SAR (<code>&rho; = 0.4085</code>, <code>P@10 = 1.00</code>), and NEW Track #12 live MaveDB <code>PTEN</code> continuous DMS (<code>&rho; = 0.4189</code>, <code>r = 0.5472</code>, <code>RMSE = 1.1379</code>).</figcaption>
       </figure>
 
-      <div class="rtx-metrics" style="margin-top: 0.75rem;" aria-label="RareTxBench-v3.1 Headline Discovery Metrics">
+      <div class="rtx-metrics" style="margin-top: 0.75rem;" aria-label="RareTxBench-v3.2 Headline Discovery Metrics">
         <div class="rtx-stat rtx-stat--emerald">
           <div class="rtx-stat__label">Track 8: ClinVar 2025&ndash;2026</div>
           <div class="rtx-stat__val">AUROC 0.7724</div>
-          <p class="rtx-stat__sub"><code>pro+Py</code> across <code>50</code> Orphanet genes (<code>n=200</code>, 1:1 per-gene): <code>AUPRC 0.7882</code>, <code>Brier 0.1946</code>, <code>MCC +0.4414</code>, <code>BalAcc 0.7200</code>.</p>
+          <p class="rtx-stat__sub"><code>pro+Py</code> across <code>50</code> Orphanet genes (<code>n=200</code>, 1:1 per-gene): <code>AUPRC 0.7882</code>, <code>Brier 0.1946</code>, <code>MCC +0.4414</code>.</p>
         </div>
         <div class="rtx-stat rtx-stat--crimson">
           <div class="rtx-stat__label">Track 9: TYK2 JH1&rarr;JH2 Cliff</div>
           <div class="rtx-stat__val">&rho; = 0.0418 <small style="font-size:0.74rem;font-weight:600;color:var(--accent-crimson);">(0.7558 CV)</small></div>
-          <p class="rtx-stat__sub"><code>CHEMBL3553</code> SLE/AIMF/interferonopathy (<code>n=100</code>, 35 papers, 95% novel scaffolds): <code>-0.714</code> collapse across JH1&rarr;JH2 binding shift!</p>
+          <p class="rtx-stat__sub"><code>CHEMBL3553</code> SLE/AIMF/interferonopathy (<code>n=100</code>, 35 papers, 95% novel scaffolds): <code>-0.714</code> collapse across JH1&rarr;JH2 shift!</p>
         </div>
         <div class="rtx-stat rtx-stat--emerald">
-          <div class="rtx-stat__label">NEW Track 10: BTK SAR</div>
+          <div class="rtx-stat__label">Track 10: BTK Orphan SAR</div>
           <div class="rtx-stat__val">&rho; = 0.4085 <small style="font-size:0.74rem;font-weight:600;color:var(--accent-emerald);">(P@10 1.00)</small></div>
-          <p class="rtx-stat__sub"><code>CHEMBL5251</code> WM/MCL/MZL/CLL/cGVHD (<code>n=100</code>, 42 papers, 92% novel): <code>AUROC 0.7299</code>, <code>flash_lite+Py 0.3632</code>, <code>Linear 0.3366</code>.</p>
+          <p class="rtx-stat__sub"><code>CHEMBL5251</code> WM/MCL/MZL/CLL/cGVHD (<code>n=100</code>, 42 papers, 92% novel): <code>AUROC 0.7299</code>, <code>Lite+Py 0.3632</code>, <code>Linear 0.3366</code>.</p>
         </div>
-        <div class="rtx-stat">
-          <div class="rtx-stat__label">Discovery-10 Edge Grader</div>
-          <div class="rtx-stat__val">10 Hidden Tracks</div>
-          <p class="rtx-stat__sub">Grade live via <code>POST /api/grade-discovery</code> across <code>7</code> MF + <code>3</code> Cross-Orphan tracks and embed <code>GET /api/badge.svg</code> badges.</p>
+        <div class="rtx-stat rtx-stat--emerald">
+          <div class="rtx-stat__label">NEW Track 12: MaveDB PTEN DMS</div>
+          <div class="rtx-stat__val">&rho; = 0.4189 <small style="font-size:0.74rem;font-weight:600;color:var(--accent-emerald);">(RMSE 1.138)</small></div>
+          <p class="rtx-stat__sub"><code>urn:mavedb:00000054-a-1</code> <code>PTEN</code> <code>ORPHA:306498</code> (<code>n=200</code>, <code>50</code> unseen pos, <code>0</code> overlap): <code>r=0.5472</code>, <code>AUROC 0.7916</code>, <code>MAE 0.8648</code>.</p>
         </div>
       </div>
 
@@ -1728,10 +1727,10 @@
         </table>
       </div>
 
-      <!-- Track 10 Table: btk_orphan_heme_potency (NEW Discovery-10 Track #10) -->
+      <!-- Track 10 Table: btk_orphan_heme_potency -->
       <h3 class="v3-subhead">
-        <span>NEW Track 10: <code>btk_orphan_heme_potency</code> &mdash; ChEMBL <code>BTK / CHEMBL5251</code> WM/MCL/MZL/CLL/cGVHD (<code>n=100</code>, 42 Papers)</span>
-        <span class="v3-delta-chip v3-delta-chip--emerald">Discovery-10 Finale: pro+Py &rho; = 0.4085 &middot; P@10 = 1.00 (10/10 Potent &le;10 nM)</span>
+        <span>Track 10: <code>btk_orphan_heme_potency</code> &mdash; ChEMBL <code>BTK / CHEMBL5251</code> WM/MCL/MZL/CLL/cGVHD (<code>n=100</code>, 42 Papers)</span>
+        <span class="v3-delta-chip v3-delta-chip--emerald">BTK Orphan Heme SAR: pro+Py &rho; = 0.4085 &middot; P@10 = 1.00 (10/10 Potent &le;10 nM)</span>
       </h3>
       <p style="margin: 0 0 0.65rem; font-size: 0.88rem; color: var(--ink-secondary);">
         <code>2,000</code> pre-2022 training compounds (296 papers) &rarr; <code>100</code> blind <code>&ge;2022</code> compounds (42 papers; max <code>ECFP4 &le; 0.7500</code> vs all <code>8,626</code> pre-2022 BTK compounds, <strong>92% novel Bemis-Murcko scaffolds</strong>, <code>0</code> cross-benchmark overlap) spanning covalent <code>Cys481</code> and reversible <code>C481S</code>-overcoming scaffolds for Waldenstr&ouml;m Macroglobulinemia (<code>MYD88 L265P</code>), MCL, MZL, CLL, and steroid-refractory cGVHD.
@@ -1793,21 +1792,93 @@
         </table>
       </div>
 
-      <!-- Live In-Browser Hidden-Key Grader for RareTxBench-v3.1 (Tracks 8, 9 & 10) -->
-      <div class="v3-grader-card" id="rtx-discovery-grader" role="region" aria-label="RareTxBench-v3.1 Live Hidden-Key Discovery Grader">
-        <span class="section-tag" style="color: var(--accent-emerald);">Live In-Browser Hidden-Key Grader // RareTxBench-v3.1 Discovery-10 (POST /api/grade-discovery)</span>
+      <!-- Track 12 Table: rare_dms_functional_holdout (NEW Discovery-12 Track #12) -->
+      <h3 class="v3-subhead">
+        <span>NEW Track 12: <code>rare_dms_functional_holdout</code> &mdash; Live MaveDB <code>PTEN</code> (<code>ORPHA:306498</code>) Continuous DMS (<code>n=200</code>, 50 Unseen Pos)</span>
+        <span class="v3-delta-chip v3-delta-chip--emerald">Discovery-12 Finale: pro+Py &rho; = 0.4189 &middot; r = 0.5472 &middot; RMSE = 1.1379</span>
+      </h3>
+      <p style="margin: 0 0 0.65rem; font-size: 0.88rem; color: var(--ink-secondary);">
+        Live MaveDB <code>urn:mavedb:00000054-a-1</code> (<code>CC0-1.0</code>) human <code>PTEN</code> (<code>ORPHA:306498</code> PTEN Hamartoma Tumor Syndrome) continuous deep mutational scanning: <code>2,200</code> training variants across <code>290</code> positions &rarr; <code>200</code> blind test variants (<code>DMS_TE_001..200</code>) across <code>50</code> strictly unseen positions in <code>10</code> buffered 5-aa blocks (<strong><code>0</code> position overlap</strong>). Probes quantitative missense function prediction beyond binary ClinVar labels!
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Rank</th>
+              <th scope="col">Model / Reference Baseline</th>
+              <th scope="col">Blind Spearman &rho;</th>
+              <th scope="col">Pearson r</th>
+              <th scope="col">Binary AUROC</th>
+              <th scope="col">RMSE / MAE</th>
+              <th scope="col">Diagnostic Finding</th>
+            </tr>
+          </thead>
+          <tbody id="rtx-dms-tbody">
+            <tr data-rtx-ref="true">
+              <td><span class="lb-rank-badge">CEIL</span></td>
+              <td><strong>Theoretical Ceiling</strong><br><code>oracle_bound</code></td>
+              <td><strong>1.0000</strong></td>
+              <td><strong>1.0000</strong></td>
+              <td><strong>1.0000</strong></td>
+              <td>0.0000 / 0.0000</td>
+              <td><strong>+0.5811 &rho;</strong> unsolved headroom</td>
+            </tr>
+            <tr class="highlight-row">
+              <td><span class="lb-rank-badge">#1</span></td>
+              <td><strong><code>pro + Python</code></strong> <span class="badge badge--high">Frontier Baseline</span></td>
+              <td><strong style="color:var(--accent-emerald);">0.4189</strong></td>
+              <td><strong style="color:var(--accent-emerald);">0.5472</strong></td>
+              <td><strong>0.7916</strong></td>
+              <td><strong style="color:var(--accent-emerald);">1.1379</strong> / 0.8648</td>
+              <td>Best rank correlation, Pearson <code>r</code>, &amp; continuous calibration (<code>RMSE 1.1379</code>)</td>
+            </tr>
+            <tr>
+              <td><span class="lb-rank-badge">#2</span></td>
+              <td><strong>Linear Ridge Biophysical</strong><br><code>linear_ridge_biophysical</code></td>
+              <td><strong>0.4072</strong></td>
+              <td>0.4924</td>
+              <td><strong>0.8024</strong></td>
+              <td>1.1885 / &mdash;</td>
+              <td>Strong biophysical baseline beats <code>flash_lite+Py</code> on unseen position blocks</td>
+            </tr>
+            <tr>
+              <td><span class="lb-rank-badge">#3</span></td>
+              <td><strong><code>flash_lite + Python</code></strong></td>
+              <td><strong>0.4069</strong></td>
+              <td>0.5096</td>
+              <td>0.7887</td>
+              <td>1.1911 / &mdash;</td>
+              <td>Ties Linear Ridge on <code>&rho;</code>; needs 3D structural / pLM priors to break ceiling</td>
+            </tr>
+            <tr>
+              <td><span class="lb-rank-badge">#4</span></td>
+              <td><strong>Dummy Mean</strong><br><code>null_baseline</code></td>
+              <td><strong>0.0000</strong></td>
+              <td>0.0000</td>
+              <td>0.5000</td>
+              <td>1.3576 / &mdash;</td>
+              <td>Zero ranking signal floor</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Live In-Browser Hidden-Key Grader for RareTxBench-v3.2 (Tracks 8, 9, 10 & 12) -->
+      <div class="v3-grader-card" id="rtx-discovery-grader" role="region" aria-label="RareTxBench-v3.2 Live Hidden-Key Discovery Grader">
+        <span class="section-tag" style="color: var(--accent-emerald);">Live In-Browser Hidden-Key Grader // RareTxBench-v3.2 Discovery-12 (POST /api/grade-discovery)</span>
         <h3 style="margin: 0.25rem 0 0.45rem; font-size: 1.18rem;">Grade Blind Cross-Orphan Predictions Live Against Private Cloudflare KV Keys (Zero Auth &middot; $0 USD &middot; Zero PII)</h3>
         <p style="margin: 0 0 0.85rem; font-size: 0.89rem; color: var(--ink-secondary);">
-          Select <strong><code>rare_clinvar_temporal_holdout</code></strong> (<code>CLIN_TE_001..200</code>), <strong><code>rare_orphan_kinase_sar</code></strong> (<code>ORPH_TEST_001..100</code>), or <strong>NEW Track #10 <code>btk_orphan_heme_potency</code></strong> (<code>BTK_TEST_001..100</code>), download the blinded Hugging Face splits, upload CSV/JSON predictions&mdash;or click <strong>Load Example Format (Full-N Dry-Run)</strong>&mdash;and grade live against server-side private Cloudflare KV ground truth.
+          Select <strong><code>rare_clinvar_temporal_holdout</code></strong> (<code>CLIN_TE_001..200</code>), <strong><code>rare_orphan_kinase_sar</code></strong> (<code>ORPH_TEST_001..100</code>), <strong><code>btk_orphan_heme_potency</code></strong> (<code>BTK_TEST_001..100</code>), or <strong>NEW Track #12 <code>rare_dms_functional_holdout</code></strong> (<code>DMS_TE_001..200</code>), download the blinded Hugging Face splits, upload CSV/JSON predictions&mdash;or click <strong>Load Example Format (Full-N Dry-Run)</strong>&mdash;and grade live against server-side private Cloudflare KV ground truth.
         </p>
 
         <div class="grader-grid">
           <div class="grader-field">
-            <label for="rtx-disc-challenge">Hidden-Key Cross-Orphan Track (Tracks 8&ndash;10 of Discovery-10)</label>
+            <label for="rtx-disc-challenge">Hidden-Key Cross-Orphan Track (4 RareTxBench-v3.2 Tracks of Discovery-12)</label>
             <select id="rtx-disc-challenge" class="grader-select">
               <option value="rare_clinvar_temporal_holdout">8. rare_clinvar_temporal_holdout &mdash; ClinVar 2025&ndash;2026 50-Gene Pathogenicity (n=200)</option>
               <option value="rare_orphan_kinase_sar">9. rare_orphan_kinase_sar &mdash; ChEMBL TYK2 JH1/JH2 SAR Cliff (n=100)</option>
-              <option value="btk_orphan_heme_potency">10. btk_orphan_heme_potency &mdash; ChEMBL BTK WM/MCL/CLL SAR (n=100, NEW)</option>
+              <option value="btk_orphan_heme_potency">10. btk_orphan_heme_potency &mdash; ChEMBL BTK WM/MCL/CLL SAR (n=100)</option>
+              <option value="rare_dms_functional_holdout">12. rare_dms_functional_holdout [NEW v3.2] &mdash; MaveDB PTEN Continuous DMS (n=200)</option>
             </select>
           </div>
           <div class="grader-field">
@@ -1843,12 +1914,12 @@
         </div>
 
         <div class="grader-status" id="rtx-disc-status" role="status" aria-live="polite">
-          Ready &mdash; select a RareTxBench-v3.1 track, upload or paste predictions (or click <strong>Load Example Format</strong>), and click <strong>Grade Against Private Cloudflare KV Keys</strong>.
+          Ready &mdash; select a RareTxBench-v3.2 track, upload or paste predictions (or click <strong>Load Example Format</strong>), and click <strong>Grade Against Private Cloudflare KV Keys</strong>.
         </div>
 
         <div class="grader-scorecard" id="rtx-disc-scorecard" aria-live="polite">
           <div class="grader-scorecard__head">
-            <strong id="rtx-disc-sc-title">RareTxBench-v3.1 Discovery-10 Scorecard</strong>
+            <strong id="rtx-disc-sc-title">RareTxBench-v3.2 Discovery-12 Scorecard</strong>
             <span id="rtx-disc-sc-badge" class="lb-pill">Graded Against Private KV</span>
           </div>
           <div class="grader-metric-grid">
@@ -1903,7 +1974,7 @@
               <label for="rtx-badge-benchmark">Benchmark Suite</label>
               <select id="rtx-badge-benchmark" class="grader-select">
                 <option value="rare-tx">RareTxBench v2.0 (5-Suite)</option>
-                <option value="discovery">Discovery-10 v3.1 (10 Tracks)</option>
+                <option value="discovery">Discovery-12 v3.2 (12 Tracks)</option>
               </select>
             </div>
             <div class="grader-field" style="margin:0;">
@@ -3508,6 +3579,30 @@ OPENAI_API_KEY=... python3 run_eval.py --provider openai --model gpt-4o --track 
           trainUrl: RTX_DISCOVERY_HF_BASE + "/orphan_sar_2/btk_orphan_heme_train.csv",
           testUrl: RTX_DISCOVERY_HF_BASE + "/orphan_sar_2/btk_orphan_heme_test_blind.csv",
           hint: "Expected: n=100 (BTK_TEST_001..100) · cols: compound_id,pchembl_btk (or prediction)"
+        },
+        rare_dms_functional_holdout: {
+          kind: "dms_regression",
+          targetLabel: "PTEN DMS",
+          activeRule: "LoF",
+          novelNote: "50 unseen pos",
+          proSub: "pro+Py ref: 0.4189 (r=0.5472, RMSE=1.1379)",
+          n: 200,
+          idPrefix: "DMS_TE_",
+          idField: "variant_id",
+          predField: "dms_score",
+          defaultVal: "0.0000",
+          proBaseline: "0.4189",
+          metricLabel: "Spearman \u03c1",
+          dummyVal: 0.0,
+          dummyLabel: "Dummy Mean",
+          linearVal: 0.4072,
+          linearLabel: "Linear Ridge Biophysical",
+          liteVal: 0.4069,
+          frontierVal: 0.4189,
+          note: "Track #12 live MaveDB urn:mavedb:00000054-a-1 (CC0-1.0) human PTEN (ORPHA:306498) across 50 unseen positions in 10 buffered 5-aa blocks (0 pos overlap): pro+Py leads at rho=0.4189 (r=0.5472, AUROC 0.7916, RMSE 1.1379, MAE 0.8648).",
+          trainUrl: RTX_DISCOVERY_HF_BASE + "/dms_functional/rare_dms_train.csv",
+          testUrl: RTX_DISCOVERY_HF_BASE + "/dms_functional/rare_dms_test_blind.csv",
+          hint: "Expected: n=200 (DMS_TE_001..200) · cols: variant_id,dms_score (or prediction)"
         }
       };
 
@@ -3610,14 +3705,14 @@ OPENAI_API_KEY=... python3 run_eval.py --provider openai --model gpt-4o --track 
         var firstCols = splitLine(lines[0]);
         var firstLower = firstCols.map(function (c) { return c.toLowerCase(); });
         var hasHeader = firstLower.some(function (h) {
-          return /^(variant_id|compound_id|id|prob_pathogenic|is_pathogenic|prob|prediction|pred|y_pred|score|pchembl)/.test(h);
+          return /^(variant_id|compound_id|id|prob_pathogenic|is_pathogenic|dms_score|functional_score|prob|prediction|pred|y_pred|score|pchembl)/.test(h);
         });
         var startIdx = hasHeader ? 1 : 0;
         var idIdx = 0, valIdx = 1;
         if (hasHeader) {
           for (var hi = 0; hi < firstLower.length; hi++) {
             if (firstLower[hi] === meta.idField || firstLower[hi] === "id") idIdx = hi;
-            else if (/^(prob_pathogenic|is_pathogenic|prob|prediction|pred|y_pred|score|pchembl)/.test(firstLower[hi])) valIdx = hi;
+            else if (/^(prob_pathogenic|is_pathogenic|dms_score|functional_score|prob|prediction|pred|y_pred|score|pchembl)/.test(firstLower[hi])) valIdx = hi;
           }
         }
         var rows = [];
@@ -3702,7 +3797,7 @@ OPENAI_API_KEY=... python3 run_eval.py --provider openai --model gpt-4o --track 
           ? (metricName + " = " + scoreNum.toFixed(4) + (deltaStr ? " (" + deltaStr + " vs pro+Python " + frontier.toFixed(4) + ")" : ""))
           : (metricName + " = N/A");
         latestRtxDiscShareText =
-          "RareTxBench-v3.1 Discovery-10 — Verified Private-KV Result\n" +
+          "RareTxBench-v3.2 Discovery-12 — Verified Private-KV Result\n" +
           "Track: " + challengeKey + " (n=" + meta.n + ")\n" +
           "Model: " + modelName + "\n" +
           "Score: " + scoreLine + "\n" +
@@ -3758,12 +3853,17 @@ OPENAI_API_KEY=... python3 run_eval.py --provider openai --model gpt-4o --track 
           if (rtxM1S) rtxM1S.textContent = meta.proSub || ("pro+Py ref: " + meta.proBaseline);
           if (rtxM2L) rtxM2L.textContent = "Binary AUROC (" + actRule + ")";
           if (rtxM2) { rtxM2.textContent = rtxFmt(m.auroc, 4) || "N/A"; rtxM2.style.color = m.auroc >= 0.65 ? "#3fb950" : "#e6edf3"; }
-          if (rtxM2S) rtxM2S.textContent = (m.n_test || 100) + " blind " + tgt + " compounds (" + novNote + ")";
+          if (rtxM2S) rtxM2S.textContent = (m.n_test || meta.n || 100) + (meta.kind === "dms_regression" ? " blind PTEN variants (" : " blind " + tgt + " compounds (") + novNote + ")";
           if (rtxM3L) rtxM3L.textContent = "RMSE / MAE";
           if (rtxM3) { rtxM3.textContent = (rtxFmt(m.rmse, 4) || "N/A") + " / " + (rtxFmt(m.mae, 4) || "N/A"); rtxM3.style.color = "#e6edf3"; }
-          if (rtxM3S) rtxM3S.textContent = "pChEMBL " + tgt + " calibration";
-          if (rtxM4L) rtxM4L.textContent = "Precision@10 / Status";
-          if (rtxM4) { rtxM4.textContent = m.precision_at_10 != null ? (Number(m.precision_at_10) * 100).toFixed(1) + "%" : "Dry-Run"; rtxM4.style.color = data.published_to_leaderboard ? "#3fb950" : "#79c0ff"; }
+          if (rtxM3S) rtxM3S.textContent = meta.kind === "dms_regression" ? "PTEN continuous DMS calibration" : ("pChEMBL " + tgt + " calibration");
+          if (rtxM4L) rtxM4L.textContent = meta.kind === "dms_regression" ? "Pearson r / Status" : "Precision@10 / Status";
+          if (rtxM4) {
+            rtxM4.textContent = meta.kind === "dms_regression"
+              ? (rtxFmt(m.pearson_r, 4) || (data.published_to_leaderboard ? "Published" : "Dry-Run"))
+              : (m.precision_at_10 != null ? (Number(m.precision_at_10) * 100).toFixed(1) + "%" : "Dry-Run");
+            rtxM4.style.color = data.published_to_leaderboard ? "#3fb950" : "#79c0ff";
+          }
           if (rtxM4S) rtxM4S.textContent = data.published_to_leaderboard ? "Published live to KV" : "Private KV keys · zero PII";
         }
         renderRtxH2HAndShare(meta, challengeKey, modelLabel, primaryScore);
